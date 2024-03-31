@@ -1,0 +1,7 @@
+{
+  "bracketSameLine": true,
+  "endOfLine": "lf",
+  "printWidth": 120,
+  "semi": true,
+  "trailingComma": "none"
+}

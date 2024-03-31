@@ -1,0 +1,11 @@
+{
+  "**/*.ts(x)": [
+    "tsc --strict --noEmit --pretty --jsx react-jsx"
+  ],
+  "**/*.{js?(x),ts?(x)}": [
+    "next lint --fix --max-warnings 0 --report-unused-disable-directives warn"
+  ],
+  "**/*.{json,yaml,md}": [
+    "prettier --write"
+  ]
+}
