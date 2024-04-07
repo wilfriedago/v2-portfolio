@@ -1,6 +1,4 @@
 User-agent: *
-Allow: /api/og/*
-Disallow: /api/*
 Disallow: /static/fonts/*
 Sitemap: https://wilfriedago.dev/sitemap.xml
 Host: https://wilfriedago.dev
