@@ -8,12 +8,14 @@
     "dev": "next dev",
     "start": "next start",
     "build": "next build",
+    "preview": "next build && next start",
     "lint": "next lint --strict --fix --max-warnings 0 --report-unused-disable-directives-severity warn",
     "format": "prettier '**/*.{json,jsonc,yml,yaml}' --write",
     "tsc": "tsc --noEmit --pretty",
-    "clean": "rimraf .next out .velite",
+    "clean": "rimraf .next .velite .unlighthouse",
     "prepare": "node .husky/install.mjs",
-    "analyze": "ANALYZE=true && pnpm build"
+    "analyze": "ANALYZE=true && pnpm build",
+    "unlighthouse": "unlighthouse"
   },
   "browserslist": [
     "chrome 64",
@@ -23,6 +25,7 @@
     "safari 12"
   ],
   "dependencies": {
+    "@vercel/speed-insights": "^1.0.10",
     "clsx": "^2.1.1",
     "date-fns": "^3.6.0",
     "framer-motion": "^11.1.7",
@@ -46,8 +49,8 @@
     "@types/node": "^20.12.7",
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.0",
-    "@typescript-eslint/eslint-plugin": "^7.7.1",
-    "@typescript-eslint/parser": "^7.7.1",
+    "@typescript-eslint/eslint-plugin": "^7.8.0",
+    "@typescript-eslint/parser": "^7.8.0",
     "autoprefixer": "^10.4.19",
     "commitizen": "^4.3.0",
     "cssnano": "^7.0.1",
@@ -66,7 +69,7 @@
     "eslint-plugin-simple-import-sort": "^12.1.0",
     "eslint-plugin-sonarjs": "^0.25.1",
     "eslint-plugin-tailwindcss": "^3.15.1",
-    "eslint-plugin-unused-imports": "^3.1.0",
+    "eslint-plugin-unused-imports": "^3.2.0",
     "eslint-plugin-yml": "^1.14.0",
     "feed": "^4.2.2",
     "husky": "^9.0.11",
@@ -83,10 +86,11 @@
     "rimraf": "^5.0.5",
     "sass": "^1.75.0",
     "sharp": "^0.33.3",
-    "shiki": "^1.3.0",
+    "shiki": "^1.4.0",
     "tailwindcss": "^3.4.3",
     "tailwindcss-hocus": "^0.0.7",
     "typescript": "^5.4.5",
+    "unlighthouse": "^0.12.0",
     "velite": "0.1.0-beta.14",
     "webpack": "^5.91.0",
     "yaml-eslint-parser": "^1.2.2"

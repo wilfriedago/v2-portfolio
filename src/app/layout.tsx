@@ -1,5 +1,6 @@
 import "@/styles/tailwind.scss";
 
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
@@ -117,6 +118,7 @@ export default function RootLayout({ children }: React.PropsWithChildren) {
             </div>
           </div>
         </ThemeProvider>
+        <SpeedInsights />
       </body>
     </html>
   );

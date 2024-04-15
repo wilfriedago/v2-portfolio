@@ -31,6 +31,12 @@ export const CardLink: React.FC<CardLinkProps> = ({ children, ...props }) => {
   );
 };
 
+export type CardTagProps = React.HTMLAttributes<HTMLSpanElement>;
+
+export const CardTag: React.FC<CardTagProps> = ({ className, children }) => {
+  return <span className={cx("rounded-md bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-500", className)}>{children}</span>;
+};
+
 export type CardTitleProps<C extends React.ElementType = "h2"> = React.ComponentPropsWithoutRef<C> & {
   as?: C;
   href?: string;

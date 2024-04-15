@@ -36,11 +36,11 @@ export const Link: React.FC<LinkProps> = ({ href, target, prefetch, rel, ...prop
   );
 };
 
-export type SocialLinkProps = LinkProps & {
+export type IconLinkProps = LinkProps & {
   icon: React.FC<React.SVGProps<SVGSVGElement>>;
 };
 
-export const SocialLink: React.FC<SocialLinkProps> = ({ href, children, icon: Icon, className, ...props }) => {
+export const IconLink: React.FC<IconLinkProps> = ({ href, children, icon: Icon, className, ...props }) => {
   return (
     <Link
       href={href}

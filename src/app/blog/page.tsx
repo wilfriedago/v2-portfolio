@@ -1,18 +1,15 @@
 import { SITE_METADATA } from "@/shared/constants";
 import { createMetadata } from "@/utils/metadata";
 
+import BlogPageView from "./page.view";
+
 export const metadata = createMetadata({
   type: "website",
   title: "Blog",
   url: SITE_METADATA.blogUrl,
-  description: ""
+  description: "Blog description"
 });
 
 export default function BlogPage() {
-  return (
-    <section>
-      <h1>Blog</h1>
-      {/* Add your page content here */}
-    </section>
-  );
+  return <BlogPageView />;
 }
