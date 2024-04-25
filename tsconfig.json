@@ -35,7 +35,7 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],
-      "@contents/*": ["./.velite/*"],
+      "@contents": ["./.velite/index"],
       "@public/*": ["./public/*"]
     },
     "plugins": [
