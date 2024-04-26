@@ -5,7 +5,7 @@
   "license": "MIT",
   "author": "Wilfried AGO <me@wilfriedago.dev> (https://wilfriedago.dev)",
   "scripts": {
-    "dev": "velite dev & next dev",
+    "dev": "next dev",
     "start": "next start",
     "build": "next telemetry disable && next build",
     "lint": "next lint --fix --max-warnings 0 --report-unused-disable-directives warn",
