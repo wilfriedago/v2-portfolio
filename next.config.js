@@ -35,7 +35,6 @@ class VeliteWebpackPlugin {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactStrictMode: true,
   sassOptions: {
     includePaths: [path.join(__dirname, "src/styles")]
   },
@@ -44,9 +43,11 @@ const nextConfig = {
     return config;
   },
   images: {
-    remotePatterns: [{ hostname: "raw.githubusercontent.com" }, { hostname: "avatars.githubusercontent.com" }],
-    dangerouslyAllowSVG: true,
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
+    remotePatterns: [
+      { hostname: "raw.githubusercontent.com" },
+      { hostname: "avatars.githubusercontent.com" },
+      { hostname: "github.com" }
+    ],
     formats: ["image/avif", "image/webp"]
   }
 };
