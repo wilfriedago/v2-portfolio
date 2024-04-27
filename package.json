@@ -7,11 +7,12 @@
   "scripts": {
     "dev": "next dev",
     "start": "next start",
-    "build": "next telemetry disable && next build",
-    "lint": "next lint --fix --max-warnings 0 --report-unused-disable-directives warn",
+    "build": "next build",
+    "preview": "next build && next start",
+    "lint": "next lint --strict --fix --max-warnings 0 --report-unused-disable-directives-severity warn",
     "format": "prettier '**/*.{json,jsonc,yml,yaml}' --write",
     "tsc": "tsc --noEmit --pretty --jsx react-jsx",
-    "clean": "rimraf .next .swc out .velite",
+    "clean": "rimraf .next out .velite",
     "prepare": "node .husky/install.mjs",
     "analyze": "ANALYZE=true && pnpm build"
   },
