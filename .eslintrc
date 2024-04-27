@@ -1,13 +1,11 @@
 {
   "root": true,
-  "env": {
-    "es6": true
-  },
   // Configuration for JavaScript files
   "extends": [
     "airbnb-base",
     "next/core-web-vitals",
-    "plugin:prettier/recommended"
+    "plugin:prettier/recommended",
+    "plugin:@next/next/recommended"
   ],
   "rules": {
     "import/no-extraneous-dependencies": [
@@ -37,20 +35,21 @@
         },
         "tailwindcss": {
           // can be modified to support custom attributes. E.g. "^tw$" for `twin.macro`
-          "classRegex": "^class(Name)?$|^tw$|^cva$",
+          "classRegex": "^class(Name)?$|^tw$",
           "removeDuplicates": true
         }
       },
       "extends": [
         "airbnb",
+        "airbnb/hooks",
         "airbnb-typescript",
         "next/core-web-vitals",
         "plugin:sonarjs/recommended",
         "plugin:prettier/recommended",
         "plugin:@next/next/recommended",
         "plugin:tailwindcss/recommended",
-        "plugin:@typescript-eslint/recommended",
-        "plugin:@typescript-eslint/recommended-requiring-type-checking"
+        "plugin:@typescript-eslint/stylistic-type-checked",
+        "plugin:@typescript-eslint/recommended-type-checked"
       ],
       "plugins": [
         "@typescript-eslint",
@@ -64,7 +63,7 @@
         "simple-import-sort"
       ],
       "rules": {
-        "@next/next/no-img-element": "off", // We currently not using next/image because it isn't supported with SSG mode
+        "@next/next/no-img-element": "off", // We're currently not using next/image because it isn't supported with SSG mode
         "@typescript-eslint/comma-dangle": "off", // Avoid conflict rule between Eslint and Prettier
         "@typescript-eslint/consistent-type-imports": "error", // Ensure `import type` is used when it's necessary
         "@typescript-eslint/explicit-function-return-type": "off",
