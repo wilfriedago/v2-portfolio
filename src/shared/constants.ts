@@ -1,5 +1,7 @@
 // Description: Constants used throughout the application.
 
+export const MAX_POSTS_PER_PAGE = 5;
+
 // Site metadata
 export const SITE_METADATA = {
   title: "Next.js Starter Blog",

@@ -1,9 +1,8 @@
-import { posts } from "@contents";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 
-import { getPostBySlug, getPostStructuredData } from "@/utils/blog";
+import { getAllPosts, getPostBySlug, getPostStructuredData } from "@/features/posts";
 import { createMetadata } from "@/utils/metadata";
 
 import PostPageView from "./page.view";
@@ -13,11 +12,13 @@ interface PostPageProps {
 }
 
 export function generateStaticParams() {
+  const posts = getAllPosts();
+
   return posts.map(({ slug }) => ({ slug }));
 }
 
 export function generateMetadata({ params }: PostPageProps): Metadata {
-  const { post } = getPostBySlug(params.slug);
+  const post = getPostBySlug(params.slug);
 
   if (!post) return {};
 
@@ -34,7 +35,7 @@ export function generateMetadata({ params }: PostPageProps): Metadata {
 }
 
 export default function PostPage({ params }: PostPageProps) {
-  const { post } = getPostBySlug(params.slug);
+  const post = getPostBySlug(params.slug);
 
   if (!post) notFound();
 
