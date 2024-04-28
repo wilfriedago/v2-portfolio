@@ -25,6 +25,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# typescript
+tsconfig.tsbuildinfo
+
 # local env files
 .env*
 !.env.example
@@ -32,5 +35,14 @@ yarn-error.log*
 # vercel
 .vercel
 
-# generated files
-/public/rss/
+# idea
+.idea
+
+# velite generated files
+/.velite
+/public/static
+
+# old pages
+_pages
+_hooks
+_components
