@@ -4,7 +4,9 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 
-import { Footer } from "@/components/footer";
+import { GridPattern } from "@/components/ui";
+import { Footer, Header } from "@/components/widgets";
+import { SITE_METADATA } from "@/shared/constants";
 import { cx } from "@/utils/cx";
 
 const inter = Inter({
@@ -20,25 +22,98 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Wilfried AGO - Full-stack Software Engineer",
-  description:
-    "I'm a passionate and creative full-stack software engineer from Benin 🇧🇯. Visit my website to learn more about me and my projects"
+  title: {
+    default: SITE_METADATA.title,
+    template: `%s | ${SITE_METADATA.title}`
+  },
+  description: SITE_METADATA.description,
+  metadataBase: new URL(SITE_METADATA.siteUrl),
+  openGraph: {
+    type: "website",
+    title: SITE_METADATA.title,
+    description: SITE_METADATA.description,
+    url: "./",
+    siteName: SITE_METADATA.title,
+    images: [SITE_METADATA.socialBanner],
+    locale: "en_US"
+  },
+  alternates: {
+    canonical: "./",
+    types: {
+      "application/rss+xml": `${SITE_METADATA.siteUrl}/feed.xml`
+    }
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1
+    }
+  },
+  twitter: {
+    title: SITE_METADATA.title,
+    card: "summary_large_image",
+    images: [SITE_METADATA.socialBanner]
+  }
 };
 
 export default function RootLayout({ children }: React.PropsWithChildren) {
   return (
-    <html lang="en" className={cx(inter.variable, jetbrainsMono.variable)} suppressHydrationWarning>
-      <body>
-        <ThemeProvider attribute="class" defaultTheme="system" enableColorScheme enableSystem>
-          <div className="fixed inset-0 flex justify-center sm:px-8">
-            <div className="flex w-full max-w-7xl lg:px-8">
-              <div className="w-full bg-white ring-1 ring-zinc-100 dark:bg-zinc-900 dark:ring-zinc-300/20">
-                <div className="relative">
-                  {/* <Header /> */}
-                  <main>{children}</main>
-                  <Footer />
-                </div>
+    <html lang={SITE_METADATA.language} className="scroll-smooth" suppressHydrationWarning>
+      <body
+        className={cx(
+          "h-full max-w-screen-2xl mx-auto selection:bg-emerald-500/30 antialiased bg-zinc-50 dark:bg-zinc-950",
+          inter.variable,
+          jetbrainsMono.variable
+        )}>
+        <ThemeProvider attribute="class" defaultTheme="system" enableColorScheme enableSystem storageKey="theme">
+          <div className="flex w-full">
+            <div className="fixed inset-0 flex justify-center sm:px-8">
+              <div className="flex w-full max-w-7xl lg:px-8">
+                <div className="w-full bg-white ring-1 ring-zinc-100 dark:bg-zinc-900 dark:ring-zinc-300/20" />
               </div>
+            </div>
+            <div className="absolute inset-0 mx-0 max-w-none overflow-hidden">
+              <div className="absolute left-1/2 top-0 ml-[-38rem] h-[25rem] w-[81.25rem] dark:[mask-image:linear-gradient(white,transparent)]">
+                <div className="absolute inset-0 bg-gradient-to-r from-[#36b49f] to-[#DBFF75] opacity-60 [mask-image:radial-gradient(farthest-side_at_top,white,transparent)] dark:from-[#36b49f]/40 dark:to-[#DBFF75]/40 dark:opacity-100">
+                  <GridPattern
+                    width={72}
+                    height={56}
+                    x={-12}
+                    y={4}
+                    squares={[
+                      [4, 3],
+                      [2, 1],
+                      [7, 3],
+                      [10, 6]
+                    ]}
+                    className="absolute -inset-y-1/2 inset-x-0 h-[200%] w-full skew-y-[-18deg] fill-black/40 stroke-black/50 mix-blend-overlay dark:fill-white/2.5 dark:stroke-white/5"
+                  />
+                </div>
+                <svg
+                  viewBox="0 0 1113 440"
+                  aria-hidden="true"
+                  className="absolute left-1/2 top-0 ml-[-19rem] w-[69.5625rem] fill-white blur-[26px] dark:hidden">
+                  <path d="M.016 439.5s-9.5-300 434-300S882.516 20 882.516 20V0h230.004v439.5H.016Z" />
+                </svg>
+              </div>
+            </div>
+            <div className="relative flex w-full flex-col overflow-hidden">
+              <Header />
+              <main className="flex-auto">
+                <div className="mt-16 sm:mt-32 sm:px-8">
+                  <div className="mx-auto w-full max-w-7xl lg:px-8">
+                    <div className="relative px-4 sm:px-8 lg:px-12">
+                      <div className="mx-auto max-w-2xl space-y-20 lg:max-w-5xl">{children}</div>
+                    </div>
+                  </div>
+                </div>
+              </main>
+              <Footer />
             </div>
           </div>
         </ThemeProvider>
