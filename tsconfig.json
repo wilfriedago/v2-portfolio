@@ -6,7 +6,6 @@
     "allowUnreachableCode": false,
     "alwaysStrict": true,
     "checkJs": true,
-    "declaration": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "incremental": true,
@@ -42,5 +41,5 @@
     "plugins": [{ "name": "next" }]
   },
   "exclude": ["node_modules"],
-  "include": ["**/*.ts", "**/*.tsx", "next-env.d.ts", "next.config.js", "velite.config.ts", "tailwind.config.js", ".next/types/**/*.ts"]
+  "include": ["**/*.ts", "**/*.tsx", "next-env.d.ts", "next.config.js", "velite.config.ts", "tailwind.config.ts", ".next/types/**/*.ts"]
 }
