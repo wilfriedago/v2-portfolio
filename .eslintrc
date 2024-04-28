@@ -1,5 +1,8 @@
 {
   "root": true,
+  "env": {
+    "es6": true
+  },
   // Configuration for JavaScript files
   "extends": [
     "airbnb-base",

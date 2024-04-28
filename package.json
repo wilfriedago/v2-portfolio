@@ -8,7 +8,6 @@
     "dev": "next dev",
     "start": "next start",
     "build": "next build",
-    "preview": "next build && next start",
     "lint": "next lint --strict --fix --max-warnings 0 --report-unused-disable-directives-severity warn",
     "format": "prettier '**/*.{json,jsonc,yml,yaml}' --write",
     "tsc": "tsc --noEmit --pretty --jsx react-jsx",
@@ -16,7 +15,13 @@
     "prepare": "node .husky/install.mjs",
     "analyze": "ANALYZE=true && pnpm build"
   },
-  "browserslist": "defaults, not ie <= 11",
+  "browserslist": [
+    "chrome 64",
+    "edge 79",
+    "firefox 67",
+    "opera 51",
+    "safari 12"
+  ],
   "dependencies": {
     "clsx": "^2.1.1",
     "date-fns": "^3.6.0",
@@ -85,5 +90,8 @@
     "velite": "0.1.0-beta.14",
     "webpack": "^5.91.0",
     "yaml-eslint-parser": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=20.12.0"
   }
 }
