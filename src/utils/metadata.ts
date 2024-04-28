@@ -1,44 +1,59 @@
 import type { Metadata } from "next";
-import type { TemplateString } from "next/dist/lib/metadata/types/metadata-types";
+
+import { SITE_METADATA } from "@/shared/constants";
 
 interface BaseMetadata {
-  title: string | TemplateString;
-  description: string;
-  absoluteUrl?: string;
-  article?: boolean;
-  keywords?: string | Array<string> | null;
+  title: string;
+  description?: string;
+  url: string;
+  keywords?: string[];
 }
 
-export const defaultMetadata: Metadata = {
-  title: "Wilfried K. AGO",
-  description:
-    "I'm a passionate and creative full-stack software engineer from Benin 🇧🇯. Visit my website to learn more about me and my projects",
-  keywords: "Wilfried AGO, Wilfried K. AGO, Wilfried K. AGO's personal website"
-};
+interface WebsiteMetadata extends BaseMetadata {
+  type: "website";
+}
 
-export const generateMetadata = (baseMetadata: BaseMetadata): Metadata => {
-  return {
-    title: baseMetadata.title ?? defaultMetadata.title,
-    description: baseMetadata.description ?? defaultMetadata.description,
-    keywords: baseMetadata.keywords ?? defaultMetadata.keywords,
-    authors: [{ name: "Wilfried AGO", url: "https://wilfriedago.dev" }],
-    openGraph: {
-      type: baseMetadata.article ? "article" : "website",
-      title: baseMetadata.title ?? defaultMetadata.title,
-      description: baseMetadata.description ?? defaultMetadata.description,
-      url: baseMetadata.absoluteUrl ?? "https://wilfriedago.dev",
-      countryName: "Benin",
-      locale: "en_US",
-      alternateLocale: "fr_FR",
-      emails: ["wilfriedago@pm.me"]
-    },
+interface ArticleMetadata extends BaseMetadata {
+  type: "article";
+  publishedTime: string;
+  modifiedTime?: string;
+  authors: string[];
+  tags: string[];
+}
+
+export const createMetadata = ({
+  type,
+  title,
+  description,
+  url,
+  keywords,
+  ...restMetadata
+}: WebsiteMetadata | ArticleMetadata): Metadata => {
+  const defaultMetadata: Partial<Metadata> = {
+    title,
+    description,
+    keywords,
+    generator: "Next.js",
+    publisher: "Vercel",
+    creator: SITE_METADATA.author.name,
+    bookmarks: SITE_METADATA.blogUrl,
+    authors: [{ name: SITE_METADATA.author.name, url: SITE_METADATA.author.url }],
     twitter: {
-      title: baseMetadata.title ?? defaultMetadata.title,
-      description: baseMetadata.description ?? defaultMetadata.description,
-      creator: "@wilfriedago_",
-      site: "@wilfriedago",
-      card: "summary_large_image"
-    },
-    metadataBase: new URL("https://wilfriedago.dev")
+      card: "summary_large_image",
+      title: `${title} | ${SITE_METADATA.title}`,
+      creator: SITE_METADATA.author.twitter,
+      description
+    }
   };
+
+  const commonOpenGraph = {
+    title: `${title} | ${SITE_METADATA.title}`,
+    description,
+    url,
+    siteName: SITE_METADATA.title,
+    locale: SITE_METADATA.locale,
+    images: [{ url: SITE_METADATA.socialBanner, width: 1200, height: 630, alt: "Social banner" }]
+  };
+
+  return { ...defaultMetadata, openGraph: { type, ...commonOpenGraph, ...restMetadata } };
 };
