@@ -3,21 +3,20 @@ html {
 }
 
 body {
-  @apply font-sans font-normal text-base leading-normal lg:leading-relaxed antialiased;
-  color: var(--tw-body);
+  @apply font-sans font-normal text-base leading-normal antialiased;
 }
 
 /* Headings */
 h1 {
-  @apply text-3xl mt-20 mb-4 m-0 font-bold tracking-tight leading-10 sm:text-5xl;
+  @apply text-3xl font-bold tracking-tight leading-10 sm:text-5xl;
 }
 
 h2 {
-  @apply text-xl mt-20 mb-4;
+  @apply text-2xl;
 }
 
 h3 {
-  @apply text-base mt-16 mb-4;
+  @apply text-xl;
 }
 
 h2, h3, h4 {
@@ -25,11 +24,11 @@ h2, h3, h4 {
 }
 
 h4 {
-  @apply text-sm mt-12 mb-4;
+  @apply text-base;
 }
 
 h5 {
-  @apply text-xs mt-12 mb-4;
+  @apply text-sm;
 }
 
 h6, small {
@@ -54,22 +53,20 @@ i {
 }
 
 /* Paragraphs */
-p {
-  @apply my-7;
-}
-
 p,
 small {
   @apply w-fit;
 }
 
 /* Inline elements */
-a {
-  @apply font-semibold;
+a, a * {
+  @apply transition-colors;
+  text-decoration-thickness: .125rem;
+  text-underline-offset: .125rem;
+  text-decoration-color: var(--tw-underline);
 }
 
-a:hover {
-  color: var(--tw-links-hover);
+a:hover, a:focus {
   text-decoration-color: var(--tw-underline-hover);
 }
 
