@@ -16,7 +16,6 @@
     "module": "ESNext",
     "target": "ESNext",
     "moduleResolution": "Bundler",
-    "outDir": "out",
     "strict": true,
     "noEmit": true,
     "noErrorTruncation": true,
@@ -42,6 +41,6 @@
     },
     "plugins": [{ "name": "next" }]
   },
-  "exclude": ["out", "node_modules"],
+  "exclude": ["node_modules"],
   "include": ["**/*.ts", "**/*.tsx", "next-env.d.ts", "next.config.js", "velite.config.ts", "tailwind.config.js", ".next/types/**/*.ts"]
 }

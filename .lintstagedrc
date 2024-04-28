@@ -1,9 +1,9 @@
 {
-  "**/*.ts(x)": [
-    "tsc --strict --noEmit --pretty --jsx react-jsx"
+  "**/*.ts?(x)": [
+    "bash -c tsc --noEmit --pretty"
   ],
   "**/*.{js?(x),ts?(x)}": [
-    "eslint --fix --max-warnings 0 --report-unused-disable-directives-severity warn"
+    "eslint \"src\" --fix --max-warnings 0 --report-unused-disable-directives-severity warn --cache --cache-location node_modules/.cache/.eslintcache"
   ],
   "**/*.{json,yaml,md}": [
     "prettier --write"

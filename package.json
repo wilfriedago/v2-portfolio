@@ -10,7 +10,7 @@
     "build": "next build",
     "lint": "next lint --strict --fix --max-warnings 0 --report-unused-disable-directives-severity warn",
     "format": "prettier '**/*.{json,jsonc,yml,yaml}' --write",
-    "tsc": "tsc --noEmit --pretty --jsx react-jsx",
+    "tsc": "tsc --noEmit --pretty",
     "clean": "rimraf .next out .velite",
     "prepare": "node .husky/install.mjs",
     "analyze": "ANALYZE=true && pnpm build"

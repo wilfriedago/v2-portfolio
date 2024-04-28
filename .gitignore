@@ -25,6 +25,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# typescript
+tsconfig.tsbuildinfo
+
 # local env files
 .env*
 !.env.example
