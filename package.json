@@ -13,7 +13,8 @@
     "tsc": "tsc --noEmit --pretty",
     "clean": "rimraf .next out .velite",
     "prepare": "node .husky/install.mjs",
-    "analyze": "ANALYZE=true && pnpm build"
+    "analyze": "ANALYZE=true && pnpm build",
+    "unlighthouse": "unlighthouse"
   },
   "browserslist": [
     "chrome 64",
@@ -87,6 +88,7 @@
     "tailwindcss": "^3.4.3",
     "tailwindcss-hocus": "^0.0.7",
     "typescript": "^5.4.5",
+    "unlighthouse": "^0.12.0",
     "velite": "0.1.0-beta.14",
     "webpack": "^5.91.0",
     "yaml-eslint-parser": "^1.2.2"
