@@ -96,6 +96,6 @@
     "yaml-eslint-parser": "^1.2.2"
   },
   "engines": {
-    "node": ">=20.12.0"
+    "node": "20.x"
   }
 }
