@@ -14,20 +14,20 @@ const headerNavLinks = [
     href: PAGES.ABOUT
   },
   {
-    title: "Projects",
-    href: PAGES.PROJECTS
-  },
-  {
-    title: "Uses",
-    href: PAGES.USES
-  },
-  {
     title: "Blog",
     href: PAGES.BLOG
   },
   {
+    title: "Projects",
+    href: PAGES.PROJECTS
+  },
+  {
     title: "Contact",
     href: PAGES.CONTACT
+  },
+  {
+    title: "Uses",
+    href: PAGES.USES
   }
 ];
 

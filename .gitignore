@@ -38,6 +38,9 @@ tsconfig.tsbuildinfo
 # idea
 .idea
 
+# unlighthouse
+.unlighthouse
+
 # velite generated files
 /.velite
 /public/static
