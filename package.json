@@ -8,10 +8,11 @@
     "dev": "next dev",
     "start": "next start",
     "build": "next build",
+    "preview": "next build && next start",
     "lint": "next lint --strict --fix --max-warnings 0 --report-unused-disable-directives-severity warn",
     "format": "prettier '**/*.{json,jsonc,yml,yaml}' --write",
     "tsc": "tsc --noEmit --pretty",
-    "clean": "rimraf .next out .velite",
+    "clean": "rimraf .next .velite .unlighthouse",
     "prepare": "node .husky/install.mjs",
     "analyze": "ANALYZE=true && pnpm build",
     "unlighthouse": "unlighthouse"
