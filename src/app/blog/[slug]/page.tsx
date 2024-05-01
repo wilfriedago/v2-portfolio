@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 
-import { getAllPosts, getPostBySlug, getPostStructuredData } from "@/features/posts";
+import { getAllPosts, getPostBySlug, getPostStructuredData } from "@/features/posts/services";
 import { createMetadata } from "@/utils/metadata";
 
 import PostPageView from "./page.view";
