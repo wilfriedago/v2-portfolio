@@ -1,32 +1,42 @@
 import { type Post, posts } from "@contents";
 
-import { MAX_POSTS_PER_PAGE, SITE_METADATA } from "@/shared/constants";
+import { SITE_METADATA } from "@/shared/constants";
+
+import { MAX_POSTS_PER_PAGE } from "./constants";
+
+interface Paginate<T> {
+  currentPage: number;
+  itemsPerPage: number;
+  items: T[];
+  totalItems: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPrevPage: boolean;
+}
 
 export function getAllPosts(): Post[];
 export function getAllPosts(page: number): Paginate<Post>;
-export function getAllPosts(page?: number): Post[] | Paginate<Post> {
+export function getAllPosts(page: number, itemsPerPage?: number): Paginate<Post>;
+export function getAllPosts(page?: number, itemsPerPage: number = MAX_POSTS_PER_PAGE): Post[] | Paginate<Post> {
   if (!page) return posts;
 
   const totalPosts = posts.length;
-  const totalPages = Math.ceil(totalPosts / MAX_POSTS_PER_PAGE);
+  const totalPages = Math.ceil(totalPosts / itemsPerPage);
   const validPage = Math.max(1, Math.min(page, totalPages)); // Ensure page is within valid range
 
-  const nextPage = validPage < totalPages ? validPage + 1 : null;
-  const prevPage = validPage > 1 ? validPage - 1 : null;
-
-  const startIndex = (validPage - 1) * MAX_POSTS_PER_PAGE;
-  const endIndex = Math.min(startIndex + MAX_POSTS_PER_PAGE, totalPosts);
+  const startIndex = (validPage - 1) * itemsPerPage;
+  const endIndex = Math.min(startIndex + itemsPerPage, totalPosts);
 
   const paginatedPosts = posts.slice(startIndex, endIndex);
 
   return {
     currentPage: validPage,
-    itemsPerPage: MAX_POSTS_PER_PAGE,
     items: paginatedPosts,
     totalItems: totalPosts,
+    itemsPerPage,
     totalPages,
-    nextPage,
-    prevPage
+    hasNextPage: validPage < totalPages,
+    hasPrevPage: validPage > 1
   };
 }
 
