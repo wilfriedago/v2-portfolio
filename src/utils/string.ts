@@ -27,3 +27,17 @@ export const parseAuthor = (input: string): Author => {
     website: websiteMatch?.[1] ? websiteMatch[1].trim() : undefined
   };
 };
+
+export const capitalizeSlug = (slug: string): string => {
+  // Replace "-" and "_" with spaces
+  const stringWithSpaces = slug.replace(/[-_]/g, " ");
+
+  // Split the string into an array of words
+  const words = stringWithSpaces.split(" ");
+
+  // Capitalize the first letter of each word
+  const capitalizedWords = words.map((word) => word.charAt(0).toUpperCase() + word.slice(1));
+
+  // Join the capitalized words back into a string
+  return capitalizedWords.join(" ");
+};
