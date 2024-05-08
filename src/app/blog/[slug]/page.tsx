@@ -1,26 +1,26 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import Script from "next/script";
+import type { Metadata } from "next"
+import { notFound } from "next/navigation"
+import Script from "next/script"
 
-import { getAllPosts, getPostBySlug, getPostStructuredData } from "@/features/posts/services";
-import { createMetadata } from "@/utils/metadata";
+import { getAllPosts, getPostBySlug, getPostStructuredData } from "@/features/posts/services"
+import { createMetadata } from "@/utils/metadata"
 
-import PostPageView from "./page.view";
+import PostPageView from "./page.view"
 
 interface PostPageProps {
-  params: { slug: string };
+  params: { slug: string }
 }
 
 export function generateStaticParams() {
-  const posts = getAllPosts();
+  const posts = getAllPosts()
 
-  return posts.map(({ slug }) => ({ slug }));
+  return posts.map(({ slug }) => ({ slug }))
 }
 
 export function generateMetadata({ params }: PostPageProps): Metadata {
-  const post = getPostBySlug(params.slug);
+  const post = getPostBySlug(params.slug)
 
-  if (!post) return {};
+  if (!post) return {}
 
   return createMetadata({
     type: "article",
@@ -31,18 +31,22 @@ export function generateMetadata({ params }: PostPageProps): Metadata {
     publishedTime: post.publishedAt,
     modifiedTime: post.modifiedAt,
     authors: post.authors.map((author) => author.fullName!)
-  });
+  })
 }
 
-export default function PostPage({ params }: PostPageProps) {
-  const post = getPostBySlug(params.slug);
+export default function PostPage({ params }: Readonly<PostPageProps>) {
+  const post = getPostBySlug(params.slug)
 
-  if (!post) notFound();
+  if (!post) notFound()
 
   return (
     <>
       <PostPageView post={post} />
-      <Script id={post.slug} type="application/ld+json" dangerouslySetInnerHTML={{ __html: getPostStructuredData(post) }} />
+      <Script
+        type="application/ld+json"
+        id={`${post.slug}-structured-data`}
+        dangerouslySetInnerHTML={{ __html: getPostStructuredData(post) }}
+      />
     </>
-  );
+  )
 }

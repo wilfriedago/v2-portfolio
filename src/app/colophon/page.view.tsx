@@ -4,5 +4,5 @@ export default function ColophonPageView() {
       <h1>Colophon</h1>
       {/* Add your content here */}
     </div>
-  );
+  )
 }

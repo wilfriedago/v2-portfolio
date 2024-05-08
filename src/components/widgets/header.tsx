@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import { usePathname } from "next/navigation";
+import { usePathname } from "next/navigation"
 
-import { Image, Link } from "@/components/core";
-import { PAGES } from "@/shared/constants";
-import { cx } from "@/utils/cx";
+import { Image, Link } from "@/components/core"
+import { PAGES } from "@/shared/constants"
+import { cx } from "@/utils/cx"
 
-import { ThemeSwitch } from "./theme-switch";
+import { ThemeSwitch } from "./theme-switch"
 
 const headerNavLinks = [
   {
@@ -29,14 +29,14 @@ const headerNavLinks = [
     title: "Uses",
     href: PAGES.USES
   }
-];
+]
 
 type NavItemProps = React.ComponentProps<"li"> & {
-  href: string;
-};
+  href: string
+}
 
 const DesktopNavItem: React.FC<NavItemProps> = ({ href, children, ...props }) => {
-  const isActive = usePathname() === href;
+  const isActive = usePathname() === href
 
   return (
     <li {...props}>
@@ -53,8 +53,8 @@ const DesktopNavItem: React.FC<NavItemProps> = ({ href, children, ...props }) =>
         )}
       </Link>
     </li>
-  );
-};
+  )
+}
 
 export const Header: React.FC = () => {
   return (
@@ -97,5 +97,5 @@ export const Header: React.FC = () => {
         </div>
       </div>
     </header>
-  );
-};
+  )
+}

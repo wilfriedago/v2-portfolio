@@ -1,20 +1,20 @@
-"use client";
+"use client"
 
-import { useTheme } from "next-themes";
-import React from "react";
+import { useTheme } from "next-themes"
+import React from "react"
 
-import { useHasMounted } from "@/hooks";
-import { type TWComponentProps } from "@/utils/cx";
+import { useHasMounted } from "@/hooks"
+import { type TWComponentProps } from "@/utils/cx"
 
 export const ThemeSwitch: React.FC<TWComponentProps<"button">> = (props) => {
-  const hasMounted = useHasMounted();
-  const { theme, setTheme } = useTheme();
+  const hasMounted = useHasMounted()
+  const { theme, setTheme } = useTheme()
 
-  if (!hasMounted) return null;
+  if (!hasMounted) return null
 
   const handleThemeSwitch = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
-  };
+    setTheme(theme === "dark" ? "light" : "dark")
+  }
 
   return (
     <button
@@ -43,5 +43,5 @@ export const ThemeSwitch: React.FC<TWComponentProps<"button">> = (props) => {
         </g>
       </svg>
     </button>
-  );
-};
+  )
+}

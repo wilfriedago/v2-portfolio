@@ -1,8 +1,8 @@
-import { Link } from "@/components/core";
-import { PAGES } from "@/shared/constants";
-import { getCurrentYear } from "@/utils/date";
+import { Link } from "@/components/core"
+import { PAGES } from "@/shared/constants"
+import { getCurrentYear } from "@/utils/date"
 
-import { Clock } from "./clock";
+import { Clock } from "./clock"
 
 const footerLinksGroups = [
   {
@@ -53,7 +53,7 @@ const footerLinksGroups = [
       }
     ]
   }
-];
+]
 
 export const Footer: React.FC = () => {
   return (
@@ -68,9 +68,9 @@ export const Footer: React.FC = () => {
                   <div className="flex justify-end gap-x-40 md:flex-1">
                     {footerLinksGroups.map((group) => (
                       <div key={group.title} className="flex flex-col gap-3 sm:row-span-2">
-                        <p className="m-0 select-none text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+                        <h5 className="m-0 select-none text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                           {group.title}
-                        </p>
+                        </h5>
                         <ul
                           title={group.a11yTitle}
                           aria-label={group.a11yTitle}
@@ -88,13 +88,13 @@ export const Footer: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <span className="flex w-full flex-1 justify-center border-t border-zinc-100 py-6 text-sm text-zinc-400 dark:border-zinc-700/40">
-                &copy; {getCurrentYear()} Wilfried AGO. All rights reserved.
+              <span className="flex w-full flex-1 justify-center border-t border-zinc-200 py-6 text-sm text-zinc-400 dark:border-zinc-700/40">
+                &copy; {getCurrentYear()} Wilfried AGO All rights reserved.
               </span>
             </div>
           </div>
         </div>
       </div>
     </footer>
-  );
-};
+  )
+}

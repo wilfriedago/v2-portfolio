@@ -1,17 +1,22 @@
-import type { Post } from "@contents";
+import type { Post } from "@contents"
 
-import { Card, CardCta, CardDescription, CardEyebrow, CardTag, CardTitle } from "@/components/ui";
-import { cx } from "@/utils/cx";
-import { formatDate } from "@/utils/date";
+import { Card, CardCta, CardDescription, CardEyebrow, CardTag, CardTitle } from "@/components/ui"
+import { cx } from "@/utils/cx"
+import { formatDate } from "@/utils/date"
 
 interface PostCardProps {
-  post: Post;
-  variant?: "default" | "large";
+  post: Post
+  variant?: "default" | "large"
 }
 
 export const PostCard: React.FC<PostCardProps> = ({ post, variant = "default" }) => {
   const content = (
     <>
+      {variant === "large" && (
+        <CardEyebrow as="time" dateTime={post.publishedAt} className="mt-1 hidden md:block">
+          {formatDate(post.publishedAt)}
+        </CardEyebrow>
+      )}
       <Card key={post.slug} as={variant === "large" ? "div" : "article"} className={cx(variant === "large" && "md:col-span-3")}>
         {variant === "default" && (
           <CardEyebrow as="time" dateTime={post.publishedAt} decorate>
@@ -31,13 +36,8 @@ export const PostCard: React.FC<PostCardProps> = ({ post, variant = "default" })
         )}
         <CardCta>Read post</CardCta>
       </Card>
-      {variant === "large" && (
-        <CardEyebrow as="time" dateTime={post.publishedAt} className="mt-1 hidden md:block">
-          {formatDate(post.publishedAt)}
-        </CardEyebrow>
-      )}
     </>
-  );
+  )
 
-  return variant === "large" ? <article className="md:grid md:grid-cols-4 md:items-baseline">{content}</article> : content;
-};
+  return variant === "large" ? <article className="md:grid md:grid-cols-4 md:items-baseline">{content}</article> : content
+}

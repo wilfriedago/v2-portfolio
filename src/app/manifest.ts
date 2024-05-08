@@ -1,6 +1,6 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next"
 
-import { SITE_METADATA } from "@/shared/constants";
+import { SITE_METADATA } from "@/shared/constants"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -19,5 +19,5 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/x-icon"
       }
     ]
-  };
+  }
 }

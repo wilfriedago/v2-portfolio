@@ -1,4 +1,4 @@
-import { defineConfig } from "unlighthouse";
+import { defineConfig } from "unlighthouse"
 
 export default defineConfig({
   site: "http://localhost:3000",
@@ -13,4 +13,4 @@ export default defineConfig({
     throttle: true,
     skipJavascript: false
   }
-});
+})

@@ -1,29 +1,29 @@
-import NextLink from "next/link";
-import React from "react";
+import NextLink from "next/link"
+import React from "react"
 
-import { cx } from "@/utils/cx";
+import { cx } from "@/utils/cx"
 
-const isLocalLink = (href?: string) => href && (href.startsWith("/") || href.startsWith("#"));
+const isLocalLink = (href?: string) => href && (href.startsWith("/") || href.startsWith("#"))
 
 export type LinkProps = React.ComponentProps<typeof NextLink> & {
-  title?: string;
-  openInNewTab?: boolean;
-  ignoreNextLink?: boolean;
-};
+  title?: string
+  openInNewTab?: boolean
+  ignoreNextLink?: boolean
+}
 
 export const Link: React.FC<LinkProps> = ({ href, target, prefetch, rel, ...props }) => {
-  const linkHref = href instanceof Object ? href.pathname ?? "" : href; // FIXME: Make sure that this is the correct way to get the href, and that it is not a security risk
+  const linkHref = href instanceof Object ? href.pathname ?? "" : href // FIXME: Make sure that this is the correct way to get the href, and that it is not a security risk
 
-  const { openInNewTab = !isLocalLink(linkHref), ignoreNextLink, ...rest } = props;
+  const { openInNewTab = !isLocalLink(linkHref), ignoreNextLink, ...rest } = props
 
   // Next.js Link does not scroll to elements with id
-  const LinkComponent = linkHref.includes("#") || ignoreNextLink ? "a" : NextLink;
+  const LinkComponent = linkHref.includes("#") || ignoreNextLink ? "a" : NextLink
 
-  let prefetchValue;
+  let prefetchValue
 
   if (LinkComponent !== "a") {
-    if (openInNewTab || target === "_blank") prefetchValue = false;
-    else prefetchValue = prefetch;
+    if (openInNewTab || target === "_blank") prefetchValue = false
+    else prefetchValue = prefetch
   }
 
   return (
@@ -33,12 +33,12 @@ export const Link: React.FC<LinkProps> = ({ href, target, prefetch, rel, ...prop
       prefetch={prefetchValue}
       {...(openInNewTab ? { target: "_blank", rel: `${rel ?? ""} noopener noreferrer`.trim() } : {})}
     />
-  );
-};
+  )
+}
 
 export type IconLinkProps = LinkProps & {
-  icon: React.FC<React.SVGProps<SVGSVGElement>>;
-};
+  icon: React.FC<React.SVGProps<SVGSVGElement>>
+}
 
 export const IconLink: React.FC<IconLinkProps> = ({ href, children, icon: Icon, className, ...props }) => {
   return (
@@ -52,5 +52,5 @@ export const IconLink: React.FC<IconLinkProps> = ({ href, children, icon: Icon, 
       <Icon className="size-6 flex-none fill-zinc-500 transition group-hocus:fill-emerald-500" />
       <span className="ml-4">{children}</span>
     </Link>
-  );
-};
+  )
+}

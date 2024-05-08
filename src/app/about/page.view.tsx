@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"
 
-import { Image, Link } from "@/components/core";
-import { EnvelopeIcon, GithubIcon, InstagramIcon, LinkedInIcon, XTwitterIcon } from "@/components/icons";
-import { useWindowSize } from "@/hooks";
-import { LINKS } from "@/shared/constants";
+import { Image, Link } from "@/components/core"
+import { EnvelopeIcon, GithubIcon, InstagramIcon, LinkedInIcon, XTwitterIcon } from "@/components/icons"
+import { useWindowSize } from "@/hooks"
+import { LINKS } from "@/shared/constants"
 
 const SocialLinks = [
   {
@@ -33,17 +33,17 @@ const SocialLinks = [
     icon: EnvelopeIcon,
     href: LINKS.EMAIL
   }
-];
+]
 
 export default function AboutPageView() {
-  const { width } = useWindowSize();
+  const { width } = useWindowSize()
 
-  const isMobile = width && width < 1024;
+  const isMobile = width && width < 1024
 
   const imageVariants = {
     desktop: { rotate: 5, scale: 1.05 },
     mobile: { rotate: 0, scale: 1 }
-  };
+  }
 
   return (
     <section className="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
@@ -102,5 +102,5 @@ export default function AboutPageView() {
         </ul>
       </div>
     </section>
-  );
+  )
 }

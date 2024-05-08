@@ -1,9 +1,12 @@
-interface Paginate<T> {
-  currentPage: number;
-  itemsPerPage: number;
-  items: T[];
-  totalItems: number;
-  totalPages: number;
-  nextPage: number | null;
-  prevPage: number | null;
+interface PaginationMetadata {
+  currentPage: number
+  itemsPerPage: number
+  totalPages: number
+  totalItems: number
+  hasNextPage: boolean
+  hasPrevPage: boolean
+}
+
+interface PaginatedData<T> extends PaginationMetadata {
+  items: T[]
 }

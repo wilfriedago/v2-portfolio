@@ -1,5 +1,5 @@
-import ContactPageView from "./page.view";
+import ContactPageView from "./page.view"
 
 export default function ContactPage() {
-  return <ContactPageView />;
+  return <ContactPageView />
 }

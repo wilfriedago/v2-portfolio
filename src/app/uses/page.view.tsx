@@ -4,5 +4,5 @@ export default function UsesPageView() {
       <h1>Uses</h1>
       {/* Add your content here */}
     </div>
-  );
+  )
 }

@@ -1,5 +1,5 @@
-import { EnvelopeIcon } from "@/components/icons";
-import { Button } from "@/components/ui";
+import { EnvelopeIcon } from "@/components/icons"
+import { Button } from "@/components/ui"
 
 export const Newsletter: React.FC = () => {
   return (
@@ -26,5 +26,5 @@ export const Newsletter: React.FC = () => {
         </Button>
       </div>
     </form>
-  );
-};
+  )
+}

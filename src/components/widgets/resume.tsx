@@ -1,7 +1,7 @@
-import { Image } from "@/components/core";
-import { BriefcaseIcon } from "@/components/icons";
-import { ButtonLink } from "@/components/ui/button";
-import { getTodayUTC } from "@/utils/date";
+import { Image } from "@/components/core"
+import { BriefcaseIcon } from "@/components/icons"
+import { ButtonLink } from "@/components/ui/button"
+import { getTodayUTC } from "@/utils/date"
 
 const experiences = [
   {
@@ -56,7 +56,7 @@ const experiences = [
       dateTime: "2012-08-01"
     }
   }
-];
+]
 
 export const Resume = () => {
   return (
@@ -90,5 +90,5 @@ export const Resume = () => {
         Download Resume
       </ButtonLink>
     </div>
-  );
-};
+  )
+}

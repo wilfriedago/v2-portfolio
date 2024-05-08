@@ -22,5 +22,5 @@ export default function Loading() {
         <div className="dot" />
       </div>
     </div>
-  );
+  )
 }

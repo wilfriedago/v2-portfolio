@@ -1,26 +1,26 @@
-import "@/styles/tailwind.scss";
+import "@/styles/tailwind.scss"
 
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
-import { ThemeProvider } from "next-themes";
+import { SpeedInsights } from "@vercel/speed-insights/next"
+import type { Metadata } from "next"
+import { Inter, JetBrains_Mono } from "next/font/google"
+import { ThemeProvider } from "next-themes"
 
-import { GridPattern } from "@/components/ui";
-import { Footer, Header } from "@/components/widgets";
-import { SITE_METADATA } from "@/shared/constants";
-import { cx } from "@/utils/cx";
+import { GridPattern } from "@/components/ui"
+import { Footer, Header } from "@/components/widgets"
+import { SITE_METADATA } from "@/shared/constants"
+import { cx } from "@/utils/cx"
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap"
-});
+})
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
   display: "swap"
-});
+})
 
 export const metadata: Metadata = {
   title: {
@@ -31,12 +31,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_METADATA.siteUrl),
   openGraph: {
     type: "website",
+    locale: "en_US",
     title: SITE_METADATA.title,
     description: SITE_METADATA.description,
-    url: "./",
     siteName: SITE_METADATA.title,
-    images: [SITE_METADATA.socialBanner],
-    locale: "en_US"
+    images: [SITE_METADATA.socialBanner]
   },
   alternates: {
     canonical: "./",
@@ -60,9 +59,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     images: [SITE_METADATA.socialBanner]
   }
-};
+}
 
-export default function RootLayout({ children }: React.PropsWithChildren) {
+export default function RootLayout({ children }: Readonly<React.PropsWithChildren>) {
   return (
     <html lang={SITE_METADATA.language} className="scroll-smooth" suppressHydrationWarning>
       <body
@@ -71,7 +70,7 @@ export default function RootLayout({ children }: React.PropsWithChildren) {
           inter.variable,
           jetbrainsMono.variable
         )}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableColorScheme enableSystem storageKey="theme">
+        <ThemeProvider nonce="2726c7f26c" attribute="class" defaultTheme="system" enableColorScheme enableSystem storageKey="theme">
           <div className="flex w-full">
             <div className="fixed inset-0 flex justify-center sm:px-8">
               <div className="flex w-full max-w-7xl lg:px-8">
@@ -121,5 +120,5 @@ export default function RootLayout({ children }: React.PropsWithChildren) {
         <SpeedInsights />
       </body>
     </html>
-  );
+  )
 }

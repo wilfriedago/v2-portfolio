@@ -1,23 +1,23 @@
-import React from "react";
+import React from "react"
 
-import { Link, type LinkProps } from "@/components/core";
-import { ChevronRightIcon } from "@/components/icons";
-import { cx } from "@/utils/cx";
+import { Link, type LinkProps } from "@/components/core"
+import { ChevronRightIcon } from "@/components/icons"
+import { cx } from "@/utils/cx"
 
 export type CardProps<C extends React.ElementType = "div"> = React.ComponentPropsWithoutRef<C> & {
-  as?: C;
-  className?: string;
-};
+  as?: C
+  className?: string
+}
 
 export const Card: React.FC<CardProps<React.ElementType>> = ({ as: Component = "div", className, children, ...props }) => {
   return (
     <Component className={cx(className, "group relative flex flex-col items-start")} {...props}>
       {children}
     </Component>
-  );
-};
+  )
+}
 
-export type CardLinkProps = LinkProps;
+export type CardLinkProps = LinkProps
 
 export const CardLink: React.FC<CardLinkProps> = ({ children, ...props }) => {
   return (
@@ -28,20 +28,24 @@ export const CardLink: React.FC<CardLinkProps> = ({ children, ...props }) => {
         <span className="relative z-10">{children}</span>
       </Link>
     </>
-  );
-};
+  )
+}
 
-export type CardTagProps = React.HTMLAttributes<HTMLSpanElement>;
+export type CardTagProps = React.HTMLAttributes<HTMLSpanElement>
 
 export const CardTag: React.FC<CardTagProps> = ({ className, children }) => {
-  return <span className={cx("rounded-md bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-500", className)}>{children}</span>;
-};
+  return (
+    <span className={cx("relative z-10 rounded-md bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-500", className)}>
+      {children}
+    </span>
+  )
+}
 
 export type CardTitleProps<C extends React.ElementType = "h2"> = React.ComponentPropsWithoutRef<C> & {
-  as?: C;
-  href?: string;
-  title?: string;
-};
+  as?: C
+  href?: string
+  title?: string
+}
 
 export const CardTitle: React.FC<CardTitleProps<React.ElementType>> = ({ as: Component = "h2", href, title, children }) => {
   return (
@@ -54,16 +58,16 @@ export const CardTitle: React.FC<CardTitleProps<React.ElementType>> = ({ as: Com
         children
       )}
     </Component>
-  );
-};
+  )
+}
 
-export type CardDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>;
+export type CardDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>
 
 export const CardDescription: React.FC<CardDescriptionProps> = ({ className, children }) => {
-  return <p className={cx("relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400", className)}>{children}</p>;
-};
+  return <p className={cx("relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400", className)}>{children}</p>
+}
 
-export type CardCtaProps = React.HTMLAttributes<HTMLDivElement>;
+export type CardCtaProps = React.HTMLAttributes<HTMLDivElement>
 
 export const CardCta: React.FC<CardCtaProps> = ({ children }) => {
   return (
@@ -71,17 +75,17 @@ export const CardCta: React.FC<CardCtaProps> = ({ children }) => {
       {children}
       <ChevronRightIcon className="ml-1 size-4 stroke-current" />
     </div>
-  );
-};
+  )
+}
 
 export type CardEyebrowProps<C extends React.ElementType> = React.ComponentPropsWithoutRef<C> & {
-  as?: C;
-  decorate?: boolean;
-  className?: string;
-};
+  as?: C
+  decorate?: boolean
+  className?: string
+}
 
 export const CardEyebrow: React.FC<CardEyebrowProps<React.ElementType>> = ({ as, decorate = false, className, children, ...props }) => {
-  const Component = as ?? "div";
+  const Component = as ?? "div"
 
   return (
     <Component
@@ -98,5 +102,5 @@ export const CardEyebrow: React.FC<CardEyebrowProps<React.ElementType>> = ({ as,
       )}
       {children}
     </Component>
-  );
-};
+  )
+}

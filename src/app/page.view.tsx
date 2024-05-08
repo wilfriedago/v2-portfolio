@@ -1,9 +1,9 @@
-import { Link } from "@/components/core";
-import { GithubIcon, InstagramIcon, LinkedInIcon, XTwitterIcon } from "@/components/icons";
-import { Newsletter, Resume } from "@/components/widgets";
-import { PostCard } from "@/features/posts/components";
-import { getAllPosts } from "@/features/posts/services";
-import { LINKS } from "@/shared/constants";
+import { Link } from "@/components/core"
+import { GithubIcon, InstagramIcon, LinkedInIcon, XTwitterIcon } from "@/components/icons"
+import { Newsletter, Resume } from "@/components/widgets"
+import { PostCard } from "@/features/posts/components"
+import { getAllPosts } from "@/features/posts/services"
+import { LINKS, PAGES } from "@/shared/constants"
 
 const SocialLinks = [
   {
@@ -26,14 +26,14 @@ const SocialLinks = [
     icon: InstagramIcon,
     href: LINKS.INSTAGRAM
   }
-];
+]
 
 export default function HomePageView() {
-  const { items: posts } = getAllPosts(1, 3);
+  const { items: posts } = getAllPosts(1, 3)
 
   return (
     <>
-      <section className="max-w-[700px] space-y-6">
+      <section className="max-w-3xl space-y-6">
         <h1 className="text-zinc-900 dark:text-zinc-200">Full-stack software engineer, OSS contributor, and occasional blogger.</h1>
         <p className="text-zinc-600 dark:text-zinc-400">
           I’m Spencer, a software designer and entrepreneur based in New York City. I’m the founder and CEO of Planetaria, where we develop
@@ -54,17 +54,24 @@ export default function HomePageView() {
         </ul>
       </section>
       <section className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
-        <div className="flex flex-col gap-16">
-          <h2 className="text-zinc-900 dark:text-zinc-200">Recent posts</h2>
-          {posts.map((post) => (
-            <PostCard key={post.slug} post={post} />
-          ))}
+        <div className="flex flex-col gap-10">
+          <h2 className="text-zinc-900 dark:text-zinc-200">Latest articles</h2>
+
+          <div className="flex flex-col gap-16">
+            {posts.map((post) => (
+              <PostCard key={post.slug} post={post} />
+            ))}
+          </div>
+
+          <Link className="mt-5 w-fit text-sm underline" href={PAGES.BLOG}>
+            View all posts
+          </Link>
         </div>
         <div className="space-y-10 lg:pl-16 xl:pl-24">
-          <Newsletter />
           <Resume />
+          <Newsletter />
         </div>
       </section>
     </>
-  );
+  )
 }

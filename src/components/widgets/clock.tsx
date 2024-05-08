@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import { format } from "date-fns";
-import React from "react";
+import { format } from "date-fns"
+import React from "react"
 
-import { getTodayZoned } from "@/utils/date";
+import { getTodayZoned } from "@/utils/date"
 
-import { RawIcon } from "../icons";
+import { RawIcon } from "../icons"
 
 const paths: Record<number, string> = {
   1: "M12 20C16.42 20 20 16.42 20 12S16.42 4 12 4 4 7.58 4 12 7.58 20 12 20M12 2C17.5 2 22 6.5 22 12S17.5 22 12 22C6.47 22 2 17.5 2 12C2 6.5 6.5 2 12 2M15.3 7.8L12.3 13H11V7H12.5V9.65L14 7.05L15.3 7.8Z",
@@ -20,27 +20,27 @@ const paths: Record<number, string> = {
   10: "M12 20C16.4 20 20 16.4 20 12S16.4 4 12 4 4 7.6 4 12 7.6 20 12 20M12 2C17.5 2 22 6.5 22 12S17.5 22 12 22C6.5 22 2 17.5 2 12C2 6.5 6.5 2 12 2M12.5 13H11L7 10.7L7.8 9.4L11.1 11.3V7H12.6V13Z",
   11: "M12 20C16.4 20 20 16.4 20 12S16.4 4 12 4 4 7.6 4 12 7.6 20 12 20M12 2C17.5 2 22 6.5 22 12S17.5 22 12 22C6.5 22 2 17.5 2 12C2 6.5 6.5 2 12 2M12.5 7V13H11L8.5 8.6L9.8 7.8L11 10V7H12.5Z",
   12: "M12 20C16.42 20 20 16.42 20 12S16.42 4 12 4 4 7.58 4 12 7.58 20 12 20M12 2C17.5 2 22 6.5 22 12S17.5 22 12 22C6.47 22 2 17.5 2 12C2 6.5 6.5 2 12 2M12.5 13.03H11V7H12.5V13.03Z"
-};
+}
 
 const getIconPath = (time: string) => {
   try {
-    let hours = Number(time.split(":")[0]) || 4;
-    if (hours > 12) hours -= 12;
-    return paths[hours];
+    let hours = Number(time.split(":")[0]) || 4
+    if (hours > 12) hours -= 12
+    return paths[hours]
   } catch (e) {
-    return paths[4];
+    return paths[4]
   }
-};
+}
 
 export const Clock = () => {
-  const [time, setTime] = React.useState(getTodayZoned("Africa/Porto-Novo"));
+  const [time, setTime] = React.useState(getTodayZoned("Africa/Porto-Novo"))
 
   React.useEffect(() => {
-    const timeId = setInterval(() => setTime(getTodayZoned("Africa/Porto-Novo")), 1000);
-    return () => clearInterval(timeId);
-  }, []);
+    const timeId = setInterval(() => setTime(getTodayZoned("Africa/Porto-Novo")), 1000)
+    return () => clearInterval(timeId)
+  }, [])
 
-  const timeText = format(time, "hh:mm a");
+  const timeText = format(time, "hh:mm a")
 
   return (
     <p className="m-0 flex flex-row items-center gap-1.5 text-xs uppercase">
@@ -48,5 +48,5 @@ export const Clock = () => {
       <span className="font-medium tabular-nums text-zinc-800 dark:text-zinc-300">{timeText}</span>
       <span className="text-zinc-600 dark:text-zinc-400">(UTC +01:00)</span>
     </p>
-  );
-};
+  )
+}

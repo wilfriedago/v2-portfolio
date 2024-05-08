@@ -4,5 +4,5 @@ export default function ContactPageView() {
       <h1>Contact</h1>
       {/* Add your content here */}
     </div>
-  );
+  )
 }

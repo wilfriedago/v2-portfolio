@@ -1,15 +1,15 @@
-import React from "react";
+import React from "react"
 
 export interface GridPatternProps extends React.SVGProps<SVGSVGElement> {
-  width: number;
-  height: number;
-  x: number;
-  y: number;
-  squares?: [number, number][];
+  width: number
+  height: number
+  x: number
+  y: number
+  squares?: [number, number][]
 }
 
 export const GridPattern: React.FC<GridPatternProps> = ({ width, height, x, y, squares, ...props }) => {
-  const patternId = React.useId();
+  const patternId = React.useId()
 
   return (
     <svg aria-hidden="true" {...props}>
@@ -27,5 +27,5 @@ export const GridPattern: React.FC<GridPatternProps> = ({ width, height, x, y, s
         </svg>
       )}
     </svg>
-  );
-};
+  )
+}

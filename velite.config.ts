@@ -1,12 +1,12 @@
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import rehypePrettyCode from "rehype-pretty-code";
-import rehypeSlug from "rehype-slug";
-import smartypants from "remark-smartypants";
-import remarkSqueezeParagraphs from "remark-squeeze-paragraphs";
-import remarkUnwrapImages from "remark-unwrap-images";
-import { defineCollection, defineConfig, s } from "velite";
+import rehypeAutolinkHeadings from "rehype-autolink-headings"
+import rehypePrettyCode from "rehype-pretty-code"
+import rehypeSlug from "rehype-slug"
+import smartypants from "remark-smartypants"
+import remarkSqueezeParagraphs from "remark-squeeze-paragraphs"
+import remarkUnwrapImages from "remark-unwrap-images"
+import { defineCollection, defineConfig, s } from "velite"
 
-import { capitalizeSlug, parseAuthor } from "@/utils/string";
+import { capitalizeSlug, parseAuthor } from "@/utils/string"
 
 const projects = defineCollection({
   name: "Project",
@@ -22,7 +22,7 @@ const projects = defineCollection({
     owner: s.string().optional(), // The owner of the project
     hide: s.boolean().optional().default(false) // Hide project from public
   })
-});
+})
 
 const posts = defineCollection({
   name: "Post",
@@ -50,7 +50,7 @@ const posts = defineCollection({
       authors: data.authors?.map((author) => parseAuthor(author)) ?? [],
       tags: data.tags.split(",").map((tag) => tag.trim().toLowerCase())
     }))
-});
+})
 
 const tags = defineCollection({
   name: "Tag",
@@ -66,7 +66,7 @@ const tags = defineCollection({
       ...data,
       permalink: `/tags/${data.slug}`
     }))
-});
+})
 
 export default defineConfig({
   root: "contents",
@@ -86,25 +86,25 @@ export default defineConfig({
   prepare: (collections) => {
     const publishablePosts = collections.posts
       .filter((post) => process.env.NODE_ENV !== "production" || !post.draft) // Filter draft posts in production
-      .sort((postA, postB) => (postA.publishedAt > postB.publishedAt ? -1 : 1)); // Sort posts by date
+      .sort((postA, postB) => (postA.publishedAt > postB.publishedAt ? -1 : 1)) // Sort posts by date
 
     const publishableProjects = collections.projects
       .filter((project) => !project.hide) // Filter hidden projects
-      .sort((projectA, projectB) => (projectA.order > projectB.order ? 1 : -1)); // Sort projects by order
+      .sort((projectA, projectB) => (projectA.order > projectB.order ? 1 : -1)) // Sort projects by order
 
-    const tagSlugsFromPosts = Array.from(new Set(publishablePosts.flatMap((post) => post.tags)));
+    const tagSlugsFromPosts = Array.from(new Set(publishablePosts.flatMap((post) => post.tags)))
 
     const publishableTags = tagSlugsFromPosts.map((tagSlug) => ({
       slug: tagSlug,
       name: capitalizeSlug(tagSlug),
       count: publishablePosts.filter((post) => post.tags.includes(tagSlug)).length,
       permalink: `/tags/${tagSlug}`
-    }));
+    }))
 
     Object.assign(collections, {
       posts: publishablePosts,
       projects: publishableProjects,
       tags: publishableTags
-    });
+    })
   }
-});
+})
