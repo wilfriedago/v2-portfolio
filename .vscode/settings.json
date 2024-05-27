@@ -31,8 +31,8 @@
   "javascript.format.semicolons": "remove",
   "npm.packageManager": "pnpm",
   "search.exclude": {
-    "**/.contentlayer": true,
     "**/.next": true,
+    "**/.velite": true,
     "**/node_modules": true,
     "pnpm-lock.yaml": true
   },
@@ -46,9 +46,18 @@
     ["tw\\.[^`]+\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
     ["tw\\(.*?\\).*?\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
   ],
+  "testing.openTesting": "neverOpen", // Don't open the testing view automatically when running tests
   "typescript.enablePromptUseWorkspaceTsdk": true,
-  "typescript.format.semicolons": "insert",
+  "typescript.format.semicolons": "remove",
+  "typescript.preferences.autoImportFileExcludePatterns": [
+    // useRouter should be imported from `next/navigation` instead of `next/router`
+    "next/router.d.ts",
+    "next/dist/client/router.d.ts",
+    // give priority for Link to next/link instead of lucide-react
+    "lucide-react"
+  ],
   "typescript.preferences.importModuleSpecifier": "shortest",
+  "typescript.preferences.preferTypeOnlyAutoImports": true, // Prefer type-only imports
   "typescript.preferences.quoteStyle": "double",
   "typescript.tsdk": "node_modules/typescript/lib",
   "typescript.updateImportsOnFileMove.enabled": "always"
