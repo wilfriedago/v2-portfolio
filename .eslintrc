@@ -1,10 +1,8 @@
 {
-  "root": true,
   "env": {
     "es6": true,
     "node": true
   },
-  "parserOptions": { "ecmaVersion": 8, "sourceType": "module" },
   // Configuration for JavaScript files
   "extends": [
     "airbnb-base",
@@ -12,42 +10,13 @@
     "plugin:prettier/recommended",
     "plugin:@next/next/recommended"
   ],
-  "rules": {
-    "import/no-extraneous-dependencies": [
-      "error",
-      {
-        "devDependencies": [
-          "next.config.js"
-        ]
-      }
-    ]
-  },
   "overrides": [
     // Configuration for TypeScript files
     {
-      "files" :["*.ts", "*.tsx"],
-      "parser": "@typescript-eslint/parser",
-      "parserOptions": {
-        "project": "./tsconfig.json",
-        "sourceType": "module",
-        "ecmaFeatures": {
-          "jsx": true
-        }
-      },
-      "settings": {
-        "react": {
-          "version": "detect"
-        },
-        "tailwindcss": {
-          // can be modified to support custom attributes. E.g. "^tw$" for `twin.macro`
-          "classRegex": "^class(Name)?$|^tw$",
-          "removeDuplicates": true
-        }
-      },
       "env": {
         "browser": true,
-        "node": true,
-        "es6": true
+        "es6": true,
+        "node": true
       },
       "extends": [
         "airbnb",
@@ -61,6 +30,18 @@
         "plugin:@typescript-eslint/stylistic-type-checked",
         "plugin:@typescript-eslint/recommended-type-checked"
       ],
+      "files": [
+        "*.ts",
+        "*.tsx"
+      ],
+      "parser": "@typescript-eslint/parser",
+      "parserOptions": {
+        "ecmaFeatures": {
+          "jsx": true
+        },
+        "project": "./tsconfig.json",
+        "sourceType": "module"
+      },
       "plugins": [
         "@typescript-eslint",
         "unused-imports",
@@ -75,6 +56,7 @@
       "rules": {
         "@next/next/no-img-element": "off", // We're currently not using next/image because it isn't supported with SSG mode
         "@typescript-eslint/comma-dangle": "off", // Avoid conflict rule between Eslint and Prettier
+        "@typescript-eslint/consistent-type-definitions": "off",
         "@typescript-eslint/consistent-type-imports": "error", // Ensure `import type` is used when it's necessary
         "@typescript-eslint/explicit-function-return-type": "off",
         "@typescript-eslint/explicit-module-boundary-types": "off",
@@ -117,42 +99,73 @@
         "react/require-default-props": "off", // Allow non-defined react props as undefined
         "simple-import-sort/exports": "error", // Export configuration for `eslint-plugin-simple-import-sort`
         "simple-import-sort/imports": "error", // Import configuration for `eslint-plugin-simple-import-sort`
-        "tailwindcss/no-custom-classname": "error",
         "tailwindcss/no-contradicting-classname": "error",
+        "tailwindcss/no-custom-classname": "error",
         "tailwindcss/no-unnecessary-arbitrary-value": "error",
         "unused-imports/no-unused-imports": "error",
         "unused-imports/no-unused-vars": [
           "error",
           {
-            "args": "after-used",
-            "argsIgnorePattern": "^_",
             "vars": "all",
-            "varsIgnorePattern": "^_"
+            "varsIgnorePattern": "^_",
+            "args": "after-used",
+            "argsIgnorePattern": "^_"
           }
         ]
+      },
+      "settings": {
+        "react": {
+          "version": "detect"
+        },
+        "tailwindcss": {
+          // can be modified to support custom attributes. E.g. "^tw$" for `twin.macro`
+          "classRegex": "^class(Name)?$|^tw$",
+          "removeDuplicates": true
+        }
       }
     },
     // Configuration for Yaml files
     {
-      "files": ["*.yaml", "*.yml"],
-      "parser": "yaml-eslint-parser",
       "extends": [
         "plugin:yml/recommended"
-      ]
+      ],
+      "files": [
+        "*.yaml",
+        "*.yml"
+      ],
+      "parser": "yaml-eslint-parser"
     },
     // Configuration for Mdx files
     {
-      "files": ["*.md", "*.mdx"],
+      "extends": [
+        "plugin:mdx/recommended"
+      ],
+      "files": [
+        "*.md",
+        "*.mdx"
+      ],
       "settings": {
         // optional, if you want to lint code blocks at the same time
         "mdx/code-blocks": true,
         // optional, if you want to disable language mapper, set it to `false`
         // if you want to override the default language mapper inside, you can provide your own
         "mdx/language-mapper": {}
-      },
-      "extends": [
-        "plugin:mdx/recommended"
-      ]
+      }
     }
-  ]
+  ],
+  "parserOptions": {
+    "ecmaVersion": 8,
+    "sourceType": "module"
+  },
+  "root": true,
+  "rules": {
+    "import/no-extraneous-dependencies": [
+      "error",
+      {
+        "devDependencies": [
+          "next.config.js"
+        ]
+      }
+    ]
+  }
 }
