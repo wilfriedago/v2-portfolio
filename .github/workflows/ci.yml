@@ -2,7 +2,6 @@ name: Continuous Integration
 
 env:
   NEXT_TELEMETRY_DISABLED: 1
-  NODE_ENV: production
   STORE_PATH: ''
   PNPM_VERSION: ''
 
