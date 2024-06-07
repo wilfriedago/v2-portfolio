@@ -15,7 +15,8 @@
     "clean": "rimraf .next .velite .unlighthouse",
     "prepare": "node .husky/install.mjs",
     "analyze": "ANALYZE=true && pnpm build",
-    "unlighthouse": "unlighthouse"
+    "unlighthouse": "unlighthouse",
+    "velite": "velite"
   },
   "browserslist": [
     "chrome 64",
