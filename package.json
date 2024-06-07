@@ -15,7 +15,8 @@
     "clean": "rimraf .next .unlighthouse",
     "prepare": "node .husky/install.mjs",
     "analyze": "ANALYZE=true && pnpm build",
-    "unlighthouse": "unlighthouse"
+    "unlighthouse": "unlighthouse",
+    "velite": "velite"
   },
   "browserslist": [
     "chrome 64",
@@ -58,7 +59,7 @@
     "@typescript-eslint/parser": "^7.12.0",
     "autoprefixer": "^10.4.19",
     "commitizen": "^4.3.0",
-    "cssnano": "^7.0.1",
+    "cssnano": "^7.0.2",
     "eslint": "^8.57.0",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-config-airbnb-typescript": "^18.0.0",
@@ -79,7 +80,7 @@
     "husky": "^9.0.11",
     "lint-staged": "^15.2.5",
     "postcss": "^8.4.38",
-    "prettier": "^3.3.0",
+    "prettier": "^3.3.1",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-pretty-code": "^0.13.2",
     "rehype-slug": "^6.0.0",
@@ -99,6 +100,7 @@
     "yaml-eslint-parser": "^1.2.3"
   },
   "engines": {
-    "node": "20.x"
-  }
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@9.2.0+sha512.98a80fd11c2e7096747762304106432b3ddc67dcf54b5a8c01c93f68a2cd5e05e6821849522a06fb76284d41a2660d5e334f2ee3bbf29183bf2e739b1dafa771"
 }
