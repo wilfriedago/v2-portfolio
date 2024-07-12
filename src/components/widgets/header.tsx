@@ -59,6 +59,7 @@ const DesktopNavItem: React.FC<NavItemProps> = ({ href, children, ...props }) =>
 export const Header: React.FC = () => {
   return (
     <header id="header" className="pointer-events-none relative z-50 flex flex-none flex-col">
+      <div className="py-2 text-center font-mono">🚧 Please excuse my dust. This site is under construction 🚧</div>
       <div className="top-0 z-10 h-16 pt-6">
         <div className="top-6 w-full sm:px-8">
           <div className="mx-auto w-full max-w-7xl lg:px-8">
