@@ -1,26 +1,22 @@
-const path = require("node:path");
-// const million = require("million/compiler");
-const withBundleAnalyzer = require("@next/bundle-analyzer")({
-  enabled: process.env.ANALYZE === "true"
-});
+/* eslint-disable no-underscore-dangle */
+import path from "path"
+import url from "url"
+import { build } from "velite"
 
-// const millionConfig = {
-//   mute: true,
-//   auto: { rsc: true },
-//   rsc: true
-// };
+const __filename = url.fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 // You might need to insert additional domains in script-src if you are using external services
 const ContentSecurityPolicy = `
-  default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' *.giscus.app;
+  default-src 'self' wilfriedago.dev *.wilfriedago.dev;
+  script-src 'self' 'unsafe-eval' 'unsafe-inline' *.vercel-scripts.com 'nonce-2726c7f26c';
   style-src 'self' 'unsafe-inline';
   img-src * blob: data:;
   media-src *.s3.amazonaws.com;
   connect-src *;
   font-src 'self';
-  frame-src *.giscus.app;
-`;
+  frame-src 'self' *.vercel-scripts.com;
+`
 
 const securityHeaders = [
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP
@@ -58,44 +54,50 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=()"
   }
-];
+]
 
 class VeliteWebpackPlugin {
-  static started = false;
+  static started = false
 
-  constructor(/** @type {import('velite').Options} */ options = {}) {
-    this.options = options;
-  }
-
+  // eslint-disable-next-line class-methods-use-this
   apply(/** @type {import('webpack').Compiler} */ compiler) {
+    // executed three times in nextjs
+    // twice for the server (nodejs / edge runtime) and once for the client
     compiler.hooks.beforeCompile.tapPromise("VeliteWebpackPlugin", async () => {
-      if (VeliteWebpackPlugin.started) return;
-      VeliteWebpackPlugin.started = true;
-      const dev = compiler.options.mode === "development";
-      this.options.watch = this.options.watch ?? dev;
-      this.options.clean = this.options.clean ?? !dev;
-      const { build } = await import("velite");
-      await build(this.options); // start velite
-    });
+      if (VeliteWebpackPlugin.started) return
+      VeliteWebpackPlugin.started = true
+      const dev = compiler.options.mode === "development"
+      await build({ watch: dev, clean: !dev, strict: !dev })
+    })
   }
 }
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async headers() {
+    return [{ source: "/(.*)", headers: securityHeaders }]
+  },
   sassOptions: {
     includePaths: [path.join(__dirname, "src/styles")]
   },
-  async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
-  },
   webpack: (config) => {
-    config.plugins.push(new VeliteWebpackPlugin());
-    return config;
+    config.plugins.push(new VeliteWebpackPlugin())
+    return config
   },
   images: {
-    remotePatterns: [{ hostname: "raw.githubusercontent.com" }, { hostname: "avatars.githubusercontent.com" }, { hostname: "github.com" }],
+    remotePatterns: [
+      {
+        hostname: "raw.githubusercontent.com"
+      },
+      {
+        hostname: "avatars.githubusercontent.com"
+      },
+      {
+        hostname: "github.com"
+      }
+    ],
     formats: ["image/avif", "image/webp"]
   }
-};
+}
 
-module.exports = withBundleAnalyzer(nextConfig);
+export default nextConfig

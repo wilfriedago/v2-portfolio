@@ -35,11 +35,20 @@
     "types": ["node", "next"],
     "paths": {
       "@/*": ["./src/*"],
-      "@contents": ["./.velite/index"],
-      "@public/*": ["./public/*"]
+      "contents": ["./.velite/index"]
     },
     "plugins": [{ "name": "next" }]
   },
   "exclude": ["node_modules"],
-  "include": ["**/*.ts", "**/*.tsx", "next-env.d.ts", "next.config.js", "velite.config.ts", "tailwind.config.ts", ".next/types/**/*.ts"]
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.mts",
+    "**/*.d.ts",
+    "next-env.d.ts",
+    "next.config.mjs",
+    "velite.config.ts",
+    "tailwind.config.ts",
+    ".next/types/**/*.ts"
+  ]
 }

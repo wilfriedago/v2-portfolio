@@ -48,9 +48,5 @@ tsconfig.tsbuildinfo
 # million
 .million
 
-# old pages
-_pages
-_hooks
-_components
-
+_
 certificates

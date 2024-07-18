@@ -7,6 +7,7 @@ import remarkUnwrapImages from "remark-unwrap-images"
 import { defineCollection, defineConfig, s } from "velite"
 
 import { capitalizeSlug, parseAuthor } from "@/utils/string"
+import { getUrl } from "@/utils/url"
 
 const articles = defineCollection({
   name: "Article",
@@ -18,22 +19,42 @@ const articles = defineCollection({
       description: s.string().max(999).optional(), // description of the article
       publishedAt: s.isodate(), // date of the article
       modifiedAt: s.isodate().optional(), // last modified date of the article
-      categories: s.array(s.string()), // Categories or topics of the article
+      category: s.string(), // Category of the article
       tags: s.string(), // article tags
-      authors: s.array(s.string()).optional(), // article authors
+      authors: s.array(s.string()), // article authors
       cover: s.image().optional(), // article cover image
-      metadata: s.metadata(), // metadata of the article (e.g: reading time, word count, etc.)
+      metadata: s.metadata(), // metadata of the article (e.g.: reading time, word count, etc.)
       excerpt: s.excerpt(), // excerpt of the article
       content: s.mdx(), // content of the article
       draft: s.boolean().default(false), // draft status of the article
       relatedArticles: s.array(s.string()).optional() // Related or recommended articles
     })
-    .transform((data) => ({
-      ...data,
-      permalink: `/blog/${data.slug}`,
-      authors: data.authors?.map((author) => parseAuthor(author)) ?? [],
-      tags: data.tags?.split(",").map((tag) => tag.trim().toLowerCase())
-    }))
+    .transform((article) => {
+      const permalink = `/blog/${article.slug}`
+      const authors = article.authors.map((author) => parseAuthor(author))
+
+      return {
+        ...article,
+        permalink,
+        authors,
+        tags: article.tags?.split(",").map((tag) => tag.trim().toLowerCase()),
+        structuredData: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: article.title,
+          description: article.description,
+          url: getUrl(permalink),
+          wordCount: article.metadata.wordCount,
+          datePublished: article.publishedAt,
+          dateModified: article.modifiedAt,
+          author: authors.map((author) => ({
+            "@type": "Person",
+            name: author.name,
+            url: author.url
+          }))
+        })
+      }
+    })
 })
 
 const categories = defineCollection({
@@ -42,8 +63,7 @@ const categories = defineCollection({
   schema: s.object({
     slug: s.slug("categories"), // slug of the category
     name: s.string(), // name of the category
-    description: s.string().optional(), // description of the category
-    permalink: s.string() // permalink of the category
+    count: s.number().optional() // count of articles in the category
   })
 })
 
@@ -53,8 +73,7 @@ const tags = defineCollection({
   schema: s.object({
     slug: s.slug("tags"), // slug of the tag
     name: s.string(), // name of the tag
-    count: s.number(), // count of the tag
-    permalink: s.string() // permalink of the tag
+    count: s.number().optional() // count of articles with the tag
   })
 })
 
@@ -70,49 +89,54 @@ const projects = defineCollection({
     url: s.string().url(), // The URL of the project
     repo: s.string().optional(), // The repository URL of the project
     owner: s.string().optional(), // The owner of the project
-    hide: s.boolean().optional().default(false) // Hide project from public
+    private: s.boolean().optional().default(false) // Hide a project from the public
   })
 })
 
 export default defineConfig({
   root: "contents",
+  output: {
+    data: ".velite",
+    assets: "public/static",
+    base: "/static/",
+    name: "[name]-[hash:6].[ext]",
+    clean: true
+  },
   collections: { articles, categories, projects, tags },
   mdx: {
     copyLinkedFiles: false,
-    development: process.env.NODE_ENV !== "production",
     minify: process.env.NODE_ENV === "production",
+    development: process.env.NODE_ENV !== "production",
     remarkPlugins: [remarkSmartypants, remarkSqueezeParagraphs, remarkUnwrapImages],
     rehypePlugins: [[rehypeAutolinkHeadings, { properties: { className: ["anchor"] } }], rehypePrettyCode, rehypeSlug]
   },
   prepare: (collections) => {
-    const publishablePosts = collections.articles
+    const publishableArticles = collections.articles
       .filter((article) => process.env.NODE_ENV !== "production" || !article.draft) // Filter draft articles in production
       .sort((articleA, articleB) => (articleA.publishedAt > articleB.publishedAt ? -1 : 1)) // Sort articles by date
 
     const publishableProjects = collections.projects
-      .filter((project) => !project.hide) // Filter hidden projects
+      .filter((project) => !project.private) // Filter hidden projects
       .sort((projectA, projectB) => (projectA.order > projectB.order ? 1 : -1)) // Sort projects by order
 
-    const categorySlugsFromPosts = Array.from(new Set(publishablePosts.flatMap((article) => article.categories)))
+    const categorySlugs = [...new Set(publishableArticles.flatMap((article) => article.category))].sort((a, b) => a.localeCompare(b))
 
-    const publishableCategories = categorySlugsFromPosts.map((categorySlug) => ({
+    const publishableCategories = categorySlugs.map((categorySlug) => ({
       slug: categorySlug,
       name: capitalizeSlug(categorySlug),
-      count: publishablePosts.filter((article) => article.categories.includes(categorySlug)).length,
-      permalink: `/blog?category=${categorySlug}`
+      count: publishableArticles.filter((article) => article.category === categorySlug).length
     }))
 
-    const tagSlugsFromPosts = Array.from(new Set(publishablePosts.flatMap((article) => article.tags)))
+    const tagSlugs = [...new Set(publishableArticles.flatMap((article) => article.tags))].sort((a, b) => a.localeCompare(b))
 
-    const publishableTags = tagSlugsFromPosts.map((tagSlug) => ({
+    const publishableTags = tagSlugs.map((tagSlug) => ({
       slug: tagSlug,
       name: capitalizeSlug(tagSlug),
-      count: publishablePosts.filter((article) => article.tags.includes(tagSlug)).length,
-      permalink: `/blog?tag=${tagSlug}`
+      count: publishableArticles.filter((article) => article.tags.includes(tagSlug)).length
     }))
 
     Object.assign(collections, {
-      articles: publishablePosts,
+      articles: publishableArticles,
       projects: publishableProjects,
       tags: publishableTags,
       categories: publishableCategories
