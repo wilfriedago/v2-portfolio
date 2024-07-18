@@ -31,17 +31,19 @@
     }
   ],
   "scripts": {
-    "dev": "next dev --experimental-https",
-    "start": "next start",
     "build": "next build --no-lint",
-    "lint": "next lint --strict --max-warnings 0 --report-unused-disable-directives-severity warn",
-    "lint:fix": "next lint --strict --max-warnings 0 --report-unused-disable-directives-severity warn --fix",
+    "postbuild": "next-css-obfuscator",
+    "clean": "git clean -xdf .next .unlighthouse .velite certificates",
+    "dev": "next dev --experimental-https",
     "format": "prettier '**/*.{json,jsonc,yml,yaml}' --check",
     "format:fix": "prettier '**/*.{json,jsonc,yml,yaml}' --write",
-    "clean": "rimraf .next .unlighthouse .velite certificates",
+    "prelint": "velite --verbose",
+    "lint": "next lint --strict --max-warnings 0 --report-unused-disable-directives-severity warn",
+    "lint:fix": "next lint --strict --max-warnings 0 --report-unused-disable-directives-severity warn --fix",
+    "prepare": "if [ \"$NODE_ENV\" == \"development\" ]; then husky; fi",
+    "start": "next start",
     "tsc": "tsc --noEmit --pretty",
-    "unlighthouse": "unlighthouse",
-    "prepare": "if [ \"$NODE_ENV\" == \"development\" ]; then husky; fi"
+    "unlighthouse": "unlighthouse"
   },
   "dependencies": {
     "@vercel/analytics": "^1.3.1",
