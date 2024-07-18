@@ -7,22 +7,27 @@ const __filename = url.fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 // You might need to insert additional domains in script-src if you are using external services
-const ContentSecurityPolicy = `
-  default-src 'self' wilfriedago.dev *.wilfriedago.dev;
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' *.vercel-scripts.com 'nonce-2726c7f26c';
-  style-src 'self' 'unsafe-inline';
-  img-src * blob: data:;
-  media-src *.s3.amazonaws.com;
-  connect-src *;
-  font-src 'self';
-  frame-src 'self' *.vercel-scripts.com;
-`
+const ContentSecurityPolicy = [
+  "default-src 'self';",
+  "script-src 'self' 'unsafe-eval' 'unsafe-inline' *.vercel-scripts.com;",
+  "style-src 'self' 'unsafe-inline';",
+  "img-src * blob: data:;",
+  // "media-src *.s3.amazonaws.com;",
+  "connect-src *;",
+  "font-src 'self';",
+  "frame-src 'self' *.vercel-scripts.com;"
+]
 
 const securityHeaders = [
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP
   {
     key: "Content-Security-Policy",
-    value: ContentSecurityPolicy.replace(/\n/g, "")
+    value: ContentSecurityPolicy.join(" ")
+  },
+  // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Embedder-Policy
+  {
+    key: "Cross-Origin-Embedder-Policy",
+    value: "require-corp"
   },
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy
   {
@@ -49,10 +54,20 @@ const securityHeaders = [
     key: "Strict-Transport-Security",
     value: "max-age=31536000; includeSubDomains"
   },
-  // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Feature-Policy
+  // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy
   {
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=()"
+  },
+  // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Opener-Policy
+  {
+    key: "Cross-Origin-Opener-Policy",
+    value: "same-origin"
+  },
+  // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Server
+  {
+    key: "Server",
+    value: ""
   }
 ]
 
