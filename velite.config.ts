@@ -6,6 +6,7 @@ import remarkSqueezeParagraphs from "remark-squeeze-paragraphs"
 import remarkUnwrapImages from "remark-unwrap-images"
 import { defineCollection, defineConfig, s } from "velite"
 
+import { getTodayUTC } from "@/utils/date"
 import { capitalizeSlug, parseAuthor } from "@/utils/string"
 import { getUrl } from "@/utils/url"
 
@@ -43,7 +44,7 @@ const articles = defineCollection({
           "@type": "BlogPosting",
           headline: article.title,
           description: article.description,
-          url: getUrl(permalink),
+          url: getUrl(permalink, process.env.SITE_URL),
           wordCount: article.metadata.wordCount,
           datePublished: article.publishedAt,
           dateModified: article.modifiedAt,
@@ -81,7 +82,6 @@ const projects = defineCollection({
   name: "Project",
   pattern: "projects.yml",
   schema: s.object({
-    order: s.number().min(0),
     name: s.string(), // The name of the project
     description: s.string(), // The description of the project
     icon: s.string(), // The icon of the project
@@ -89,7 +89,8 @@ const projects = defineCollection({
     url: s.string().url(), // The URL of the project
     repo: s.string().optional(), // The repository URL of the project
     owner: s.string().optional(), // The owner of the project
-    private: s.boolean().optional().default(false) // Hide a project from the public
+    private: s.boolean().optional().default(false), // Hide a project from the public
+    createdAt: s.isodate().default(getTodayUTC().toISOString()) // The creation date of the project
   })
 })
 
@@ -117,7 +118,7 @@ export default defineConfig({
 
     const publishableProjects = collections.projects
       .filter((project) => !project.private) // Filter hidden projects
-      .sort((projectA, projectB) => (projectA.order > projectB.order ? 1 : -1)) // Sort projects by order
+      .sort((projectA, projectB) => (projectA.createdAt > projectB.createdAt ? -1 : 1)) // Sort projects by date
 
     const categorySlugs = [...new Set(publishableArticles.flatMap((article) => article.category))].sort((a, b) => a.localeCompare(b))
 
