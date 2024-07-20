@@ -1,4 +1,4 @@
-*.*
+*
 !.gitignore
-!resume.tex
-!resume.pdf
+!*.tex
+!*.pdf
