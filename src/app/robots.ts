@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next"
 
-import { SITE_METADATA } from "@/shared/constants"
+import { ROUTES, SITE_METADATA } from "@/shared/constants"
 import { getUrl } from "@/utils/url"
 
 export default function robots(): MetadataRoute.Robots {
@@ -9,9 +9,9 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: getUrl("sitemap.xml"),
     rules: {
       userAgent: "*",
-      allow: ["/api/og/*"],
-      disallow: [],
-      crawlDelay: 3600
+      allow: [`${ROUTES.FEED}`, `${ROUTES.OG}/*`],
+      disallow: []
+      // crawlDelay: 3600 // TODO: Get more information on this
     }
   }
 }
