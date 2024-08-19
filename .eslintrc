@@ -23,7 +23,7 @@
         "airbnb/hooks",
         "airbnb-typescript",
         "next/core-web-vitals",
-        "plugin:sonarjs/recommended",
+        "plugin:sonarjs/recommended-legacy",
         "plugin:prettier/recommended",
         "plugin:@next/next/recommended",
         "plugin:tailwindcss/recommended",
@@ -74,6 +74,7 @@
           "error",
           {
             "devDependencies": [
+              "config/**/*.ts",
               "unlighthouse.config.ts",
               "tailwind.config.ts",
               "velite.config.ts"
@@ -100,9 +101,10 @@
         "react/require-default-props": "off",
         "simple-import-sort/exports": "error",
         "simple-import-sort/imports": "error",
+        "sonarjs/no-duplicate-string": ["error", { "threshold": 5 }],
         "tailwindcss/no-contradicting-classname": "error",
         "tailwindcss/no-custom-classname": ["error", {
-          "whitelist": ["dot", "dots-container"]
+          "whitelist": ["dot", "dots-container", "mdx"]
         }],
         "tailwindcss/no-unnecessary-arbitrary-value": "error",
         "unused-imports/no-unused-imports": "error",
