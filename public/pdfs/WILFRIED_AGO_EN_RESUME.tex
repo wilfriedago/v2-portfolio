@@ -2,11 +2,11 @@
 
 % Packages:
 \usepackage[ignoreheadfoot, % set margins without considering header and footer
-            top=2 cm, % seperation between body and page edge from the top
-            bottom=2 cm, % seperation between body and page edge from the bottom
-            left=2 cm, % seperation between body and page edge from the left
-            right=2 cm, % seperation between body and page edge from the right
-            footskip=1.0 cm, % seperation between body and footer
+            top=2 cm, % separation between body and page edge from the top
+            bottom=2 cm, % separation between body and page edge from the bottom
+            left=2 cm, % separation between body and page edge from the left
+            right=2 cm, % separation between body and page edge from the right
+            footskip=1.0 cm, % separation between body and footer
             % showframe % for debugging
             ]{geometry} % for adjusting page geometry
 \usepackage[explicit]{titlesec} % for customizing section titles
@@ -103,7 +103,7 @@
 \def\changemargin#1#2{\list{}{\rightmargin#2\leftmargin#1\topsep=0pt\itemsep=0pt\parsep=0pt\parskip=0pt\labelwidth=0pt\itemindent=0pt\labelsep=0pt}\item[]}
 \let\endchangemargin=\endlist
 
-% Ensure that generate pdf is machine readable/ATS parsable
+% Ensure that generate PDF is machine-readable/ATS parsable
 \pdfgentounicode=1
 
 \begin{document}
@@ -123,9 +123,9 @@
   \hspace*{0.4 cm}
   \mbox{\hrefWithoutArrow{mailto:me@wilfriedago.dev}{{\small\faEnvelope[regular]}\hspace*{0.13cm}me@wilfriedago.dev}}
   \hspace*{0.4 cm}
-  \mbox{\hrefWithoutArrow{https://www.wilfriedago.dev}{{\small\faLink}\hspace*{0.13cm}wilfriedago.dev}}
+  \mbox{\hrefWithoutArrow{https://wilfriedago.dev/}{{\small\faLink}\hspace*{0.13cm}wilfriedago.dev}}
   \hspace*{0.4 cm}
-  \mbox{\hrefWithoutArrow{https://www.linkedin.com/in/wilfriedago}{{\small\faLinkedinIn}\hspace*{0.13cm}wilfriedago}}
+  \mbox{\hrefWithoutArrow{https://linkedin.com/in/wilfriedago}{{\small\faLinkedinIn}\hspace*{0.13cm}wilfriedago}}
   \hspace*{0.4 cm}
   \mbox{\hrefWithoutArrow{https://github.com/wilfriedago}{{\small\faGithub}\hspace*{0.13cm}wilfriedago}}
   \hspace*{0.4 cm}
@@ -145,12 +145,12 @@
 \section{Education}
 
 \begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
-  \hrefWithoutArrow{https://www.linkedin.com/company/africatechuptour}{\textbf{\textcolor{black}{Africa TechUp Tour}}}, Back-End Engineer
+  \hrefWithoutArrow{https://www.linkedin.com/company/africatechuptour}{\textbf{\textcolor{black}{Africa TechUp Tour 2024}}}, Data Engineer
 
   \vspace{0.10 cm}
 
   \begin{highlights}
-    \item Intensive 24 week program, focusing on back-end engineering with Java and IT industry-related skills. The program covers software engineering foundations, real-life projects, and advanced skills in Java and Spring framework, alongside agile development and essential soft skills.
+    \item Currently participating in the Africa TechUp Tour Program, a rigorous and comprehensive initiative designed to equip participants with cutting-edge skills in AI, Cloud Engineering and related technologies.
   \end{highlights}
   &
   Apr. 2024 to present
@@ -164,7 +164,7 @@
   \vspace{0.10 cm}
 
   \begin{highlights}
-    \item Intensive 24 week program, focusing on back-end engineering with Java and IT industry-related skills. The program covers software engineering foundations, real-life projects, and advanced skills in Java and Spring framework, alongside agile development and essential soft skills.
+    \item Intensive 24-week program, focusing on back-end engineering with Java and IT industry-related skills. The program covers software engineering foundations, real-life projects, and advanced skills in Java and Spring, alongside agile development and essential soft skills.
   \end{highlights}
   &
   May 2023 to Nov. 2023
@@ -178,7 +178,8 @@
   \vspace{0.10 cm}
 
   \begin{highlights}
-    \item \textbf{Coursework:} Software Foundations, Computer Architecture, Algorithms, Comparison of Learning Algorithms, Computational Theory.
+    \item Successfully completed the Bachelor's degree program in Computer Science at ESGIS Bénin, gaining a solid foundation in software engineering principles and computer science fundamentals.
+    \item Actively engaged in extracurricular activities, including leading the Club of Web Developers and Mobile, where I fostered collaboration among peers and organized workshops and events to enhance technical skills and knowledge.
   \end{highlights}
   &
   Sept. 2020 to Jul. 2023
@@ -188,13 +189,13 @@
 \section{Experiences}
 
 \begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
-  \hrefWithoutArrow{https://www.agencebenco.com}{\textbf{\textcolor{black}{Agence Benco}}}, Full-stack Software Engineer
+  \hrefWithoutArrow{https://www.agencebenco.com/}{\textbf{\textcolor{black}{Agence Benco}}}, Full-stack Software Engineer
 
   \vspace{0.10 cm}
 
   \begin{highlights}
-    \item Reduced time to render the user's buddy list by 75\% by implementing a prediction algorithm.
-    \item Implemented iChat integration with OS X Spotlight Search by creating a tool that extracts metadata from saved chat transcripts and provides metadata to a system-wide search database.
+    \item Played a pivotal role as the main contributor to the development of \hrefWithoutArrow{https://pass-mi.com/}{\textbf{\textcolor{black}{PassMi}}}, a comprehensive ticketing system designed to streamline the creation and management of event tickets. This solution included features such as real-time event statistics monitoring and ticket scanning capabilities.
+    \item Engaged in the creation of various side projects, including a visually stunning \hrefWithoutArrow{https://cm-consulting.pro/}{\textbf{\textcolor{black}{portfolio website for a client}}}, incorporating animations using GSAP and lenis scroll.
   \end{highlights}
   &
   Nov. 2023 to May 2024
@@ -210,9 +211,6 @@
 
   \begin{highlights}
     \item Implemented a user interface for the VS open file switcher (ctrl-tab) and extended it to tool windows.
-    \item Created a service to provide gradient across VS and VS add-ins. Optimized service via caching.
-    \item Programmer Productivity Research Center (Summers 2001, 2002)
-    \item Built app to compute the similarity of all methods in a code base, reduced time from $\mathcal{O}(n^2)$ to $\mathcal{O}(n \log n)$.
   \end{highlights}
   &
   May. 2023 to Oct. 2023
@@ -222,12 +220,12 @@
 
 \vspace{0.4 cm}
 \begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
-  \hrefWithoutArrow{https://www.tec-sarl.com }{\textbf{\textcolor{black}{TEC SARL}}}, Full-stack Software Engineer Intern
+  \hrefWithoutArrow{https://www.tec-sarl.com/}{\textbf{\textcolor{black}{TEC SARL}}}, Full-stack Software Engineer (Internship)
 
   \vspace{0.10 cm}
 
-  \begin{highlights}
-    \item Led the development of a comprehensive product documentation site using.
+ \begin{highlights}
+    \item Actively contributed to internal projects, including Monetic and Tec-ticket, collaborating with cross-functional teams for effective software solutions.
   \end{highlights}
   &
   Dec. 2022 to Apr. 2023
@@ -239,50 +237,50 @@
 \section{Projects}
 
 \begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
-  \textbf{Multi-User Drawing Tool}
+  \hrefWithoutArrow{https://oomioo.com/}{\textbf{\textcolor{black}{Oomioo}}}
 
   \vspace{0.10 cm}
 
   \begin{highlights}
-    \item Developed an electronic classroom where multiple users can view and simultaneously draw on a "chalkboard" with each person's edits synchronized.
-    \item Used C++ and MFC.
+    \item An ai product landing page.
+    \item Used: Next.js, Typescript, Tailwindcss, Framer motion.
   \end{highlights}
   &
 
 
-  Jan. 2004
+  Jan. 2024
 \end{tabularx}
 
 \vspace{0.2 cm}
 \begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
-  \textbf{Synchronized Calendar}
+    \hrefWithoutArrow{https://theweather.wilfriedago.dev/}{\textbf{\textcolor{black}{theweather}}}
 
   \vspace{0.10 cm}
 
   \begin{highlights}
-    \item Developed a desktop calendar with globally shared and synchronized calendars, allowing users to schedule meetings with other users.
-    \item Used C\#.NET, SQL, and XML.
+    \item Web application allowing you to consult the weather in real time.
+    \item Used: Angular, Cloudflare pages, OpenWeatherAPI.
   \end{highlights}
   &
 
 
-  2003 to 2004
+  Dec. 2023
 \end{tabularx}
 
 \vspace{0.2 cm}
 \begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
-  \textbf{Operating System}
+  \textbf{Docudigit}
 
   \vspace{0.10 cm}
 
   \begin{highlights}
-    \item Developed a UNIX-style OS with a scheduler, file system, text editor, and calculator.
-    \item Used C.
+    \item Document delivery project web application.
+    \item Used: Next.js, Spring boot, Typescript.
   \end{highlights}
   &
 
 
-  Jan. 2002
+  Nov. 2023
 \end{tabularx}
 
 % ---------------------------------------------------------------- TECHNICAL EXPERIENCES ------------------------------------------------- %
@@ -292,13 +290,13 @@
 \advance\csname @rightskip\endcsname 0.2 cm
 \advance\rightskip 0.2 cm
 
-\textbf{Programming languages:} Java / Kotlin, Python, JavaScript / Typescript, PHP.  \par\endgroup
+\textbf{Programming languages: } Java / Kotlin, Python, JavaScript / Typescript, PHP.  \par\endgroup
 \vspace{0.2 cm}
 \begingroup\leftskip=0.2 cm
 \advance\csname @rightskip\endcsname 0.2 cm
 \advance\rightskip 0.2 cm
 
-\textbf{Frameworks and libraries:} Next.js / React, Nest.js / Node.js, TailwindCSS,
+\textbf{Frameworks and libraries: } Next.js / React, Nest.js / Node.js, TailwindCSS,
 Laravel, Symfony, PhpUnit, Spring Boot, Eslint, Jest, SonarLint, Framer, Redux, Hibernate, JPA. \par\endgroup
 
 \vspace{0.2 cm}
@@ -306,7 +304,7 @@ Laravel, Symfony, PhpUnit, Spring Boot, Eslint, Jest, SonarLint, Framer, Redux, 
 \advance\csname @rightskip\endcsname 0.2 cm
 \advance\rightskip 0.2 cm
 
-\textbf{Tools and platforms:} Git \& Github, Docker, AWS, Jira, Linear, Notion, Figma, Slack \par\endgroup
+\textbf{Tools and platforms: } Git \& GitHub, Docker, AWS, Jira, Linear, Notion, Figma, Slack \par\endgroup
 
 % --------------------------------------------------------------- CERTIFICATIONS --------------------------------------------------------- %
 \section{Certifications}
@@ -326,7 +324,7 @@ Laravel, Symfony, PhpUnit, Spring Boot, Eslint, Jest, SonarLint, Framer, Redux, 
 
 \vspace{0.2 cm}
 \begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
-  \hrefWithoutArrow{https://www.freecodecamp.org/certification/wilfriedago/javascript-algorithms-and-data-structures}{\textbf{\textcolor{black}{JavaScript Algorithms and DSA}}}, Freecodecamp
+  \hrefWithoutArrow{https://freecodecamp.org/certification/wilfriedago/javascript-algorithms-and-data-structures}{\textbf{\textcolor{black}{JavaScript Algorithms and DSA}}}, Freecodecamp
   &
   Issued on Jun. 2022
 \end{tabularx}
@@ -342,8 +340,8 @@ Laravel, Symfony, PhpUnit, Spring Boot, Eslint, Jest, SonarLint, Framer, Redux, 
 \section{Languages}
 
 \begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}K{6 cm}}
-    \textbf{French:} Fluent \\
-    \textbf{English:} Professional proficiency
+    \textbf{French: } Fluent \\
+    \textbf{English: } Professional proficiency
 \end{tabularx}
 
 \end{document}
