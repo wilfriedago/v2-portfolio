@@ -1,8 +1,8 @@
-import forms from "@tailwindcss/forms";
-import typography from "@tailwindcss/typography";
-import type { Config } from "tailwindcss";
-import { fontFamily } from "tailwindcss/defaultTheme";
-import hocus from "tailwindcss-hocus";
+import forms from "@tailwindcss/forms"
+import typography from "@tailwindcss/typography"
+import type { Config } from "tailwindcss"
+import { fontFamily } from "tailwindcss/defaultTheme"
+import hocus from "tailwindcss-hocus"
 
 const tailwindConfig: Config = {
   content: ["./{src,contents}/**/*.{js,mjs,jsx,mdx,ts,mts,tsx}"],
@@ -52,6 +52,6 @@ const tailwindConfig: Config = {
       }
     }
   }
-};
+}
 
-export default tailwindConfig;
+export default tailwindConfig

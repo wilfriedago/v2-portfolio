@@ -45,7 +45,8 @@ tsconfig.tsbuildinfo
 /.velite
 /public/static
 
-# old pages
-_pages
-_hooks
-_components
+# million
+.million
+
+_
+certificates

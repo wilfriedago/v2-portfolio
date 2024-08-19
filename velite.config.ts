@@ -1,56 +1,14 @@
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import rehypePrettyCode from "rehype-pretty-code";
-import rehypeSlug from "rehype-slug";
-import smartypants from "remark-smartypants";
-import remarkSqueezeParagraphs from "remark-squeeze-paragraphs";
-import remarkUnwrapImages from "remark-unwrap-images";
-import { defineCollection, defineConfig, s } from "velite";
+import rehypeAutolinkHeadings from "rehype-autolink-headings"
+import rehypePrettyCode from "rehype-pretty-code"
+import remarkSmartypants from "remark-smartypants"
+import remarkSqueezeParagraphs from "remark-squeeze-paragraphs"
+import remarkUnwrapImages from "remark-unwrap-images"
+import { defineConfig } from "velite"
 
-import { parseAuthor } from "@/utils/string";
+import { capitalizeSlug } from "@/utils/string"
 
-const projects = defineCollection({
-  name: "Project",
-  pattern: "projects.yml",
-  schema: s.object({
-    order: s.number().min(0),
-    name: s.string(), // The name of the project
-    description: s.string(), // The description of the project
-    icon: s.string(), // The icon of the project
-    preview: s.image().optional(), // The preview image of the project
-    url: s.string().url(), // The URL of the project
-    repo: s.string().optional(), // The repository URL of the project
-    owner: s.string().optional(), // The owner of the project
-    hide: s.boolean().optional().default(false) // Hide project from public
-  })
-});
-
-const posts = defineCollection({
-  name: "Post",
-  pattern: "posts/**/*.mdx",
-  schema: s
-    .object({
-      slug: s.slug("posts"), // slug of the post
-      title: s.string().min(3).max(99), // title of the post
-      summary: s.string().max(999).optional(), // summary of the post
-      publishedAt: s.isodate(), // date of the post
-      modifiedAt: s.isodate().optional(), // last modified date of the post
-      categories: s.array(s.string()).optional(), // Categories or topics of the post
-      tags: s.string(), // post tags
-      authors: s.array(s.string()).optional(), // post authors
-      cover: s.image().optional(), // post cover image
-      metadata: s.metadata(), // metadata of the post (e.g: reading time, word count, etc.)
-      excerpt: s.excerpt(), // excerpt of the post
-      content: s.mdx(), // content of the post
-      relatedPosts: s.array(s.string()).optional(), // Related or recommended posts
-      draft: s.boolean().default(false) // draft status of the post
-    })
-    .transform((data) => ({
-      ...data,
-      permalink: `/blog/${data.slug}`,
-      authors: data.authors?.map((author) => parseAuthor(author)) ?? [],
-      tags: data.tags.split(",").map((tag) => tag.trim().toLowerCase())
-    }))
-});
+import { articles, categories, projects, tags } from "./config/velite/collections"
+import { rehypePrettyCodeOptions } from "./config/velite/plugins"
 
 export default defineConfig({
   root: "contents",
@@ -61,20 +19,45 @@ export default defineConfig({
     name: "[name]-[hash:6].[ext]",
     clean: true
   },
-  collections: { projects, posts },
+  collections: { articles, categories, projects, tags },
   mdx: {
     copyLinkedFiles: false,
-    remarkPlugins: [smartypants, remarkUnwrapImages, remarkSqueezeParagraphs],
-    rehypePlugins: [rehypeSlug, rehypePrettyCode, [rehypeAutolinkHeadings, { properties: { className: ["anchor"] } }]]
+    remarkPlugins: [remarkSmartypants, remarkSqueezeParagraphs, remarkUnwrapImages],
+    rehypePlugins: [
+      [rehypeAutolinkHeadings, { properties: { className: ["anchor"] } }],
+      [rehypePrettyCode, rehypePrettyCodeOptions]
+    ]
   },
   prepare: (collections) => {
+    const publishableArticles = collections.articles
+      .filter((article) => process.env.NODE_ENV !== "production" || !article.draft) // Filter draft articles in production
+      .sort((articleA, articleB) => (articleA.publishedAt > articleB.publishedAt ? -1 : 1)) // Sort articles by date
+
+    const publishableProjects = collections.projects
+      .filter((project) => !project.private) // Filter hidden projects
+      .sort((projectA, projectB) => (projectA.createdAt > projectB.createdAt ? -1 : 1)) // Sort projects by date
+
+    const categorySlugs = [...new Set(publishableArticles.flatMap((article) => article.category))].sort()
+
+    const publishableCategories = categorySlugs.map((categorySlug) => ({
+      slug: categorySlug,
+      name: capitalizeSlug(categorySlug),
+      count: publishableArticles.filter((article) => article.category === categorySlug).length
+    }))
+
+    const tagSlugs = [...new Set(publishableArticles.flatMap((article) => article.tags))].sort()
+
+    const publishableTags = tagSlugs.map((tagSlug) => ({
+      slug: tagSlug,
+      name: capitalizeSlug(tagSlug),
+      count: publishableArticles.filter((article) => article.tags.includes(tagSlug)).length
+    }))
+
     Object.assign(collections, {
-      posts: collections.posts
-        .filter((post) => process.env.NODE_ENV !== "production" || !post.draft) // Filter draft posts in production
-        .sort((postA, postB) => (postA.publishedAt > postB.publishedAt ? -1 : 1)), // Sort posts by date,
-      projects: collections.projects
-        .filter((project) => !project.hide) // Filter hidden projects
-        .sort((projectA, projectB) => (projectA.order > projectB.order ? 1 : -1)) // Sort projects by order
-    });
+      articles: publishableArticles,
+      projects: publishableProjects,
+      tags: publishableTags,
+      categories: publishableCategories
+    })
   }
-});
+})

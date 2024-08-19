@@ -1,15 +1,19 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next"
 
-import { SITE_METADATA } from "@/shared/constants";
+import { getAllCategories } from "@/features/categories/services"
+import { SITE_METADATA } from "@/shared/constants"
 
 export default function manifest(): MetadataRoute.Manifest {
+  const { items: categories } = getAllCategories({ itemsPerPage: Number.MAX_SAFE_INTEGER })
+
   return {
+    display: "standalone",
+    lang: "en",
     name: SITE_METADATA.title,
-    categories: ["education"],
     short_name: SITE_METADATA.title,
     description: SITE_METADATA.description,
+    categories: categories.map(({ name }) => name),
     start_url: "/",
-    display: "standalone",
     background_color: "#fff",
     theme_color: "#fff",
     icons: [
@@ -19,5 +23,5 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/x-icon"
       }
     ]
-  };
+  }
 }

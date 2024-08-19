@@ -1,84 +1,33 @@
 name: Continuous Integration
 
-env:
-  NEXT_TELEMETRY_DISABLED: 1
-  STORE_PATH: ''
-  PNPM_VERSION: ''
-
 on:
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - develop
     paths-ignore:
       - ".github/**"
       - ".husky/**"
       - ".vscode/**"
       - "coverage/**"
-      - "node_modules/**"
       - "public/**"
-      - "scripts/**"
+
+  # Allows to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
 
 concurrency:
   group: ${{ github.job }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+  STORE_PATH: ""
+
 jobs:
-  build:
-    strategy:
-      matrix:
-        node-version: [20.x, 21.x]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
-
-    name: 🏗️ Build with ${{ matrix.node-version }}
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: ⬇️ Checkout repo
-        uses: actions/checkout@v4
-
-      - name: 🛑 Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node-version }}
-
-      - name: 🧾 Get pnpm version
-        run: |
-          echo "PNPM_VERSION=$(jq -r '.packageManager' package.json | cut -d'@' -f2)" >> $GITHUB_ENV
-
-      - name: 🪄 Installing pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
-          run_install: false
-
-      - name: 🏪 Getting pnpm store directory
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-
-      - name: ♻️ Setting up pnpm cache
-        uses: actions/cache@v4
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-
-      - name: 📥 Installing project dependencies
-        run: pnpm install --no-frozen-lockfile
-
-      - name: ♻️ Setting up next build cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.npm
-            ${{ github.workspace }}/.next/cache
-          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-${{ hashFiles('**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx') }}
-          restore-keys: |
-            ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-
-
-      - name: 📦 Building project
-        run: pnpm build
-
   format-lint-typecheck:
     name: 🛠️ Format, lint, typecheck & validate
     runs-on: ubuntu-latest
@@ -89,27 +38,18 @@ jobs:
         with:
           fetch-depth: 0 # Retrieve Git history, needed to verify commits
 
-      - name: 🛑 Setting up Node.js
+      - name: 🛑 Setting up node
         uses: actions/setup-node@v4
         with:
-          node-version-file: '.nvmrc'
+          node-version-file: ".nvmrc"
 
-      - name: 🧾 Get pnpm version
-        run: |
-          echo "PNPM_VERSION=$(jq -r '.packageManager' package.json | cut -d'@' -f2)" >> $GITHUB_ENV
-
-      - name: 🪄 Installing pnpm
+      - name: 🪄 Setting up pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
-          run_install: false
 
-      - name: 🏪 Getting pnpm store directory
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+      - name: 🏬 Getting pnpm store path
+        run: echo 'STORE_PATH=$(pnpm store path --silent)' >> $GITHUB_ENV
 
-      - name: ♻️ Setting up pnpm cache
+      - name: ♻️ Restoring pnpm store cache
         uses: actions/cache@v4
         with:
           path: ${{ env.STORE_PATH }}
@@ -121,20 +61,17 @@ jobs:
         run: pnpm install --no-frozen-lockfile
 
       - name: ☣️ Check for Vulnerabilities
-        run: pnpm audit --production --audit-level=high
+        run: pnpm audit --production
 
       - name: ✅ Validate all commits from PR
         if: github.event_name == 'pull_request'
         run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
 
-      - name: 🗞️ Generate velite contents
-        run: pnpm velite
+      - name: 🔎 Linting
+        run: pnpm lint
 
       - name: 💅 Formatting
         run: pnpm format
-
-      - name: 🔎 Linting
-        run: pnpm lint
 
       - name: 🔬 Type checking
         run: pnpm tsc

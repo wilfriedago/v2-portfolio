@@ -1,0 +1,347 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[ignoreheadfoot, % set margins without considering header and footer
+            top=2 cm, % separation between body and page edge from the top
+            bottom=2 cm, % separation between body and page edge from the bottom
+            left=2 cm, % separation between body and page edge from the left
+            right=2 cm, % separation between body and page edge from the right
+            footskip=1.0 cm, % separation between body and footer
+            % showframe % for debugging
+            ]{geometry} % for adjusting page geometry
+\usepackage[explicit]{titlesec} % for customizing section titles
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage{array} % tabularx requires this
+\usepackage[dvipsnames]{xcolor} % for coloring text
+\definecolor{primaryColor}{RGB}{0, 79, 144} % define primary color
+\usepackage{enumitem} % for customizing lists
+\usepackage{fontawesome5} % for using icons
+\usepackage{amsmath} % for math
+\usepackage[pdftitle={Wilfried Kirin AGO - Resume},
+            pdfauthor={Wilfried Kirin AGO},
+            pdfsubject={Resume},
+            pdfkeywords={Wilfried Kirin AGO, Resume, CV},
+            pdfproducer={LaTeX},
+            pdfcreator={pdflatex},
+            colorlinks=true,
+            urlcolor=primaryColor
+            ]{hyperref} % for links, metadata and bookmarks
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+\usepackage{bookmark} % for bookmarks
+\usepackage[default, type1]{sourcesanspro} % for using source sans 3 font
+\usepackage{ifthen}
+
+% Some settings:
+\pagestyle{empty} % no header or footer
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+
+\titleformat{\section}{
+        % make the font size of the section title large and color it with the primary color
+        \Large\color{primaryColor}
+    }{
+    }{
+    }{
+        % print bold title, give 0.15 cm space and draw a line of 0.8 pt thickness
+        % from the end of the title to the end of the body
+        \textbf{#1}\hspace{0.15cm}\titlerule[0.8pt]\hspace{-0.1cm}
+    }[] % section title formatting
+
+\titlespacing{\section}{
+        % left space:
+        0pt
+    }{
+        % top space:
+        0.3 cm
+    }{
+        % bottom space:
+        0.2 cm
+    } % section title spacing
+
+\newcolumntype{L}[1]{
+    >{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}p{#1}
+} % left-aligned fixed width column type
+\newcolumntype{R}[1]{
+    >{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}p{#1}
+} % right-aligned fixed width column type
+\newcolumntype{K}[1]{
+    >{\let\newline\\\arraybackslash\hspace{0pt}}X
+} % justified flexible width column type
+\setlength\tabcolsep{-1.5pt} % no space between columns
+\newenvironment{highlights}{
+        \begin{itemize}[
+                topsep=0pt,
+                parsep=0.10 cm,
+                partopsep=0pt,
+                itemsep=0pt,
+                after=\vspace{-1\baselineskip},
+                leftmargin=0.4 cm + 3pt
+            ]
+    }{
+        \end{itemize}
+    } % new environment for highlights
+
+\newenvironment{header}{
+        \setlength{\topsep}{0pt}\par\kern\topsep\centering\color{primaryColor}\linespread{1.5}
+    }{
+        \par\kern\topsep
+    } % new environment for the header
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+% new command for external links:
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\mbox{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}}
+
+\let\originalTabularx\tabularx
+\let\originalEndTabularx\endtabularx
+
+\renewenvironment{tabularx}{\bgroup\centering\originalTabularx}{\originalEndTabularx\par\egroup}
+
+% For TextEntrys (see https://tex.stackexchange.com/a/600/287984):
+\def\changemargin#1#2{\list{}{\rightmargin#2\leftmargin#1\topsep=0pt\itemsep=0pt\parsep=0pt\parskip=0pt\labelwidth=0pt\itemindent=0pt\labelsep=0pt}\item[]}
+\let\endchangemargin=\endlist
+
+% Ensure that generate PDF is machine-readable/ATS parsable
+\pdfgentounicode=1
+
+\begin{document}
+\begin{header}
+  \fontsize{30pt}{36pt}\selectfont % Adjust font size for the name
+  \textbf{Wilfried Kirin AGO}
+
+  \vspace{0.3 cm}
+
+  \fontsize{14pt}{16pt}\selectfont % Adjust font size for the job title
+  \textmd{Full-stack Software Engineer}
+
+  \vspace{0.3 cm}
+
+  \normalsize
+  \mbox{\hrefWithoutArrow{tel:+22962000975}{{\footnotesize\faPhone*}\hspace*{0.13cm}+229 62 00 09 75}}
+  \hspace*{0.4 cm}
+  \mbox{\hrefWithoutArrow{mailto:me@wilfriedago.dev}{{\small\faEnvelope[regular]}\hspace*{0.13cm}me@wilfriedago.dev}}
+  \hspace*{0.4 cm}
+  \mbox{\hrefWithoutArrow{https://wilfriedago.dev/}{{\small\faLink}\hspace*{0.13cm}wilfriedago.dev}}
+  \hspace*{0.4 cm}
+  \mbox{\hrefWithoutArrow{https://linkedin.com/in/wilfriedago}{{\small\faLinkedinIn}\hspace*{0.13cm}wilfriedago}}
+  \hspace*{0.4 cm}
+  \mbox{\hrefWithoutArrow{https://github.com/wilfriedago}{{\small\faGithub}\hspace*{0.13cm}wilfriedago}}
+  \hspace*{0.4 cm}
+  \mbox{{\small\faMapMarker*}\hspace*{0.13cm}Cotonou, Bénin}
+\end{header}
+
+\vspace{0.3 cm}
+
+% --------------------------------------------------------------- SUMMARY ---------------------------------------------------------------- %
+\section{Summary}
+
+\begin{changemargin}{0.2 cm}{0.2 cm}
+  As a software engineer with a solid background in software design, development, testing, and deployment, I am committed to creating innovative solutions that effectively address user needs. I prioritize maintaining high standards of quality and performance in all my projects.
+\end{changemargin}
+
+% --------------------------------------------------------------- EDUCATION -------------------------------------------------------------- %
+\section{Education}
+
+\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
+  \hrefWithoutArrow{https://www.linkedin.com/company/africatechuptour}{\textbf{\textcolor{black}{Africa TechUp Tour 2024}}}, Data Engineer
+
+  \vspace{0.10 cm}
+
+  \begin{highlights}
+    \item Currently participating in the Africa TechUp Tour Program, a rigorous and comprehensive initiative designed to equip participants with cutting-edge skills in AI, Cloud Engineering and related technologies.
+  \end{highlights}
+  &
+  Apr. 2024 to present
+\end{tabularx}
+
+\vspace{0.4 cm}
+
+\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
+  \hrefWithoutArrow{https://sourcemind.com/benin}{\textbf{\textcolor{black}{Sourcemind}}}, Back-End Engineer
+
+  \vspace{0.10 cm}
+
+  \begin{highlights}
+    \item Intensive 24-week program, focusing on back-end engineering with Java and IT industry-related skills. The program covers software engineering foundations, real-life projects, and advanced skills in Java and Spring, alongside agile development and essential soft skills.
+  \end{highlights}
+  &
+  May 2023 to Nov. 2023
+\end{tabularx}
+
+\vspace{0.4 cm}
+
+\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
+  \hrefWithoutArrow{https://www.linkedin.com/company/esgis-benin}{\textbf{\textcolor{black}{ESGIS Bénin}}}, Bachelor's degree in Computer Science
+
+  \vspace{0.10 cm}
+
+  \begin{highlights}
+    \item Successfully completed the Bachelor's degree program in Computer Science at ESGIS Bénin, gaining a solid foundation in software engineering principles and computer science fundamentals.
+    \item Actively engaged in extracurricular activities, including leading the Club of Web Developers and Mobile, where I fostered collaboration among peers and organized workshops and events to enhance technical skills and knowledge.
+  \end{highlights}
+  &
+  Sept. 2020 to Jul. 2023
+\end{tabularx}
+
+% --------------------------------------------------------------- EXPERIENCES ------------------------------------------------------------ %
+\section{Experiences}
+
+\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
+  \hrefWithoutArrow{https://www.agencebenco.com/}{\textbf{\textcolor{black}{Agence Benco}}}, Full-stack Software Engineer
+
+  \vspace{0.10 cm}
+
+  \begin{highlights}
+    \item Played a pivotal role as the main contributor to the development of \hrefWithoutArrow{https://pass-mi.com/}{\textbf{\textcolor{black}{PassMi}}}, a comprehensive ticketing system designed to streamline the creation and management of event tickets. This solution included features such as real-time event statistics monitoring and ticket scanning capabilities.
+    \item Engaged in the creation of various side projects, including a visually stunning \hrefWithoutArrow{https://cm-consulting.pro/}{\textbf{\textcolor{black}{portfolio website for a client}}}, incorporating animations using GSAP and lenis scroll.
+  \end{highlights}
+  &
+  Nov. 2023 to May 2024
+
+  7 months
+\end{tabularx}
+
+\vspace{0.4 cm}
+\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
+  \textbf{Freelance}, Full-stack Software Engineer
+
+  \vspace{0.10 cm}
+
+  \begin{highlights}
+    \item Implemented a user interface for the VS open file switcher (ctrl-tab) and extended it to tool windows.
+  \end{highlights}
+  &
+  May. 2023 to Oct. 2023
+
+  6 months
+\end{tabularx}
+
+\vspace{0.4 cm}
+\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
+  \hrefWithoutArrow{https://www.tec-sarl.com/}{\textbf{\textcolor{black}{TEC SARL}}}, Full-stack Software Engineer (Internship)
+
+  \vspace{0.10 cm}
+
+ \begin{highlights}
+    \item Actively contributed to internal projects, including Monetic and Tec-ticket, collaborating with cross-functional teams for effective software solutions.
+  \end{highlights}
+  &
+  Dec. 2022 to Apr. 2023
+
+  5 months
+\end{tabularx}
+
+% --------------------------------------------------------------- PROJECTS --------------------------------------------------------------- %
+\section{Projects}
+
+\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
+  \hrefWithoutArrow{https://oomioo.com/}{\textbf{\textcolor{black}{Oomioo}}}
+
+  \vspace{0.10 cm}
+
+  \begin{highlights}
+    \item An ai product landing page.
+    \item Used: Next.js, Typescript, Tailwindcss, Framer motion.
+  \end{highlights}
+  &
+
+
+  Jan. 2024
+\end{tabularx}
+
+\vspace{0.2 cm}
+\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
+    \hrefWithoutArrow{https://theweather.wilfriedago.dev/}{\textbf{\textcolor{black}{theweather}}}
+
+  \vspace{0.10 cm}
+
+  \begin{highlights}
+    \item Web application allowing you to consult the weather in real time.
+    \item Used: Angular, Cloudflare pages, OpenWeatherAPI.
+  \end{highlights}
+  &
+
+
+  Dec. 2023
+\end{tabularx}
+
+\vspace{0.2 cm}
+\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
+  \textbf{Docudigit}
+
+  \vspace{0.10 cm}
+
+  \begin{highlights}
+    \item Document delivery project web application.
+    \item Used: Next.js, Spring boot, Typescript.
+  \end{highlights}
+  &
+
+
+  Nov. 2023
+\end{tabularx}
+
+% ---------------------------------------------------------------- TECHNICAL EXPERIENCES ------------------------------------------------- %
+\section{Technical skills}
+
+\begingroup\leftskip=0.2 cm
+\advance\csname @rightskip\endcsname 0.2 cm
+\advance\rightskip 0.2 cm
+
+\textbf{Programming languages: } Java / Kotlin, Python, JavaScript / Typescript, PHP.  \par\endgroup
+\vspace{0.2 cm}
+\begingroup\leftskip=0.2 cm
+\advance\csname @rightskip\endcsname 0.2 cm
+\advance\rightskip 0.2 cm
+
+\textbf{Frameworks and libraries: } Next.js / React, Nest.js / Node.js, TailwindCSS,
+Laravel, Symfony, PhpUnit, Spring Boot, Eslint, Jest, SonarLint, Framer, Redux, Hibernate, JPA. \par\endgroup
+
+\vspace{0.2 cm}
+\begingroup\leftskip=0.2 cm
+\advance\csname @rightskip\endcsname 0.2 cm
+\advance\rightskip 0.2 cm
+
+\textbf{Tools and platforms: } Git \& GitHub, Docker, AWS, Jira, Linear, Notion, Figma, Slack \par\endgroup
+
+% --------------------------------------------------------------- CERTIFICATIONS --------------------------------------------------------- %
+\section{Certifications}
+
+\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
+  \hrefWithoutArrow{https://drive.google.com/file/d/1p2F7vVcioV4jVB-sIhdQ14Cp2n9rPnu-/view}{\textbf{\textcolor{black}{Back-End Software Engineer}}}, Sourcemind
+  &
+  Issued on Nov. 2023
+\end{tabularx}
+
+\vspace{0.2 cm}
+\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
+  \hrefWithoutArrow{https://badgr.com/public/assertions/pxXGkpHdTOy4hzACscQogg?identity__email=wilfriedago@duck.com}{\textbf{\textcolor{black}{API Fundamentals Student Expert}}}, Postman
+  &
+  Issued on Jan. 2023
+\end{tabularx}
+
+\vspace{0.2 cm}
+\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
+  \hrefWithoutArrow{https://freecodecamp.org/certification/wilfriedago/javascript-algorithms-and-data-structures}{\textbf{\textcolor{black}{JavaScript Algorithms and DSA}}}, Freecodecamp
+  &
+  Issued on Jun. 2022
+\end{tabularx}
+
+\vspace{0.2 cm}
+\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
+  \hrefWithoutArrow{https://www.credly.com/badges/86e30ace-ff45-45ba-98aa-1d356a800ed9}{\textbf{\textcolor{black}{Introduction to CyberSecurity}}}, Cisco
+  &
+  Issued on Aug. 2021
+\end{tabularx}
+
+% --------------------------------------------------------------- LANGUAGES -------------------------------------------------------------- %
+\section{Languages}
+
+\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}K{6 cm}}
+    \textbf{French: } Fluent \\
+    \textbf{English: } Professional proficiency
+\end{tabularx}
+
+\end{document}

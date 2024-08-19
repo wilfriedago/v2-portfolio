@@ -1,5 +1,6 @@
 {
   "bracketSameLine": true,
   "printWidth": 140,
+  "semi": false,
   "trailingComma": "none"
 }

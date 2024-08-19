@@ -1,7 +1,7 @@
-import { defineConfig } from "unlighthouse";
+import { defineConfig } from "unlighthouse"
 
 export default defineConfig({
-  site: "http://localhost:3000",
+  site: "https://localhost:3000/",
   scanner: {
     // exclude specific routes
     exclude: ["/.*?pdf", ".*/amp", "en-*"],
@@ -13,4 +13,4 @@ export default defineConfig({
     throttle: true,
     skipJavascript: false
   }
-});
+})
