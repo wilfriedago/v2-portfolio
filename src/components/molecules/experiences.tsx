@@ -1,11 +1,13 @@
+import { format } from "date-fns"
+
 import { Button, Image, Link } from "@/components/atoms"
 import { BriefcaseIcon } from "@/components/icons"
 import { EXPERIENCES } from "@/shared/constants"
 import { cx } from "@/utils/cx"
 
-type ResumeProps = React.HTMLAttributes<HTMLDivElement>
+type ExperiencesProps = React.HTMLAttributes<HTMLDivElement>
 
-export const Resume = ({ className, ...props }: Readonly<ResumeProps>) => {
+export const Experiences = ({ className, ...props }: Readonly<ExperiencesProps>) => {
   return (
     <div className={cx("rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40 dark:bg-zinc-800/10", className)} {...props}>
       <h2 className="mb-6 flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
@@ -24,10 +26,18 @@ export const Resume = ({ className, ...props }: Readonly<ResumeProps>) => {
               <dt className="sr-only">Role</dt>
               <dd className="text-xs text-zinc-500 dark:text-zinc-400">{title}</dd>
               <dt className="sr-only">Date</dt>
-              <dd title={`${start.dateTime} until ${end.dateTime}`} className="ml-auto text-xs text-zinc-500 dark:text-zinc-400">
-                <time dateTime={start.dateTime}>{start.label}</time>
+              {/* TODO: This is ugly, find a better way to format the aria-label */}
+              <dd
+                className="ml-auto text-xs text-zinc-500 dark:text-zinc-400"
+                title={`${end === "present" ? "I'm currently working" : "I worked"} at ${company} as a ${title} ${end === "present" ? "since" : "from"} ${start}
+                ${end === "present" ? "" : `to ${end}`}
+                `}
+                aria-label={`${end === "present" ? "I'm currently working" : "I worked"} at ${company} as a ${title} ${end === "present" ? "since" : "from"} ${start}
+                ${end === "present" ? "" : `to ${end}`}
+                `}>
+                <time dateTime={start}>{format(start, "MMM yyyy")}</time>
                 <span aria-hidden="true">&nbsp;—&nbsp;</span>
-                <time dateTime={end.dateTime}>{end.label}</time>
+                <time dateTime={end}>{end === "present" ? "Present" : format(end, "MMM yyyy")}</time>
               </dd>
             </dl>
           </li>

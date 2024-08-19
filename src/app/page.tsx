@@ -1,5 +1,5 @@
 import { Link } from "@/components/atoms"
-import { Newsletter, Resume } from "@/components/molecules"
+import { Experiences, Newsletter } from "@/components/molecules"
 import { ArticleCard } from "@/features/articles/components"
 import { getAllArticles } from "@/features/articles/services"
 import { PAGES, SOCIAL_LINKS } from "@/shared/constants"
@@ -53,7 +53,7 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="space-y-10 lg:pl-16 xl:pl-24">
-          <Resume />
+          <Experiences />
           <Newsletter />
         </div>
       </section>
