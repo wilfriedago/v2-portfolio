@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation"
 
-import { ChevronRightIcon } from "@/components/icons"
-import { Button, ButtonLink } from "@/components/ui"
+import { Button, Link } from "@/components/atoms"
+import { PAGES } from "@/shared/constants"
 
 export default function NotFound() {
   const router = useRouter()
@@ -19,14 +19,11 @@ export default function NotFound() {
         <p className="mb-4 text-xl font-bold leading-normal md:text-2xl">Sorry we couldn&apos;t find this page.</p>
         <p className="mb-8">But don&apos;t worry, you can find plenty of other things on our homepage.</p>
         <div className="flex gap-4">
-          <Button onClick={() => router.back()}>
-            <ChevronRightIcon className="mr-2 size-4 fill-current" />
-            Go back
-          </Button>
+          <Button onClick={() => router.back()}>Go back</Button>
 
-          <ButtonLink variant="secondary" href="/">
-            Back to homepage
-          </ButtonLink>
+          <Button variant="secondary" asChild>
+            <Link href={PAGES.HOME}>Go to homepage</Link>
+          </Button>
         </div>
       </div>
     </div>

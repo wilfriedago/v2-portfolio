@@ -7,6 +7,12 @@ import { getUrl } from "@/utils/url"
 
 type RssFormat = "rss2" | "json1" | "atom1"
 
+enum FeedType {
+  RSS = "rss2",
+  JSON = "json1",
+  ATOM = "atom1"
+}
+
 const { items: articles } = getAllArticles({ itemsPerPage: Number.MAX_SAFE_INTEGER })
 
 export function GET(request: Request) {
@@ -19,7 +25,6 @@ export function GET(request: Request) {
     title: "Wilfried AGO, Blog",
     link: getUrl(PAGES.BLOG),
     description: "Wilfried AGO, Blog",
-
     language: SITE_METADATA.lang,
     copyright: `Copyright ${getYear()}, ${SITE_METADATA.author.name}`,
     updated: new Date(),
@@ -60,5 +65,21 @@ export function GET(request: Request) {
     })
   })
 
-  return new Response(feed.rss2(), { headers: { "Content-Type": "application/xml" } })
+  let feedContent
+  switch (rssFormat) {
+    case FeedType.JSON:
+      feedContent = feed.json1()
+      break
+    case FeedType.ATOM:
+      feedContent = feed.atom1()
+      break
+    case FeedType.RSS:
+    default:
+      feedContent = feed.rss2()
+      break
+  }
+
+  return new Response(feedContent, {
+    headers: { "Content-Type": "application/xml" }
+  })
 }

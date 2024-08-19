@@ -1,4 +1,4 @@
-/* eslint-disable no-underscore-dangle */
+/* eslint-disable no-underscore-dangle, class-methods-use-this  */
 import path from "path"
 import url from "url"
 import { build } from "velite"
@@ -74,10 +74,8 @@ const securityHeaders = [
 class VeliteWebpackPlugin {
   static started = false
 
-  // eslint-disable-next-line class-methods-use-this
   apply(/** @type {import('webpack').Compiler} */ compiler) {
-    // executed three times in nextjs
-    // twice for the server (nodejs / edge runtime) and once for the client
+    // executed three times in nextjs, twice for the server (nodejs / edge runtime) and once for the client
     compiler.hooks.beforeCompile.tapPromise("VeliteWebpackPlugin", async () => {
       if (VeliteWebpackPlugin.started) return
       VeliteWebpackPlugin.started = true
@@ -100,17 +98,7 @@ const nextConfig = {
     return config
   },
   images: {
-    remotePatterns: [
-      {
-        hostname: "raw.githubusercontent.com"
-      },
-      {
-        hostname: "avatars.githubusercontent.com"
-      },
-      {
-        hostname: "github.com"
-      }
-    ],
+    remotePatterns: [{ hostname: "raw.githubusercontent.com" }, { hostname: "avatars.githubusercontent.com" }, { hostname: "github.com" }],
     formats: ["image/avif", "image/webp"]
   }
 }

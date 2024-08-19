@@ -28,7 +28,7 @@ export const TagList = ({ filteredTags }: TagListProps) => {
       <ul className="flex flex-wrap gap-2 rounded-xl border border-zinc-100 p-5 dark:border-zinc-700/40 dark:bg-zinc-800/10">
         {tags.map((tag) => (
           <li key={`tag-list-${tag.slug}`}>
-            <Link title={`Show all articles related to ${tag.slug}`} href={`/tag/${tag.slug}`}>
+            <Link title={`Show all articles related to ${tag.slug}`} href={`/tag/${tag.slug}`} prefetch={false}>
               <TagBadge selected={filteredTags?.includes(tag.slug)}>{tag.slug}</TagBadge>
             </Link>
           </li>

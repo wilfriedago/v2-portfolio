@@ -24,8 +24,8 @@ export const Footer = ({ className, ...props }: Readonly<FooterProps>) => {
                         </h3>
                         <ul className="flex flex-col flex-wrap justify-center gap-2 gap-x-6 gap-y-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
                           {group.links.map((link) => (
-                            <li key={link.title}>
-                              <Link title={link.title} href={link.href} className="underline">
+                            <li key={`footer-${link.href}`}>
+                              <Link title={link.title} href={link.href} className="underline" prefetch={false}>
                                 {link.title}
                               </Link>
                             </li>

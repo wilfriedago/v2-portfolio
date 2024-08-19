@@ -38,7 +38,7 @@ export default function BlogPage({ searchParams }: Readonly<BlogPageContext>) {
 
         <section className="space-y-10 lg:w-2/5">
           <CategoryList />
-          <TagList filteredTags={tags} />
+          <TagList />
           <Newsletter />
         </section>
       </div>

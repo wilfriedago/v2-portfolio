@@ -6,7 +6,7 @@ echo ">> Checking branch name..."
 # Check if branch protection is enabled
 if [[ -z $SKIP_BRANCH_PROTECTION ]]; then
   BRANCH=$(git rev-parse --abbrev-ref HEAD)
-  PROTECTED_BRANCHES="^(main|develop)"
+  PROTECTED_BRANCHES="^(main)"
 
   if [[ $BRANCH =~ $PROTECTED_BRANCHES ]]; then
     echo ">> Direct commits to the $BRANCH branch are not allowed. Please choose a new branch name."
@@ -19,4 +19,4 @@ fi
 echo ">> Finish checking branch name"
 echo ">> Linting your files and fixing them if needed..."
 
-pnpm lint-staged --concurrent false
+pnpm lint-staged

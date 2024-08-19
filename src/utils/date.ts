@@ -8,7 +8,7 @@ export const getTodayZoned = (timeZone: string) => {
   return new Date(zonedDateString)
 }
 
-export const getCurrentYear = () => getTodayUTC().getFullYear()
+export const getYear = () => getTodayUTC().getFullYear()
 
 export const formatDate = (date: string) => {
   return new Date(date).toLocaleDateString("en-US", { dateStyle: "long" })

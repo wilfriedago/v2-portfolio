@@ -1,76 +1,79 @@
 import "@/styles/tailwind.scss"
 
+import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Inter, JetBrains_Mono } from "next/font/google"
-import { ThemeProvider } from "next-themes"
 
-import { GridPattern } from "@/components/ui"
-import { Footer, Header } from "@/components/widgets"
-import { SITE_METADATA } from "@/shared/constants"
+import { GridPattern } from "@/components/molecules"
+import { Footer, Header } from "@/components/organisms"
+import { ROUTES, SITE_METADATA } from "@/shared/constants"
 import { cx } from "@/utils/cx"
 
+import Providers from "./providers"
+
 const inter = Inter({
-  subsets: ["latin"],
   variable: "--font-inter",
-  display: "swap"
+  subsets: ["latin"],
+  display: "swap",
+  style: "normal",
+  preload: true
 })
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
   variable: "--font-jetbrains-mono",
-  display: "swap"
+  subsets: ["latin"],
+  display: "swap",
+  style: "normal",
+  preload: true
 })
 
 export const metadata: Metadata = {
   title: {
-    default: SITE_METADATA.title,
-    template: `%s | ${SITE_METADATA.title}`
+    default: SITE_METADATA.author.name,
+    template: `%s – ${SITE_METADATA.author.name}`
   },
-  description: SITE_METADATA.description,
-  metadataBase: new URL(SITE_METADATA.siteUrl),
   openGraph: {
-    type: "website",
-    locale: "en_US",
-    title: SITE_METADATA.title,
-    description: SITE_METADATA.description,
-    siteName: SITE_METADATA.title,
-    images: [SITE_METADATA.socialBanner]
-  },
-  alternates: {
-    canonical: "./",
-    types: {
-      "application/rss+xml": `${SITE_METADATA.siteUrl}/feed.xml`
-    }
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1
+    title: {
+      default: SITE_METADATA.author.name,
+      template: `%s – ${SITE_METADATA.author.name}`
     }
   },
   twitter: {
-    title: SITE_METADATA.title,
-    card: "summary_large_image",
-    images: [SITE_METADATA.socialBanner]
-  }
+    title: {
+      default: SITE_METADATA.author.name,
+      template: `%s – ${SITE_METADATA.author.name}`
+    }
+  },
+  alternates: {
+    canonical: SITE_METADATA.url,
+    types: { "application/rss+xml": ROUTES.FEED }
+  },
+  metadataBase: new URL(SITE_METADATA.url)
 }
 
-export default function RootLayout({ children }: Readonly<React.PropsWithChildren>) {
+export const viewport: Viewport = {
+  width: "device-width",
+  colorScheme: "light dark",
+  initialScale: 1,
+  userScalable: true,
+  viewportFit: "auto",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f5f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#000" }
+  ]
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang={SITE_METADATA.language} className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en" dir="ltr" className="scroll-smooth" suppressHydrationWarning>
       <body
         className={cx(
-          "h-full max-w-screen-2xl mx-auto selection:bg-emerald-500/30 antialiased bg-zinc-50 dark:bg-zinc-950",
           inter.variable,
-          jetbrainsMono.variable
+          jetbrainsMono.variable,
+          "h-full max-w-screen-2xl mx-auto selection:bg-emerald-500/30 antialiased bg-zinc-50 dark:bg-zinc-950 font-sans font-normal text-base leading-normal"
         )}>
-        <ThemeProvider nonce="2726c7f26c" attribute="class" defaultTheme="system" enableColorScheme enableSystem storageKey="theme">
+        <Providers>
           <div className="flex w-full">
             <div className="fixed inset-0 flex justify-center sm:px-8">
               <div className="flex w-full max-w-7xl lg:px-8">
@@ -116,7 +119,8 @@ export default function RootLayout({ children }: Readonly<React.PropsWithChildre
               <Footer />
             </div>
           </div>
-        </ThemeProvider>
+        </Providers>
+        <Analytics />
         <SpeedInsights />
       </body>
     </html>

@@ -1,7 +1,5 @@
 "use client"
 
-import { useState } from "react"
-
 import { getAllCategories } from "../services"
 
 export interface CategoryListProps {
@@ -9,13 +7,14 @@ export interface CategoryListProps {
   description?: string
 }
 
+// TODO: Implement a store to manage the selected categories
 export const CategoryList: React.FC<CategoryListProps> = ({ title, description }) => {
-  const [page, setPage] = useState(1)
-  const { items: categories } = getAllCategories({ page })
+  // const [page, _setPage] = useState(1)
+  const { items: categories } = getAllCategories({ page: 1 })
 
   // const { categories: filteredCategories, toggleCategory } = useFiltersStore((state) => state)
 
-  const handleToggleCategory = (slug: string) => {
+  const handleToggleCategory = (_slug: string) => {
     // toggleCategory(slug)
   }
 

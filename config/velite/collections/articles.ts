@@ -20,9 +20,7 @@ export const articles = defineCollection({
       metadata: s.metadata(), // metadata of the article (e.g.: reading time, word count, etc.)
       excerpt: s.excerpt(), // excerpt of the article
       content: s.mdx(), // content of the article
-      toc: s.toc(),
-      next: s.slug("articles").optional(), // next article slug
-      previous: s.slug("articles").optional(), // previous article slug
+      toc: s.toc(), // table of contents of the article
       draft: s.boolean().default(false) // draft status of the article
     })
     .transform((article) => {
