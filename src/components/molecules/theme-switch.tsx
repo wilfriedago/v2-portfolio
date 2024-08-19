@@ -1,28 +1,24 @@
 "use client"
 
 import { useTheme } from "next-themes"
-import React from "react"
+import { useCallback } from "react"
 
-import { useHasMounted } from "@/hooks"
-import { type TWComponentProps } from "@/utils/cx"
+type ThemeSwitchProps = React.HTMLAttributes<HTMLButtonElement>
 
-export const ThemeSwitch: React.FC<TWComponentProps<"button">> = (props) => {
-  const hasMounted = useHasMounted()
+export const ThemeSwitch = ({ ...props }: Readonly<ThemeSwitchProps>) => {
   const { theme, setTheme } = useTheme()
 
-  if (!hasMounted) return null
-
-  const handleThemeSwitch = () => {
+  const handleThemeSwitch = useCallback(() => {
     setTheme(theme === "dark" ? "light" : "dark")
-  }
+  }, [theme, setTheme])
 
   return (
     <button
       id="theme-switch"
       type="button"
-      title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       aria-label="auto"
       aria-live="polite"
+      title="Switch theme"
       onClick={handleThemeSwitch}
       {...props}>
       <svg id="theme-switch-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">

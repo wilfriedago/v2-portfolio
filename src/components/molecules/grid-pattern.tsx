@@ -1,6 +1,4 @@
-import React from "react"
-
-export interface GridPatternProps extends React.SVGProps<SVGSVGElement> {
+export type GridPatternProps = React.SVGProps<SVGSVGElement> & {
   width: number
   height: number
   x: number
@@ -8,17 +6,15 @@ export interface GridPatternProps extends React.SVGProps<SVGSVGElement> {
   squares?: [number, number][]
 }
 
-export const GridPattern: React.FC<GridPatternProps> = ({ width, height, x, y, squares, ...props }) => {
-  const patternId = React.useId()
-
+export const GridPattern = ({ width, height, x, y, squares, ...props }: Readonly<GridPatternProps>) => {
   return (
     <svg aria-hidden="true" {...props}>
       <defs>
-        <pattern id={patternId} width={width} height={height} patternUnits="userSpaceOnUse" x={x} y={y}>
+        <pattern id="grid-pattern" width={width} height={height} patternUnits="userSpaceOnUse" x={x} y={y}>
           <path d={`M.5 ${height}V.5H${width}`} fill="none" />
         </pattern>
       </defs>
-      <rect width="100%" height="100%" strokeWidth={0} fill={`url(#${patternId})`} />
+      <rect width="100%" height="100%" strokeWidth={0} fill="url(#grid-pattern)" />
       {squares && (
         <svg x={x} y={y} className="overflow-visible">
           {squares.map(([a, b]) => (

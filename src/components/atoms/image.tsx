@@ -1,12 +1,12 @@
 "use client"
 
 import NextImage, { type ImageProps, type StaticImageData } from "next/image"
-import React from "react"
+import { useState } from "react"
 
 import { cx } from "@/utils/cx"
 
-export const Image: React.FC<ImageProps> = (props) => {
-  const [errored, setErrored] = React.useState(false)
+export const Image = (props: Readonly<ImageProps>) => {
+  const [errored, setErrored] = useState(false)
 
   const getPlaceholder = () => {
     if (typeof props.src !== "string") {
@@ -19,8 +19,8 @@ export const Image: React.FC<ImageProps> = (props) => {
   return (
     <NextImage
       {...props}
-      placeholder={getPlaceholder()}
       decoding="async"
+      placeholder={getPlaceholder()}
       className={cx("object-cover object-center", props.className)}
       loading={!props.priority ? "lazy" : undefined}
       onError={() => setErrored(true)}
