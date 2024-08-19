@@ -28,6 +28,10 @@
     "toml",
     "github-actions-workflow" // for GitHub Actions workflow files
   ],
+  "files.associations": {
+    "*.css": "tailwindcss",
+    "*.scss": "tailwindcss"
+  },
   "javascript.format.semicolons": "remove",
   "npm.packageManager": "pnpm",
   "search.exclude": {
@@ -56,7 +60,7 @@
     // give priority for Link to next/link instead of lucide-react
     "lucide-react"
   ],
-  "typescript.preferences.importModuleSpecifier": "shortest",
+  "typescript.preferences.importModuleSpecifier": "non-relative",
   "typescript.preferences.preferTypeOnlyAutoImports": true, // Prefer type-only imports
   "typescript.preferences.quoteStyle": "double",
   "typescript.tsdk": "node_modules/typescript/lib",
