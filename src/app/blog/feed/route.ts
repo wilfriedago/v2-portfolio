@@ -1,25 +1,11 @@
+import { articles } from "contents"
 import { Feed } from "feed"
 
-import { getAllArticles } from "@/features/articles/services"
 import { PAGES, ROUTES, SITE_METADATA } from "@/shared/constants"
 import { getYear } from "@/utils/date"
 import { getUrl } from "@/utils/url"
 
-type RssFormat = "rss2" | "json1" | "atom1"
-
-enum FeedType {
-  RSS = "rss2",
-  JSON = "json1",
-  ATOM = "atom1"
-}
-
-const { items: articles } = getAllArticles({ itemsPerPage: Number.MAX_SAFE_INTEGER })
-
-export function GET(request: Request) {
-  const { searchParams } = new URL(request.url)
-
-  const rssFormat = searchParams.get("format") as RssFormat
-
+export function GET(_request: Request) {
   const feed = new Feed({
     id: SITE_METADATA.url,
     title: "Wilfried AGO, Blog",
@@ -65,21 +51,5 @@ export function GET(request: Request) {
     })
   })
 
-  let feedContent
-  switch (rssFormat) {
-    case FeedType.JSON:
-      feedContent = feed.json1()
-      break
-    case FeedType.ATOM:
-      feedContent = feed.atom1()
-      break
-    case FeedType.RSS:
-    default:
-      feedContent = feed.rss2()
-      break
-  }
-
-  return new Response(feedContent, {
-    headers: { "Content-Type": "application/xml" }
-  })
+  return new Response(feed.rss2(), { headers: { "Content-Type": "application/xml" } })
 }
