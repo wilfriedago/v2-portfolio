@@ -18,8 +18,8 @@ const defaultProps: TableOfContentProps = {
 
 export const TableOfContent = ({ title, headings, ...props }: Readonly<TableOfContentProps>) => {
   return (
-    <nav role="navigation" aria-label={title ?? defaultProps.title} {...props}>
-      <h5 className="mb-4 pl-4 text-sm font-semibold leading-6 text-zinc-900 dark:text-zinc-100">{title ?? defaultProps.title}</h5>
+    <nav aria-label={title ?? defaultProps.title} {...props}>
+      <h3 className="mb-4 pl-4 text-sm font-medium leading-6 text-zinc-900 dark:text-zinc-100">{title ?? defaultProps.title}</h3>
       <ol className="list-decimal pl-8 text-sm text-zinc-700 dark:text-zinc-400">
         {headings.map((heading) => (
           <li key={heading.url}>
