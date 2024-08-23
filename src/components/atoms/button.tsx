@@ -1,7 +1,5 @@
 import { tv, type VariantProps } from "tailwind-variants"
 
-import { tw, type TWComponentProps } from "@/utils/cx"
-
 const buttonVariants = tv({
   base: "inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm outline-offset-2 transition active:transition-none disabled:cursor-not-allowed disabled:opacity-50",
   variants: {
@@ -19,6 +17,12 @@ const buttonVariants = tv({
   }
 })
 
-export type ButtonProps = TWComponentProps<"button"> & VariantProps<typeof buttonVariants>
+interface ButtonProps extends VariantProps<typeof buttonVariants> {
+  children: React.ReactNode
+}
 
-export const Button = tw.button<ButtonProps>(({ variant }) => buttonVariants({ variant }))
+export const Button = ({ children, ...props }: Readonly<ButtonProps>) => (
+  <button type="button" className={buttonVariants(props)}>
+    {children}
+  </button>
+)
