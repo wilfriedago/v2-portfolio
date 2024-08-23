@@ -1,0 +1,85 @@
+import { ImageResponse } from "next/og"
+import type { NextRequest } from "next/server"
+
+import { getArticle } from "@/features/articles/services"
+import { toHex } from "@/utils/string"
+
+export const runtime = "edge"
+
+const key = crypto.subtle.importKey(
+  "raw",
+  new TextEncoder().encode(process.env.OG_SIGN_SECRET),
+  { name: "HMAC", hash: { name: "SHA-256" } },
+  false,
+  ["sign"]
+)
+
+export async function GET(req: NextRequest) {
+  const { searchParams } = req.nextUrl
+
+  const id = searchParams.get("id")
+  const token = searchParams.get("token")
+
+  if (!id || !token) {
+    return new Response(
+      JSON.stringify({
+        code: "error.missing_parameters",
+        error: "Missing required parameters: `id` and `token`"
+      }),
+      {
+        status: 400
+      }
+    )
+  }
+
+  const verifyToken = toHex(await crypto.subtle.sign("HMAC", await key, new TextEncoder().encode(JSON.stringify({ id }))))
+
+  if (token !== verifyToken) {
+    return new Response(
+      JSON.stringify({
+        code: "error.invalid_token",
+        error: "Invalid token provided"
+      }),
+      {
+        status: 401
+      }
+    )
+  }
+
+  const article = getArticle({ slug: id })
+
+  if (!article) {
+    return new Response(
+      JSON.stringify({
+        code: "error.http.not_found",
+        error: "Article not found"
+      }),
+      {
+        status: 404
+      }
+    )
+  }
+
+  return new ImageResponse(
+    (
+      <div tw="flex h-[630px] w-[1200px] items-center justify-center bg-white text-black">
+        <div tw="flex h-full w-1/2 flex-col items-center justify-center">
+          <p tw="text-xl">Top Stories</p>
+          <p tw="-mt-4 text-lg text-[#828282]">As of (PST)</p>
+        </div>
+        <div tw="flex h-full w-1/2 items-center justify-center">
+          <div tw="flex flex-col px-6">
+            <div tw="mb-4 flex flex-col">
+              <h1 tw="text-3xl font-bold">{article.title}</h1>
+              <p tw="mt-2 text-xl text-[#858585]">{article.description}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    ),
+    {
+      width: 1200,
+      height: 630
+    }
+  )
+}
