@@ -25,7 +25,6 @@ concurrency:
 
 env:
   NEXT_TELEMETRY_DISABLED: 1
-  STORE_PATH: ""
 
 jobs:
   format-lint-typecheck:
@@ -38,24 +37,16 @@ jobs:
         with:
           fetch-depth: 0 # Retrieve Git history, needed to verify commits
 
-      - name: 🛑 Setting up node
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Install Node.js
         uses: actions/setup-node@v4
         with:
-          node-version-file: ".nvmrc"
-
-      - name: 🪄 Setting up pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: 🏬 Getting pnpm store path
-        run: echo 'STORE_PATH=$(pnpm store path --silent)' >> $GITHUB_ENV
-
-      - name: ♻️ Restoring pnpm store cache
-        uses: actions/cache@v4
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+          node-version: lts/*
+          cache: pnpm
 
       - name: 📥 Installing project dependencies
         run: pnpm install --no-frozen-lockfile
@@ -65,7 +56,7 @@ jobs:
 
       - name: ✅ Validate all commits from PR
         if: github.event_name == 'pull_request'
-        run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+        run: pnpm commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
 
       - name: 🔎 Linting
         run: pnpm lint
@@ -74,4 +65,4 @@ jobs:
         run: pnpm format
 
       - name: 🔬 Type checking
-        run: pnpm tsc
+        run: pnpm typecheck
