@@ -1,7 +1,7 @@
-module.exports = {
+export default {
   plugins: {
-    tailwindcss: {},
     autoprefixer: {},
+    tailwindcss: {},
     ...(process.env.NODE_ENV === "production" ? { cssnano: {} } : {})
   }
 }
