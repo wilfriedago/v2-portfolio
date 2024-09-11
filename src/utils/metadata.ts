@@ -78,6 +78,7 @@ export const getMetadata = (metadata: WebsiteMetadata | ArticleMetadata): Metada
     images: ogImageUrl ? [{ url: ogImageUrl, alt: description, secureUrl: ogImageUrl, height: 620, width: 1200, type: "image/png" }] : [],
     creator: SITE_METADATA.author.handle,
     site: SITE_METADATA.author.handle,
+    creatorId: SITE_METADATA.author.handle,
     description
   }
 
