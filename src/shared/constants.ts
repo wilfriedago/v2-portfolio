@@ -27,7 +27,7 @@ export const PAGES = {
 } as const
 
 export const ROUTES = {
-  FEED: "/feed",
+  FEED: "/blog/feed",
   OG: "/og"
 } as const
 

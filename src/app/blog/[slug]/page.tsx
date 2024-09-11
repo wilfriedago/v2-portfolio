@@ -38,9 +38,11 @@ export function generateMetadata({ params }: ArticlePageContext) {
 }
 
 export default function ArticlePage({ params }: Readonly<ArticlePageContext>) {
+  if (!params.slug) notFound()
+
   const article = getArticle(params)
 
-  if (!params.slug || !article) notFound()
+  if (!article) notFound()
 
   const publishedDate = formatDate(article.publishedAt)
   const { wordCount, readingTime } = article.metadata
@@ -76,14 +78,14 @@ export default function ArticlePage({ params }: Readonly<ArticlePageContext>) {
         </p>
       </header>
 
-      <main role="main" className="flex w-full justify-between">
+      <div className="flex w-full justify-between">
         <article className="mdx w-9/12">
           <MDX content={article.content} />
         </article>
         <aside className="relative w-3/12">
           <TableOfContent headings={article.toc} className="sticky top-0 ml-8 max-w-64 border-l-2 border-zinc-200 dark:border-zinc-700" />
         </aside>
-      </main>
+      </div>
 
       <footer>
         <ul className="flex gap-x-2">

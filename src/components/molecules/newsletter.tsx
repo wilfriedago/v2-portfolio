@@ -18,13 +18,11 @@ export const Newsletter = ({ className, title, description, submitText, ...props
   // TODO: Add form submission logic
   return (
     <form className={cx("rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40 dark:bg-zinc-800/10", className)} {...props}>
-      <label htmlFor="newsletter-email">
-        <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-          <EnvelopeIcon className="size-6 flex-none fill-zinc-500" />
-          <span className="ml-3">{title ?? defaultProps.title}</span>
-        </h2>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{description ?? defaultProps.description}</p>
-      </label>
+      <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+        <EnvelopeIcon className="size-6 flex-none fill-zinc-500" />
+        <span className="ml-3">{title ?? defaultProps.title}</span>
+      </h2>
+      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{description ?? defaultProps.description}</p>
 
       <div className="mt-6 flex">
         <Input
