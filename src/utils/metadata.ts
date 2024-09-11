@@ -3,7 +3,7 @@ import type { TemplateString } from "next/dist/lib/metadata/types/metadata-types
 import type { OpenGraph } from "next/dist/lib/metadata/types/opengraph-types"
 import type { Twitter } from "next/dist/lib/metadata/types/twitter-types"
 
-import { SITE_METADATA } from "@/shared/constants"
+import { ROUTES, SITE_METADATA } from "@/shared/constants"
 
 interface BaseMetadata {
   url: string
@@ -44,6 +44,10 @@ export const getMetadata = (metadata: WebsiteMetadata | ArticleMetadata): Metada
       title: SITE_METADATA.title
     },
     robots: "index, follow",
+    alternates: {
+      canonical: url,
+      types: { "application/rss+xml": ROUTES.FEED }
+    },
     generator: "Next.js",
     referrer: "origin",
     other: {

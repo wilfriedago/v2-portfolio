@@ -7,7 +7,7 @@ import { Inter, JetBrains_Mono } from "next/font/google"
 
 import { GridPattern } from "@/components/molecules"
 import { Footer, Header } from "@/components/organisms"
-import { ROUTES, SITE_METADATA } from "@/shared/constants"
+import { SITE_METADATA } from "@/shared/constants"
 import { cx } from "@/utils/cx"
 
 import Providers from "./providers"
@@ -44,10 +44,6 @@ export const metadata: Metadata = {
       default: SITE_METADATA.author.name,
       template: `%s – ${SITE_METADATA.author.name}`
     }
-  },
-  alternates: {
-    canonical: SITE_METADATA.url,
-    types: { "application/rss+xml": ROUTES.FEED }
   },
   metadataBase: new URL(SITE_METADATA.url)
 }
