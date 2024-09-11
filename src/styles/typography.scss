@@ -11,7 +11,9 @@ h3 {
   @apply text-xl;
 }
 
-h2, h3, h4 {
+h2,
+h3,
+h4 {
   @apply font-semibold;
 }
 
@@ -23,11 +25,17 @@ h5 {
   @apply text-sm;
 }
 
-h6, small {
+h6,
+small {
   @apply text-xs;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   color: var(--tw-headings);
 }
 
@@ -51,14 +59,16 @@ small {
 }
 
 /* Inline elements */
-a, a * {
+a,
+a * {
   @apply transition-colors;
-  text-decoration-thickness: .125rem;
-  text-underline-offset: .125rem;
+  text-decoration-thickness: 0.125rem;
+  text-underline-offset: 0.125rem;
   text-decoration-color: var(--tw-underline);
 }
 
-a:hover, a:focus {
+a:hover,
+a:focus {
   text-decoration-color: var(--tw-underline-hover);
 }
 
@@ -66,7 +76,8 @@ a code {
   color: inherit;
 }
 
-b, strong {
+b,
+strong {
   @apply font-semibold;
   color: var(--tw-bold);
 }
