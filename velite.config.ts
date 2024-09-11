@@ -7,26 +7,26 @@ import { defineConfig } from "velite"
 
 import { capitalizeSlug } from "@/utils/string"
 
-import { articles, categories, projects, tags } from "./config/velite/collections"
-import { rehypePrettyCodeOptions } from "./config/velite/plugins"
+import { articles, categories, projects, tags } from "./configs/velite/collections"
+import { rehypeAutolinkHeadingsOptions, rehypePrettyCodeOptions } from "./configs/velite/plugins"
 
 export default defineConfig({
   root: "contents",
+  collections: { articles, categories, projects, tags },
   output: {
-    data: ".velite",
     assets: "public/static",
     base: "/static/",
-    name: "[name]-[hash:6].[ext]",
-    clean: true
+    clean: true,
+    data: ".velite",
+    name: "[name]-[hash:6].[ext]"
   },
-  collections: { articles, categories, projects, tags },
   mdx: {
     copyLinkedFiles: false,
-    remarkPlugins: [remarkSmartypants, remarkSqueezeParagraphs, remarkUnwrapImages],
     rehypePlugins: [
-      [rehypeAutolinkHeadings, { properties: { className: ["anchor"] } }],
+      [rehypeAutolinkHeadings, rehypeAutolinkHeadingsOptions],
       [rehypePrettyCode, rehypePrettyCodeOptions]
-    ]
+    ],
+    remarkPlugins: [remarkSmartypants, remarkSqueezeParagraphs, remarkUnwrapImages]
   },
   prepare: (collections) => {
     const publishableArticles = collections.articles
@@ -40,24 +40,24 @@ export default defineConfig({
     const categorySlugs = [...new Set(publishableArticles.flatMap((article) => article.category))].sort()
 
     const publishableCategories = categorySlugs.map((categorySlug) => ({
-      slug: categorySlug,
+      count: publishableArticles.filter((article) => article.category === categorySlug).length,
       name: capitalizeSlug(categorySlug),
-      count: publishableArticles.filter((article) => article.category === categorySlug).length
+      slug: categorySlug
     }))
 
     const tagSlugs = [...new Set(publishableArticles.flatMap((article) => article.tags))].sort()
 
     const publishableTags = tagSlugs.map((tagSlug) => ({
-      slug: tagSlug,
+      count: publishableArticles.filter((article) => article.tags.includes(tagSlug)).length,
       name: capitalizeSlug(tagSlug),
-      count: publishableArticles.filter((article) => article.tags.includes(tagSlug)).length
+      slug: tagSlug
     }))
 
     Object.assign(collections, {
       articles: publishableArticles,
+      categories: publishableCategories,
       projects: publishableProjects,
-      tags: publishableTags,
-      categories: publishableCategories
+      tags: publishableTags
     })
   }
 })
