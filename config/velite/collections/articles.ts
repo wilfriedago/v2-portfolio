@@ -1,6 +1,6 @@
 import { defineCollection, s } from "velite"
 
-import { parseAuthor } from "@/utils/string"
+import { getOGToken, parseAuthor } from "@/utils/string"
 import { getUrl } from "@/utils/url"
 
 export const articles = defineCollection({
@@ -29,8 +29,9 @@ export const articles = defineCollection({
 
       return {
         ...article,
-        permalink,
         authors,
+        permalink,
+        ogImageUrl: `/og?id=${article.slug}&token=${getOGToken(article.slug)}`,
         tags: article.tags.split(",").map((tag) => tag.trim().toLowerCase()),
         structuredData: JSON.stringify({
           "@context": "https://schema.org",

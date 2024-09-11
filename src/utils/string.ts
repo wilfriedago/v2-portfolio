@@ -1,3 +1,5 @@
+import { createHmac } from "crypto"
+
 interface Author {
   name: string
   email?: string
@@ -44,4 +46,10 @@ export const capitalizeSlug = (slug: string): string => {
 
 export const toHex = (arrayBuffer: ArrayBuffer) => {
   return Array.prototype.map.call(new Uint8Array(arrayBuffer), (n: number) => n.toString(16).padStart(2, "0")).join("")
+}
+
+export const getOGToken = (id: string) => {
+  const hmac = createHmac("sha256", process.env.OG_SIGN_SECRET!)
+  hmac.update(JSON.stringify({ id }))
+  return hmac.digest("hex")
 }

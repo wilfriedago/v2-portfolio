@@ -9,6 +9,7 @@ interface BaseMetadata {
   url: string
   title: string | TemplateString
   description?: string
+  ogImageUrl?: string
   keywords?: string[]
 }
 
@@ -27,7 +28,7 @@ interface ArticleMetadata extends BaseMetadata {
 }
 
 export const getMetadata = (metadata: WebsiteMetadata | ArticleMetadata): Metadata => {
-  const { type = "website", title, description, url, keywords, ...restOpenGraphMetadata } = metadata
+  const { type = "website", title, description, url, keywords, ogImageUrl, ...restOpenGraphMetadata } = metadata
 
   const defaultMetadata: Metadata = {
     title,
@@ -60,6 +61,8 @@ export const getMetadata = (metadata: WebsiteMetadata | ArticleMetadata): Metada
     url,
     title,
     description,
+    ttl: 604800,
+    images: ogImageUrl ? [{ url: ogImageUrl, alt: description, secureUrl: ogImageUrl, height: 620, width: 1200, type: "image/png" }] : [],
     emails: [SITE_METADATA.author.email],
     siteName: SITE_METADATA.title,
     locale: SITE_METADATA.locale
@@ -68,6 +71,7 @@ export const getMetadata = (metadata: WebsiteMetadata | ArticleMetadata): Metada
   const twitterMetadata: Twitter = {
     card: "summary_large_image",
     title,
+    images: ogImageUrl ? [{ url: ogImageUrl, alt: description, secureUrl: ogImageUrl, height: 620, width: 1200, type: "image/png" }] : [],
     creator: SITE_METADATA.author.handle,
     site: SITE_METADATA.author.handle,
     description

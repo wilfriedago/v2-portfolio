@@ -27,6 +27,7 @@ export function generateMetadata({ params }: ArticlePageContext) {
   return getMetadata({
     type: "article",
     url: getUrl(article.permalink),
+    ogImageUrl: article.ogImageUrl,
     title: { absolute: `${article.title} – ${SITE_METADATA.author.name} Blog` },
     description: article.description,
     publishedTime: article.publishedAt,
