@@ -1,7 +1,5 @@
 {
-  "cSpell.words": [
-    "innerhtml"
-  ], // Prefer type-only imports
+  // Prefer type-only imports
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",
     "source.organizeImports": "never"
