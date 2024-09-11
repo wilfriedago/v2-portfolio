@@ -1,6 +1,6 @@
-/* eslint-disable no-underscore-dangle, class-methods-use-this  */
-import path from "path"
-import url from "url"
+import path from "node:path"
+import url from "node:url"
+
 import { build } from "velite"
 
 const __filename = url.fileURLToPath(import.meta.url)
@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename)
 // You might need to insert additional domains in script-src if you are using external services
 const ContentSecurityPolicy = [
   "default-src 'self';",
-  "script-src 'self' 'unsafe-eval' 'unsafe-inline' *.vercel-scripts.com;",
+  "script-src 'self' 'unsafe-eval' *.vercel-scripts.com 'nonce-4c2c6e3f' 'nonce-caa59401';",
   "style-src 'self' 'unsafe-inline';",
   "img-src * blob: data:;",
   // "media-src *.s3.amazonaws.com;",
@@ -67,28 +67,37 @@ const securityHeaders = [
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Server
   {
     key: "Server",
-    value: ""
+    value: "" // Don't expose the server software name to the client
   }
 ]
 
 class VeliteWebpackPlugin {
+  // eslint-disable-next-line sonarjs/public-static-readonly
   static started = false
 
   apply(/** @type {import('webpack').Compiler} */ compiler) {
-    // executed three times in nextjs, twice for the server (nodejs / edge runtime) and once for the client
     compiler.hooks.beforeCompile.tapPromise("VeliteWebpackPlugin", async () => {
       if (VeliteWebpackPlugin.started) return
       VeliteWebpackPlugin.started = true
       const dev = compiler.options.mode === "development"
-      await build({ watch: dev, clean: !dev, strict: !dev })
+
+      await build({ clean: !dev, strict: !dev, watch: dev })
     })
   }
 }
 
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+const config = {
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }]
+    return [{ headers: securityHeaders, source: "/(.*)" }]
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      { hostname: "github.com" },
+      { hostname: "raw.githubusercontent.com" },
+      { hostname: "avatars.githubusercontent.com" }
+    ]
   },
   sassOptions: {
     includePaths: [path.join(__dirname, "src/styles")]
@@ -96,11 +105,7 @@ const nextConfig = {
   webpack: (config) => {
     config.plugins.push(new VeliteWebpackPlugin())
     return config
-  },
-  images: {
-    remotePatterns: [{ hostname: "raw.githubusercontent.com" }, { hostname: "avatars.githubusercontent.com" }, { hostname: "github.com" }],
-    formats: ["image/avif", "image/webp"]
   }
 }
 
-export default nextConfig
+export default config
