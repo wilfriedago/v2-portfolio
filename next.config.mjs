@@ -6,24 +6,7 @@ import { build } from "velite"
 const __filename = url.fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-// You might need to insert additional domains in script-src if you are using external services
-const ContentSecurityPolicy = [
-  "default-src 'self';",
-  "script-src 'self' 'unsafe-eval' *.vercel-scripts.com 'nonce-4c2c6e3f' 'nonce-caa59401';",
-  "style-src 'self' 'unsafe-inline';",
-  "img-src * blob: data:;",
-  // "media-src *.s3.amazonaws.com;",
-  "connect-src *;",
-  "font-src 'self' data:;",
-  "frame-src 'self' *.vercel-scripts.com;"
-]
-
 const securityHeaders = [
-  // https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP
-  {
-    key: "Content-Security-Policy",
-    value: ContentSecurityPolicy.join(" ")
-  },
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Embedder-Policy
   {
     key: "Cross-Origin-Embedder-Policy",
@@ -37,7 +20,7 @@ const securityHeaders = [
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options
   {
     key: "X-Frame-Options",
-    value: "DENY"
+    value: "SAMEORIGIN"
   },
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options
   {
@@ -52,7 +35,7 @@ const securityHeaders = [
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
   {
     key: "Strict-Transport-Security",
-    value: "max-age=31536000; includeSubDomains"
+    value: "max-age=63072000; includeSubDomains; preload"
   },
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy
   {
@@ -63,6 +46,21 @@ const securityHeaders = [
   {
     key: "Cross-Origin-Opener-Policy",
     value: "same-origin"
+  },
+  // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Resource-Policy
+  {
+    key: "Cross-Origin-Resource-Policy",
+    value: "same-origin"
+  },
+  // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection
+  {
+    key: "X-XSS-Protection",
+    value: "1; mode=block"
+  },
+  // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Origin
+  {
+    key: "Access-Control-Allow-Origin",
+    value: "*"
   },
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Server
   {
