@@ -13,7 +13,7 @@ export const articles = defineCollection({
       content: s.mdx(),
       cover: s.image().optional(),
       description: s.string().max(999).optional(),
-      draft: s.boolean().default(false),
+      status: s.enum(["draft", "published"]).default("published"),
       excerpt: s.excerpt(),
       metadata: s.metadata(),
       modifiedAt: s.isodate().optional(),

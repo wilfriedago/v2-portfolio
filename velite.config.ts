@@ -30,7 +30,7 @@ export default defineConfig({
   },
   prepare: (collections) => {
     const publishableArticles = collections.articles
-      .filter((article) => process.env.NODE_ENV !== "production" || !article.draft) // Filter draft articles in production
+      .filter((article) => process.env.NODE_ENV !== "production" || article.status !== "draft") // Filter drafts in production
       .sort((articleA, articleB) => (articleA.publishedAt > articleB.publishedAt ? -1 : 1)) // Sort articles by date
 
     const publishableProjects = collections.projects
