@@ -1,19 +1,19 @@
-"use client"
+'use client'
 
-import type { Category, Tag } from "contents"
-import { useEffect, useState } from "react"
+import type { Category, Tag } from 'contents'
+import { useEffect, useState } from 'react'
 
-import { Pagination } from "@/components/molecules"
+import { Pagination } from '@/components/molecules'
 
-import { getAllArticles, type GetAllArticlesOptions } from "../services"
-import { ArticleCard } from "./article-card"
+import { getAllArticles, type GetAllArticlesOptions } from '../services'
+import { ArticleCard } from './article-card'
 
 type ArticleListProps = {
-  filteredTags?: Tag["slug"][]
-  filteredCategories?: Category["slug"][]
+  filteredTags?: Tag['slug'][]
+  filteredCategories?: Category['slug'][]
 }
 
-export const ArticleList = ({ filteredCategories, filteredTags }: ArticleListProps) => {
+export function ArticleList({ filteredCategories, filteredTags }: ArticleListProps) {
   const [options, setOptions] = useState<GetAllArticlesOptions>({ filters: { categories: filteredCategories, tags: filteredTags } })
 
   const { items: articles, ...rest } = getAllArticles(options)

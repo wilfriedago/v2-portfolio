@@ -1,7 +1,7 @@
-import { Button } from "@/components/atoms"
-import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons"
-import { cx } from "@/utils/cx"
-import type { PaginationMetadata } from "@/utils/pagination"
+import { Button } from '@/components/atoms'
+import { ArrowLeftIcon, ArrowRightIcon } from '@/components/icons'
+import { cx } from '@/utils/cx'
+import type { PaginationMetadata } from '@/utils/pagination'
 
 type PaginationProps = React.HTMLAttributes<HTMLDivElement> &
   PaginationMetadata & {
@@ -9,21 +9,22 @@ type PaginationProps = React.HTMLAttributes<HTMLDivElement> &
     onPageChange: (newPage: number) => void
   }
 
-export const Pagination = ({
+export function Pagination({
+  className,
   collections,
-  page: currentPage,
-  totalPages,
-  itemsPerPage,
-  totalItems,
   hasNextPage,
   hasPreviousPage,
+  itemsPerPage,
   onPageChange,
-  className,
+  page: currentPage,
+  totalItems,
+  totalPages,
   ...props
-}: Readonly<PaginationProps>) => {
+}: PaginationProps) {
   const firstItemPerPage = itemsPerPage * (currentPage - 1) + 1
   const lastItemPerPage = Math.min(itemsPerPage * currentPage, totalItems)
 
+  // eslint-disable-next-line sonarjs/cognitive-complexity
   const renderPageLinks = () => {
     const pageLinks = []
     const displayedPages = []
@@ -69,22 +70,23 @@ export const Pagination = ({
       }
     }
 
-    displayedPages.forEach((page) => {
+    for (const page of displayedPages) {
       pageLinks.push(
         <Button
           key={`pagination-${page}`}
           variant="ghost"
           title={`Navigate to page ${page}`}
-          aria-current={page === currentPage ? "page" : undefined}
+          aria-current={page === currentPage ? 'page' : undefined}
           className={cx(
-            page === currentPage ? "border-t-2 border-emerald-700" : "",
-            "inline-flex items-center px-4 py-2 text-sm font-medium"
+            page === currentPage ? 'border-t-2 border-emerald-700' : '',
+            'inline-flex items-center px-4 py-2 text-sm font-medium'
           )}
-          onClick={() => onPageChange(page)}>
+          onClick={() => onPageChange(page)}
+        >
           {page}
         </Button>
       )
-    })
+    }
 
     return pageLinks
   }
@@ -92,21 +94,26 @@ export const Pagination = ({
   return (
     <nav
       aria-label="Pagination"
-      className={cx(
-        "flex items-center justify-end px-0 md:justify-between md:border-t md:border-zinc-100 md:dark:border-zinc-700/40",
-        className
-      )}
-      {...props}>
+      className={cx('flex items-center px-0 justify-end md:justify-between md:border-t md:border-zinc-100 md:dark:border-zinc-700/40', className)}
+      {...props}
+    >
       <p className="hidden text-sm text-zinc-500 md:block">
-        Showing <span className="font-medium">{firstItemPerPage}</span> to <span className="font-medium">{lastItemPerPage}</span> of{" "}
-        <span className="font-medium">{totalItems}</span> {collections}.
+        Showing
+        <span className="font-medium">{firstItemPerPage}</span>
+        to
+        <span className="font-medium">{lastItemPerPage}</span>
+        of
+        <span className="font-medium">{totalItems}</span>
+        {collections}
+        .
       </p>
       <div className="flex items-center">
         <Button
           variant="ghost"
           title="Navigate to the previous page"
           onClick={() => onPageChange(currentPage - 1)}
-          disabled={!hasPreviousPage}>
+          disabled={!hasPreviousPage}
+        >
           <ArrowLeftIcon className="size-5" />
           Previous
         </Button>

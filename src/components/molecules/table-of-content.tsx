@@ -1,25 +1,22 @@
-import { Link } from "@/components/atoms"
+import type { Article } from 'contents'
 
-type Heading = {
-  title: string
-  url: string
-  items: Heading[]
-}
+import { Link } from '@/components/atoms'
 
 type TableOfContentProps = React.HTMLAttributes<HTMLElement> & {
   title?: string
-  headings: Heading[]
+  headings: Article['toc']
 }
 
 const defaultProps: TableOfContentProps = {
-  title: "On this page",
+  title: 'On this page',
   headings: []
 }
 
-export const TableOfContent = ({ title, headings, ...props }: Readonly<TableOfContentProps>) => {
+export function TableOfContent({ headings, title, ...props }: TableOfContentProps) {
   return (
     <nav aria-label={title ?? defaultProps.title} {...props}>
       <h3 className="mb-4 pl-4 text-sm font-medium leading-6 text-zinc-900 dark:text-zinc-100">{title ?? defaultProps.title}</h3>
+
       <ol className="list-decimal pl-8 text-sm text-zinc-700 dark:text-zinc-400">
         {headings.map((heading) => (
           <li key={heading.url}>
@@ -33,7 +30,8 @@ export const TableOfContent = ({ title, headings, ...props }: Readonly<TableOfCo
                   <li key={subHeading.url}>
                     <Link
                       href={subHeading.url}
-                      className="group flex items-start py-1 hocus:text-zinc-900 dark:text-zinc-400 dark:hocus:text-emerald-500">
+                      className="group flex items-start py-1 hocus:text-zinc-900 dark:text-zinc-400 dark:hocus:text-emerald-500"
+                    >
                       {subHeading.title}
                     </Link>
                   </li>

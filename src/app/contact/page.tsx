@@ -1,12 +1,12 @@
-import { PAGES } from "@/shared/constants"
-import { getMetadata } from "@/utils/metadata"
-import { getUrl } from "@/utils/url"
+import { PAGES } from '@/shared/constants'
+import { getMetadata } from '@/utils/metadata'
+import { getURL } from '@/utils/url'
 
 export const metadata = getMetadata({
-  url: getUrl(PAGES.BLOG),
-  title: "Contact",
-  description: "Contact description",
-  keywords: ["contact"]
+  description: 'Contact description',
+  keywords: ['contact'],
+  title: 'Contact',
+  url: getURL(PAGES.BLOG)
 })
 
 export default function ContactPage() {

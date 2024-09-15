@@ -1,42 +1,42 @@
-import type { Article } from "contents"
+import type { Article } from 'contents'
 
-import { Card, CardCta, CardDescription, CardEyebrow, CardTitle } from "@/components/molecules"
-import { TagBadge } from "@/features/tags/components"
-import { cx } from "@/utils/cx"
-import { formatDate } from "@/utils/date"
+import { Card, CardCta, CardDescription, CardEyebrow, CardTitle } from '@/components/molecules'
+import { TagBadge } from '@/features/tags/components'
+import { cx } from '@/utils/cx'
+import { formatDate } from '@/utils/date'
 
-interface ArticleCardProps {
+type ArticleCardProps = {
   article: Article
-  variant?: "default" | "large"
+  variant?: 'default' | 'large'
 }
 
-export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = "default" }) => {
+export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = 'default' }) => {
   const content = (
     <>
-      {variant === "large" && (
+      {variant === 'large' && (
         <CardEyebrow as="time" dateTime={article.publishedAt} className="mt-1 hidden md:block">
           {formatDate(article.publishedAt)}
         </CardEyebrow>
       )}
 
-      <Card key={article.slug} as={variant === "large" ? "div" : "article"} className={cx(variant === "large" && "md:col-span-3")}>
-        {variant === "default" && (
+      <Card key={article.slug} as={variant === 'large' ? 'div' : 'article'} className={cx(variant === 'large' && 'md:col-span-3')}>
+        {variant === 'default' && (
           <CardEyebrow as="time" dateTime={article.publishedAt} decorate>
             {formatDate(article.publishedAt)}
           </CardEyebrow>
         )}
 
-        <CardTitle title={`Read ${article.title} by ${article.authors.map((author) => author.name).join(", ")}`} href={article.permalink}>
+        <CardTitle title={`Read ${article.title} by ${article.authors.map((author) => author.name).join(', ')}`} href={article.permalink}>
           {article.title}
         </CardTitle>
 
-        <CardDescription className={cx(variant === "default" && "line-clamp-3", variant === "large" && "line-clamp-2")}>
+        <CardDescription className={cx(variant === 'default' && 'line-clamp-3', variant === 'large' && 'line-clamp-2')}>
           {article.excerpt}
         </CardDescription>
 
-        {article.tags.length && (
+        {article.tags.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-2">
-            {article.tags.slice(0, variant === "default" ? 5 : 4).map((tag) => (
+            {article.tags.slice(0, variant === 'default' ? 5 : 4).map((tag) => (
               <li key={`${article.slug}-${tag}`}>
                 <TagBadge>{tag}</TagBadge>
               </li>
@@ -49,5 +49,5 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = "de
     </>
   )
 
-  return variant === "large" ? <article className="md:grid md:grid-cols-4 md:items-baseline">{content}</article> : content
+  return variant === 'large' ? <article className="md:grid md:grid-cols-4 md:items-baseline">{content}</article> : content
 }

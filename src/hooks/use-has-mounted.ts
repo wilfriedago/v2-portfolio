@@ -1,9 +1,9 @@
-"use client"
+'use client'
 
 // Code from: https://www.joshwcomeau.com/snippets/react-hooks/use-has-mounted/
-import { useEffect, useState } from "react"
+import { useEffect, useState } from 'react'
 
-export const useHasMounted = () => {
+export function useHasMounted() {
   const [hasMounted, setHasMounted] = useState(false)
 
   useEffect(() => {

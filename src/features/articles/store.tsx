@@ -1,26 +1,26 @@
-"use client"
+'use client'
 
-import type { Category, Tag } from "contents"
-import { createContext, useContext, useRef } from "react"
-import { createStore, type StoreApi, useStore } from "zustand"
+import type { Category, Tag } from 'contents'
+import { createContext, useContext, useRef } from 'react'
+import { createStore, type StoreApi, useStore } from 'zustand'
 
 type FiltersState = {
   search: string
-  tags: Set<Tag["slug"]>
-  categories: Set<Category["slug"]>
+  tags: Set<Tag['slug']>
+  categories: Set<Category['slug']>
 }
 
 type FiltersActions = {
   setSearch: (action: string) => void
 
-  setTags: (action: Tag["slug"][]) => void
-  addTag: (action: Tag["slug"]) => void
-  removeTag: (action: Tag["slug"]) => void
+  setTags: (action: Tag['slug'][]) => void
+  addTag: (action: Tag['slug']) => void
+  removeTag: (action: Tag['slug']) => void
 
-  setCategories: (action: Category["slug"][]) => void
-  addCategory: (action: Category["slug"]) => void
-  removeCategory: (action: Category["slug"]) => void
-  toggleCategory: (action: Category["slug"]) => void
+  setCategories: (action: Category['slug'][]) => void
+  addCategory: (action: Category['slug']) => void
+  removeCategory: (action: Category['slug']) => void
+  toggleCategory: (action: Category['slug']) => void
 
   resetFilters: () => void
 }
@@ -28,22 +28,31 @@ type FiltersActions = {
 type FiltersStore = FiltersState & FiltersActions
 
 const defaultInitState: FiltersState = {
-  search: "",
-  tags: new Set(),
-  categories: new Set()
+  categories: new Set(),
+  search: '',
+  tags: new Set()
 }
 
-const createFiltersStore = (initState: FiltersState = defaultInitState) => {
+function createFiltersStore(initState: FiltersState = defaultInitState) {
   return createStore<FiltersStore>()((set) => ({
     ...initState,
-    resetFilters: () => set(defaultInitState),
-    setSearch: (search) => set((state) => ({ ...state, search })),
-    setTags: (tags) => set((state) => ({ ...state, tags: new Set(tags) })),
+    addCategory: (category) =>
+      set((state) => {
+        const categories = new Set(state.categories)
+        categories.add(category)
+        return { ...state, categories }
+      }),
     addTag: (tag) =>
       set((state) => {
         const tags = new Set(state.tags)
         tags.add(tag)
         return { ...state, tags }
+      }),
+    removeCategory: (category) =>
+      set((state) => {
+        const categories = new Set(state.categories)
+        categories.delete(category)
+        return { ...state, categories }
       }),
     removeTag: (tag) =>
       set((state) => {
@@ -51,27 +60,21 @@ const createFiltersStore = (initState: FiltersState = defaultInitState) => {
         tags.delete(tag)
         return { ...state, tags }
       }),
+    resetFilters: () => set(defaultInitState),
 
     setCategories: (categories) => set((state) => ({ ...state, categories: new Set(categories) })),
-    addCategory: (category) =>
-      set((state) => {
-        const categories = new Set(state.categories)
-        categories.add(category)
-        return { ...state, categories }
-      }),
+    setSearch: (search) => set((state) => ({ ...state, search })),
+    setTags: (tags) => set((state) => ({ ...state, tags: new Set(tags) })),
     toggleCategory: (category) =>
       set((state) => {
         const categories = new Set(state.categories)
 
-        if (categories.has(category)) categories.delete(category)
-        else categories.add(category)
+        if (categories.has(category)) {
+          categories.delete(category)
+        } else {
+          categories.add(category)
+        }
 
-        return { ...state, categories }
-      }),
-    removeCategory: (category) =>
-      set((state) => {
-        const categories = new Set(state.categories)
-        categories.delete(category)
         return { ...state, categories }
       })
   }))
@@ -79,7 +82,7 @@ const createFiltersStore = (initState: FiltersState = defaultInitState) => {
 
 const FiltersStoreContext = createContext<StoreApi<FiltersStore> | null>(null)
 
-export const FiltersStoreProvider = ({ children }: Readonly<{ children: React.ReactNode }>) => {
+export function FiltersStoreProvider({ children }: Readonly<{ children: React.ReactNode }>) {
   const storeRef = useRef<StoreApi<FiltersStore>>()
 
   if (!storeRef.current) {
@@ -89,11 +92,11 @@ export const FiltersStoreProvider = ({ children }: Readonly<{ children: React.Re
   return <FiltersStoreContext.Provider value={storeRef.current}>{children}</FiltersStoreContext.Provider>
 }
 
-export const useFiltersStore = <T,>(selector: (store: FiltersStore) => T): T => {
+export function useFiltersStore<T,>(selector: (store: FiltersStore) => T): T {
   const filtersStoreContext = useContext(FiltersStoreContext)
 
   if (!filtersStoreContext) {
-    throw new Error("useFiltersStore must be used within a FiltersStoreProvider")
+    throw new Error('useFiltersStore must be used within a FiltersStoreProvider')
   }
 
   return useStore(filtersStoreContext, selector)

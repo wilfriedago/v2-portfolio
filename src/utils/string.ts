@@ -1,55 +1,46 @@
-import { createHmac } from "crypto"
+import { createHmac } from 'node:crypto'
 
-interface Author {
+type Author = {
   name: string
-  email?: string
-  url?: string
+  avatarUrl?: string
   contribution?: string
+  url?: string
 }
 
 // Example input: "[John Doe](https://example.com) - https://example.com/avatar.png - description"
 
-export const parseAuthor = (input: string): Author => {
-  const parts = input.split(/\s*-\s*/) // Split the input string by '-'
+export function parseAuthor(input: string): Author {
+  // eslint-disable-next-line unicorn/better-regex
+  const regex = /^(.*?)\s<(.+?)>\s\[(.+?)\]\((.+?)\)$/ // Regular expression to match the input string
 
-  if (!parts[0] || !parts[1] || !parts[2]) throw new Error("Invalid input format")
+  const match = input.match(regex)
 
-  const infos = parts[0].trim()
-  const email = parts[1].trim()
-  const contribution = parts[2].trim()
-
-  // Extract url and picture from infos using regular expressions
-  const nameMatch = /\[(.*?)\]/.exec(infos)
-  const urlMatch = /\((.*?)\)/.exec(infos)
+  if (!match) throw new Error('Invalid author string')
 
   return {
-    name: nameMatch?.[1] ? nameMatch[1].trim() : "",
-    email,
-    contribution,
-    url: urlMatch?.[1] ? urlMatch[1].trim() : undefined
+    name: match[1] ?? '',
+    avatarUrl: match[2],
+    contribution: match[3],
+    url: match[4]
   }
 }
 
-export const capitalizeSlug = (slug: string): string => {
+export function capitalizeSlug(slug: string) {
   // Replace "-" and "_" with spaces
-  const stringWithSpaces = slug.replace(/[-_]/g, " ")
+  const stringWithSpaces = slug.replaceAll(/[_-]/g, ' ')
 
   // Split the string into an array of words
-  const words = stringWithSpaces.split(" ")
+  const words = stringWithSpaces.split(' ')
 
   // Capitalize the first letter of each word
   const capitalizedWords = words.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
 
   // Join the capitalized words back into a string
-  return capitalizedWords.join(" ")
+  return capitalizedWords.join(' ')
 }
 
-export const toHex = (arrayBuffer: ArrayBuffer) => {
-  return Array.prototype.map.call(new Uint8Array(arrayBuffer), (n: number) => n.toString(16).padStart(2, "0")).join("")
-}
-
-export const getOGToken = (id: string) => {
-  const hmac = createHmac("sha256", process.env.OG_SIGN_SECRET!)
+export function generateOgToken(id: string) {
+  const hmac = createHmac('sha256', process.env['OG_SIGN_SECRET']!)
   hmac.update(JSON.stringify({ id }))
-  return hmac.digest("hex")
+  return hmac.digest('hex')
 }

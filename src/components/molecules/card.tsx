@@ -1,15 +1,15 @@
-import { Link } from "@/components/atoms"
-import { ChevronRightIcon } from "@/components/icons"
-import { cx } from "@/utils/cx"
+import { Link } from '@/components/atoms'
+import { ChevronRightIcon } from '@/components/icons'
+import { cx } from '@/utils/cx'
 
-type CardProps<C extends React.ElementType = "div"> = React.ComponentPropsWithoutRef<C> & {
+type CardProps<C extends React.ElementType = 'div'> = React.ComponentPropsWithoutRef<C> & {
   as?: C
   className?: string
 }
 
-const Card = ({ as: Component = "div", className, children, ...props }: Readonly<CardProps<React.ElementType>>) => {
+function Card({ as: Component = 'div', className, children, ...props }: Readonly<CardProps<React.ElementType>>) {
   return (
-    <Component className={cx(className, "group relative flex flex-col items-start")} {...props}>
+    <Component className={cx(className, 'group relative flex flex-col items-start')} {...props}>
       {children}
     </Component>
   )
@@ -17,7 +17,7 @@ const Card = ({ as: Component = "div", className, children, ...props }: Readonly
 
 type CardLinkProps = React.ComponentPropsWithoutRef<typeof Link>
 
-const CardLink = ({ children, ...props }: Readonly<CardLinkProps>) => {
+function CardLink({ children, ...props }: Readonly<CardLinkProps>) {
   return (
     <>
       <span className="absolute -inset-x-4 -inset-y-6 z-0 scale-95 bg-zinc-50 opacity-0 transition group-hover:scale-100 group-hover:opacity-100 dark:bg-zinc-800/50 sm:-inset-x-6 sm:rounded-2xl" />
@@ -29,35 +29,37 @@ const CardLink = ({ children, ...props }: Readonly<CardLinkProps>) => {
   )
 }
 
-type CardTitleProps<C extends React.ElementType = "h2"> = React.ComponentPropsWithoutRef<C> & {
+type CardTitleProps<C extends React.ElementType = 'h2'> = React.ComponentPropsWithoutRef<C> & {
   as?: C
   href?: string
   title?: string
 }
 
-const CardTitle = ({ as: Component = "h2", href, title, children }: Readonly<CardTitleProps<React.ElementType>>) => {
+function CardTitle({ as: Component = 'h2', href, title, children }: Readonly<CardTitleProps<React.ElementType>>) {
   return (
     <Component className="text-base font-semibold tracking-tight text-zinc-800 transition-none dark:text-zinc-100">
-      {href ? (
-        <CardLink title={title} href={href}>
-          {children}
-        </CardLink>
-      ) : (
-        children
-      )}
+      {href
+        ? (
+            <CardLink title={title} href={href}>
+              {children}
+            </CardLink>
+          )
+        : (
+            children
+          )}
     </Component>
   )
 }
 
 type CardDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>
 
-const CardDescription = ({ className, children }: Readonly<CardDescriptionProps>) => {
-  return <p className={cx("relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400", className)}>{children}</p>
+function CardDescription({ className, children }: Readonly<CardDescriptionProps>) {
+  return <p className={cx('relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400', className)}>{children}</p>
 }
 
 type CardCtaProps = React.HTMLAttributes<HTMLDivElement>
 
-const CardCta = ({ children }: Readonly<CardCtaProps>) => {
+function CardCta({ children }: Readonly<CardCtaProps>) {
   return (
     <div aria-hidden="true" className="relative z-10 mt-4 flex items-center text-sm font-medium text-emerald-500">
       {children}
@@ -72,21 +74,22 @@ type CardEyebrowProps<C extends React.ElementType> = React.ComponentPropsWithout
   className?: string
 }
 
-const CardEyebrow = ({
-  as: Component = "div",
+function CardEyebrow({
+  as: Component = 'div',
   decorate = false,
   className,
   children,
   ...props
-}: Readonly<CardEyebrowProps<React.ElementType>>) => {
+}: Readonly<CardEyebrowProps<React.ElementType>>) {
   return (
     <Component
       className={cx(
         className,
-        "relative z-10 order-first mb-3 flex items-center text-sm text-zinc-400 dark:text-zinc-500",
-        decorate && "pl-3.5"
+        'relative z-10 order-first mb-3 flex items-center text-sm text-zinc-400 dark:text-zinc-500',
+        decorate && 'pl-3.5'
       )}
-      {...props}>
+      {...props}
+    >
       {decorate && (
         <span className="absolute inset-y-0 left-0 flex items-center" aria-hidden="true">
           <span className="h-4 w-0.5 rounded-full bg-zinc-200 dark:bg-zinc-500" />

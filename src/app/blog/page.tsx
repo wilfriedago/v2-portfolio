@@ -1,26 +1,23 @@
-import { Newsletter } from "@/components/molecules"
-import { ArticleList } from "@/features/articles/components"
-import { CategoryList } from "@/features/categories/components"
-import { TagList } from "@/features/tags/components"
-import { PAGES } from "@/shared/constants"
-import { getMetadata } from "@/utils/metadata"
-import { getUrl } from "@/utils/url"
+import { Newsletter } from '@/components/molecules'
+import { ArticleList } from '@/features/articles/components'
+import { CategoryList } from '@/features/categories/components'
+import { TagList } from '@/features/tags/components'
+import { PAGES } from '@/shared/constants'
+import { getMetadata } from '@/utils/metadata'
+import { getURL } from '@/utils/url'
 
-interface BlogPageContext {
+type BlogPageContext = {
   searchParams: Record<string, string>
 }
 
 export const metadata = getMetadata({
-  url: getUrl(PAGES.BLOG),
-  title: "Blog",
-  description: "Blog description",
-  keywords: ["blog"]
+  title: 'Blog',
+  description: 'Blog description',
+  keywords: ['blog'],
+  url: getURL(PAGES.BLOG)
 })
 
-export default function BlogPage({ searchParams }: Readonly<BlogPageContext>) {
-  const tags = searchParams.tags?.split(",").filter(Boolean)
-  const categories = searchParams.categories?.split(",").filter(Boolean)
-
+export default function BlogPage({ }: BlogPageContext) {
   return (
     <>
       <div className="max-w-2xl">
@@ -33,7 +30,7 @@ export default function BlogPage({ searchParams }: Readonly<BlogPageContext>) {
       </div>
       <div className="mx-auto flex max-w-xl justify-between gap-20 lg:max-w-none">
         <section className="space-y-10 lg:w-3/5">
-          <ArticleList filteredTags={tags} filteredCategories={categories} />
+          <ArticleList />
         </section>
 
         <section className="space-y-10 lg:w-2/5">

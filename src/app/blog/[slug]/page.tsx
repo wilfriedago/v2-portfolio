@@ -1,16 +1,17 @@
-import { notFound } from "next/navigation"
-import Script from "next/script"
+import { headers } from 'next/headers'
+import { notFound } from 'next/navigation'
+import Script from 'next/script'
 
-import { Link, MDX } from "@/components/atoms"
-import { TableOfContent } from "@/components/molecules"
-import { getAllArticles, getArticle } from "@/features/articles/services"
-import { TagBadge } from "@/features/tags/components"
-import { SITE_METADATA } from "@/shared/constants"
-import { formatDate } from "@/utils/date"
-import { getMetadata } from "@/utils/metadata"
-import { getUrl } from "@/utils/url"
+import { Link, MDX } from '@/components/atoms'
+import { TableOfContent } from '@/components/molecules'
+import { getAllArticles, getArticle } from '@/features/articles/services'
+import { TagBadge } from '@/features/tags/components'
+import { SITE_METADATA } from '@/shared/constants'
+import { formatDate } from '@/utils/date'
+import { getMetadata } from '@/utils/metadata'
+import { getURL } from '@/utils/url'
 
-interface ArticlePageContext {
+type ArticlePageProps = {
   params: { slug: string }
 }
 
@@ -19,25 +20,30 @@ export function generateStaticParams() {
   return articles.map(({ slug }) => ({ slug }))
 }
 
-export function generateMetadata({ params }: ArticlePageContext) {
+export function generateMetadata({ params }: ArticlePageProps) {
   const article = getArticle(params)
 
   if (!params.slug || !article) notFound()
 
   return getMetadata({
-    type: "article",
-    url: getUrl(article.permalink),
+    type: 'article',
+    url: getURL(article.permalink),
     ogImageUrl: article.ogImageUrl,
     title: { absolute: `${article.title} – ${SITE_METADATA.author.name} Blog` },
     description: article.description,
-    publishedTime: article.publishedAt,
-    modifiedTime: article.modifiedAt,
+    section: article.category,
+    category: article.category,
+    tags: article.tags,
+    keywords: [...article.tags, article.category],
     authors: article.authors.map((author) => author.name),
-    tags: article.tags
+    publishedTime: article.publishedAt,
+    modifiedTime: article.modifiedAt
   })
 }
 
-export default function ArticlePage({ params }: Readonly<ArticlePageContext>) {
+export default function ArticlePage({ params }: Readonly<ArticlePageProps>) {
+  const nonce = headers().get('x-nonce')!
+
   if (!params.slug) notFound()
 
   const article = getArticle(params)
@@ -64,8 +70,10 @@ export default function ArticlePage({ params }: Readonly<ArticlePageContext>) {
 
           <span
             title={`It takes ${readingTime} minutes to read this article`}
-            aria-label={`It takes ${readingTime} minutes to read this article`}>
-            {Math.ceil(readingTime)} minutes read
+            aria-label={`It takes ${readingTime} minutes to read this article`}
+          >
+            {Math.ceil(readingTime)}
+            &nbsp;minutes read
           </span>
 
           <span aria-hidden="true" className="font-bold">
@@ -73,7 +81,8 @@ export default function ArticlePage({ params }: Readonly<ArticlePageContext>) {
           </span>
 
           <span title={`This article has ${wordCount} words`} aria-label={`This article has ${wordCount} words`}>
-            {wordCount} words
+            {wordCount}
+            &nbsp;words
           </span>
         </p>
       </header>
@@ -98,7 +107,24 @@ export default function ArticlePage({ params }: Readonly<ArticlePageContext>) {
           ))}
         </ul>
       </footer>
-      <Script type="application/ld+json" id={`ld+json-${article.slug}`} dangerouslySetInnerHTML={{ __html: article.structuredData }} />
+
+      <Script type="application/ld+json" id={`ld+json-${article.slug}`} nonce={nonce} strategy="afterInteractive">
+        {JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          'author': article.authors.map((author) => ({
+            '@type': 'Person',
+            'name': author.name,
+            'url': author.url
+          })),
+          'dateModified': article.modifiedAt,
+          'datePublished': article.publishedAt,
+          'description': article.description,
+          'headline': article.title,
+          'url': article.permalink,
+          'wordCount': article.metadata.wordCount
+        })}
+      </Script>
     </>
   )
 }

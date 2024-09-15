@@ -1,11 +1,13 @@
-import type { Metadata } from "next"
-import type { TemplateString } from "next/dist/lib/metadata/types/metadata-types"
-import type { OpenGraph } from "next/dist/lib/metadata/types/opengraph-types"
-import type { Twitter } from "next/dist/lib/metadata/types/twitter-types"
+import type { Metadata } from 'next'
+import type { TemplateString } from 'next/dist/lib/metadata/types/metadata-types'
+import type { OpenGraph } from 'next/dist/lib/metadata/types/opengraph-types'
+import type { Twitter } from 'next/dist/lib/metadata/types/twitter-types'
 
-import { ROUTES, SITE_METADATA } from "@/shared/constants"
+import { PAGES, ROUTES, SITE_METADATA } from '@/shared/constants'
 
-interface BaseMetadata {
+import { getURL } from './url'
+
+type BaseMetadata = {
   url: string
   title: string | TemplateString
   description?: string
@@ -13,69 +15,86 @@ interface BaseMetadata {
   keywords?: string[]
 }
 
-interface WebsiteMetadata extends BaseMetadata {
-  type?: "website"
+type WebsiteMetadata = BaseMetadata & {
+  type?: 'website'
 }
 
-interface ArticleMetadata extends BaseMetadata {
-  type: "article"
+type ArticleMetadata = BaseMetadata & {
+  type: 'article'
   publishedTime?: string
   modifiedTime?: string
   expirationTime?: string
   authors?: string[]
   section?: string
+  category?: string
   tags?: string[]
 }
 
-export const getMetadata = (metadata: WebsiteMetadata | ArticleMetadata): Metadata => {
-  const { type = "website", title, description, url, keywords, ogImageUrl, ...restOpenGraphMetadata } = metadata
-
+export function getMetadata({
+  type = 'website',
+  description,
+  keywords,
+  title,
+  url,
+  ogImageUrl,
+  ...restOpenGraphMetadata
+}: WebsiteMetadata | ArticleMetadata): Metadata {
   const defaultMetadata: Metadata = {
     title,
     description,
-    keywords,
-    authors: {
-      name: SITE_METADATA.author.name,
-      url: SITE_METADATA.url
+    alternates: {
+      canonical: url,
+      languages: {
+        'en-US': url,
+        'en-GB': url,
+        'en': url
+      },
+      types: { 'application/rss+xml': ROUTES.FEED }
     },
     appleWebApp: {
       capable: true,
-      statusBarStyle: "black-translucent",
+      statusBarStyle: 'black-translucent',
       title: SITE_METADATA.title
     },
-    robots: "index, follow",
-    alternates: {
-      canonical: url,
-      types: { "application/rss+xml": ROUTES.FEED }
-    },
-    generator: "Next.js",
-    referrer: "origin",
-    other: {
-      "mobile-web-app-capable": "yes",
-      "msapplication-config": "/browserconfig.xml"
+    applicationName: SITE_METADATA.title,
+    authors: {
+      name: SITE_METADATA.author.name,
+      url: getURL(PAGES.ABOUT)
     },
     creator: SITE_METADATA.author.name,
+    formatDetection: { telephone: false },
+    generator: 'Next.js',
+    keywords,
+    other: {
+      'google': 'notranslate',
+      'mobile-web-app-capable': 'yes',
+      'msapplication-config': '/browserconfig.xml'
+    },
     publisher: SITE_METADATA.author.name,
-    applicationName: SITE_METADATA.title,
-    formatDetection: { telephone: false }
+    referrer: 'origin',
+    manifest: '/manifest.webmanifest',
+    robots: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
   }
 
   const openGraphMetadata: OpenGraph = {
-    type,
-    url,
-    title,
     description,
-    ttl: 604800,
-    images: ogImageUrl ? [{ url: ogImageUrl, alt: description, secureUrl: ogImageUrl, height: 620, width: 1200, type: "image/png" }] : [],
+    alternateLocale: SITE_METADATA.locale,
+    countryName: SITE_METADATA.author.country,
+    determiner: 'the',
+    ttl: 604_800,
+    images: ogImageUrl ? [{ url: ogImageUrl, alt: description, secureUrl: ogImageUrl, height: 630, width: 1200, type: 'image/png' }] : [],
     emails: [SITE_METADATA.author.email],
+    locale: SITE_METADATA.locale,
     siteName: SITE_METADATA.title,
-    locale: SITE_METADATA.locale
+    title,
+    type,
+    url
   }
 
   const twitterMetadata: Twitter = {
-    card: "summary_large_image",
+    card: 'summary_large_image',
     title,
-    images: ogImageUrl ? [{ url: ogImageUrl, alt: description, secureUrl: ogImageUrl, height: 620, width: 1200, type: "image/png" }] : [],
+    images: ogImageUrl ? [{ url: ogImageUrl, alt: description, secureUrl: ogImageUrl, height: 630, width: 1200, type: 'image/png' }] : [],
     creator: SITE_METADATA.author.handle,
     site: SITE_METADATA.author.handle,
     creatorId: SITE_METADATA.author.handle,

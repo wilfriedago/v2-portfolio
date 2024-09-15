@@ -1,6 +1,6 @@
-import { Button, Input } from "@/components/atoms"
-import { EnvelopeIcon } from "@/components/icons"
-import { cx } from "@/utils/cx"
+import { Button, Input } from '@/components/atoms'
+import { EnvelopeIcon } from '@/components/icons'
+import { cx } from '@/utils/cx'
 
 type NewsletterProps = React.HTMLAttributes<HTMLFormElement> & {
   title?: string
@@ -9,15 +9,15 @@ type NewsletterProps = React.HTMLAttributes<HTMLFormElement> & {
 }
 
 const defaultProps: NewsletterProps = {
-  title: "Sign up for my newsletter",
-  description: "Get notified when I publish something new, or when I have something important to share.",
-  submitText: "Subscribe"
+  description: 'Get notified when I publish something new, or when I have something important to share.',
+  submitText: 'Subscribe',
+  title: 'Sign up for my newsletter'
 }
 
-export const Newsletter = ({ className, title, description, submitText, ...props }: Readonly<NewsletterProps>) => {
+export function Newsletter({ className, description, submitText, title, ...props }: NewsletterProps) {
   // TODO: Add form submission logic
   return (
-    <form className={cx("rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40 dark:bg-zinc-800/10", className)} {...props}>
+    <form className={cx('rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40 dark:bg-zinc-800/10', className)} {...props}>
       <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
         <EnvelopeIcon className="size-6 flex-none fill-zinc-500" />
         <span className="ml-3">{title ?? defaultProps.title}</span>

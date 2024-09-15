@@ -6,7 +6,7 @@ export type GridPatternProps = React.SVGProps<SVGSVGElement> & {
   squares?: [number, number][]
 }
 
-export const GridPattern = ({ width, height, x, y, squares, ...props }: Readonly<GridPatternProps>) => {
+export function GridPattern({ height, squares, width, x, y, ...props }: GridPatternProps) {
   return (
     <svg aria-hidden="true" {...props}>
       <defs>

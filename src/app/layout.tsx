@@ -1,63 +1,63 @@
-import "@/styles/tailwind.scss"
+import '@/styles/tailwind.scss'
 
-import { Analytics } from "@vercel/analytics/next"
-import { SpeedInsights } from "@vercel/speed-insights/next"
-import type { Metadata, Viewport } from "next"
-import { Inter, JetBrains_Mono } from "next/font/google"
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
+import type { Metadata, Viewport } from 'next'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 
-import { GridPattern } from "@/components/molecules"
-import { Footer, Header } from "@/components/organisms"
-import { SITE_METADATA } from "@/shared/constants"
-import { cx } from "@/utils/cx"
+import { GridPattern } from '@/components/molecules'
+import { Footer, Header } from '@/components/organisms'
+import { SITE_METADATA } from '@/shared/constants'
+import { cx } from '@/utils/cx'
 
-import Providers from "./providers"
+import Providers from './providers'
 
 const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-  style: "normal",
-  preload: true
+  display: 'swap',
+  preload: true,
+  style: 'normal',
+  subsets: ['latin'],
+  variable: '--font-inter'
 })
 
 const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-  style: "normal",
-  preload: true
+  display: 'swap',
+  preload: true,
+  style: 'normal',
+  subsets: ['latin'],
+  variable: '--font-jetbrains-mono'
 })
 
 export const metadata: Metadata = {
-  title: {
-    default: SITE_METADATA.author.name,
-    template: `%s – ${SITE_METADATA.author.name}`
-  },
+  metadataBase: new URL(SITE_METADATA.url),
   openGraph: {
     title: {
       default: SITE_METADATA.author.name,
       template: `%s – ${SITE_METADATA.author.name}`
     }
   },
+  title: {
+    default: SITE_METADATA.author.name,
+    template: `%s – ${SITE_METADATA.author.name}`
+  },
   twitter: {
     title: {
       default: SITE_METADATA.author.name,
       template: `%s – ${SITE_METADATA.author.name}`
     }
-  },
-  metadataBase: new URL(SITE_METADATA.url)
+  }
 }
 
 export const viewport: Viewport = {
-  width: "device-width",
-  colorScheme: "light dark",
+  colorScheme: 'light dark',
   initialScale: 1,
-  userScalable: true,
-  viewportFit: "auto",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f5f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#000" }
-  ]
+    { color: '#f5f5f5', media: '(prefers-color-scheme: light)' },
+    { color: '#000', media: '(prefers-color-scheme: dark)' }
+  ],
+  userScalable: true,
+  viewportFit: 'auto',
+  width: 'device-width'
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -67,8 +67,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         className={cx(
           inter.variable,
           jetbrainsMono.variable,
-          "h-full max-w-screen-2xl mx-auto selection:bg-emerald-500/30 antialiased bg-zinc-50 dark:bg-zinc-950 font-sans font-normal text-base leading-normal"
-        )}>
+          'h-full max-w-screen-2xl mx-auto selection:bg-emerald-500/30 antialiased bg-zinc-50 dark:bg-zinc-950 font-sans font-normal text-base leading-normal'
+        )}
+      >
         <Providers>
           <div className="flex w-full">
             <div className="fixed inset-0 flex justify-center sm:px-8">
@@ -96,7 +97,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <svg
                   viewBox="0 0 1113 440"
                   aria-hidden="true"
-                  className="absolute left-1/2 top-0 ml-[-19rem] w-[69.5625rem] fill-white blur-[26px] dark:hidden">
+                  className="absolute left-1/2 top-0 ml-[-19rem] w-[69.5625rem] fill-white blur-[26px] dark:hidden"
+                >
                   <path d="M.016 439.5s-9.5-300 434-300S882.516 20 882.516 20V0h230.004v439.5H.016Z" />
                 </svg>
               </div>

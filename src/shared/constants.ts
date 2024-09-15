@@ -1,164 +1,165 @@
-import { GithubIcon, InstagramIcon, LinkedInIcon, XIcon } from "@/components/icons"
+import { GithubIcon, InstagramIcon, LinkedInIcon, XIcon } from '@/components/icons'
 
 /** Site metadata */
 export const SITE_METADATA = {
-  title: "Wilfried AGO Portfolio",
-  description: "My personal portfolio website",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://wilfriedago.dev",
-  lang: "en-US",
-  locale: "en_US",
   author: {
-    name: "Wilfried AGO",
-    email: "me@wilfriedago.dev",
-    handle: "@wilfriedago",
-    description: "Full-stack Software Engineer based in Cotonou, Benin. I love building software solutions that solve real-world problems."
-  }
+    description: 'Full-stack Software Engineer based in Cotonou, Benin. I love building software solutions that solve real-world problems.',
+    email: 'me@wilfriedago.dev',
+    handle: '@wilfriedago',
+    country: 'Benin',
+    name: 'Wilfried AGO'
+  },
+  description: 'My personal portfolio website',
+  lang: 'en-US',
+  locale: 'en_US',
+  title: 'Wilfried AGO – Full-stack Software Engineer',
+  url: process.env['NEXT_PUBLIC_SITE_URL'] ?? 'https://wilfriedago.dev'
 } as const
 
 /** Navigation links */
 export const PAGES = {
-  HOME: "/",
-  ABOUT: "/about",
-  BLOG: "/blog",
-  CONTACT: "/contact",
-  COLOPHON: "/colophon",
-  PROJECTS: "/projects",
-  USES: "/uses"
+  ABOUT: '/about',
+  BLOG: '/blog',
+  COLOPHON: '/colophon',
+  CONTACT: '/contact',
+  HOME: '/',
+  PROJECTS: '/projects',
+  USES: '/uses'
 } as const
 
 export const ROUTES = {
-  FEED: "/blog/feed",
-  OG: "/og"
+  FEED: '/blog/feed',
+  OG: '/og'
 } as const
 
 /** Social media links */
 export const SOCIAL_LINKS = [
   {
-    title: "Check out my GitHub profile",
+    href: 'https://github.com/wilfriedago',
     icon: GithubIcon,
-    href: "https://github.com/wilfriedago"
+    title: 'Check out my GitHub profile'
   },
   {
-    title: "Connect with me on LinkedIn",
+    href: 'https://www.linkedin.com/in/wilfriedago',
     icon: LinkedInIcon,
-    href: "https://www.linkedin.com/in/wilfriedago"
+    title: 'Connect with me on LinkedIn'
   },
   {
-    title: "Follow me on X",
+    href: 'https://x.com/wilfriedago_',
     icon: XIcon,
-    href: "https://x.com/wilfriedago_"
+    title: 'Follow me on X'
   },
   {
-    title: "Follow me on Instagram",
+    href: 'https://www.instagram.com/wilfriedago_/',
     icon: InstagramIcon,
-    href: "https://www.instagram.com/wilfriedago_/"
+    title: 'Follow me on Instagram'
   }
 ]
 
 /** Header links */
 export const HEADER_LINKS = [
   {
-    title: "About",
-    href: PAGES.ABOUT
+    href: PAGES.ABOUT,
+    title: 'About'
   },
   {
-    title: "Blog",
-    href: PAGES.BLOG
+    href: PAGES.BLOG,
+    title: 'Blog'
   },
   {
-    title: "Projects",
-    href: PAGES.PROJECTS
+    href: PAGES.PROJECTS,
+    title: 'Projects'
   },
   {
-    title: "Contact",
-    href: PAGES.CONTACT
+    href: PAGES.CONTACT,
+    title: 'Contact'
   },
   {
-    title: "Uses",
-    href: PAGES.USES
+    href: PAGES.USES,
+    title: 'Uses'
   }
 ]
 
 /** Footer links */
 export const FOOTER_LINKS = [
   {
-    title: "Navigate",
-    alt: "Navigation links",
+    alt: 'Navigation links',
     links: [
       {
-        title: "Home",
-        href: PAGES.HOME
+        href: PAGES.HOME,
+        title: 'Home'
       },
       {
-        title: "About",
-        href: PAGES.ABOUT
+        href: PAGES.ABOUT,
+        title: 'About'
       },
       {
-        title: "Blog",
-        href: PAGES.BLOG
+        href: PAGES.BLOG,
+        title: 'Blog'
       },
       {
-        title: "Projects",
-        href: PAGES.PROJECTS
+        href: PAGES.PROJECTS,
+        title: 'Projects'
       },
       {
-        title: "Uses",
-        href: PAGES.USES
+        href: PAGES.USES,
+        title: 'Uses'
       }
-    ]
+    ],
+    title: 'Navigate'
   },
   {
-    title: "Misc",
-    alt: "Miscellaneous links",
+    alt: 'Miscellaneous links',
     links: [
       {
-        title: "Contact",
-        href: PAGES.CONTACT
+        href: PAGES.CONTACT,
+        title: 'Contact'
       },
       {
-        title: "RSS Feed",
-        href: ROUTES.FEED
+        href: ROUTES.FEED,
+        title: 'RSS Feed'
       },
       {
-        title: "Colophon",
-        href: PAGES.COLOPHON
+        href: PAGES.COLOPHON,
+        title: 'Colophon'
       },
       {
-        title: "Back to Top",
-        href: "#header"
+        href: '#header',
+        title: 'Back to Top'
       }
-    ]
+    ],
+    title: 'Misc'
   }
 ]
 
 /** Experiences */
 export const EXPERIENCES = [
   {
-    company: "Planetaria",
-    title: "CEO",
-    logoUrl: "/images/logos/planetaria.svg",
-    start: "2020-09-01",
-    end: "present"
+    company: 'Planetaria',
+    end: 'present',
+    logoUrl: '/images/logos/planetaria.svg',
+    start: '2020-09-01',
+    title: 'CEO'
   },
   {
-    company: "Airbnb",
-    title: "Product Designer",
-    logoUrl: "/images/logos/airbnb.svg",
-    start: "2014-03-01",
-    end: "2019-09-01"
+    company: 'Airbnb',
+    end: '2019-09-01',
+    logoUrl: '/images/logos/airbnb.svg',
+    start: '2014-03-01',
+    title: 'Product Designer'
   },
   {
-    company: "Facebook",
-    title: "iOS Software Engineer",
-    logoUrl: "/images/logos/facebook.svg",
-    start: "2012-12-01",
-    end: "2014-02-01"
+    company: 'Facebook',
+    end: '2014-02-01',
+    logoUrl: '/images/logos/facebook.svg',
+    start: '2012-12-01',
+    title: 'iOS Software Engineer'
   },
   {
-    company: "Starbucks",
-    title: "Shift Supervisor",
-    logoUrl: "/images/logos/starbucks.svg",
-    start: "2010-01-01",
-    end: "2012-08-01"
+    company: 'Starbucks',
+    end: '2012-08-01',
+    logoUrl: '/images/logos/starbucks.svg',
+    start: '2010-01-01',
+    title: 'Shift Supervisor'
   }
 ]

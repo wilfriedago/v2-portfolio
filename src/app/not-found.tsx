@@ -1,9 +1,9 @@
-"use client"
+'use client'
 
-import { useRouter } from "next/navigation"
+import { useRouter } from 'next/navigation'
 
-import { Button, Link } from "@/components/atoms"
-import { PAGES } from "@/shared/constants"
+import { Button } from '@/components/atoms'
+import { PAGES } from '@/shared/constants'
 
 export default function NotFound() {
   const router = useRouter()
@@ -21,8 +21,8 @@ export default function NotFound() {
         <div className="flex gap-4">
           <Button onClick={() => router.back()}>Go back</Button>
 
-          <Button variant="secondary" asChild>
-            <Link href={PAGES.HOME}>Go to homepage</Link>
+          <Button href={PAGES.HOME} variant="secondary">
+            Go to homepage
           </Button>
         </div>
       </div>

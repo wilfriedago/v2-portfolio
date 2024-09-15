@@ -1,10 +1,10 @@
-import { defineCollection, s } from "velite"
+import { defineCollection, s } from 'velite'
 
-import { getTodayUTC } from "@/utils/date"
+import { getTodayUTC } from '@/utils/date'
 
 export const projects = defineCollection({
-  name: "Project",
-  pattern: "projects.yml",
+  name: 'Project',
+  pattern: 'projects.yml',
   schema: s.object({
     createdAt: s.isodate().default(getTodayUTC().toISOString()), // The creation date of the project
     description: s.string(), // The description of the project

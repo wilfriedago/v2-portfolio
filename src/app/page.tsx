@@ -1,16 +1,16 @@
-import { Link } from "@/components/atoms"
-import { Experiences, Newsletter } from "@/components/molecules"
-import { ArticleCard } from "@/features/articles/components"
-import { getAllArticles } from "@/features/articles/services"
-import { PAGES, SOCIAL_LINKS } from "@/shared/constants"
-import { getMetadata } from "@/utils/metadata"
-import { getUrl } from "@/utils/url"
+import { Link } from '@/components/atoms'
+import { Experiences, Newsletter } from '@/components/molecules'
+import { ArticleCard } from '@/features/articles/components'
+import { getAllArticles } from '@/features/articles/services'
+import { PAGES, SOCIAL_LINKS } from '@/shared/constants'
+import { getMetadata } from '@/utils/metadata'
+import { getURL } from '@/utils/url'
 
 export const metadata = getMetadata({
-  url: getUrl(PAGES.HOME),
-  title: { absolute: "Wilfried AGO – Full-stack Software Engineer" },
-  description: "I'm a full-stack software engineer from Benin 🇧🇯. Visit my website to learn more about me and my projects",
-  keywords: ["open-source", "full-stack", "software engineer", "benin", "bio", "developer", "portfolio", "development", "android", "web"]
+  title: { absolute: 'Wilfried AGO – Full-stack Software Engineer' },
+  description: 'I\'m a full-stack software engineer from Benin 🇧🇯. Visit my website to learn more about me and my projects',
+  keywords: ['open-source', 'full-stack', 'software engineer', 'benin', 'bio', 'developer', 'portfolio', 'development', 'android', 'web'],
+  url: getURL(PAGES.HOME)
 })
 
 export default function HomePage() {
@@ -31,7 +31,8 @@ export default function HomePage() {
                 href={link.href}
                 title={link.title}
                 aria-label={link.title}
-                className="group flex min-h-11 min-w-11 items-center justify-center rounded-md bg-transparent p-2 hocus:bg-emerald-500/20 dark:hocus:bg-emerald-500/10">
+                className="group flex min-h-11 min-w-11 items-center justify-center rounded-md bg-transparent p-2 hocus:bg-emerald-500/20 dark:hocus:bg-emerald-500/10"
+              >
                 <link.icon className="size-6 fill-zinc-500 group-hocus:fill-zinc-900 dark:group-hocus:fill-zinc-300" />
               </Link>
             </li>

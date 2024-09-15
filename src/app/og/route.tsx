@@ -1,48 +1,48 @@
-import { ImageResponse } from "next/og"
-import type { NextRequest } from "next/server"
+import { ImageResponse } from 'next/og'
+import type { NextRequest } from 'next/server'
 
-import { getArticle } from "@/features/articles/services"
-import { toHex } from "@/utils/string"
+import { getArticle } from '@/features/articles/services'
 
-export const runtime = "edge"
+function toHex(arrayBuffer: ArrayBuffer) {
+  return Array.prototype.map.call(new Uint8Array(arrayBuffer), (n: number) => n.toString(16).padStart(2, '0')).join('')
+}
+
+// eslint-disable-next-line react-refresh/only-export-components
+export const runtime = 'edge'
 
 const key = crypto.subtle.importKey(
-  "raw",
-  new TextEncoder().encode(process.env.OG_SIGN_SECRET),
-  { name: "HMAC", hash: { name: "SHA-256" } },
+  'raw',
+  new TextEncoder().encode(process.env['OG_SIGN_SECRET']),
+  { hash: { name: 'SHA-256' }, name: 'HMAC' },
   false,
-  ["sign"]
+  ['sign']
 )
 
-export async function GET(req: NextRequest) {
-  const { searchParams } = req.nextUrl
+export async function GET(request: NextRequest) {
+  const { searchParams } = request.nextUrl
 
-  const id = searchParams.get("id")
-  const token = searchParams.get("token")
+  const id = searchParams.get('id')
+  const token = searchParams.get('token')
 
   if (!id || !token) {
     return new Response(
       JSON.stringify({
-        code: "error.missing_parameters",
-        error: "Missing required parameters: `id` and `token`"
+        code: 'error.missing_parameters',
+        error: 'Missing required parameters: `id` and `token`'
       }),
-      {
-        status: 400
-      }
+      { status: 400 }
     )
   }
 
-  const verifyToken = toHex(await crypto.subtle.sign("HMAC", await key, new TextEncoder().encode(JSON.stringify({ id }))))
+  const verifyToken = toHex(await crypto.subtle.sign('HMAC', await key, new TextEncoder().encode(JSON.stringify({ id }))))
 
   if (token !== verifyToken) {
     return new Response(
       JSON.stringify({
-        code: "error.invalid_token",
-        error: "Invalid token provided"
+        code: 'error.invalid_token',
+        error: 'Invalid token provided'
       }),
-      {
-        status: 401
-      }
+      { status: 401 }
     )
   }
 
@@ -51,12 +51,10 @@ export async function GET(req: NextRequest) {
   if (!article) {
     return new Response(
       JSON.stringify({
-        code: "error.http.not_found",
-        error: "Article not found"
+        code: 'error.http.not_found',
+        error: 'Article not found'
       }),
-      {
-        status: 404
-      }
+      { status: 404 }
     )
   }
 
@@ -78,8 +76,8 @@ export async function GET(req: NextRequest) {
       </div>
     ),
     {
-      width: 1200,
-      height: 630
+      height: 630,
+      width: 1200
     }
   )
 }

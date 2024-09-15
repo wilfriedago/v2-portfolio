@@ -1,36 +1,41 @@
-import rehypeAutolinkHeadings from "rehype-autolink-headings"
-import rehypePrettyCode from "rehype-pretty-code"
-import remarkSmartypants from "remark-smartypants"
-import remarkSqueezeParagraphs from "remark-squeeze-paragraphs"
-import remarkUnwrapImages from "remark-unwrap-images"
-import { defineConfig } from "velite"
+import rehypeAutolinkHeadings from 'rehype-autolink-headings'
+import rehypePrettyCode from 'rehype-pretty-code'
+import remarkSmartypants from 'remark-smartypants'
+import remarkSqueezeParagraphs from 'remark-squeeze-paragraphs'
+import remarkUnwrapImages from 'remark-unwrap-images'
+import { defineConfig } from 'velite'
 
-import { capitalizeSlug } from "@/utils/string"
+import { capitalizeSlug } from '@/utils/string'
 
-import { articles, categories, projects, tags } from "./configs/velite/collections"
-import { rehypeAutolinkHeadingsOptions, rehypePrettyCodeOptions } from "./configs/velite/plugins"
+import { articles, categories, projects, tags } from './configs/velite/collections'
+import { rehypeAutolinkHeadingsOptions, rehypePrettyCodeOptions } from './configs/velite/plugins'
 
 export default defineConfig({
-  root: "contents",
+  root: 'contents',
+  strict: process.env.NODE_ENV === 'production',
   collections: { articles, categories, projects, tags },
   output: {
-    assets: "public/static",
-    base: "/static/",
+    assets: 'public/static',
+    base: '/static/',
     clean: true,
-    data: ".velite",
-    name: "[name]-[hash:6].[ext]"
+    data: '.velite',
+    name: '[name]-[hash:6].[ext]'
   },
   mdx: {
     copyLinkedFiles: false,
+    minify: process.env.NODE_ENV === 'production',
+    // development: process.env.NODE_ENV !== "production",
+    removeComments: process.env.NODE_ENV === 'production',
+    remarkPlugins: [remarkSmartypants, remarkSqueezeParagraphs, remarkUnwrapImages],
+    recmaPlugins: [],
     rehypePlugins: [
       [rehypeAutolinkHeadings, rehypeAutolinkHeadingsOptions],
       [rehypePrettyCode, rehypePrettyCodeOptions]
-    ],
-    remarkPlugins: [remarkSmartypants, remarkSqueezeParagraphs, remarkUnwrapImages]
+    ]
   },
   prepare: (collections) => {
     const publishableArticles = collections.articles
-      .filter((article) => process.env.NODE_ENV !== "production" || article.status !== "draft") // Filter drafts in production
+      .filter((article) => process.env.NODE_ENV !== 'production' || article.status !== 'draft') // Filter drafts in production
       .sort((articleA, articleB) => (articleA.publishedAt > articleB.publishedAt ? -1 : 1)) // Sort articles by date
 
     const publishableProjects = collections.projects

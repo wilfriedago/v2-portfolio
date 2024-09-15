@@ -1,20 +1,20 @@
-export interface PaginationOptions {
+export type PaginationOptions = {
   page: number
   itemsPerPage: number
 }
 
-export interface PaginationMetadata extends PaginationOptions {
+export type PaginationMetadata = {
   totalPages: number
   totalItems: number
   hasNextPage: boolean
   hasPreviousPage: boolean
-}
+} & PaginationOptions
 
-export interface PaginationResult<T> extends PaginationMetadata {
+export type PaginationResult<T> = {
   items: T[]
-}
+} & PaginationMetadata
 
-export function paginate<T>({ items, page, itemsPerPage }: { items: T[] } & PaginationOptions): PaginationResult<T> {
+export function paginate<T>({ items, itemsPerPage, page }: { items: T[] } & PaginationOptions): PaginationResult<T> {
   const totalItems = items.length
 
   const totalPages = Math.ceil(totalItems / itemsPerPage)
@@ -26,12 +26,12 @@ export function paginate<T>({ items, page, itemsPerPage }: { items: T[] } & Pagi
   const itemsOnPage = items.slice(startIndex, endIndex)
 
   return {
-    page: validPage,
-    items: itemsOnPage,
-    totalItems,
-    itemsPerPage,
-    totalPages,
     hasNextPage: validPage < totalPages,
-    hasPreviousPage: validPage > 1
+    hasPreviousPage: validPage > 1,
+    items: itemsOnPage,
+    itemsPerPage,
+    page: validPage,
+    totalItems,
+    totalPages
   }
 }

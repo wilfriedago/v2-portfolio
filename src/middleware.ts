@@ -1,65 +1,65 @@
-import { Buffer } from "node:buffer"
+import { Buffer } from 'node:buffer'
 
-import { type NextRequest, NextResponse } from "next/server"
+import { type NextRequest, NextResponse } from 'next/server'
 
 export function middleware(request: NextRequest) {
-  const nonce = Buffer.from(crypto.randomUUID()).toString("base64")
+  const nonce = Buffer.from(crypto.randomUUID()).toString('base64')
 
   const ContentSecurityPolicies = {
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/default-src
-    "default-src": ["'none'"],
+    'default-src': ['\'none\''],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/connect-src
-    "connect-src": ["'self'"],
+    'connect-src': ['\'self\''],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/font-src
-    "font-src": ["'self'", "data:"],
+    'font-src': ['\'self\'', 'data:'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/frame-src
-    "frame-src": ["*.vercel-scripts.com"],
+    'frame-src': ['*.vercel-scripts.com'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/img-src
-    "img-src": ["'self'", "blob:", "data:"],
+    'img-src': ['\'self\'', 'blob:', 'data:'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/script-src
-    "script-src": ["'self'", "'unsafe-eval'", `'nonce-${nonce}'`, "*.vercel-scripts.com"],
+    'script-src': ['\'self\'', '\'unsafe-eval\'', `'nonce-${nonce}'`, '*.vercel-scripts.com'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/style-src
-    "style-src": ["'self'", "'unsafe-inline'"],
+    'style-src': ['\'self\'', '\'unsafe-inline\''],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/worker-src
-    "worker-src": ["'self'", "blob:"],
+    'worker-src': ['\'self\'', 'blob:'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/object-src
-    "object-src": ["'none'"],
+    'object-src': ['\'none\''],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/base-uri
-    "base-uri": ["'self'"],
+    'base-uri': ['\'self\''],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/form-action
-    "form-action": ["'self'"],
+    'form-action': ['\'self\''],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/child-src
-    "frame-ancestors": ["'self'"],
+    'frame-ancestors': ['\'self\''],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/manifest-src
-    "manifest-src": ["'self'", "data:"],
+    'manifest-src': ['\'self\'', 'data:'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/block-all-mixed-content
-    "upgrade-insecure-requests": []
+    'upgrade-insecure-requests': []
   }
 
   const contentSecurityPolicyHeaders = Object.entries(ContentSecurityPolicies)
-    .map(([key, value]) => `${key} ${value.join(" ")}`)
-    .join("; ")
+    .map(([key, value]) => `${key} ${value.join(' ')}`)
+    .join('; ')
 
   const headers = new Headers(request.headers)
 
-  headers.set("x-nonce", nonce)
-  headers.set("Content-Security-Policy", contentSecurityPolicyHeaders)
+  headers.set('x-nonce', nonce)
+  headers.set('Content-Security-Policy', contentSecurityPolicyHeaders)
 
   const response = NextResponse.next({ request: { headers } })
-  response.headers.set("Content-Security-Policy", contentSecurityPolicyHeaders)
+  response.headers.set('Content-Security-Policy', contentSecurityPolicyHeaders)
 
   return response
 }
@@ -74,10 +74,10 @@ export const config = {
      * - favicon.ico (favicon file)
      */
     {
-      source: "/((?!api|_next/static|_next/image|favicon.ico).*)",
+      source: '/((?!api|_next/static|_next/image|favicon.ico).*)',
       missing: [
-        { type: "header", key: "next-router-prefetch" },
-        { type: "header", key: "purpose", value: "prefetch" }
+        { type: 'header', key: 'next-router-prefetch' },
+        { type: 'header', key: 'purpose', value: 'prefetch' }
       ]
     }
   ]
