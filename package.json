@@ -23,7 +23,7 @@
     "build": "next build",
     "lint": "eslint --flag unstable_ts_config --max-warnings 0 --report-unused-disable-directives-severity warn",
     "lint:fix": "eslint --flag unstable_ts_config --fix --max-warnings 0 --report-unused-disable-directives-severity warn",
-    "typecheck": "tsc --strict --pretty --noEmit",
+    "tsc": "tsc --strict --pretty --noEmit",
     "unlighthouse": "unlighthouse",
     "clean": "git clean -xdf out .next .velite certificates .unlighthouse"
   },
