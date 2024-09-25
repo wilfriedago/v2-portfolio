@@ -1,27 +1,65 @@
 import { createHmac } from 'node:crypto'
 
+/** Represents an author of an article. */
 type Author = {
+  /** The full name of the author. */
   name: string
+  /** The author's email address (optional). */
+  email?: string
+  /** The author's personal or professional website URL (optional). */
+  website?: string
+  /** The URL to the author's avatar image (optional). */
   avatarUrl?: string
+  /** A description of the author's contribution to the article (optional). */
   contribution?: string
-  url?: string
 }
 
-// Example input: "[John Doe](https://example.com) - https://example.com/avatar.png - description"
-
+/**
+ * Parses a string to extract author details including full name, email, website URL, avatar URL, and contribution.
+ *
+ * The input string should follow the format:
+ * `Full Name <Email> | Website URL | Avatar URL | 'Contribution'`
+ *
+ * Example input:
+ * ```plaintext
+ * John Doe <john.doe@example.com> | https://johndoe.com | https://johndoe.com/avatar.png | 'Wrote the initial draft of the article and provided research.'
+ * ```
+ *
+ * Example output:
+ * ```json
+ * {
+ *   "name": "John Doe",
+ *   "email": "john.doe@example.com",
+ *   "website": "https://johndoe.com",
+ *   "avatarUrl": "https://johndoe.com/avatar.png",
+ *   "contribution": "Wrote the initial draft of the article and provided research."
+ * }
+ * ```
+ *
+ * @param {string} input - The input string in the format `Full Name <Email> | Website URL | Avatar URL | 'Contribution'`.
+ * @returns {Author} An object containing the parsed author details:
+ * - `name` {string}: The full name of the author.
+ * - `email` {string}: The email address of the author.
+ * - `website` {string}: The website URL of the author.
+ * - `avatarUrl` {string}: The URL to the author's avatar image.
+ * - `contribution` {string}: The description or contribution of the author.
+ * @throws {Error} Throws an error with detailed context if the input string does not match the expected format.
+ */
 export function parseAuthor(input: string): Author {
-  // eslint-disable-next-line unicorn/better-regex
-  const regex = /^(.*?)\s<(.+?)>\s\[(.+?)\]\((.+?)\)$/ // Regular expression to match the input string
+  const regex = /^(.*?)\s<(.+?)>\s\|\s(https?:\/\/\S+)\s\|\s(https?:\/\/\S+)\s\|\s'(.+)'$/
 
   const match = input.match(regex)
 
-  if (!match) throw new Error('Invalid author string')
+  if (!match || !match[1] || match.length !== 6) {
+    throw new Error(`Invalid author string format. Expected format: "Full Name <Email> | Website URL | Avatar URL | 'Contribution'". Received: "${input}"`)
+  }
 
   return {
-    name: match[1] ?? '',
-    avatarUrl: match[2],
-    contribution: match[3],
-    url: match[4]
+    name: match[1],
+    email: match[2],
+    website: match[3],
+    avatarUrl: match[4],
+    contribution: match[5]
   }
 }
 
