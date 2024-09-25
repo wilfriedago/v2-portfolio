@@ -21,7 +21,7 @@ export function TagList({ filteredTags }: TagListProps) {
   const { hasNextPage, items: tags } = getAllTags(options)
 
   const handleShowMoreTags = () => {
-    setOptions({ itemsPerPage: MAX_TAGS_PER_PAGE })
+    setOptions((prevOptions) => ({ ...prevOptions, itemsPerPage: MAX_TAGS_PER_PAGE }))
   }
 
   return (
