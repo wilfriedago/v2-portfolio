@@ -1,19 +1,20 @@
+import antfu from '@antfu/eslint-config'
 // @ts-expect-error missing types
 import next from '@next/eslint-plugin-next'
-import thewlabs from 'eslint-config-thewlabs'
+// @ts-expect-error missing types
+import checkFile from 'eslint-plugin-check-file'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 // @ts-expect-error missing types
 import noSecrets from 'eslint-plugin-no-secrets'
 import perfectionist from 'eslint-plugin-perfectionist'
-import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import sonarjs from 'eslint-plugin-sonarjs'
 import tailwind from 'eslint-plugin-tailwindcss'
 import unicorn from 'eslint-plugin-unicorn'
 
-export default thewlabs(
+export default antfu(
   {
     react: true,
-    typescript: true,
+    lessOpinionated: true,
 
     formatters: {
       css: true,
@@ -25,6 +26,11 @@ export default thewlabs(
     },
 
     ignores: ['next-env.d.ts'],
+
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module'
+    },
 
     settings: {
       tailwindcss: {
@@ -54,13 +60,6 @@ export default thewlabs(
       ],
       'sonarjs/sonar-no-unused-vars': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
       'sonarjs/todo-tag': 'warn'
-    }
-  },
-  {
-    plugins: { 'simple-import-sort': simpleImportSort },
-    rules: {
-      'simple-import-sort/exports': 'error', // Sort exports
-      'simple-import-sort/imports': 'error' // Sort imports
     }
   },
   {
@@ -99,9 +98,87 @@ export default thewlabs(
     }
   },
   {
+    files: ['src/**/*'],
+    plugins: { 'check-file': checkFile },
     rules: {
+      'check-file/filename-naming-convention': ['error', { '**/*.{ts,tsx}': 'KEBAB_CASE' }, { ignoreMiddleExtensions: true }]
+    }
+  },
+  {
+    rules: {
+      'import/order': [
+        'error',
+        {
+          'newlines-between': 'always',
+          'distinctGroup': true,
+          'warnOnUnassignedImports': true,
+          'alphabetize': {
+            order: 'asc',
+            orderImportKind: 'asc'
+          },
+          'groups': ['builtin', 'unknown', 'external', 'internal', 'parent', 'sibling'],
+          // "builtin" | "external" | "internal" | "unknown" | "parent" | "sibling" | "index" | "object" | "type"
+          'pathGroups': [
+            {
+              pattern: '{next**,react**,next**/**,react**/**}',
+              group: 'external',
+              position: 'before'
+            },
+            {
+              pattern: '@/**',
+              group: 'internal'
+            }
+          ],
+          'pathGroupsExcludedImportTypes': ['builtin']
+        }
+      ],
+      'import/no-restricted-paths': [
+        'error',
+        {
+          zones: [
+            {
+              target: './src/features/articles',
+              from: './src/features',
+              except: ['./articles'],
+              message: 'Articles should not import from other features'
+            },
+            {
+              target: './src/features/categories',
+              from: './src/features',
+              except: ['./categories'],
+              message: 'Categories should not import from other features'
+            },
+            {
+              target: './src/features/tags',
+              from: './src/features',
+              except: ['./tags/*'],
+              message: 'Tags should not import from other features'
+            },
+
+            // enforce unidirectional codebase:
+            // e.g. src/app can import from src/features but not the other way around
+            {
+              target: './src/features',
+              from: './src/app'
+            },
+
+            // e.g src/features and src/app can import from these shared modules but not the other way around
+            {
+              target: [
+                './src/components',
+                './src/hooks',
+                './src/lib',
+                './src/types',
+                './src/utils'
+              ],
+              from: ['./src/features', './src/app']
+            }
+          ]
+        }
+      ],
+      'perfectionist/sort-named-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
+      'perfectionist/sort-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
       'dot-notation': 'off', // Allow using bracket notation
-      'import/order': 'off', // Avoid conflicts with `simple-import-sort` plugin
       'node/prefer-global/process': 'off', // Allow using `process.env` instead of `global.process.env`
       'react/prefer-destructuring-assignment': 'off', // Vscode doesn't support automatically destructuring
       'sort-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
