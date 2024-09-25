@@ -3,7 +3,7 @@ import type { TemplateString } from 'next/dist/lib/metadata/types/metadata-types
 import type { OpenGraph } from 'next/dist/lib/metadata/types/opengraph-types'
 import type { Twitter } from 'next/dist/lib/metadata/types/twitter-types'
 
-import { PAGES, ROUTES, SITE_METADATA } from '@/shared/constants'
+import { PAGES, ROUTES, SITE_METADATA } from '@/constants'
 
 import { getURL } from './url'
 

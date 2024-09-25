@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation'
 
 import { Button } from '@/components/atoms'
-import { PAGES } from '@/shared/constants'
+import { PAGES } from '@/constants'
 
 export default function NotFound() {
   const router = useRouter()

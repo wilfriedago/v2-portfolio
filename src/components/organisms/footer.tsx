@@ -1,5 +1,5 @@
 import { Link } from '@/components/atoms'
-import { FOOTER_LINKS } from '@/shared/constants'
+import { FOOTER_LINKS } from '@/constants'
 import { cx } from '@/utils/cx'
 import { getYear } from '@/utils/date'
 

@@ -1,5 +1,5 @@
 import { Image, Link } from '@/components/atoms'
-import { PAGES, SITE_METADATA } from '@/shared/constants'
+import { PAGES, SITE_METADATA } from '@/constants'
 import { cx } from '@/utils/cx'
 
 type LogoProps = React.AnchorHTMLAttributes<HTMLAnchorElement>

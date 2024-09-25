@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation'
 
 import { Link } from '@/components/atoms'
 import { Logo, ThemeSwitch } from '@/components/molecules'
-import { HEADER_LINKS } from '@/shared/constants'
+import { HEADER_LINKS } from '@/constants'
 import { cx } from '@/utils/cx'
 
 type HeaderProps = React.HTMLAttributes<HTMLDivElement>

@@ -7,7 +7,7 @@ import { Inter, JetBrains_Mono } from 'next/font/google'
 
 import { GridPattern } from '@/components/molecules'
 import { Footer, Header } from '@/components/organisms'
-import { SITE_METADATA } from '@/shared/constants'
+import { SITE_METADATA } from '@/constants'
 import { cx } from '@/utils/cx'
 
 import Providers from './providers'

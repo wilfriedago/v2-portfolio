@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
+import { PAGES } from '@/constants'
 import { getAllArticles } from '@/features/articles/services'
-import { PAGES } from '@/shared/constants'
 import { getURL } from '@/utils/url'
 
 export default function sitemap(): MetadataRoute.Sitemap {

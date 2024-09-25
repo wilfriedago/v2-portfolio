@@ -2,7 +2,7 @@ import { format } from 'date-fns'
 
 import { Button, Image } from '@/components/atoms'
 import { BriefcaseIcon } from '@/components/icons'
-import { EXPERIENCES } from '@/shared/constants'
+import { EXPERIENCES } from '@/constants'
 import { cx } from '@/utils/cx'
 
 type ExperiencesProps = React.HTMLAttributes<HTMLDivElement>

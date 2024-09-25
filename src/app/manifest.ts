@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
+import { SITE_METADATA } from '@/constants'
 import { getAllCategories } from '@/features/categories/services'
-import { SITE_METADATA } from '@/shared/constants'
 
 export default function manifest(): MetadataRoute.Manifest {
   const { items: categories } = getAllCategories({ itemsPerPage: Number.MAX_SAFE_INTEGER })

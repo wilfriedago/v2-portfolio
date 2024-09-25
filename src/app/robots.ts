@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-import { ROUTES, SITE_METADATA } from '@/shared/constants'
+import { ROUTES, SITE_METADATA } from '@/constants'
 import { getURL } from '@/utils/url'
 
 export default function robots(): MetadataRoute.Robots {
