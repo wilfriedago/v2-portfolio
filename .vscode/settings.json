@@ -1,4 +1,26 @@
 {
+  "auto-close-tag.activationOnLanguage": [
+    "xml",
+    "php",
+    "blade",
+    "ejs",
+    "jinja",
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+    "plaintext",
+    "markdown",
+    "vue",
+    "liquid",
+    "erb",
+    "lang-cfml",
+    "cfml",
+    "HTML (EEx)",
+    "HTML (Eex)",
+    "plist",
+    "mdx"
+  ],
   // Prefer type-only imports
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",
@@ -95,5 +117,8 @@
   "typescript.preferences.importModuleSpecifier": "project-relative",
   "typescript.preferences.preferTypeOnlyAutoImports": true,
   "typescript.preferences.quoteStyle": "double",
-  "typescript.tsdk": "node_modules/typescript/lib"
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "workbench.editor.customLabels.patterns": {
+    "**/app/**/{page,layout,route}.{ts,tsx}": "${dirname} - ${filename}"
+  }
 }
