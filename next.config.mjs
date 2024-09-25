@@ -75,7 +75,9 @@ class VeliteWebpackPlugin {
 
   apply(/** @type {import('webpack').Compiler} */ compiler) {
     compiler.hooks.beforeCompile.tapPromise('VeliteWebpackPlugin', async () => {
-      if (VeliteWebpackPlugin.started) return
+      if (VeliteWebpackPlugin.started) {
+        return
+      }
       VeliteWebpackPlugin.started = true
       const dev = compiler.options.mode === 'development'
 

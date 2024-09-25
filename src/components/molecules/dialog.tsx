@@ -109,7 +109,9 @@ function DialogContent({ children, className, ...props }: DialogContentProps) {
         setIsOpen(false)
       }
       if (event.key === 'Tab') {
-        if (!firstFocusableElement || !lastFocusableElement) return
+        if (!firstFocusableElement || !lastFocusableElement) {
+          return
+        }
 
         if (event.shiftKey) {
           if (document.activeElement === firstFocusableElement) {
@@ -150,7 +152,9 @@ function DialogContent({ children, className, ...props }: DialogContentProps) {
   }, [isOpen, triggerRef])
 
   useClickOutside(containerRef, () => {
-    if (isOpen) setIsOpen(false)
+    if (isOpen) {
+      setIsOpen(false)
+    }
   })
 
   return (
@@ -174,7 +178,9 @@ function DialogContainer({ children, className, ...props }: DialogContainerProps
   const { id, isOpen } = useDialog()
   const hasMounted = useHasMounted()
 
-  if (!hasMounted) return null
+  if (!hasMounted) {
+    return null
+  }
 
   return createPortal(
     <AnimatePresence initial={false} mode="sync">

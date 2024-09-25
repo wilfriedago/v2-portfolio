@@ -13,7 +13,9 @@ type MdxProps = {
 }
 
 export function MDX({ content }: MdxProps) {
-  if (!content) return null
+  if (!content) {
+    return null
+  }
 
   const MdxComponent = getMDXComponent(content)
 

@@ -12,8 +12,11 @@ export function useSearchParams() {
 
   const updateSearchParams = useCallback(
     (name: string, value: string | string[]) => {
-      if (Array.isArray(value)) params.set(name, value.sort().join(','))
-      else params.set(name, value)
+      if (Array.isArray(value)) {
+        params.set(name, value.sort().join(','))
+      } else {
+        params.set(name, value)
+      }
 
       router.push(`${pathname}?${params.toString()}`, { scroll: false })
     },

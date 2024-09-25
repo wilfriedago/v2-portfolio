@@ -25,7 +25,9 @@ export function Timeline({ className, end, start, ...props }: TimelineProps) {
   }
 
   const calculateScale = (index: number) => {
-    if (hoveredIndex === null) return 0.4
+    if (hoveredIndex === null) {
+      return 0.4
+    }
     return Math.max(1 - Math.abs(index - hoveredIndex) * 0.2, 0.4)
   }
 

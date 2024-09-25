@@ -51,7 +51,9 @@ export type GetArticleParams = {
  * Retrieves a single article by slug.
  */
 export function getArticle({ slug }: GetArticleParams) {
-  if (!slug) return null
+  if (!slug) {
+    return null
+  }
 
   // TODO: Simplify this implementation by using a Map instead of an array, for faster lookups.
   return articles.find((article) => article.slug === slug)
