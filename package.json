@@ -24,6 +24,8 @@
     "lint": "eslint --flag unstable_ts_config --max-warnings 0 --report-unused-disable-directives-severity warn",
     "lint:fix": "eslint --flag unstable_ts_config --fix --max-warnings 0 --report-unused-disable-directives-severity warn",
     "tsc": "tsc --strict --pretty --noEmit",
+    "test": "vitest",
+    "test:coverage": "vitest run --coverage",
     "unlighthouse": "unlighthouse",
     "clean": "git clean -xdf out .next .velite certificates .unlighthouse"
   },
@@ -90,6 +92,7 @@
     "typescript": "^5.6.2",
     "unlighthouse": "^0.13.2",
     "velite": "0.1.1",
+    "vitest": "^2.1.1"
     "webpack": "^5.94.0"
   },
   "commitlint": {
