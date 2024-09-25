@@ -1,6 +1,8 @@
 import { defineCollection, s } from 'velite'
 
+import { ROUTES } from '@/constants'
 import { generateOgToken, parseAuthor } from '@/utils/string'
+import { getURL } from '@/utils/url'
 
 export const articles = defineCollection({
   name: 'Article',
@@ -27,6 +29,6 @@ export const articles = defineCollection({
       permalink: `/blog/${article.slug}`,
       authors: article.authors.map((author) => parseAuthor(author)),
       tags: article.tags.split(',').map((tag) => tag.trim().toLowerCase()),
-      ogImageUrl: `/og?id=${article.slug}&token=${generateOgToken(article.slug)}`
+      ogImageUrl: getURL(ROUTES.OG, { id: article.slug, token: generateOgToken(article.slug) })
     }))
 })

@@ -1,7 +1,14 @@
 import { SITE_METADATA } from '@/constants'
 
-export function getURL(path: string, baseUrl: string = SITE_METADATA.url) {
+export function getURL(path: string, searchParams?: Record<string, string>, baseUrl: string = SITE_METADATA.url) {
   const url = new URL(baseUrl)
+
   url.pathname = path
-  return url.toString()
+
+  if (searchParams) {
+    const params = new URLSearchParams(searchParams)
+    url.search = params.toString()
+  }
+
+  return url.href
 }
