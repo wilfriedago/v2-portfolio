@@ -4,9 +4,9 @@ import Script from 'next/script'
 
 import { Link, MDX } from '@/components/atoms'
 import { TableOfContent } from '@/components/molecules'
+import { SITE_METADATA } from '@/constants'
 import { getAllArticles, getArticle } from '@/features/articles/services'
 import { TagBadge } from '@/features/tags/components'
-import { SITE_METADATA } from '@/shared/constants'
 import { formatDate } from '@/utils/date'
 import { getMetadata } from '@/utils/metadata'
 import { getURL } from '@/utils/url'
@@ -23,7 +23,9 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: ArticlePageProps) {
   const article = getArticle(params)
 
-  if (!params.slug || !article) notFound()
+  if (!params.slug || !article) {
+    notFound()
+  }
 
   return getMetadata({
     type: 'article',
@@ -44,11 +46,15 @@ export function generateMetadata({ params }: ArticlePageProps) {
 export default function ArticlePage({ params }: Readonly<ArticlePageProps>) {
   const nonce = headers().get('x-nonce')!
 
-  if (!params.slug) notFound()
+  if (!params.slug) {
+    notFound()
+  }
 
   const article = getArticle(params)
 
-  if (!article) notFound()
+  if (!article) {
+    notFound()
+  }
 
   const publishedDate = formatDate(article.publishedAt)
   const { wordCount, readingTime } = article.metadata
@@ -100,7 +106,7 @@ export default function ArticlePage({ params }: Readonly<ArticlePageProps>) {
         <ul className="flex gap-x-2">
           {article.tags.map((tag) => (
             <li key={tag}>
-              <Link href={`/tag/${tag}`}>
+              <Link href={`/tags/${tag}`}>
                 <TagBadge>{tag}</TagBadge>
               </Link>
             </li>
@@ -115,7 +121,7 @@ export default function ArticlePage({ params }: Readonly<ArticlePageProps>) {
           'author': article.authors.map((author) => ({
             '@type': 'Person',
             'name': author.name,
-            'url': author.url
+            'url': author.website
           })),
           'dateModified': article.modifiedAt,
           'datePublished': article.publishedAt,

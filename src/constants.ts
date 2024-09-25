@@ -2,33 +2,32 @@ import { GithubIcon, InstagramIcon, LinkedInIcon, XIcon } from '@/components/ico
 
 /** Site metadata */
 export const SITE_METADATA = {
-  author: {
-    description: 'Full-stack Software Engineer based in Cotonou, Benin. I love building software solutions that solve real-world problems.',
-    email: 'me@wilfriedago.dev',
-    handle: '@wilfriedago',
-    country: 'Benin',
-    name: 'Wilfried AGO'
-  },
-  description: 'My personal portfolio website',
-  lang: 'en-US',
-  locale: 'en_US',
   title: 'Wilfried AGO – Full-stack Software Engineer',
-  url: process.env['NEXT_PUBLIC_SITE_URL'] ?? 'https://wilfriedago.dev'
+  description: 'My personal portfolio website',
+  locale: 'en_US',
+  url: process.env['NEXT_PUBLIC_SITE_URL'] ?? 'https://localhost:3000',
+  author: {
+    name: 'Wilfried AGO',
+    handle: '@wilfriedago',
+    email: 'me@wilfriedago.dev',
+    country: 'Benin',
+    description: 'Full-stack Software Engineer based in Cotonou, Benin. I love building software solutions that solve real-world problems.'
+  }
 } as const
 
 /** Navigation links */
 export const PAGES = {
+  HOME: '/',
   ABOUT: '/about',
   BLOG: '/blog',
   COLOPHON: '/colophon',
   CONTACT: '/contact',
-  HOME: '/',
   PROJECTS: '/projects',
   USES: '/uses'
 } as const
 
 export const ROUTES = {
-  FEED: '/blog/feed',
+  FEED: '/rss.xml',
   OG: '/og'
 } as const
 
@@ -83,6 +82,7 @@ export const HEADER_LINKS = [
 /** Footer links */
 export const FOOTER_LINKS = [
   {
+    title: 'Navigate',
     alt: 'Navigation links',
     links: [
       {
@@ -105,10 +105,10 @@ export const FOOTER_LINKS = [
         href: PAGES.USES,
         title: 'Uses'
       }
-    ],
-    title: 'Navigate'
+    ]
   },
   {
+    title: 'Misc',
     alt: 'Miscellaneous links',
     links: [
       {
@@ -127,8 +127,7 @@ export const FOOTER_LINKS = [
         href: '#header',
         title: 'Back to Top'
       }
-    ],
-    title: 'Misc'
+    ]
   }
 ]
 

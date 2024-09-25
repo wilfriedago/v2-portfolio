@@ -1,5 +1,5 @@
 import { Image, Link } from '@/components/atoms'
-import { PAGES, SOCIAL_LINKS } from '@/shared/constants'
+import { PAGES, SOCIAL_LINKS } from '@/constants'
 import { getMetadata } from '@/utils/metadata'
 import { getURL } from '@/utils/url'
 
@@ -18,6 +18,7 @@ export default function AboutPage() {
           className="aspect-square rotate-0 rounded-2xl bg-zinc-100 object-cover dark:bg-zinc-800 lg:rotate-3"
           src="/images/portrait.png"
           alt="Spencer Sharp"
+          placeholder="blur"
           height={400}
           width={400}
           priority
@@ -56,10 +57,10 @@ export default function AboutPage() {
         <ul className="flex flex-col gap-y-6">
           {SOCIAL_LINKS.map(({ href, icon: Icon, title }) => (
             <Link
-              className="group flex gap-x-4 text-sm text-zinc-800 transition-colors hocus:text-emerald-500 dark:text-zinc-200 dark:hocus:text-emerald-500"
-              href={href}
               key={`about-social-link-${href}`}
               title={title}
+              href={href}
+              className="group flex gap-x-4 text-sm text-zinc-800 transition-colors hocus:text-emerald-500 dark:text-zinc-200 dark:hocus:text-emerald-500"
             >
               <Icon className="size-6 fill-zinc-500 group-hocus:fill-emerald-500 dark:group-hocus:fill-emerald-500" />
               {title}

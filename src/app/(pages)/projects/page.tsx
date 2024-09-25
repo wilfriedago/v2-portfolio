@@ -1,4 +1,4 @@
-import { PAGES } from '@/shared/constants'
+import { PAGES } from '@/constants'
 import { getMetadata } from '@/utils/metadata'
 import { getURL } from '@/utils/url'
 

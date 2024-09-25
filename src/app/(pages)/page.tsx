@@ -1,8 +1,8 @@
 import { Link } from '@/components/atoms'
 import { Experiences, Newsletter } from '@/components/molecules'
+import { PAGES, SOCIAL_LINKS } from '@/constants'
 import { ArticleCard } from '@/features/articles/components'
 import { getAllArticles } from '@/features/articles/services'
-import { PAGES, SOCIAL_LINKS } from '@/shared/constants'
 import { getMetadata } from '@/utils/metadata'
 import { getURL } from '@/utils/url'
 

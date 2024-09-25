@@ -7,7 +7,6 @@ function toHex(arrayBuffer: ArrayBuffer) {
   return Array.prototype.map.call(new Uint8Array(arrayBuffer), (n: number) => n.toString(16).padStart(2, '0')).join('')
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const runtime = 'edge'
 
 const key = crypto.subtle.importKey(

@@ -1,12 +1,12 @@
 import { Newsletter } from '@/components/molecules'
+import { PAGES } from '@/constants'
 import { ArticleList } from '@/features/articles/components'
 import { CategoryList } from '@/features/categories/components'
 import { TagList } from '@/features/tags/components'
-import { PAGES } from '@/shared/constants'
 import { getMetadata } from '@/utils/metadata'
 import { getURL } from '@/utils/url'
 
-type BlogPageContext = {
+type BlogPageProps = {
   searchParams: Record<string, string>
 }
 
@@ -17,7 +17,7 @@ export const metadata = getMetadata({
   url: getURL(PAGES.BLOG)
 })
 
-export default function BlogPage({ }: BlogPageContext) {
+export default function BlogPage({ searchParams }: BlogPageProps) {
   return (
     <>
       <div className="max-w-2xl">
