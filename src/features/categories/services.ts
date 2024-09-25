@@ -1,6 +1,6 @@
-import { categories, type Category } from 'contents'
-
 import { paginate, type PaginationOptions, type PaginationResult } from '@/utils/pagination'
+
+import { categories, type Category } from 'contents'
 
 import { MIN_CATEGORIES_PER_PAGE } from './constants'
 

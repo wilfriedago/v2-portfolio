@@ -7,6 +7,7 @@ import jsxA11y from 'eslint-plugin-jsx-a11y'
 // @ts-expect-error missing types
 import noSecrets from 'eslint-plugin-no-secrets'
 import perfectionist from 'eslint-plugin-perfectionist'
+import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import sonarjs from 'eslint-plugin-sonarjs'
 import tailwind from 'eslint-plugin-tailwindcss'
 import unicorn from 'eslint-plugin-unicorn'
@@ -48,6 +49,35 @@ export default antfu(
     rules: {
       ...jsxA11y.configs.recommended.rules,
       'jsx-a11y/anchor-is-valid': 'off' // Allow using `href` without `href` attribute
+    }
+  },
+  {
+    plugins: { 'simple-import-sort': simpleImportSort },
+    rules: {
+      'simple-import-sort/exports': 'error',
+      'simple-import-sort/imports': [
+        'error',
+        {
+          groups: [
+            // Side effect imports.
+            [String.raw`^\u0000`],
+            // Node.js builtins.
+            ['^node:'],
+            // Packages. `react`, `react-dom`, `next` are grouped together
+            ['^react', '^react-dom', '^next'],
+            // External packages.
+            [String.raw`^@?\w`, '^next-'],
+            // Internal packages.
+            [String.raw`^@/`],
+            // Custom imports.
+            [String.raw`^contents`],
+            // Parent imports. Put `..` last.
+            [String.raw`^\.\.(?!/?$)`, String.raw`^\.\./?$`],
+            // Other relative imports. Put same-folder imports and `.` last.
+            [String.raw`^\.`]
+          ]
+        }
+      ]
     }
   },
   {
@@ -106,32 +136,6 @@ export default antfu(
   },
   {
     rules: {
-      'import/order': [
-        'error',
-        {
-          'newlines-between': 'always',
-          'distinctGroup': true,
-          'warnOnUnassignedImports': true,
-          'alphabetize': {
-            order: 'asc',
-            orderImportKind: 'asc'
-          },
-          'groups': ['builtin', 'unknown', 'external', 'internal', 'parent', 'sibling'],
-          // "builtin" | "external" | "internal" | "unknown" | "parent" | "sibling" | "index" | "object" | "type"
-          'pathGroups': [
-            {
-              pattern: '{next**,react**,next**/**,react**/**}',
-              group: 'external',
-              position: 'before'
-            },
-            {
-              pattern: '@/**',
-              group: 'internal'
-            }
-          ],
-          'pathGroupsExcludedImportTypes': ['builtin']
-        }
-      ],
       'import/no-restricted-paths': [
         'error',
         {
@@ -182,6 +186,9 @@ export default antfu(
       'node/prefer-global/process': 'off', // Allow using `process.env` instead of `global.process.env`
       'react/prefer-destructuring-assignment': 'off', // Vscode doesn't support automatically destructuring
       'sort-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
+      'import/first': 'error',
+      'import/newline-after-import': 'error',
+      'import/no-duplicates': 'error',
       'style/arrow-parens': ['error', 'always'], // Use arrow function parens only when needed
       'style/brace-style': ['error', '1tbs'], // Use the default brace style
       'style/comma-dangle': ['error', 'never'], // Avoid trailing commas

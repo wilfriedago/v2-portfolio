@@ -1,9 +1,10 @@
-import { articles } from 'contents'
 import { Feed } from 'feed'
 
 import { PAGES, ROUTES, SITE_METADATA } from '@/constants'
 import { getYear } from '@/utils/date'
 import { getURL } from '@/utils/url'
+
+import { articles } from 'contents'
 
 export function GET(_request: Request) {
   const feed = new Feed({

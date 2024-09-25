@@ -1,9 +1,9 @@
-import type { Article } from 'contents'
-
 import { Card, CardCta, CardDescription, CardEyebrow, CardTitle } from '@/components/molecules'
 import { TagBadge } from '@/features/tags/components'
 import { cx } from '@/utils/cx'
 import { formatDate } from '@/utils/date'
+
+import type { Article } from 'contents'
 
 type ArticleCardProps = {
   article: Article

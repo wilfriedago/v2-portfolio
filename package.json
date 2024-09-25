@@ -73,6 +73,7 @@
     "eslint-plugin-mdx": "^3.1.5",
     "eslint-plugin-no-secrets": "^1.0.2",
     "eslint-plugin-react-refresh": "^0.4.12",
+    "eslint-plugin-simple-import-sort": "^12.1.1",
     "eslint-plugin-sonarjs": "^2.0.2",
     "eslint-plugin-tailwindcss": "^3.17.4",
     "jiti": "^1.21.6",

@@ -1,5 +1,5 @@
-import NextLink from 'next/link'
 import { forwardRef } from 'react'
+import NextLink from 'next/link'
 
 const isLocalLink = (href?: string) => href && (href.startsWith('/') || href.startsWith('#'))
 

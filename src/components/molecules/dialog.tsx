@@ -1,5 +1,8 @@
 'use client'
 
+import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+
 import {
   AnimatePresence,
   type ForwardRefComponent,
@@ -10,8 +13,6 @@ import {
   type Variant
 } from 'framer-motion'
 import { XIcon } from 'lucide-react'
-import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 
 import { useClickOutside, useHasMounted } from '@/hooks'
 import { cx } from '@/utils/cx'
@@ -136,14 +137,14 @@ function DialogContent({ children, className, ...props }: DialogContentProps) {
     if (isOpen) {
       document.body.classList.add('overflow-hidden')
 
-      const focusableElements = containerRef.current?.querySelectorAll(
+      const focusableElements: NodeListOf<HTMLElement> | undefined = containerRef.current?.querySelectorAll(
         'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
       )
 
       if (focusableElements && focusableElements.length > 0) {
         setFirstFocusableElement(focusableElements[0] as HTMLElement)
-        setLastFocusableElement(focusableElements.at(-1) as HTMLElement)
-        ;(focusableElements[0] as HTMLElement).focus()
+        setLastFocusableElement(focusableElements[-1] as HTMLElement)
+        focusableElements[0]?.focus()
       }
     } else {
       document.body.classList.remove('overflow-hidden')

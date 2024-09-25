@@ -1,5 +1,6 @@
-import { useTheme } from 'next-themes'
 import { useCallback } from 'react'
+
+import { useTheme } from 'next-themes'
 
 type ThemeSwitchProps = React.HTMLAttributes<HTMLButtonElement>
 

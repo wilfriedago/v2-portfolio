@@ -1,9 +1,10 @@
 import '@/styles/tailwind.scss'
 
-import { Analytics } from '@vercel/analytics/next'
-import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
+
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 
 import { GridPattern } from '@/components/molecules'
 import { Footer, Header } from '@/components/organisms'
@@ -85,12 +86,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                     height={56}
                     x={-12}
                     y={4}
-                    squares={[
-                      [4, 3],
-                      [2, 1],
-                      [7, 3],
-                      [10, 6]
-                    ]}
+                    squares={[[4, 3], [2, 1], [7, 3], [10, 6]]}
                     className="absolute -inset-y-1/2 inset-x-0 h-[200%] w-full skew-y-[-18deg] fill-black/40 stroke-black/50 mix-blend-overlay dark:fill-white/2.5 dark:stroke-white/5"
                   />
                 </div>

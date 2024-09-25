@@ -1,12 +1,14 @@
 'use client'
 
-import type { Tag } from 'contents'
 import { useState } from 'react'
 
 import { Link } from '@/components/atoms'
 
+import type { Tag } from 'contents'
+
 import { MAX_TAGS_PER_PAGE } from '../constants'
 import { getAllTags, type GetAllTagsOptions } from '../services'
+
 import { TagBadge } from './tag-badge'
 
 type TagListProps = {

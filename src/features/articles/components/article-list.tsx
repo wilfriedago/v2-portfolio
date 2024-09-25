@@ -1,11 +1,13 @@
 'use client'
 
-import type { Category, Tag } from 'contents'
 import { useEffect, useState } from 'react'
 
 import { Pagination } from '@/components/molecules'
 
+import type { Category, Tag } from 'contents'
+
 import { getAllArticles, type GetAllArticlesOptions } from '../services'
+
 import { ArticleCard } from './article-card'
 
 type ArticleListProps = {

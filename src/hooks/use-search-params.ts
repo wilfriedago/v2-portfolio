@@ -1,7 +1,7 @@
 'use client'
 
-import { usePathname, useRouter, useSearchParams as useNextSearchParams } from 'next/navigation'
 import { useCallback, useMemo } from 'react'
+import { usePathname, useRouter, useSearchParams as useNextSearchParams } from 'next/navigation'
 
 export function useSearchParams() {
   const router = useRouter()
