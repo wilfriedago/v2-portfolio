@@ -1,9 +1,9 @@
 import forms from '@tailwindcss/forms'
 import typography from '@tailwindcss/typography'
-import type { Config } from 'tailwindcss'
 import { fontFamily } from 'tailwindcss/defaultTheme'
 import hocus from 'tailwindcss-hocus'
 
+/** @type {import('tailwindcss').Config} */
 export default {
   content: ['./{src,contents}/**/*.{js,mjs,jsx,mdx,ts,mts,tsx}'],
   darkMode: 'class',
@@ -52,4 +52,4 @@ export default {
       '9xl': ['8rem', { lineHeight: '1' }]
     }
   }
-} satisfies Config
+}

@@ -58,9 +58,9 @@
     "reset.d.ts",
     "next-env.d.ts",
     "next.config.mjs",
-    "velite.config.ts",
+    "velite.config.mjs",
     "eslint.config.mjs",
-    "tailwind.config.ts",
+    "tailwind.config.mjs",
     ".next/types/**/*.ts"
   ],
   "exclude": ["./out/**/*", "./node_modules/**/*"]
