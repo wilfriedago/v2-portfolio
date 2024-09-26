@@ -1,21 +1,21 @@
-import { useLayoutEffect, useState } from "react"
+import { useLayoutEffect, useState } from 'react'
 
-interface Size {
+type Size = {
   width?: number
   height?: number
 }
 
-export const useWindowSize = () => {
+export function useWindowSize() {
   const [size, setSize] = useState<Size>({})
 
   useLayoutEffect(() => {
-    const handleResize = () => setSize({ width: window.innerWidth, height: window.innerHeight })
+    const handleResize = () => setSize({ height: window.innerHeight, width: window.innerWidth })
 
     handleResize()
 
-    window.addEventListener("resize", handleResize)
+    window.addEventListener('resize', handleResize)
 
-    return () => window.removeEventListener("resize", handleResize)
+    return () => window.removeEventListener('resize', handleResize)
   }, [])
 
   return size

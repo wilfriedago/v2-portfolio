@@ -1,4 +1,7 @@
-"use client"
+'use client'
+
+import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 import {
   AnimatePresence,
@@ -8,15 +11,13 @@ import {
   MotionConfig,
   type Transition,
   type Variant
-} from "framer-motion"
-import { XIcon } from "lucide-react"
-import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react"
-import { createPortal } from "react-dom"
+} from 'framer-motion'
+import { XIcon } from 'lucide-react'
 
-import { useClickOutside, useHasMounted } from "@/hooks"
-import { cx } from "@/utils/cx"
+import { useClickOutside, useHasMounted } from '@/hooks'
+import { cx } from '@/utils/cx'
 
-interface DialogContextType {
+type DialogContextType = {
   id: string
   isOpen: boolean
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>
@@ -25,22 +26,22 @@ interface DialogContextType {
 
 const DialogContext = createContext<DialogContextType | null>(null)
 
-const useDialog = () => {
+function useDialog() {
   const context = useContext(DialogContext)
   if (!context) {
-    throw new Error("useDialog must be used within a DialogProvider")
+    throw new Error('useDialog must be used within a DialogProvider')
   }
   return context
 }
 
 type DialogProviderProps = React.PropsWithChildren<{ transition?: Transition }>
 
-const DialogProvider = ({ children, transition }: Readonly<DialogProviderProps>) => {
+function DialogProvider({ children, transition }: DialogProviderProps) {
   const id = useId()
   const [isOpen, setIsOpen] = useState(false)
   const triggerRef = useRef<HTMLDivElement>(null)
 
-  const contextValue = useMemo(() => ({ isOpen, setIsOpen, id, triggerRef }), [isOpen, id])
+  const contextValue = useMemo(() => ({ id, isOpen, setIsOpen, triggerRef }), [isOpen, id])
 
   return (
     <DialogContext.Provider value={contextValue}>
@@ -51,16 +52,18 @@ const DialogProvider = ({ children, transition }: Readonly<DialogProviderProps>)
 
 type DialogProps = React.PropsWithChildren<{ transition?: Transition }>
 
-const Dialog = ({ children, transition }: Readonly<DialogProps>) => (
-  <DialogProvider>
-    <MotionConfig transition={transition}>{children}</MotionConfig>
-  </DialogProvider>
-)
+function Dialog({ children, transition }: DialogProps) {
+  return (
+    <DialogProvider>
+      <MotionConfig transition={transition}>{children}</MotionConfig>
+    </DialogProvider>
+  )
+}
 
-type DialogTriggerProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLButtonElement, HTMLMotionProps<"button">>>
+type DialogTriggerProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLButtonElement, HTMLMotionProps<'button'>>>
 
-const DialogTrigger = ({ children, className, ref, ...props }: Readonly<DialogTriggerProps>) => {
-  const { setIsOpen, isOpen, id } = useDialog()
+function DialogTrigger({ children, className, ref, ...props }: DialogTriggerProps) {
+  const { id, isOpen, setIsOpen } = useDialog()
 
   const handleClick = useCallback(() => {
     setIsOpen(!isOpen)
@@ -68,7 +71,7 @@ const DialogTrigger = ({ children, className, ref, ...props }: Readonly<DialogTr
 
   const handleKeyDown = useCallback(
     (event: React.KeyboardEvent) => {
-      if (event.key === "Enter" || event.key === " ") {
+      if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault()
         setIsOpen(!isOpen)
       }
@@ -85,28 +88,31 @@ const DialogTrigger = ({ children, className, ref, ...props }: Readonly<DialogTr
       aria-controls={`dialog-content-${id}`}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      className={cx("relative cursor-pointer", className)}
-      {...props}>
+      className={cx('relative cursor-pointer', className)}
+      {...props}
+    >
       {children}
     </motion.button>
   )
 }
 
-type DialogContentProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLDialogElement, HTMLMotionProps<"dialog">>>
+type DialogContentProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLDialogElement, HTMLMotionProps<'dialog'>>>
 
-const DialogContent = ({ children, className, ...props }: Readonly<DialogContentProps>) => {
-  const { setIsOpen, isOpen, id, triggerRef } = useDialog()
+function DialogContent({ children, className, ...props }: DialogContentProps) {
+  const { id, isOpen, setIsOpen, triggerRef } = useDialog()
   const containerRef = useRef<HTMLDialogElement>(null)
   const [firstFocusableElement, setFirstFocusableElement] = useState<HTMLElement | null>(null)
   const [lastFocusableElement, setLastFocusableElement] = useState<HTMLElement | null>(null)
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === 'Escape') {
         setIsOpen(false)
       }
-      if (event.key === "Tab") {
-        if (!firstFocusableElement || !lastFocusableElement) return
+      if (event.key === 'Tab') {
+        if (!firstFocusableElement || !lastFocusableElement) {
+          return
+        }
 
         if (event.shiftKey) {
           if (document.activeElement === firstFocusableElement) {
@@ -120,57 +126,62 @@ const DialogContent = ({ children, className, ...props }: Readonly<DialogContent
       }
     }
 
-    document.addEventListener("keydown", handleKeyDown)
+    document.addEventListener('keydown', handleKeyDown)
 
     return () => {
-      document.removeEventListener("keydown", handleKeyDown)
+      document.removeEventListener('keydown', handleKeyDown)
     }
   }, [setIsOpen, firstFocusableElement, lastFocusableElement])
 
   useEffect(() => {
     if (isOpen) {
-      document.body.classList.add("overflow-hidden")
+      document.body.classList.add('overflow-hidden')
 
-      const focusableElements = containerRef.current?.querySelectorAll(
+      const focusableElements: NodeListOf<HTMLElement> | undefined = containerRef.current?.querySelectorAll(
         'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
       )
 
       if (focusableElements && focusableElements.length > 0) {
         setFirstFocusableElement(focusableElements[0] as HTMLElement)
-        setLastFocusableElement(focusableElements[focusableElements.length - 1] as HTMLElement)
-        ;(focusableElements[0] as HTMLElement).focus()
+        setLastFocusableElement(focusableElements[-1] as HTMLElement)
+        focusableElements[0]?.focus()
       }
     } else {
-      document.body.classList.remove("overflow-hidden")
+      document.body.classList.remove('overflow-hidden')
       triggerRef.current?.focus()
     }
   }, [isOpen, triggerRef])
 
   useClickOutside(containerRef, () => {
-    if (isOpen) setIsOpen(false)
+    if (isOpen) {
+      setIsOpen(false)
+    }
   })
 
   return (
     <motion.dialog
       ref={containerRef}
       layoutId={`dialog-${id}`}
-      className={cx("overflow-hidden", className)}
+      className={cx('overflow-hidden', className)}
       aria-modal="true"
       aria-labelledby={`dialog-title-${id}`}
       aria-describedby={`dialog-description-${id}`}
-      {...props}>
+      {...props}
+    >
       {children}
     </motion.dialog>
   )
 }
 
-type DialogContainerProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLDivElement, HTMLMotionProps<"div">>>
+type DialogContainerProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLDivElement, HTMLMotionProps<'div'>>>
 
-const DialogContainer = ({ children, className, ...props }: Readonly<DialogContainerProps>) => {
-  const { isOpen, id } = useDialog()
+function DialogContainer({ children, className, ...props }: DialogContainerProps) {
+  const { id, isOpen } = useDialog()
   const hasMounted = useHasMounted()
 
-  if (!hasMounted) return null
+  if (!hasMounted) {
+    return null
+  }
 
   return createPortal(
     <AnimatePresence initial={false} mode="sync">
@@ -178,7 +189,7 @@ const DialogContainer = ({ children, className, ...props }: Readonly<DialogConta
         <>
           <motion.div
             key={`backdrop-${id}`}
-            className={cx("fixed inset-0 bg-black bg-opacity-50 z-40", className)}
+            className={cx('fixed inset-0 bg-black bg-opacity-50 z-40', className)}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -193,9 +204,9 @@ const DialogContainer = ({ children, className, ...props }: Readonly<DialogConta
   )
 }
 
-type DialogTitleProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLHeadingElement, HTMLMotionProps<"h2">>>
+type DialogTitleProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLHeadingElement, HTMLMotionProps<'h2'>>>
 
-const DialogTitle = ({ children, className, ...props }: Readonly<DialogTitleProps>) => {
+function DialogTitle({ children, className, ...props }: DialogTitleProps) {
   const { id } = useDialog()
 
   return (
@@ -203,26 +214,27 @@ const DialogTitle = ({ children, className, ...props }: Readonly<DialogTitleProp
       id={`dialog-title-${id}`}
       layout
       layoutId={`dialog-title-container-${id}`}
-      className={cx("text-2xl font-semibold", className)}
-      {...props}>
+      className={cx('text-2xl font-semibold', className)}
+      {...props}
+    >
       {children}
     </motion.h2>
   )
 }
 
-type DialogSubtitleProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLParagraphElement, HTMLMotionProps<"p">>>
+type DialogSubtitleProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLParagraphElement, HTMLMotionProps<'p'>>>
 
-const DialogSubtitle = ({ children, className, ...props }: Readonly<DialogSubtitleProps>) => {
+function DialogSubtitle({ children, className, ...props }: DialogSubtitleProps) {
   const { id } = useDialog()
 
   return (
-    <motion.p layoutId={`dialog-subtitle-container-${id}`} className={cx("text-lg font-medium", className)} {...props}>
+    <motion.p layoutId={`dialog-subtitle-container-${id}`} className={cx('text-lg font-medium', className)} {...props}>
       {children}
     </motion.p>
   )
 }
 
-type DialogDescriptionProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLParagraphElement, HTMLMotionProps<"p">>> & {
+type DialogDescriptionProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLParagraphElement, HTMLMotionProps<'p'>>> & {
   disableLayoutAnimation?: boolean
   variants?: {
     initial: Variant
@@ -231,7 +243,7 @@ type DialogDescriptionProps = React.ComponentPropsWithRef<ForwardRefComponent<HT
   }
 }
 
-const DialogDescription = ({ children, className, variants, disableLayoutAnimation, ...props }: Readonly<DialogDescriptionProps>) => {
+function DialogDescription({ children, className, disableLayoutAnimation, variants, ...props }: DialogDescriptionProps) {
   const { id } = useDialog()
 
   return (
@@ -244,21 +256,22 @@ const DialogDescription = ({ children, className, variants, disableLayoutAnimati
       animate="animate"
       exit="exit"
       id={`dialog-description-${id}`}
-      {...props}>
+      {...props}
+    >
       {children}
     </motion.p>
   )
 }
 
-type DialogImageProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLImageElement, HTMLMotionProps<"img">>>
+type DialogImageProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLImageElement, HTMLMotionProps<'img'>>>
 
-const DialogImage = ({ src, alt, className, ...props }: Readonly<DialogImageProps>) => {
+function DialogImage({ alt, className, src, ...props }: DialogImageProps) {
   const { id } = useDialog()
 
-  return <motion.img src={src} alt={alt} layoutId={`dialog-img-${id}`} className={cx("w-full h-auto", className)} {...props} />
+  return <motion.img src={src} alt={alt} layoutId={`dialog-img-${id}`} className={cx('w-full h-auto', className)} {...props} />
 }
 
-type DialogCloseProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLButtonElement, HTMLMotionProps<"button">>> & {
+type DialogCloseProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLButtonElement, HTMLMotionProps<'button'>>> & {
   variants?: {
     initial: Variant
     animate: Variant
@@ -266,7 +279,7 @@ type DialogCloseProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLButt
   }
 }
 
-const DialogClose = ({ children, className, variants, ...props }: Readonly<DialogCloseProps>) => {
+function DialogClose({ children, className, variants, ...props }: DialogCloseProps) {
   const { id, setIsOpen } = useDialog()
 
   const handleClose = useCallback(() => {
@@ -278,13 +291,14 @@ const DialogClose = ({ children, className, variants, ...props }: Readonly<Dialo
       key={`dialog-close-${id}`}
       type="button"
       aria-label="Close dialog"
-      className={cx("absolute right-6 top-6", className)}
+      className={cx('absolute right-6 top-6', className)}
       initial="initial"
       animate="animate"
       exit="exit"
       variants={variants}
       onClick={handleClose}
-      {...props}>
+      {...props}
+    >
       {children ?? <XIcon size={24} />}
     </motion.button>
   )

@@ -1,36 +1,41 @@
-import rehypeAutolinkHeadings from "rehype-autolink-headings"
-import rehypePrettyCode from "rehype-pretty-code"
-import remarkSmartypants from "remark-smartypants"
-import remarkSqueezeParagraphs from "remark-squeeze-paragraphs"
-import remarkUnwrapImages from "remark-unwrap-images"
-import { defineConfig } from "velite"
+import rehypeAutolinkHeadings from 'rehype-autolink-headings'
+import rehypePrettyCode from 'rehype-pretty-code'
+import remarkSmartypants from 'remark-smartypants'
+import remarkSqueezeParagraphs from 'remark-squeeze-paragraphs'
+import remarkUnwrapImages from 'remark-unwrap-images'
+import { defineConfig } from 'velite'
 
-import { capitalizeSlug } from "@/utils/string"
+import { capitalizeSlug } from '@/utils/string'
 
-import { articles, categories, projects, tags } from "./config/velite/collections"
-import { rehypePrettyCodeOptions } from "./config/velite/plugins"
+import { articles, categories, projects, tags } from './configs/velite/collections'
+import { rehypeAutolinkHeadingsOptions, rehypePrettyCodeOptions } from './configs/velite/plugins'
 
 export default defineConfig({
-  root: "contents",
-  output: {
-    data: ".velite",
-    assets: "public/static",
-    base: "/static/",
-    name: "[name]-[hash:6].[ext]",
-    clean: true
-  },
+  root: 'contents',
+  strict: process.env.NODE_ENV === 'production',
   collections: { articles, categories, projects, tags },
+  output: {
+    assets: 'public/static',
+    base: '/static/',
+    clean: true,
+    data: '.velite',
+    name: '[name]-[hash:6].[ext]'
+  },
   mdx: {
     copyLinkedFiles: false,
+    minify: process.env.NODE_ENV === 'production',
+    // development: process.env.NODE_ENV !== "production",
+    removeComments: process.env.NODE_ENV === 'production',
     remarkPlugins: [remarkSmartypants, remarkSqueezeParagraphs, remarkUnwrapImages],
+    recmaPlugins: [],
     rehypePlugins: [
-      [rehypeAutolinkHeadings, { properties: { className: ["anchor"] } }],
+      [rehypeAutolinkHeadings, rehypeAutolinkHeadingsOptions],
       [rehypePrettyCode, rehypePrettyCodeOptions]
     ]
   },
   prepare: (collections) => {
     const publishableArticles = collections.articles
-      .filter((article) => process.env.NODE_ENV !== "production" || !article.draft) // Filter draft articles in production
+      .filter((article) => process.env.NODE_ENV !== 'production' || article.status !== 'draft') // Filter drafts in production
       .sort((articleA, articleB) => (articleA.publishedAt > articleB.publishedAt ? -1 : 1)) // Sort articles by date
 
     const publishableProjects = collections.projects
@@ -40,24 +45,24 @@ export default defineConfig({
     const categorySlugs = [...new Set(publishableArticles.flatMap((article) => article.category))].sort()
 
     const publishableCategories = categorySlugs.map((categorySlug) => ({
-      slug: categorySlug,
+      count: publishableArticles.filter((article) => article.category === categorySlug).length,
       name: capitalizeSlug(categorySlug),
-      count: publishableArticles.filter((article) => article.category === categorySlug).length
+      slug: categorySlug
     }))
 
     const tagSlugs = [...new Set(publishableArticles.flatMap((article) => article.tags))].sort()
 
     const publishableTags = tagSlugs.map((tagSlug) => ({
-      slug: tagSlug,
+      count: publishableArticles.filter((article) => article.tags.includes(tagSlug)).length,
       name: capitalizeSlug(tagSlug),
-      count: publishableArticles.filter((article) => article.tags.includes(tagSlug)).length
+      slug: tagSlug
     }))
 
     Object.assign(collections, {
       articles: publishableArticles,
+      categories: publishableCategories,
       projects: publishableProjects,
-      tags: publishableTags,
-      categories: publishableCategories
+      tags: publishableTags
     })
   }
 })

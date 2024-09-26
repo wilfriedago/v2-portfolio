@@ -1,4 +1,27 @@
 {
+  "auto-close-tag.activationOnLanguage": [
+    "xml",
+    "php",
+    "blade",
+    "ejs",
+    "jinja",
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+    "plaintext",
+    "markdown",
+    "vue",
+    "liquid",
+    "erb",
+    "lang-cfml",
+    "cfml",
+    "HTML (EEx)",
+    "HTML (Eex)",
+    "plist",
+    "mdx"
+  ],
+  // Prefer type-only imports
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",
     "source.organizeImports": "never"
@@ -6,14 +29,13 @@
   "editor.detectIndentation": false,
   "editor.formatOnSave": false,
   "editor.wordBasedSuggestions": "off",
-  // ESLint errors in yellow warning
-  "eslint.rules.customizations": [
-    {
-      "rule": "*",
-      "severity": "warn"
-    }
-  ],
-  // Enable eslint for all supported languages
+  "eslint.options": {
+    "flags": [
+      "unstable_ts_config"
+    ]
+  },
+  // Eslint
+  "eslint.runtime": "node",
   "eslint.validate": [
     "javascript",
     "javascriptreact",
@@ -34,35 +56,69 @@
   },
   "javascript.format.semicolons": "remove",
   "npm.packageManager": "pnpm",
+  // Disable the default formatter, use eslint instead
+  "prettier.enable": false,
   "search.exclude": {
     "**/.next": true,
     "**/.velite": true,
     "**/node_modules": true,
+    "**/out": true,
     "pnpm-lock.yaml": true
   },
+  // Tailwindcss
+  "tailwindCSS.classAttributes": [
+    "class",
+    "className",
+    "ngClass",
+    "class:list",
+    "tw",
+    "cx",
+    "cva",
+    "tv"
+  ],
   // Tailwind CSS Autocomplete, add more if used in projects
   "tailwindCSS.experimental.classRegex": [
-    ["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
-    ["tv\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
-    ["cx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
+    [
+      "cva\\(([^)]*)\\)",
+      "[\"'`]([^\"'`]*).*?[\"'`]"
+    ],
+    [
+      "tv\\(([^)]*)\\)",
+      "[\"'`]([^\"'`]*).*?[\"'`]"
+    ],
+    [
+      "cx\\(([^)]*)\\)",
+      "[\"'`]([^\"'`]*).*?[\"'`]"
+    ],
+    [
+      "cx\\(([^)]*)\\)",
+      "(?:'|\"|`)([^']*)(?:'|\"|`)"
+    ],
     "tw\\.[^`]+`([^`]*)`",
     "tw\\(.*?\\).*?`([^`]*)",
-    ["tw\\.[^`]+\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
-    ["tw\\(.*?\\).*?\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
+    [
+      "tw\\.[^`]+\\(([^)]*)\\)",
+      "(?:'|\"|`)([^']*)(?:'|\"|`)"
+    ],
+    [
+      "tw\\(.*?\\).*?\\(([^)]*)\\)",
+      "(?:'|\"|`)([^']*)(?:'|\"|`)"
+    ]
   ],
   "testing.openTesting": "neverOpen", // Don't open the testing view automatically when running tests
+  // Typescript
   "typescript.enablePromptUseWorkspaceTsdk": true,
   "typescript.format.semicolons": "remove",
   "typescript.preferences.autoImportFileExcludePatterns": [
-    // useRouter should be imported from `next/navigation` instead of `next/router`
-    "next/router.d.ts",
+    "next/router.d.ts", // useRouter should be imported from `next/navigation` instead of `next/router`
     "next/dist/client/router.d.ts",
-    // give priority for Link to next/link instead of lucide-react
-    "lucide-react"
+    "lucide-react" // give priority for Link to next/link instead of lucide-react
   ],
-  "typescript.preferences.importModuleSpecifier": "non-relative",
-  "typescript.preferences.preferTypeOnlyAutoImports": true, // Prefer type-only imports
+  "typescript.preferences.importModuleSpecifier": "project-relative",
+  "typescript.preferences.preferTypeOnlyAutoImports": true,
   "typescript.preferences.quoteStyle": "double",
   "typescript.tsdk": "node_modules/typescript/lib",
-  "typescript.updateImportsOnFileMove.enabled": "always"
+  "workbench.editor.customLabels.patterns": {
+    "**/app/**/{page,layout,route}.{ts,tsx}": "${dirname} - ${filename}"
+  }
 }

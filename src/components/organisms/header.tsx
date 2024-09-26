@@ -1,19 +1,19 @@
-"use client"
+'use client'
 
-import { usePathname } from "next/navigation"
+import { usePathname } from 'next/navigation'
 
-import { Link } from "@/components/atoms"
-import { Logo, ThemeSwitch } from "@/components/molecules"
-import { HEADER_LINKS } from "@/shared/constants"
-import { cx } from "@/utils/cx"
+import { Link } from '@/components/atoms'
+import { Logo, ThemeSwitch } from '@/components/molecules'
+import { HEADER_LINKS } from '@/constants'
+import { cx } from '@/utils/cx'
 
 type HeaderProps = React.HTMLAttributes<HTMLDivElement>
 
-export const Header = ({ className, ...props }: Readonly<HeaderProps>) => {
+export function Header({ className, ...props }: HeaderProps) {
   const pathname = usePathname()
 
   return (
-    <header id="header" className={cx("pointer-events-none relative z-50 flex flex-none flex-col", className)} {...props}>
+    <header id="header" className={cx('pointer-events-none relative z-50 flex flex-none flex-col', className)} {...props}>
       <div className="top-0 z-10 h-16 pt-6">
         <div className="top-6 w-full sm:px-8">
           <div className="mx-auto w-full max-w-7xl lg:px-8">
@@ -34,11 +34,12 @@ export const Header = ({ className, ...props }: Readonly<HeaderProps>) => {
                             title={`Navigate to ${link.title} page`}
                             href={link.href}
                             className={cx(
-                              "relative block px-3 py-2",
+                              'relative block px-3 py-2',
                               pathname === link.href
-                                ? "text-emerald-500 dark:text-emerald-400"
-                                : "hocus:text-emerald-500 dark:hocus:text-emerald-400"
-                            )}>
+                                ? 'text-emerald-500 dark:text-emerald-400'
+                                : 'hocus:text-emerald-500 dark:hocus:text-emerald-400'
+                            )}
+                          >
                             {link.title}
                             {pathname === link.href && (
                               <span className="absolute inset-x-1 -bottom-px h-px bg-gradient-to-r from-emerald-500/0 via-emerald-500/40 to-emerald-500/0 dark:from-emerald-400/0 dark:via-emerald-400/40 dark:to-emerald-400/0" />

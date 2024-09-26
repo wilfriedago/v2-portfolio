@@ -48,5 +48,11 @@ tsconfig.tsbuildinfo
 # million
 .million
 
-_
+# worktrees
+.worktrees
+
+# certificates
 certificates
+
+# misc
+_

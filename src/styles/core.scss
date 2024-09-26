@@ -1,4 +1,6 @@
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   scrollbar-color: var(--tw-scrollbar-thumb) var(--tw-scrollbar-track);
   scrollbar-width: thin;
 }

@@ -1,13 +1,13 @@
-import { Link } from "@/components/atoms"
-import { FOOTER_LINKS } from "@/shared/constants"
-import { cx } from "@/utils/cx"
-import { getYear } from "@/utils/date"
+import { Link } from '@/components/atoms'
+import { FOOTER_LINKS } from '@/constants'
+import { cx } from '@/utils/cx'
+import { getYear } from '@/utils/date'
 
 type FooterProps = React.HTMLAttributes<HTMLDivElement>
 
-export const Footer = ({ className, ...props }: Readonly<FooterProps>) => {
+export function Footer({ className, ...props }: FooterProps) {
   return (
-    <footer id="footer" className={cx("mt-16 flex-none sm:mt-32", className)} {...props}>
+    <footer id="footer" className={cx('mt-16 flex-none sm:mt-32', className)} {...props}>
       <div className="sm:px-8">
         <div className="mx-auto w-full max-w-7xl lg:px-8">
           <div className="border-t border-zinc-100 dark:border-zinc-700/40">
@@ -19,13 +19,14 @@ export const Footer = ({ className, ...props }: Readonly<FooterProps>) => {
                       <div key={group.title} className="flex flex-col gap-3 sm:row-span-2">
                         <h3
                           title={group.alt}
-                          className="m-0 select-none text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+                          className="m-0 select-none text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400"
+                        >
                           {group.title}
                         </h3>
                         <ul className="flex flex-col flex-wrap justify-center gap-2 gap-x-6 gap-y-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
                           {group.links.map((link) => (
                             <li key={`footer-${link.href}`}>
-                              <Link title={link.title} href={link.href} className="underline" prefetch={false}>
+                              <Link title={link.title} href={link.href} className="underline">
                                 {link.title}
                               </Link>
                             </li>
@@ -37,7 +38,8 @@ export const Footer = ({ className, ...props }: Readonly<FooterProps>) => {
                 </div>
               </div>
               <span className="flex w-full flex-1 justify-center border-t border-zinc-200 py-6 text-sm text-zinc-400 dark:border-zinc-700/40">
-                &copy; {getYear()} Wilfried AGO All rights reserved.
+                &copy;&nbsp;
+                {`${getYear()} Wilfried AGO. All rights reserved.`}
               </span>
             </div>
           </div>

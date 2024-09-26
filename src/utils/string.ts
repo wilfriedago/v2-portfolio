@@ -1,47 +1,84 @@
-interface Author {
+import { createHmac } from 'node:crypto'
+
+/** Represents an author of an article. */
+type Author = {
+  /** The full name of the author. */
   name: string
+  /** The author's email address (optional). */
   email?: string
-  url?: string
+  /** The author's personal or professional website URL (optional). */
+  website?: string
+  /** The URL to the author's avatar image (optional). */
+  avatarUrl?: string
+  /** A description of the author's contribution to the article (optional). */
   contribution?: string
 }
 
-// Example input: "[John Doe](https://example.com) - https://example.com/avatar.png - description"
+/**
+ * Parses a string to extract author details including full name, email, website URL, avatar URL, and contribution.
+ *
+ * The input string should follow the format:
+ * `Full Name <Email> | Website URL | Avatar URL | 'Contribution'`
+ *
+ * Example input:
+ * ```plaintext
+ * John Doe <john.doe@example.com> | https://johndoe.com | https://johndoe.com/avatar.png | 'Wrote the initial draft of the article and provided research.'
+ * ```
+ *
+ * Example output:
+ * ```json
+ * {
+ *   "name": "John Doe",
+ *   "email": "john.doe@example.com",
+ *   "website": "https://johndoe.com",
+ *   "avatarUrl": "https://johndoe.com/avatar.png",
+ *   "contribution": "Wrote the initial draft of the article and provided research."
+ * }
+ * ```
+ *
+ * @param {string} input - The input string in the format `Full Name <Email> | Website URL | Avatar URL | 'Contribution'`.
+ * @returns {Author} An object containing the parsed author details:
+ * - `name` {string}: The full name of the author.
+ * - `email` {string}: The email address of the author.
+ * - `website` {string}: The website URL of the author.
+ * - `avatarUrl` {string}: The URL to the author's avatar image.
+ * - `contribution` {string}: The description or contribution of the author.
+ * @throws {Error} Throws an error with detailed context if the input string does not match the expected format.
+ */
+export function parseAuthor(input: string): Author {
+  const regex = /^(.*?)\s<(.+?)>\s\|\s(https?:\/\/\S+)\s\|\s(https?:\/\/\S+)\s\|\s'(.+)'$/
 
-export const parseAuthor = (input: string): Author => {
-  const parts = input.split(/\s*-\s*/) // Split the input string by '-'
+  const match = input.match(regex)
 
-  if (!parts[0] || !parts[1] || !parts[2]) throw new Error("Invalid input format")
-
-  const infos = parts[0].trim()
-  const email = parts[1].trim()
-  const contribution = parts[2].trim()
-
-  // Extract url and picture from infos using regular expressions
-  const nameMatch = /\[(.*?)\]/.exec(infos)
-  const urlMatch = /\((.*?)\)/.exec(infos)
+  if (!match || !match[1] || match.length !== 6) {
+    throw new Error(`Invalid author string format. Expected format: "Full Name <Email> | Website URL | Avatar URL | 'Contribution'". Received: "${input}"`)
+  }
 
   return {
-    name: nameMatch?.[1] ? nameMatch[1].trim() : "",
-    email,
-    contribution,
-    url: urlMatch?.[1] ? urlMatch[1].trim() : undefined
+    name: match[1],
+    email: match[2],
+    website: match[3],
+    avatarUrl: match[4],
+    contribution: match[5]
   }
 }
 
-export const capitalizeSlug = (slug: string): string => {
+export function capitalizeSlug(slug: string) {
   // Replace "-" and "_" with spaces
-  const stringWithSpaces = slug.replace(/[-_]/g, " ")
+  const stringWithSpaces = slug.replaceAll(/[_-]/g, ' ')
 
   // Split the string into an array of words
-  const words = stringWithSpaces.split(" ")
+  const words = stringWithSpaces.split(' ')
 
   // Capitalize the first letter of each word
   const capitalizedWords = words.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
 
   // Join the capitalized words back into a string
-  return capitalizedWords.join(" ")
+  return capitalizedWords.join(' ')
 }
 
-export const toHex = (arrayBuffer: ArrayBuffer) => {
-  return Array.prototype.map.call(new Uint8Array(arrayBuffer), (n: number) => n.toString(16).padStart(2, "0")).join("")
+export function generateOgToken(id: string) {
+  const hmac = createHmac('sha256', process.env['OG_SIGN_SECRET']!)
+  hmac.update(JSON.stringify({ id }))
+  return hmac.digest('hex')
 }

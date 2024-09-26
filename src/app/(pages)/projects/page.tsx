@@ -1,0 +1,19 @@
+import { PAGES } from '@/constants'
+import { getMetadata } from '@/utils/metadata'
+import { getURL } from '@/utils/url'
+
+export const metadata = getMetadata({
+  description: 'Things I’ve made trying to put my dent in the universe.',
+  keywords: ['projects'],
+  title: 'Projects',
+  url: getURL(PAGES.BLOG)
+})
+
+export default function ProjectsPage() {
+  return (
+    <div>
+      <h1>Projects</h1>
+      {/* Add your content here */}
+    </div>
+  )
+}

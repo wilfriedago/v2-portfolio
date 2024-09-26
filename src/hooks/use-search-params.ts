@@ -1,9 +1,9 @@
-"use client"
+'use client'
 
-import { usePathname, useRouter, useSearchParams as useNextSearchParams } from "next/navigation"
-import { useCallback, useMemo } from "react"
+import { useCallback, useMemo } from 'react'
+import { usePathname, useRouter, useSearchParams as useNextSearchParams } from 'next/navigation'
 
-export const useSearchParams = () => {
+export function useSearchParams() {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useNextSearchParams()
@@ -12,22 +12,22 @@ export const useSearchParams = () => {
 
   const updateSearchParams = useCallback(
     (name: string, value: string | string[]) => {
-      if (Array.isArray(value)) params.set(name, value.sort().join(","))
-      else params.set(name, value)
+      if (Array.isArray(value)) {
+        params.set(name, value.sort().join(','))
+      } else {
+        params.set(name, value)
+      }
 
       router.push(`${pathname}?${params.toString()}`, { scroll: false })
     },
     [params, router, pathname]
   )
 
-  const deleteSearchParams = useCallback(
-    (name: string) => {
-      params.delete(name)
+  const deleteSearchParams = useCallback((name: string) => {
+    params.delete(name)
 
-      router.push(`${pathname}?${params.toString()}`, { scroll: false })
-    },
-    [params, router, pathname]
-  )
+    router.push(`${pathname}?${params.toString()}`, { scroll: false })
+  }, [params, router, pathname])
 
-  return { searchParams, updateSearchParams, deleteSearchParams }
+  return { deleteSearchParams, searchParams, updateSearchParams }
 }

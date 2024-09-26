@@ -1,15 +1,14 @@
-"use client"
+import { useCallback } from 'react'
 
-import { useTheme } from "next-themes"
-import { useCallback } from "react"
+import { useTheme } from 'next-themes'
 
 type ThemeSwitchProps = React.HTMLAttributes<HTMLButtonElement>
 
-export const ThemeSwitch = ({ ...props }: Readonly<ThemeSwitchProps>) => {
-  const { theme, setTheme } = useTheme()
+export function ThemeSwitch({ ...props }: ThemeSwitchProps) {
+  const { setTheme, theme } = useTheme()
 
   const handleThemeSwitch = useCallback(() => {
-    setTheme(theme === "dark" ? "light" : "dark")
+    setTheme(theme === 'dark' ? 'light' : 'dark')
   }, [theme, setTheme])
 
   return (
@@ -20,7 +19,8 @@ export const ThemeSwitch = ({ ...props }: Readonly<ThemeSwitchProps>) => {
       aria-live="polite"
       title="Switch theme"
       onClick={handleThemeSwitch}
-      {...props}>
+      {...props}
+    >
       <svg id="theme-switch-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
         <mask id="moon">
           <rect x="0" y="0" width="100%" height="100%" fill="white" />
@@ -38,6 +38,7 @@ export const ThemeSwitch = ({ ...props }: Readonly<ThemeSwitchProps>) => {
           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
         </g>
       </svg>
+      <span className="sr-only">Toggle theme</span>
     </button>
   )
 }
