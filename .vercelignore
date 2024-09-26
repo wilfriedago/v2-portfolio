@@ -1,4 +1,4 @@
 .env.example
 LICENSE
 README.md
-pdfs/*.tex
+/pdfs/*.tex
