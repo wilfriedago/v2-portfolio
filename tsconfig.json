@@ -59,7 +59,7 @@
     "next-env.d.ts",
     "next.config.mjs",
     "velite.config.ts",
-    "eslint.config.ts",
+    "eslint.config.mjs",
     "tailwind.config.ts",
     ".next/types/**/*.ts"
   ],
