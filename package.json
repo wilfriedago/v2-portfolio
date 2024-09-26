@@ -21,8 +21,8 @@
     "dev": "next dev --experimental-https",
     "start": "next start",
     "build": "next build",
-    "lint": "eslint --max-warnings 0 --report-unused-disable-directives-severity warn",
-    "lint:fix": "eslint --fix --max-warnings 0 --report-unused-disable-directives-severity warn",
+    "lint": "eslint --flag unstable_ts_config --max-warnings 0 --report-unused-disable-directives-severity warn",
+    "lint:fix": "eslint --flag unstable_ts_config --fix --max-warnings 0 --report-unused-disable-directives-severity warn",
     "tsc": "tsc --strict --noEmit --pretty",
     "test": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -105,7 +105,7 @@
   },
   "lint-staged": {
     "*": [
-      "eslint --fix --max-warnings 0 --report-unused-disable-directives-severity warn"
+      "eslint --flag unstable_ts_config --fix --max-warnings 0 --report-unused-disable-directives-severity warn"
     ],
     "**/*.ts?(x)": [
       "tsc --strict --pretty --noEmit"
