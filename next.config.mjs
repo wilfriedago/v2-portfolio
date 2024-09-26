@@ -6,68 +6,40 @@ import { build } from 'velite'
 const __filename = url.fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-const securityHeaders = [
+const securityHeaders = {
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Embedder-Policy
-  {
-    key: 'Cross-Origin-Embedder-Policy',
-    value: 'require-corp'
-  },
+  'Cross-Origin-Embedder-Policy': 'require-corp',
+
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy
-  {
-    key: 'Referrer-Policy',
-    value: 'strict-origin-when-cross-origin'
-  },
+  'Referrer-Policy': 'strict-origin',
+
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options
-  {
-    key: 'X-Frame-Options',
-    value: 'SAMEORIGIN'
-  },
+  'X-Frame-Options': 'SAMEORIGIN',
+
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options
-  {
-    key: 'X-Content-Type-Options',
-    value: 'nosniff'
-  },
+  'X-Content-Type-Options': 'nosniff',
+
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-DNS-Prefetch-Control
-  {
-    key: 'X-DNS-Prefetch-Control',
-    value: 'on'
-  },
+  'X-DNS-Prefetch-Control': 'on',
+
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
-  {
-    key: 'Strict-Transport-Security',
-    value: 'max-age=63072000; includeSubDomains; preload'
-  },
+  'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
+
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy
-  {
-    key: 'Permissions-Policy',
-    value: 'camera=(), microphone=(), geolocation=()'
-  },
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Opener-Policy
-  {
-    key: 'Cross-Origin-Opener-Policy',
-    value: 'same-origin'
-  },
+  'Cross-Origin-Opener-Policy': 'same-origin',
+
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Resource-Policy
-  {
-    key: 'Cross-Origin-Resource-Policy',
-    value: 'same-origin'
-  },
+  'Cross-Origin-Resource-Policy': 'same-origin',
+
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection
-  {
-    key: 'X-XSS-Protection',
-    value: '1; mode=block'
-  },
+  'X-XSS-Protection': '1; mode=block',
+
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Origin
-  {
-    key: 'Access-Control-Allow-Origin',
-    value: '*'
-  },
-  // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Server
-  {
-    key: 'Server',
-    value: '' // Don't expose the server software name to the client
-  }
-]
+  'Access-Control-Allow-Origin': '*'
+}
 
 class VeliteWebpackPlugin {
   // eslint-disable-next-line sonarjs/public-static-readonly
@@ -81,7 +53,7 @@ class VeliteWebpackPlugin {
       VeliteWebpackPlugin.started = true
       const dev = compiler.options.mode === 'development'
 
-      await build({ clean: !dev, strict: !dev, watch: dev })
+      await build({ clean: !dev, strict: !dev, watch: dev, logLevel: dev ? 'debug' : 'info' })
     })
   }
 }
@@ -89,7 +61,7 @@ class VeliteWebpackPlugin {
 /** @type {import('next').NextConfig} */
 const config = {
   async headers() {
-    return [{ headers: securityHeaders, source: '/(.*)' }]
+    return [{ headers: Object.entries(securityHeaders).map(([key, value]) => ({ key, value })), source: '/(.*)' }]
   },
   images: {
     formats: ['image/avif', 'image/webp'],
