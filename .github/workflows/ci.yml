@@ -61,8 +61,5 @@ jobs:
       - name: 🔎 Linting
         run: pnpm lint
 
-      - name: 💅 Formatting
-        run: pnpm format
-
       - name: 🔬 Type checking
         run: pnpm tsc
