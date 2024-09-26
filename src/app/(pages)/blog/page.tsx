@@ -17,6 +17,8 @@ export const metadata = getMetadata({
   url: getURL(PAGES.BLOG)
 })
 
+// @ts-expect-error unused variable
+// eslint-disable-next-line unused-imports/no-unused-vars
 export default function BlogPage({ searchParams }: BlogPageProps) {
   return (
     <>
