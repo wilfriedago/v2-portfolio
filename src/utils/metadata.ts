@@ -76,13 +76,15 @@ export function getMetadata({
     robots: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
   }
 
+  const images = ogImageUrl ? [{ url: ogImageUrl, alt: description, secureUrl: ogImageUrl, height: 630, width: 1200, type: 'image/png' }] : []
+
   const openGraphMetadata: OpenGraph = {
     description,
     alternateLocale: SITE_METADATA.locale,
     countryName: SITE_METADATA.author.country,
     determiner: 'the',
     ttl: 604_800,
-    images: ogImageUrl ? [{ url: ogImageUrl, alt: description, secureUrl: ogImageUrl, height: 630, width: 1200, type: 'image/png' }] : [],
+    images,
     emails: [SITE_METADATA.author.email],
     locale: SITE_METADATA.locale,
     siteName: SITE_METADATA.title,
@@ -94,7 +96,7 @@ export function getMetadata({
   const twitterMetadata: Twitter = {
     card: 'summary_large_image',
     title,
-    images: ogImageUrl ? [{ url: ogImageUrl, alt: description, secureUrl: ogImageUrl, height: 630, width: 1200, type: 'image/png' }] : [],
+    images,
     creator: SITE_METADATA.author.handle,
     site: SITE_METADATA.author.handle,
     creatorId: SITE_METADATA.author.handle,
