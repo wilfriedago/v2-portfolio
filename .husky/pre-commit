@@ -3,17 +3,16 @@
 
 echo ">> Checking branch name..."
 
-# Check if branch protection is enabled
-if [[ -z $SKIP_BRANCH_PROTECTION ]]; then
-  BRANCH=$(git rev-parse --abbrev-ref HEAD)
-  PROTECTED_BRANCHES="^(main)"
+branch=$(git rev-parse --abbrev-ref HEAD)
+protected_branches="^(main|master|develop|dev|staging|test|testing|release|production|prod)$"
 
-  if [[ $BRANCH =~ $PROTECTED_BRANCHES ]]; then
-    echo ">> Direct commits to the $BRANCH branch are not allowed. Please choose a new branch name."
-    exit 1
-  fi
-else
-  echo ">> Skipping branch protection..."
+if [[ $branch =~ $protected_branches ]]; then
+  echo ">> Direct commits to the $branch branch are not allowed. Please choose a new branch name."
+  echo "If you're sure that that's what you want to do, bypass this check via" >&2
+  echo "" >&2
+  echo "  git commit -m 'commit message' --no-verify" >&2
+  echo "" >&2
+  exit 1
 fi
 
 echo ">> Finish checking branch name"
