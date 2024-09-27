@@ -11,7 +11,7 @@ const securityHeaders = {
   'Cross-Origin-Embedder-Policy': 'require-corp',
 
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy
-  'Referrer-Policy': 'strict-origin',
+  'Referrer-Policy': 'no-referrer, strict-origin-when-cross-origin',
 
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options
   'X-Frame-Options': 'SAMEORIGIN',

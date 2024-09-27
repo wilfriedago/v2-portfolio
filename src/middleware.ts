@@ -25,7 +25,7 @@ export function middleware(request: NextRequest) {
     'script-src': ['\'self\'', `'nonce-${nonce}'`, '*.vercel-scripts.com', ...(process.env.NODE_ENV === 'development' ? ['\'unsafe-eval\''] : [])],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/style-src
-    'style-src': ['\'self\'', '\'unsafe-inline\''],
+    'style-src': ['\'self\'', ...(process.env.NODE_ENV === 'development' ? ['\'unsafe-inline\''] : [])],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/worker-src
     'worker-src': ['\'self\'', 'blob:'],
