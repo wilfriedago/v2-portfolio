@@ -1,7 +1,6 @@
 import '@/styles/tailwind.scss'
 
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
 
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
@@ -11,23 +10,8 @@ import { Footer, Header } from '@/components/organisms'
 import { SITE_METADATA } from '@/constants'
 import { cx } from '@/utils/cx'
 
+import { inter, jetbrainsMono } from './fonts'
 import Providers from './providers'
-
-const inter = Inter({
-  display: 'swap',
-  preload: true,
-  style: 'normal',
-  subsets: ['latin'],
-  variable: '--font-inter'
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  display: 'swap',
-  preload: true,
-  style: 'normal',
-  subsets: ['latin'],
-  variable: '--font-jetbrains-mono'
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_METADATA.url),
