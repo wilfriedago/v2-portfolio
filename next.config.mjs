@@ -11,7 +11,7 @@ const securityHeaders = {
   'Cross-Origin-Embedder-Policy': 'require-corp',
 
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy
-  'Referrer-Policy': 'no-referrer, strict-origin-when-cross-origin',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
 
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options
   'X-Frame-Options': 'SAMEORIGIN',
@@ -59,9 +59,13 @@ class VeliteWebpackPlugin {
 }
 
 /** @type {import('next').NextConfig} */
-const config = {
+const nextConfig = {
   async headers() {
     return [{ headers: Object.entries(securityHeaders).map(([key, value]) => ({ key, value })), source: '/(.*)' }]
+  },
+  devIndicators: {
+    buildActivity: true,
+    buildActivityPosition: 'bottom-left'
   },
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -80,4 +84,4 @@ const config = {
   }
 }
 
-export default config
+export default nextConfig
