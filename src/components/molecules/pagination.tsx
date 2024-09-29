@@ -1,10 +1,10 @@
 import { Button } from '@/components/atoms'
 import { ArrowLeftIcon, ArrowRightIcon } from '@/components/icons'
 import { cx } from '@/utils/cx'
-import type { PaginationMetadata } from '@/utils/pagination'
+import type { PaginateMetadata } from '@/utils/paginate'
 
 type PaginationProps = React.HTMLAttributes<HTMLDivElement> &
-  PaginationMetadata & {
+  PaginateMetadata & {
     collections?: string
     onPageChange: (newPage: number) => void
   }

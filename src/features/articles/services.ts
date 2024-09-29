@@ -1,13 +1,13 @@
-import { paginate, type PaginationOptions } from '@/utils/pagination'
+import { paginate, type PaginateOptions, type PaginateResult } from '@/utils/paginate'
 
 import { type Article, articles, type Category, type Tag } from 'contents'
 
 import { MIN_ARTICLES_PER_PAGE } from './constants'
 
 /**
- * Parameters for retrieving articles with pagination and filters.
+ * Parameters for retrieving articles with paginate and filters.
  */
-export type GetAllArticlesOptions = Partial<PaginationOptions> & {
+export type GetAllArticlesOptions = Partial<PaginateOptions> & {
   filters?: {
     tags?: Tag['slug'][]
     categories?: Category['slug'][]
@@ -18,7 +18,7 @@ export type GetAllArticlesOptions = Partial<PaginationOptions> & {
  * Retrieves articles based on the provided parameters.
  * @throws {Error} If page number of items per page are invalid.
  */
-export function getAllArticles({ filters = {}, itemsPerPage = MIN_ARTICLES_PER_PAGE, page = 1 }: GetAllArticlesOptions = {}) {
+export function getAllArticles({ filters = {}, itemsPerPage = MIN_ARTICLES_PER_PAGE, page = 1 }: GetAllArticlesOptions = {}): PaginateResult<Article> {
   if (!Number.isInteger(page) || page < 1) {
     throw new Error('Page number must be a positive integer')
   }
@@ -43,18 +43,19 @@ export function getAllArticles({ filters = {}, itemsPerPage = MIN_ARTICLES_PER_P
 /**
  * Parameters for retrieving a single article by slug.
  */
-export type GetArticleParams = {
+export type GetArticleOptions = {
   slug?: Article['slug']
 }
 
 /**
  * Retrieves a single article by slug.
  */
-export function getArticle({ slug }: GetArticleParams) {
+export function getArticle({ slug }: GetArticleOptions): Article | null {
   if (!slug) {
     return null
   }
 
-  // TODO: Simplify this implementation by using a Map instead of an array, for faster lookups.
-  return articles.find((article) => article.slug === slug)
+  const articleMap = new Map(articles.map((article) => [article.slug, article]))
+
+  return articleMap.get(slug) || null
 }

@@ -1,25 +1,30 @@
 import type { Metadata } from 'next'
-import type { TemplateString } from 'next/dist/lib/metadata/types/metadata-types'
-import type { OpenGraph } from 'next/dist/lib/metadata/types/opengraph-types'
-import type { Twitter } from 'next/dist/lib/metadata/types/twitter-types'
 
 import { PAGES, ROUTES, SITE_METADATA } from '@/constants'
 
 import { getURL } from './url'
 
-type BaseMetadata = {
+export type BaseMetadata = {
   url: string
-  title: string | TemplateString
+  title: Exclude<Metadata['title'], null | undefined>
   description?: string
-  ogImageUrl?: string
+  imageUrl?: string
   keywords?: string[]
 }
 
-type WebsiteMetadata = BaseMetadata & {
-  type?: 'website'
+export type WebsiteMetadata = BaseMetadata & {
+  type: 'website'
 }
 
-type ArticleMetadata = BaseMetadata & {
+export type ProfileMetadata = BaseMetadata & {
+  type: 'profile'
+  firstName?: string
+  lastName?: string
+  username?: string
+  gender?: string
+}
+
+export type ArticleMetadata = BaseMetadata & {
   type: 'article'
   publishedTime?: string
   modifiedTime?: string
@@ -30,78 +35,61 @@ type ArticleMetadata = BaseMetadata & {
   tags?: string[]
 }
 
-export function getMetadata({
-  type = 'website',
-  description,
-  keywords,
-  title,
-  url,
-  ogImageUrl,
-  ...restOpenGraphMetadata
-}: WebsiteMetadata | ArticleMetadata): Metadata {
-  const defaultMetadata: Metadata = {
+export function getMetadata({ url, title, description, keywords, imageUrl, ...rest }: WebsiteMetadata | ArticleMetadata | ProfileMetadata) {
+  const defaultMetadata: Omit<Metadata, 'openGraph' | 'twitter'> = {
     title,
     description,
+    applicationName: SITE_METADATA.title,
     alternates: {
       canonical: url,
-      languages: {
-        'en-US': url,
-        'en-GB': url,
-        'en': url
-      },
+      languages: { en: url },
       types: { 'application/rss+xml': ROUTES.FEED }
     },
     appleWebApp: {
       capable: true,
-      statusBarStyle: 'black-translucent',
-      title: SITE_METADATA.title
+      title: SITE_METADATA.title,
+      statusBarStyle: 'black-translucent'
     },
-    applicationName: SITE_METADATA.title,
     authors: {
       name: SITE_METADATA.author.name,
       url: getURL(PAGES.ABOUT)
     },
-    creator: SITE_METADATA.author.name,
-    formatDetection: { telephone: false },
     generator: 'Next.js',
+    creator: SITE_METADATA.author.name,
+    publisher: SITE_METADATA.author.name,
+    formatDetection: { telephone: false },
     keywords,
     other: {
       'google': 'notranslate',
       'mobile-web-app-capable': 'yes',
       'msapplication-config': '/browserconfig.xml'
     },
-    publisher: SITE_METADATA.author.name,
-    referrer: 'origin',
+    referrer: 'strict-origin-when-cross-origin',
     manifest: '/manifest.webmanifest',
     robots: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
   }
 
-  const images = ogImageUrl ? [{ url: ogImageUrl, alt: description, secureUrl: ogImageUrl, height: 630, width: 1200, type: 'image/png' }] : []
+  const images = imageUrl ? [{ url: imageUrl, alt: description, secureUrl: imageUrl, height: 630, width: 1200, type: 'image/png' }] : []
 
-  const openGraphMetadata: OpenGraph = {
+  const openGraphMetadata: Metadata['openGraph'] = {
+    url,
+    title,
     description,
-    alternateLocale: SITE_METADATA.locale,
-    countryName: SITE_METADATA.author.country,
-    determiner: 'the',
-    ttl: 604_800,
     images,
-    emails: [SITE_METADATA.author.email],
     locale: SITE_METADATA.locale,
     siteName: SITE_METADATA.title,
-    title,
-    type,
-    url
+    emails: [SITE_METADATA.author.email]
   }
 
-  const twitterMetadata: Twitter = {
+  const twitterMetadata: Metadata['twitter'] = {
     card: 'summary_large_image',
     title,
+    description,
     images,
-    creator: SITE_METADATA.author.handle,
     site: SITE_METADATA.author.handle,
-    creatorId: SITE_METADATA.author.handle,
-    description
+    creator: SITE_METADATA.author.handle,
+    creatorId: SITE_METADATA.author.handle
   }
 
-  return { ...defaultMetadata, openGraph: { ...openGraphMetadata, ...restOpenGraphMetadata }, twitter: twitterMetadata }
+  return { ...defaultMetadata, openGraph: { ...openGraphMetadata, ...rest }, twitter: twitterMetadata }
 }

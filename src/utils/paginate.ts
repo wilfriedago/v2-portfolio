@@ -1,20 +1,20 @@
-export type PaginationOptions = {
+export type PaginateOptions = {
   page: number
   itemsPerPage: number
 }
 
-export type PaginationMetadata = {
+export type PaginateMetadata = {
   totalPages: number
   totalItems: number
   hasNextPage: boolean
   hasPreviousPage: boolean
-} & PaginationOptions
+} & PaginateOptions
 
-export type PaginationResult<T> = {
+export type PaginateResult<T> = {
   items: T[]
-} & PaginationMetadata
+} & PaginateMetadata
 
-export function paginate<T>({ items, itemsPerPage, page }: { items: T[] } & PaginationOptions): PaginationResult<T> {
+export function paginate<T>({ items, itemsPerPage, page }: { items: T[] } & PaginateOptions): PaginateResult<T> {
   const totalItems = items.length
 
   const totalPages = Math.ceil(totalItems / itemsPerPage)

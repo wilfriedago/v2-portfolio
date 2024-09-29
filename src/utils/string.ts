@@ -37,29 +37,38 @@ type Author = {
  * ```
  *
  * @param {string} input - The input string in the format `Full Name <Email> | Website URL | Avatar URL | 'Contribution'`.
- * @returns {Author} An object containing the parsed author details:
- * - `name` {string}: The full name of the author.
- * - `email` {string}: The email address of the author.
- * - `website` {string}: The website URL of the author.
- * - `avatarUrl` {string}: The URL to the author's avatar image.
- * - `contribution` {string}: The description or contribution of the author.
+ * @returns {Author} An object containing the parsed author details.
  * @throws {Error} Throws an error with detailed context if the input string does not match the expected format.
  */
 export function parseAuthor(input: string): Author {
-  const regex = /^(.*?)\s<(.+?)>\s\|\s(https?:\/\/\S+)\s\|\s(https?:\/\/\S+)\s\|\s'(.+)'$/
+  // Define the regex pattern to match the expected format
+  const pattern = /^([^<]+)\s<([^>]*)>\s\|\s([^|]*)\s\|\s([^|]*)\s\|\s'([^']*)'$/
 
-  const match = input.match(regex)
+  // Attempt to match the input string against the pattern
+  const match = input.match(pattern)
 
-  if (!match || !match[1] || match.length !== 6) {
-    throw new Error(`Invalid author string format. Expected format: "Full Name <Email> | Website URL | Avatar URL | 'Contribution'". Received: "${input}"`)
+  if (!match) {
+    // If no match is found, throw an error with context
+    throw new Error(
+      `Invalid author string format. Expected format: "Full Name <Email> | Website URL | Avatar URL | 'Contribution'". Received: "${input}"`
+    )
   }
 
+  // Destructure the matched groups into respective fields
+  const [, name, email, website, avatarUrl, contribution] = match
+
+  if (!name) {
+    // If the name is missing, throw an error
+    throw new Error(`Author name is required. Received: "${input}"`)
+  }
+
+  // Return an object with the parsed values
   return {
-    name: match[1],
-    email: match[2],
-    website: match[3],
-    avatarUrl: match[4],
-    contribution: match[5]
+    name: name.trim(),
+    email: email?.trim(),
+    website: website?.trim(),
+    avatarUrl: avatarUrl?.trim(),
+    contribution: contribution?.trim()
   }
 }
 
