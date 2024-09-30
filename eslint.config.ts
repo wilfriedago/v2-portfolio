@@ -59,22 +59,14 @@ export default antfu(
         'error',
         {
           groups: [
-            // Side effect imports.
-            [String.raw`^\u0000`],
-            // Node.js builtins.
-            ['^node:'],
-            // Packages. `react`, `react-dom`, `next` are grouped together
-            ['^react', '^react-dom', '^next'],
-            // External packages.
-            [String.raw`^@?\w`, '^next-'],
-            // Internal packages.
-            [String.raw`^@/`],
-            // Custom imports.
-            [String.raw`^contents`],
-            // Parent imports. Put `..` last.
-            [String.raw`^\.\.(?!/?$)`, String.raw`^\.\./?$`],
-            // Other relative imports. Put same-folder imports and `.` last.
-            [String.raw`^\.`]
+            [String.raw`^\u0000`], // Side effect imports.
+            ['^node:'], // Node.js builtins.
+            ['^react', '^react-dom', '^next'], // Packages. `react`, `react-dom`, `next` are grouped together
+            [String.raw`^@?\w`, '^next-'], // External packages.
+            [String.raw`^@/`], // Internal packages.
+            [String.raw`^contents`], // Custom imports.
+            [String.raw`^\.\.(?!/?$)`, String.raw`^\.\./?$`], // Parent imports. Put `..` last.
+            [String.raw`^\.`] // Other relative imports. Put same-folder imports and `.` last.
           ]
         }
       ]
@@ -131,7 +123,8 @@ export default antfu(
     files: ['src/**/*'],
     plugins: { 'check-file': checkFile },
     rules: {
-      'check-file/filename-naming-convention': ['error', { '**/*.{ts,tsx}': 'KEBAB_CASE' }, { ignoreMiddleExtensions: true }]
+      'check-file/filename-naming-convention': ['error', { '**': 'KEBAB_CASE' }, { ignoreMiddleExtensions: true }],
+      'check-file/folder-naming-convention': ['error', { '**/!((pages)|(routes))': 'KEBAB_CASE' }]
     }
   },
   {
