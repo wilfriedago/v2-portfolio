@@ -19,7 +19,7 @@ export function Header({ className, ...props }: HeaderProps) {
           <div className="mx-auto w-full max-w-7xl lg:px-8">
             <div className="relative px-4 sm:px-8 lg:px-12">
               <div className="mx-auto max-w-2xl lg:max-w-5xl">
-                <div className="relative flex gap-4">
+                <nav className="relative flex gap-4">
                   <div className="flex flex-1">
                     <div className="pointer-events-auto flex size-10 items-center justify-center rounded-full p-0.5 transition-all duration-300 hocus:ring-emerald-500/20 dark:ring-2 dark:ring-white/10 dark:hocus:ring-emerald-500/20">
                       <Logo />
@@ -27,7 +27,7 @@ export function Header({ className, ...props }: HeaderProps) {
                   </div>
 
                   <div className="pointer-events-auto hidden flex-1 justify-end md:flex md:justify-center">
-                    <ul role="navigation" className="flex rounded-full bg-white/20 px-3 text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5  backdrop-blur-sm dark:bg-zinc-800/40 dark:text-zinc-200 dark:ring-white/10 dark:backdrop-blur lg:left-72 xl:left-80">
+                    <ul role="menu" className="flex rounded-full bg-white/20 px-3 text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5  backdrop-blur-sm dark:bg-zinc-800/40 dark:text-zinc-200 dark:ring-white/10 dark:backdrop-blur lg:left-72 xl:left-80">
                       {HEADER_LINKS.map((link) => (
                         <li key={link.href}>
                           <Link
@@ -55,7 +55,7 @@ export function Header({ className, ...props }: HeaderProps) {
                       <ThemeSwitch />
                     </div>
                   </div>
-                </div>
+                </nav>
               </div>
             </div>
           </div>

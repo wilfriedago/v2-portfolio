@@ -95,7 +95,7 @@ export default function ArticlePage({ params }: Readonly<ArticlePageProps>) {
 
       <div className="flex w-full justify-between">
         <article className="mdx w-9/12">
-          <MDX content={article.content} />
+          <MDX code={article.code} />
         </article>
         <aside className="relative w-3/12">
           <TableOfContent headings={article.toc} className="sticky top-0 ml-8 max-w-64 border-l-2 border-zinc-200 dark:border-zinc-700" />

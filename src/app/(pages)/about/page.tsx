@@ -19,7 +19,6 @@ export default function AboutPage() {
           className="aspect-square rotate-0 rounded-2xl bg-zinc-100 object-cover dark:bg-zinc-800 lg:rotate-3"
           src="/images/portrait.png"
           alt="Spencer Sharp"
-          placeholder="blur"
           height={400}
           width={400}
           priority
