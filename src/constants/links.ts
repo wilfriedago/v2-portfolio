@@ -1,35 +1,7 @@
 import { GithubIcon, InstagramIcon, LinkedInIcon, XIcon } from '@/components/icons'
 
-/** Site metadata */
-export const SITE_METADATA = {
-  title: 'Wilfried AGO – Full-stack Software Engineer',
-  description: 'My personal portfolio website',
-  locale: 'en_US',
-  url: process.env['NEXT_PUBLIC_SITE_URL'] ?? 'https://localhost:3000',
-  author: {
-    name: 'Wilfried AGO',
-    handle: '@wilfriedago',
-    email: 'me@wilfriedago.dev',
-    country: 'Benin',
-    description: 'Full-stack Software Engineer based in Cotonou, Benin. I love building software solutions that solve real-world problems.'
-  }
-} as const
-
-/** Navigation links */
-export const PAGES = {
-  HOME: '/',
-  ABOUT: '/about',
-  BLOG: '/blog',
-  COLOPHON: '/colophon',
-  CONTACT: '/contact',
-  PROJECTS: '/projects',
-  USES: '/uses'
-} as const
-
-export const ROUTES = {
-  FEED: '/rss.xml',
-  OG: '/og'
-} as const
+import { PAGES } from './pages'
+import { ROUTES } from './routes'
 
 /** Social media links */
 export const SOCIAL_LINKS = [

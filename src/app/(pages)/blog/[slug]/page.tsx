@@ -4,7 +4,7 @@ import Script from 'next/script'
 
 import { Link, MDX } from '@/components/atoms'
 import { TableOfContent } from '@/components/molecules'
-import { SITE_METADATA } from '@/constants'
+import { METADATA } from '@/constants'
 import { getAllArticles, getArticle } from '@/features/articles/services'
 import { TagBadge } from '@/features/tags/components'
 import { formatDate } from '@/utils/date'
@@ -30,8 +30,8 @@ export function generateMetadata({ params }: ArticlePageProps) {
   return getMetadata({
     type: 'article',
     url: getURL(article.permalink),
-    ogImageUrl: article.ogImageUrl,
-    title: { absolute: `${article.title} – ${SITE_METADATA.author.name} Blog` },
+    imageUrl: article.ogImageUrl,
+    title: { absolute: `${article.title} – ${METADATA.author.name} Blog` },
     description: article.description,
     section: article.category,
     category: article.category,

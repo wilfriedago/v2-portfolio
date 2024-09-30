@@ -9,28 +9,28 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Button } from '@/components/atoms'
 import { GridPattern } from '@/components/molecules'
 import { Footer, Header } from '@/components/organisms'
-import { SITE_METADATA } from '@/constants'
+import { METADATA } from '@/constants'
 import { cx } from '@/utils/cx'
 
 import { inter, jetbrainsMono } from './fonts'
 import Providers from './providers'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_METADATA.url),
+  metadataBase: new URL(METADATA.url),
   openGraph: {
     title: {
-      default: SITE_METADATA.author.name,
-      template: `%s – ${SITE_METADATA.author.name}`
+      default: METADATA.author.name,
+      template: `%s – ${METADATA.author.name}`
     }
   },
   title: {
-    default: SITE_METADATA.author.name,
-    template: `%s – ${SITE_METADATA.author.name}`
+    default: METADATA.author.name,
+    template: `%s – ${METADATA.author.name}`
   },
   twitter: {
     title: {
-      default: SITE_METADATA.author.name,
-      template: `%s – ${SITE_METADATA.author.name}`
+      default: METADATA.author.name,
+      template: `%s – ${METADATA.author.name}`
     }
   }
 }

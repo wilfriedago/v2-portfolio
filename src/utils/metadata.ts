@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { PAGES, ROUTES, SITE_METADATA } from '@/constants'
+import { METADATA, PAGES, ROUTES } from '@/constants'
 
 import { getURL } from './url'
 
@@ -39,7 +39,7 @@ export function getMetadata({ url, title, description, keywords, imageUrl, ...re
   const defaultMetadata: Omit<Metadata, 'openGraph' | 'twitter'> = {
     title,
     description,
-    applicationName: SITE_METADATA.title,
+    applicationName: METADATA.title,
     alternates: {
       canonical: url,
       languages: { en: url },
@@ -47,16 +47,16 @@ export function getMetadata({ url, title, description, keywords, imageUrl, ...re
     },
     appleWebApp: {
       capable: true,
-      title: SITE_METADATA.title,
+      title: METADATA.title,
       statusBarStyle: 'black-translucent'
     },
     authors: {
-      name: SITE_METADATA.author.name,
+      name: METADATA.author.name,
       url: getURL(PAGES.ABOUT)
     },
     generator: 'Next.js',
-    creator: SITE_METADATA.author.name,
-    publisher: SITE_METADATA.author.name,
+    creator: METADATA.author.name,
+    publisher: METADATA.author.name,
     formatDetection: { telephone: false },
     keywords,
     other: {
@@ -76,9 +76,9 @@ export function getMetadata({ url, title, description, keywords, imageUrl, ...re
     title,
     description,
     images,
-    locale: SITE_METADATA.locale,
-    siteName: SITE_METADATA.title,
-    emails: [SITE_METADATA.author.email]
+    locale: METADATA.locale,
+    siteName: METADATA.title,
+    emails: [METADATA.author.email]
   }
 
   const twitterMetadata: Metadata['twitter'] = {
@@ -86,9 +86,9 @@ export function getMetadata({ url, title, description, keywords, imageUrl, ...re
     title,
     description,
     images,
-    site: SITE_METADATA.author.handle,
-    creator: SITE_METADATA.author.handle,
-    creatorId: SITE_METADATA.author.handle
+    site: METADATA.author.handle,
+    creator: METADATA.author.handle,
+    creatorId: METADATA.author.handle
   }
 
   return { ...defaultMetadata, openGraph: { ...openGraphMetadata, ...rest }, twitter: twitterMetadata }

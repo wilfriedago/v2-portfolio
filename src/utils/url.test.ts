@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { SITE_METADATA } from '@/constants'
+import { METADATA } from '@/constants'
 
 import { getURL } from './url' // Adjust the import to match your actual file path
 
@@ -9,7 +9,7 @@ describe('getURL', () => {
     const path = '/about'
     const result = getURL(path)
 
-    expect(result).toBe(`${SITE_METADATA.url}/about`)
+    expect(result).toBe(`${METADATA.url}/about`)
   })
 
   it('should return the correct URL when searchParams are provided', () => {
@@ -17,7 +17,7 @@ describe('getURL', () => {
     const searchParams = { q: 'test', page: '1' }
     const result = getURL(path, searchParams)
 
-    expect(result).toBe(`${SITE_METADATA.url}/search?q=test&page=1`)
+    expect(result).toBe(`${METADATA.url}/search?q=test&page=1`)
   })
 
   it('should use the provided baseUrl when specified', () => {
@@ -33,13 +33,13 @@ describe('getURL', () => {
     const searchParams = { category: 'electronics', sort: 'price_asc' }
     const result = getURL(path, searchParams)
 
-    expect(result).toBe(`${SITE_METADATA.url}/products?category=electronics&sort=price_asc`)
+    expect(result).toBe(`${METADATA.url}/products?category=electronics&sort=price_asc`)
   })
 
   it('should handle an empty path correctly', () => {
     const path = ''
     const result = getURL(path)
 
-    expect(result).toBe(`${SITE_METADATA.url}/`)
+    expect(result).toBe(`${METADATA.url}/`)
   })
 })

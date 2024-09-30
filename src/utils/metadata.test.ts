@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { SITE_METADATA } from '@/constants'
+import { METADATA } from '@/constants'
 
 import type { ArticleMetadata, ProfileMetadata, WebsiteMetadata } from './metadata'
 import { getMetadata } from './metadata'
@@ -24,7 +24,7 @@ describe('getMetadata', () => {
 
     expect(result.title).toBe(websiteMetadata.title)
     expect(result.description).toBe(websiteMetadata.description)
-    expect(result.applicationName).toBe(SITE_METADATA.title)
+    expect(result.applicationName).toBe(METADATA.title)
     expect(result.alternates?.canonical).toBe(websiteMetadata.url)
     expect(result.generator).toBe('Next.js')
     expect(result.keywords).toEqual(websiteMetadata.keywords)
