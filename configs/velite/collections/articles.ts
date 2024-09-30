@@ -11,7 +11,7 @@ export const articles = defineCollection({
     .object({
       authors: s.array(s.string()),
       category: s.string(),
-      content: s.mdx(),
+      code: s.mdx(),
       cover: s.image().optional(),
       description: s.string().max(999).optional(),
       status: s.enum(['draft', 'published']).default('published'),
