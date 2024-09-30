@@ -67,5 +67,56 @@ jobs:
       - name: 🔬 Type checking
         run: pnpm tsc
 
+  test:
+    name: 🧪 Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: ⬇️ Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Retrieve Git history, needed to verify commits
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - name: 📥 Installing project dependencies
+        run: pnpm install --no-frozen-lockfile
+
       - name: 🧪 Testing
         run: pnpm test
+
+  coverage:
+    name: 📊 Coverage
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: ⬇️ Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Retrieve Git history, needed to verify commits
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - name: 📥 Installing project dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: 📊 Coverage report
+        run: pnpm test:coverage
