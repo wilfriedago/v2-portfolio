@@ -7,6 +7,7 @@ import { getMetadata } from '@/utils/metadata'
 import { getURL } from '@/utils/url'
 
 export const metadata = getMetadata({
+  type: 'website',
   title: { absolute: 'Wilfried AGO – Full-stack Software Engineer' },
   description: 'I\'m a full-stack software engineer from Benin 🇧🇯. Visit my website to learn more about me and my projects',
   keywords: ['open-source', 'full-stack', 'software engineer', 'benin', 'bio', 'developer', 'portfolio', 'development', 'android', 'web'],

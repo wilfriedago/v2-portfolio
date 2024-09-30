@@ -3,6 +3,7 @@ import { getMetadata } from '@/utils/metadata'
 import { getURL } from '@/utils/url'
 
 export const metadata = getMetadata({
+  type: 'website',
   description: 'Colophon description',
   keywords: ['colophon'],
   title: 'Colophon',
