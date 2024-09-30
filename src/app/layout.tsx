@@ -1,10 +1,12 @@
 import '@/styles/tailwind.scss'
 
 import type { Metadata, Viewport } from 'next'
+import Link from 'next/link'
 
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 
+import { Button } from '@/components/atoms'
 import { GridPattern } from '@/components/molecules'
 import { Footer, Header } from '@/components/organisms'
 import { SITE_METADATA } from '@/constants'
@@ -56,6 +58,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         )}
       >
         <Providers>
+          <Button variant="secondary" size="lg" className="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50">
+            <Link href="#main">Skip to main content</Link>
+          </Button>
           <div className="flex w-full">
             <div className="fixed inset-0 flex justify-center sm:px-8">
               <div className="flex w-full max-w-7xl lg:px-8">

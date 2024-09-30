@@ -26,13 +26,13 @@ export function Header({ className, ...props }: HeaderProps) {
                     </div>
                   </div>
 
-                  <nav id="menu" className="pointer-events-auto hidden flex-1 justify-end md:flex md:justify-center">
-                    <ul className="flex rounded-full bg-white/20 px-3 text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5  backdrop-blur-sm dark:bg-zinc-800/40 dark:text-zinc-200 dark:ring-white/10 dark:backdrop-blur lg:left-72 xl:left-80">
+                  <div className="pointer-events-auto hidden flex-1 justify-end md:flex md:justify-center">
+                    <ul role="navigation" className="flex rounded-full bg-white/20 px-3 text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5  backdrop-blur-sm dark:bg-zinc-800/40 dark:text-zinc-200 dark:ring-white/10 dark:backdrop-blur lg:left-72 xl:left-80">
                       {HEADER_LINKS.map((link) => (
                         <li key={link.href}>
                           <Link
-                            title={`Navigate to ${link.title} page`}
                             href={link.href}
+                            title={link.title}
                             className={cx(
                               'relative block px-3 py-2',
                               pathname === link.href
@@ -40,7 +40,7 @@ export function Header({ className, ...props }: HeaderProps) {
                                 : 'hocus:text-emerald-500 dark:hocus:text-emerald-400'
                             )}
                           >
-                            {link.title}
+                            {link.name}
                             {pathname === link.href && (
                               <span className="absolute inset-x-1 -bottom-px h-px bg-gradient-to-r from-emerald-500/0 via-emerald-500/40 to-emerald-500/0 dark:from-emerald-400/0 dark:via-emerald-400/40 dark:to-emerald-400/0" />
                             )}
@@ -48,7 +48,7 @@ export function Header({ className, ...props }: HeaderProps) {
                         </li>
                       ))}
                     </ul>
-                  </nav>
+                  </div>
 
                   <div className="flex justify-end md:flex-1">
                     <div className="pointer-events-auto flex size-10 items-center justify-center rounded-full p-0.5 transition-all duration-300 hocus:ring-emerald-500/20 dark:ring-2 dark:ring-white/10 dark:hocus:ring-emerald-500/20">
