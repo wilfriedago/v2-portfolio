@@ -1,6 +1,6 @@
 import { Feed } from 'feed'
 
-import { PAGES, ROUTES, SITE_METADATA } from '@/constants'
+import { METADATA, PAGES, ROUTES } from '@/constants'
 import { getYear } from '@/utils/date'
 import { getURL } from '@/utils/url'
 
@@ -8,22 +8,22 @@ import { articles } from 'contents'
 
 export function GET(_request: Request) {
   const feed = new Feed({
-    id: SITE_METADATA.url,
+    id: METADATA.url,
     language: 'en-US',
     title: 'Wilfried AGO, Blog',
-    description: SITE_METADATA.description,
+    description: METADATA.description,
     link: getURL(PAGES.BLOG),
     favicon: getURL('favicon.ico'),
     image: getURL('favicon.ico'), // TODO: Add a logo
     feed: getURL(ROUTES.FEED),
     author: {
-      name: SITE_METADATA.author.name,
-      email: SITE_METADATA.author.email,
+      name: METADATA.author.name,
+      email: METADATA.author.email,
       link: getURL(PAGES.ABOUT)
     },
     ttl: 60, // Time to live in minutes
     updated: new Date(),
-    copyright: `Copyright ${getYear()}, ${SITE_METADATA.author.name}`,
+    copyright: `Copyright ${getYear()}, ${METADATA.author.name}`,
     docs: 'https://www.rssboard.org/rss-specification'
   })
 

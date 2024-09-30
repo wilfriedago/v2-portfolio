@@ -4,6 +4,7 @@ import { getMetadata } from '@/utils/metadata'
 import { getURL } from '@/utils/url'
 
 export const metadata = getMetadata({
+  type: 'profile',
   title: 'About',
   description: 'I\'m Spencer Sharp. I live in New York City, where I design the future.',
   keywords: ['bio', 'biography', 'information', 'about', 'career'],
@@ -18,7 +19,6 @@ export default function AboutPage() {
           className="aspect-square rotate-0 rounded-2xl bg-zinc-100 object-cover dark:bg-zinc-800 lg:rotate-3"
           src="/images/portrait.png"
           alt="Spencer Sharp"
-          placeholder="blur"
           height={400}
           width={400}
           priority

@@ -1,7 +1,7 @@
+// @ts-check
+
 import path from 'node:path'
 import url from 'node:url'
-
-import { build } from 'velite'
 
 const __filename = url.fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -11,7 +11,7 @@ const securityHeaders = {
   'Cross-Origin-Embedder-Policy': 'require-corp',
 
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy
-  'Referrer-Policy': 'no-referrer, strict-origin-when-cross-origin',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
 
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options
   'X-Frame-Options': 'SAMEORIGIN',
@@ -41,27 +41,32 @@ const securityHeaders = {
   'Access-Control-Allow-Origin': '*'
 }
 
-class VeliteWebpackPlugin {
-  // eslint-disable-next-line sonarjs/public-static-readonly
-  static started = false
+const isDev = process.argv.includes('dev')
+const isBuild = process.argv.includes('build')
 
-  apply(/** @type {import('webpack').Compiler} */ compiler) {
-    compiler.hooks.beforeCompile.tapPromise('VeliteWebpackPlugin', async () => {
-      if (VeliteWebpackPlugin.started) {
-        return
-      }
-      VeliteWebpackPlugin.started = true
-      const dev = compiler.options.mode === 'development'
-
-      await build({ clean: !dev, strict: !dev, watch: dev, logLevel: dev ? 'debug' : 'info' })
-    })
-  }
+if (!process.env['VELITE_STARTED'] && (isDev || isBuild)) {
+  process.env['VELITE_STARTED'] = '1'
+  const { build } = await import('velite')
+  await build({ watch: isDev, clean: isBuild, strict: isBuild, logLevel: process.env.NODE_ENV === 'production' ? 'info' : 'debug' })
 }
 
 /** @type {import('next').NextConfig} */
-const config = {
+const nextConfig = {
   async headers() {
-    return [{ headers: Object.entries(securityHeaders).map(([key, value]) => ({ key, value })), source: '/(.*)' }]
+    return [{
+      source: '/(.*)',
+      headers: Object.entries(securityHeaders).map(([key, value]) => ({ key, value }))
+    }]
+  },
+  experimental: {
+    turbo: {
+      rules: {
+        '*.scss': {
+          loaders: ['sass-loader'],
+          as: '*.css'
+        }
+      }
+    }
   },
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -73,11 +78,7 @@ const config = {
   },
   sassOptions: {
     includePaths: [path.join(__dirname, 'src/styles')]
-  },
-  webpack: (config) => {
-    config.plugins.push(new VeliteWebpackPlugin())
-    return config
   }
 }
 
-export default config
+export default nextConfig

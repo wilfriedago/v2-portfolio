@@ -1,56 +1,32 @@
 import { GithubIcon, InstagramIcon, LinkedInIcon, XIcon } from '@/components/icons'
 
-/** Site metadata */
-export const SITE_METADATA = {
-  title: 'Wilfried AGO – Full-stack Software Engineer',
-  description: 'My personal portfolio website',
-  locale: 'en_US',
-  url: process.env['NEXT_PUBLIC_SITE_URL'] ?? 'https://localhost:3000',
-  author: {
-    name: 'Wilfried AGO',
-    handle: '@wilfriedago',
-    email: 'me@wilfriedago.dev',
-    country: 'Benin',
-    description: 'Full-stack Software Engineer based in Cotonou, Benin. I love building software solutions that solve real-world problems.'
-  }
-} as const
-
-/** Navigation links */
-export const PAGES = {
-  HOME: '/',
-  ABOUT: '/about',
-  BLOG: '/blog',
-  COLOPHON: '/colophon',
-  CONTACT: '/contact',
-  PROJECTS: '/projects',
-  USES: '/uses'
-} as const
-
-export const ROUTES = {
-  FEED: '/rss.xml',
-  OG: '/og'
-} as const
+import { PAGES } from './pages'
+import { ROUTES } from './routes'
 
 /** Social media links */
 export const SOCIAL_LINKS = [
   {
-    href: 'https://github.com/wilfriedago',
+    name: 'GitHub',
     icon: GithubIcon,
+    href: 'https://github.com/wilfriedago',
     title: 'Check out my GitHub profile'
   },
   {
-    href: 'https://www.linkedin.com/in/wilfriedago',
+    name: 'LinkedIn',
     icon: LinkedInIcon,
+    href: 'https://www.linkedin.com/in/wilfriedago',
     title: 'Connect with me on LinkedIn'
   },
   {
-    href: 'https://x.com/wilfriedago_',
+    name: 'X',
     icon: XIcon,
+    href: 'https://x.com/wilfriedago_',
     title: 'Follow me on X'
   },
   {
-    href: 'https://www.instagram.com/wilfriedago_/',
+    name: 'Instagram',
     icon: InstagramIcon,
+    href: 'https://www.instagram.com/wilfriedago_/',
     title: 'Follow me on Instagram'
   }
 ]
@@ -58,24 +34,29 @@ export const SOCIAL_LINKS = [
 /** Header links */
 export const HEADER_LINKS = [
   {
+    name: 'About',
     href: PAGES.ABOUT,
-    title: 'About'
+    title: 'Learn more about me'
   },
   {
+    name: 'Blog',
     href: PAGES.BLOG,
-    title: 'Blog'
+    title: 'Read my latest articles'
   },
   {
+    name: 'Projects',
     href: PAGES.PROJECTS,
-    title: 'Projects'
+    title: 'Explore my projects'
   },
   {
+    name: 'Contact',
     href: PAGES.CONTACT,
-    title: 'Contact'
+    title: 'Feel free to reach out'
   },
   {
+    name: 'Uses',
     href: PAGES.USES,
-    title: 'Uses'
+    title: 'Discover the tools I use'
   }
 ]
 
@@ -86,24 +67,29 @@ export const FOOTER_LINKS = [
     alt: 'Navigation links',
     links: [
       {
+        name: 'Home',
         href: PAGES.HOME,
-        title: 'Home'
+        title: 'Navigate to the Home page'
       },
       {
+        name: 'About',
         href: PAGES.ABOUT,
-        title: 'About'
+        title: 'Learn more about me'
       },
       {
+        name: 'Blog',
         href: PAGES.BLOG,
-        title: 'Blog'
+        title: 'Read my latest articles'
       },
       {
+        name: 'Projects',
         href: PAGES.PROJECTS,
-        title: 'Projects'
+        title: 'Explore my projects'
       },
       {
+        name: 'Uses',
         href: PAGES.USES,
-        title: 'Uses'
+        title: 'Discover the tools I use'
       }
     ]
   },
@@ -112,20 +98,24 @@ export const FOOTER_LINKS = [
     alt: 'Miscellaneous links',
     links: [
       {
+        name: 'Contact',
         href: PAGES.CONTACT,
-        title: 'Contact'
+        title: 'Feel free to reach out'
       },
       {
+        name: 'RSS Feed',
         href: ROUTES.FEED,
-        title: 'RSS Feed'
+        title: 'Subscribe to my RSS feed'
       },
       {
+        name: 'Colophon',
         href: PAGES.COLOPHON,
-        title: 'Colophon'
+        title: 'Learn more about this website'
       },
       {
+        name: 'Back to Top',
         href: '#header',
-        title: 'Back to Top'
+        title: 'Navigate to the top of the page'
       }
     ]
   }

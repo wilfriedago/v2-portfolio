@@ -20,7 +20,6 @@ export const CategoryList: React.FC<CategoryListProps> = ({ description, title }
           <li key={category.slug} className="w-full">
             <button
               type="button"
-              // onClick={() => handleToggleCategory(category.slug)}
               title={`View all articles related to ${category.name}`}
               className="flex w-full justify-between hover:text-emerald-600 dark:hover:text-emerald-400"
             >

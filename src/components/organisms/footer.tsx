@@ -1,3 +1,7 @@
+'use client'
+
+import { usePathname } from 'next/navigation'
+
 import { Link } from '@/components/atoms'
 import { FOOTER_LINKS } from '@/constants'
 import { cx } from '@/utils/cx'
@@ -6,6 +10,8 @@ import { getYear } from '@/utils/date'
 type FooterProps = React.HTMLAttributes<HTMLDivElement>
 
 export function Footer({ className, ...props }: FooterProps) {
+  const pathname = usePathname()
+
   return (
     <footer id="footer" className={cx('mt-16 flex-none sm:mt-32', className)} {...props}>
       <div className="sm:px-8">
@@ -26,8 +32,8 @@ export function Footer({ className, ...props }: FooterProps) {
                         <ul className="flex flex-col flex-wrap justify-center gap-2 gap-x-6 gap-y-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
                           {group.links.map((link) => (
                             <li key={`footer-${link.href}`}>
-                              <Link title={link.title} href={link.href} className="underline">
-                                {link.title}
+                              <Link href={link.href} title={link.title} aria-current={pathname === link.href ? 'page' : undefined} className="underline">
+                                {link.name}
                               </Link>
                             </li>
                           ))}

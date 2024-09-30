@@ -1,23 +1,26 @@
 import * as runtime from 'react/jsx-runtime'
 
-const components = {}
+const sharedComponents = {
+  // Add your global components here
+}
 
-function getMDXComponent(content: string) {
+function getMDXComponent(code: string) {
   // eslint-disable-next-line sonarjs/code-eval, no-new-func
-  const fn = new Function(content)
+  const fn = new Function(code)
   return fn({ ...runtime }).default
 }
 
-type MdxProps = {
-  content?: string
+type MDXProps = {
+  code: string
+  components?: Record<string, React.ComponentType>
 }
 
-export function MDX({ content }: MdxProps) {
-  if (!content) {
+export function MDX({ code, components }: MDXProps) {
+  if (!code) {
     return null
   }
 
-  const MdxComponent = getMDXComponent(content)
+  const MdxComponent = getMDXComponent(code)
 
-  return <MdxComponent components={components} />
+  return <MdxComponent components={{ ...sharedComponents, ...components }} />
 }

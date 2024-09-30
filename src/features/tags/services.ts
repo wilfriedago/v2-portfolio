@@ -1,11 +1,11 @@
-import { paginate, type PaginationOptions, type PaginationResult } from '@/utils/pagination'
+import { paginate, type PaginateOptions, type PaginateResult } from '@/utils/paginate'
 
 import { type Tag, tags } from 'contents'
 
 import { MIN_TAGS_PER_PAGE } from './constants'
 
-export type GetAllTagsOptions = Partial<PaginationOptions>
+export type GetAllTagsOptions = Partial<PaginateOptions>
 
-export function getAllTags({ itemsPerPage = MIN_TAGS_PER_PAGE, page = 1 }: GetAllTagsOptions = {}): PaginationResult<Tag> {
+export function getAllTags({ itemsPerPage = MIN_TAGS_PER_PAGE, page = 1 }: GetAllTagsOptions = {}): PaginateResult<Tag> {
   return paginate<Tag>({ items: tags, itemsPerPage, page })
 }

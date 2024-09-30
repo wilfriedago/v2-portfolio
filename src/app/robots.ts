@@ -1,11 +1,11 @@
 import type { MetadataRoute } from 'next'
 
-import { ROUTES, SITE_METADATA } from '@/constants'
+import { METADATA, ROUTES } from '@/constants'
 import { getURL } from '@/utils/url'
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    host: SITE_METADATA.url,
+    host: METADATA.url,
     sitemap: getURL('sitemap.xml'),
     rules: {
       userAgent: '*',

@@ -1,50 +1,36 @@
 import '@/styles/tailwind.scss'
 
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import Link from 'next/link'
 
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 
+import { Button } from '@/components/atoms'
 import { GridPattern } from '@/components/molecules'
 import { Footer, Header } from '@/components/organisms'
-import { SITE_METADATA } from '@/constants'
+import { METADATA } from '@/constants'
 import { cx } from '@/utils/cx'
 
+import { inter, jetbrainsMono } from './fonts'
 import Providers from './providers'
 
-const inter = Inter({
-  display: 'swap',
-  preload: true,
-  style: 'normal',
-  subsets: ['latin'],
-  variable: '--font-inter'
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  display: 'swap',
-  preload: true,
-  style: 'normal',
-  subsets: ['latin'],
-  variable: '--font-jetbrains-mono'
-})
-
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_METADATA.url),
+  metadataBase: new URL(METADATA.url),
   openGraph: {
     title: {
-      default: SITE_METADATA.author.name,
-      template: `%s – ${SITE_METADATA.author.name}`
+      default: METADATA.author.name,
+      template: `%s – ${METADATA.author.name}`
     }
   },
   title: {
-    default: SITE_METADATA.author.name,
-    template: `%s – ${SITE_METADATA.author.name}`
+    default: METADATA.author.name,
+    template: `%s – ${METADATA.author.name}`
   },
   twitter: {
     title: {
-      default: SITE_METADATA.author.name,
-      template: `%s – ${SITE_METADATA.author.name}`
+      default: METADATA.author.name,
+      template: `%s – ${METADATA.author.name}`
     }
   }
 }
@@ -72,6 +58,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         )}
       >
         <Providers>
+          <Button variant="secondary" size="lg" className="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50">
+            <Link href="#main">Skip to main content</Link>
+          </Button>
           <div className="flex w-full">
             <div className="fixed inset-0 flex justify-center sm:px-8">
               <div className="flex w-full max-w-7xl lg:px-8">

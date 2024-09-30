@@ -11,6 +11,7 @@ type BlogPageProps = {
 }
 
 export const metadata = getMetadata({
+  type: 'website',
   title: 'Blog',
   description: 'Blog description',
   keywords: ['blog'],

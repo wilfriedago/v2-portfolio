@@ -3,11 +3,11 @@ import type { NextRequest } from 'next/server'
 
 import { getArticle } from '@/features/articles/services'
 
+export const runtime = 'edge'
+
 function toHex(arrayBuffer: ArrayBuffer) {
   return Array.prototype.map.call(new Uint8Array(arrayBuffer), (n: number) => n.toString(16).padStart(2, '0')).join('')
 }
-
-export const runtime = 'edge'
 
 const key = crypto.subtle.importKey(
   'raw',

@@ -59,8 +59,10 @@
     "next-env.d.ts",
     "next.config.mjs",
     "velite.config.ts",
+    "vitest.config.mts",
     "eslint.config.ts",
     "tailwind.config.ts",
+    ".velite/**/*.ts",
     ".next/types/**/*.ts"
   ],
   "exclude": ["./out/**/*", "./node_modules/**/*"]

@@ -4,7 +4,7 @@ import Script from 'next/script'
 
 import { Link, MDX } from '@/components/atoms'
 import { TableOfContent } from '@/components/molecules'
-import { SITE_METADATA } from '@/constants'
+import { METADATA } from '@/constants'
 import { getAllArticles, getArticle } from '@/features/articles/services'
 import { TagBadge } from '@/features/tags/components'
 import { formatDate } from '@/utils/date'
@@ -30,8 +30,8 @@ export function generateMetadata({ params }: ArticlePageProps) {
   return getMetadata({
     type: 'article',
     url: getURL(article.permalink),
-    ogImageUrl: article.ogImageUrl,
-    title: { absolute: `${article.title} – ${SITE_METADATA.author.name} Blog` },
+    imageUrl: article.ogImageUrl,
+    title: { absolute: `${article.title} – ${METADATA.author.name} Blog` },
     description: article.description,
     section: article.category,
     category: article.category,
@@ -43,7 +43,7 @@ export function generateMetadata({ params }: ArticlePageProps) {
   })
 }
 
-export default function ArticlePage({ params }: Readonly<ArticlePageProps>) {
+export default function ArticlePage({ params }: ArticlePageProps) {
   const nonce = headers().get('x-nonce')!
 
   if (!params.slug) {
@@ -78,8 +78,7 @@ export default function ArticlePage({ params }: Readonly<ArticlePageProps>) {
             title={`It takes ${readingTime} minutes to read this article`}
             aria-label={`It takes ${readingTime} minutes to read this article`}
           >
-            {Math.ceil(readingTime)}
-            &nbsp;minutes read
+            {`${readingTime} minutes read`}
           </span>
 
           <span aria-hidden="true" className="font-bold">
@@ -87,15 +86,14 @@ export default function ArticlePage({ params }: Readonly<ArticlePageProps>) {
           </span>
 
           <span title={`This article has ${wordCount} words`} aria-label={`This article has ${wordCount} words`}>
-            {wordCount}
-            &nbsp;words
+            {`${wordCount} words`}
           </span>
         </p>
       </header>
 
       <div className="flex w-full justify-between">
         <article className="mdx w-9/12">
-          <MDX content={article.content} />
+          <MDX code={article.code} />
         </article>
         <aside className="relative w-3/12">
           <TableOfContent headings={article.toc} className="sticky top-0 ml-8 max-w-64 border-l-2 border-zinc-200 dark:border-zinc-700" />
