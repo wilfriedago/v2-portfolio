@@ -58,9 +58,7 @@ const nextConfig = {
       headers: Object.entries(securityHeaders).map(([key, value]) => ({ key, value }))
     }]
   },
-  bundlePagesRouterDependencies: true,
   experimental: {
-    reactCompiler: true,
     turbo: {
       rules: {
         '*.scss': {
