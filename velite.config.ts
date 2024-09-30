@@ -11,23 +11,19 @@ import { articles, categories, projects, tags } from './configs/velite/collectio
 import { rehypeAutolinkHeadingsOptions, rehypePrettyCodeOptions } from './configs/velite/plugins'
 
 export default defineConfig({
+  strict: true,
   root: 'contents',
-  strict: process.env.NODE_ENV === 'production',
   collections: { articles, categories, projects, tags },
-  output: {
-    assets: 'public/static',
-    base: '/static/',
-    clean: true,
-    data: '.velite',
-    name: '[name]-[hash:6].[ext]'
-  },
   mdx: {
-    copyLinkedFiles: false,
-    minify: process.env.NODE_ENV === 'production',
-    // development: process.env.NODE_ENV !== "production",
-    removeComments: process.env.NODE_ENV === 'production',
-    remarkPlugins: [remarkSmartypants, remarkSqueezeParagraphs, remarkUnwrapImages],
+    minify: process.env.NODE_ENV !== 'development',
+    development: process.env.NODE_ENV === 'development',
+    removeComments: process.env.NODE_ENV !== 'development',
     recmaPlugins: [],
+    remarkPlugins: [
+      [remarkSmartypants, {}],
+      [remarkSqueezeParagraphs, {}],
+      [remarkUnwrapImages, {}]
+    ],
     rehypePlugins: [
       [rehypeAutolinkHeadings, rehypeAutolinkHeadingsOptions],
       [rehypePrettyCode, rehypePrettyCodeOptions]
