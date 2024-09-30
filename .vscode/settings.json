@@ -76,8 +76,7 @@
     "cva",
     "tv"
   ],
-  // Tailwind CSS Autocomplete, add more if used in projects
-  "tailwindCSS.experimental.classRegex": [
+  "tailwindCSS.experimental.classRegex": [ // Tailwind CSS Autocomplete, add more if used in projects
     [
       "cva\\(([^)]*)\\)",
       "[\"'`]([^\"'`]*).*?[\"'`]"
@@ -105,6 +104,8 @@
       "(?:'|\"|`)([^']*)(?:'|\"|`)"
     ]
   ],
+  // Testing
+  "terminal.integrated.scrollback": 10000, // Ensure enough terminal history is preserved when running tests.
   "testing.openTesting": "neverOpen", // Don't open the testing view automatically when running tests
   // Typescript
   "typescript.enablePromptUseWorkspaceTsdk": true,
@@ -117,6 +118,7 @@
   "typescript.preferences.importModuleSpecifier": "project-relative",
   "typescript.preferences.preferTypeOnlyAutoImports": true,
   "typescript.preferences.quoteStyle": "double",
+  "typescript.surveys.enabled": false,
   "typescript.tsdk": "node_modules/typescript/lib",
   "workbench.editor.customLabels.patterns": {
     "**/app/**/{page,layout,route}.{ts,tsx}": "${dirname} - ${filename}"
