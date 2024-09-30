@@ -61,5 +61,11 @@ jobs:
       - name: 🔎 Linting
         run: pnpm lint
 
+      - name: 📝 Generate contents types
+        run: pnpm velite:build
+
       - name: 🔬 Type checking
         run: pnpm tsc
+
+      - name: 🧪 Testing
+        run: pnpm test
