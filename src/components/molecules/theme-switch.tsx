@@ -1,15 +1,9 @@
-import { useCallback } from 'react'
-
 import { useTheme } from 'next-themes'
 
 type ThemeSwitchProps = React.HTMLAttributes<HTMLButtonElement>
 
-export function ThemeSwitch({ ...props }: ThemeSwitchProps) {
+export function ThemeSwitch(props: ThemeSwitchProps) {
   const { setTheme, theme } = useTheme()
-
-  const handleThemeSwitch = useCallback(() => {
-    setTheme(theme === 'dark' ? 'light' : 'dark')
-  }, [theme, setTheme])
 
   return (
     <button
@@ -18,7 +12,7 @@ export function ThemeSwitch({ ...props }: ThemeSwitchProps) {
       aria-label="auto"
       aria-live="polite"
       title="Switch theme"
-      onClick={handleThemeSwitch}
+      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
       {...props}
     >
       <svg id="theme-switch-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">

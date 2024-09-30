@@ -43,7 +43,7 @@ export function generateMetadata({ params }: ArticlePageProps) {
   })
 }
 
-export default function ArticlePage({ params }: Readonly<ArticlePageProps>) {
+export default function ArticlePage({ params }: ArticlePageProps) {
   const nonce = headers().get('x-nonce')!
 
   if (!params.slug) {
@@ -78,8 +78,7 @@ export default function ArticlePage({ params }: Readonly<ArticlePageProps>) {
             title={`It takes ${readingTime} minutes to read this article`}
             aria-label={`It takes ${readingTime} minutes to read this article`}
           >
-            {Math.ceil(readingTime)}
-            &nbsp;minutes read
+            {`${readingTime} minutes read`}
           </span>
 
           <span aria-hidden="true" className="font-bold">
@@ -87,8 +86,7 @@ export default function ArticlePage({ params }: Readonly<ArticlePageProps>) {
           </span>
 
           <span title={`This article has ${wordCount} words`} aria-label={`This article has ${wordCount} words`}>
-            {wordCount}
-            &nbsp;words
+            {`${wordCount} words`}
           </span>
         </p>
       </header>
