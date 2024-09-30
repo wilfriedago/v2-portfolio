@@ -26,7 +26,7 @@
     "lint": "eslint --flag unstable_ts_config --max-warnings 10 --report-unused-disable-directives-severity warn",
     "lint:fix": "eslint --flag unstable_ts_config --fix --max-warnings 10 --report-unused-disable-directives-severity warn",
     "tsc": "tsc --strict --noEmit --pretty",
-    "test": "vitest --ui",
+    "test": "vitest",
     "test:coverage": "vitest --coverage",
     "unlighthouse": "unlighthouse",
     "clean": "git clean -xdf out .next .velite certificates .unlighthouse coverage"
