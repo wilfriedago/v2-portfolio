@@ -1,4 +1,4 @@
-import { createHmac } from 'node:crypto'
+import bcrypt from 'bcrypt'
 
 /** Represents an author of an article. */
 type Author = {
@@ -86,8 +86,8 @@ export function capitalizeSlug(slug: string) {
   return capitalizedWords.join(' ')
 }
 
-export function generateOgToken(id: string) {
-  const hmac = createHmac('sha256', process.env['OG_SIGN_SECRET']!)
-  hmac.update(JSON.stringify({ id }))
-  return hmac.digest('hex')
+export async function generateOgToken(id: string): Promise<string> {
+  const saltRounds = 10 // You can adjust the salt rounds for hashing difficulty
+  const hashedId = await bcrypt.hash(id, saltRounds)
+  return hashedId
 }

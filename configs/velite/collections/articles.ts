@@ -24,11 +24,11 @@ export const articles = defineCollection({
       title: s.string().min(3).max(99),
       toc: s.toc()
     })
-    .transform((article) => ({
+    .transform(async (article) => ({
       ...article,
       permalink: `/blog/${article.slug}`,
       authors: article.authors.map((author) => parseAuthor(author)),
       tags: article.tags.split(',').map((tag) => tag.trim().toLowerCase()),
-      ogImageUrl: getURL(ROUTES.OG, { id: article.slug, token: generateOgToken(article.slug) })
+      ogImageUrl: getURL(ROUTES.OG, { id: article.slug, token: await generateOgToken(article.slug) })
     }))
 })
