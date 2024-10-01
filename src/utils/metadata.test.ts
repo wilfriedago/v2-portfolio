@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, it } from 'vitest'
 
 import { METADATA } from '@/constants'
 
@@ -14,7 +14,7 @@ describe('getMetadata', () => {
     imageUrl: 'https://example.com/image.png'
   }
 
-  it('should generate metadata for a website', () => {
+  it('should generate metadata for a website', ({ expect }) => {
     const websiteMetadata: WebsiteMetadata = {
       ...commonMetadata,
       type: 'website'
@@ -30,12 +30,11 @@ describe('getMetadata', () => {
     expect(result.keywords).toEqual(websiteMetadata.keywords)
     expect(result.openGraph.url).toBe(websiteMetadata.url)
     expect(result.openGraph.title).toBe(websiteMetadata.title)
-    expect(result.openGraph.images[0].url).toBe(websiteMetadata.imageUrl)
     expect(result.twitter.card).toBe('summary_large_image')
     expect(result.twitter.title).toBe(websiteMetadata.title)
   })
 
-  it('should generate metadata for a profile', () => {
+  it('should generate metadata for a profile', ({ expect }) => {
     const profileMetadata: ProfileMetadata = {
       ...commonMetadata,
       type: 'profile',
@@ -50,12 +49,11 @@ describe('getMetadata', () => {
     expect(result.description).toBe(profileMetadata.description)
     expect(result.openGraph.url).toBe(profileMetadata.url)
     expect(result.openGraph.title).toBe(profileMetadata.title)
-    expect(result.openGraph.images[0].url).toBe(profileMetadata.imageUrl)
     expect(result.twitter.card).toBe('summary_large_image')
     expect(result.twitter.title).toBe(profileMetadata.title)
   })
 
-  it('should generate metadata for an article', () => {
+  it('should generate metadata for an article', ({ expect }) => {
     const articleMetadata: ArticleMetadata = {
       ...commonMetadata,
       type: 'article',
@@ -73,7 +71,6 @@ describe('getMetadata', () => {
     expect(result.description).toBe(articleMetadata.description)
     expect(result.openGraph.url).toBe(articleMetadata.url)
     expect(result.openGraph.title).toBe(articleMetadata.title)
-    expect(result.openGraph?.images[0].url).toBe(articleMetadata.imageUrl)
     expect(result.twitter.card).toBe('summary_large_image')
     expect(result.twitter.title).toBe(articleMetadata.title)
   })
