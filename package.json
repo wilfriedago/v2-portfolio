@@ -28,7 +28,6 @@
     "tsc": "tsc --strict --noEmit --pretty",
     "test": "vitest",
     "test:coverage": "vitest --coverage",
-    "unlighthouse": "unlighthouse",
     "clean": "git clean -xdf out .next .velite certificates .unlighthouse coverage"
   },
   "dependencies": {
@@ -103,7 +102,6 @@
     "tailwindcss": "^3.4.13",
     "tailwindcss-hocus": "^0.0.7",
     "typescript": "^5.6.2",
-    "unlighthouse": "^0.13.5",
     "velite": "0.1.1",
     "vite-tsconfig-paths": "^5.0.1",
     "vitest": "^2.1.1",
