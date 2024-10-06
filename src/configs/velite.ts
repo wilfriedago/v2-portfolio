@@ -6,7 +6,7 @@ import { defineCollection, s } from 'velite'
 import { ROUTES } from '@/constants'
 import { getTodayUTC } from '@/utils/date'
 import { generateOgToken, parseAuthor } from '@/utils/string'
-import { getURL } from '@/utils/url'
+import { getUrl } from '@/utils/url'
 
 // Get the current file's directory
 const __filename = fileURLToPath(import.meta.url)
@@ -39,7 +39,7 @@ export const articles = defineCollection({
       permalink: `/blog/${article.slug}`,
       authors: article.authors.map((author) => parseAuthor(author)),
       tags: article.tags.split(',').map((tag) => tag.trim().toLowerCase()),
-      ogImageUrl: getURL(ROUTES.OG, { id: article.slug, token: await generateOgToken(article.slug) })
+      ogImageUrl: getUrl(ROUTES.OG, { id: article.slug, token: await generateOgToken(article.slug) })
     }))
 })
 

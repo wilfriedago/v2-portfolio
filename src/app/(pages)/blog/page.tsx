@@ -4,7 +4,7 @@ import { ArticleList } from '@/features/articles/components'
 import { CategoryList } from '@/features/categories/components'
 import { TagList } from '@/features/tags/components'
 import { getMetadata } from '@/utils/metadata'
-import { getURL } from '@/utils/url'
+import { getUrl } from '@/utils/url'
 
 type BlogPageProps = {
   searchParams: Record<string, string>
@@ -15,7 +15,7 @@ export const metadata = getMetadata({
   title: 'Blog',
   description: 'Blog description',
   keywords: ['blog'],
-  url: getURL(PAGES.BLOG)
+  url: getUrl(PAGES.BLOG)
 })
 
 // @ts-expect-error unused variable

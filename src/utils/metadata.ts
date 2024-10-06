@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { METADATA, PAGES, ROUTES } from '@/constants'
 
-import { getURL } from './url'
+import { getUrl } from './url'
 
 export type BaseMetadata = {
   url: string
@@ -52,7 +52,7 @@ export function getMetadata({ url, title, description, keywords, imageUrl, ...re
     },
     authors: {
       name: METADATA.author.name,
-      url: getURL(PAGES.ABOUT)
+      url: getUrl(PAGES.ABOUT)
     },
     generator: 'Next.js',
     creator: METADATA.author.name,
