@@ -1,10 +1,10 @@
 import forms from '@tailwindcss/forms'
 import typography from '@tailwindcss/typography'
+import type { Config } from 'tailwindcss'
 import { fontFamily } from 'tailwindcss/defaultTheme'
 import hocus from 'tailwindcss-hocus'
 
-/** @type {import('tailwindcss').Config} */
-export default {
+const tailwindcssConfig: Config = {
   content: ['./{src,contents}/**/*.{js,mjs,jsx,mdx,ts,mts,tsx}'],
   darkMode: 'class',
   plugins: [forms, typography, hocus],
@@ -54,3 +54,5 @@ export default {
     }
   }
 }
+
+export default tailwindcssConfig

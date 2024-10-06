@@ -1,4 +1,4 @@
-import eslintConfig from '@antfu/eslint-config'
+import antfu from '@antfu/eslint-config'
 // @ts-expect-error missing types
 import next from '@next/eslint-plugin-next'
 // @ts-expect-error missing types
@@ -13,7 +13,7 @@ import tailwind from 'eslint-plugin-tailwindcss'
 import unicorn from 'eslint-plugin-unicorn'
 import vitest from 'eslint-plugin-vitest'
 
-export default eslintConfig(
+const eslintConfig = antfu(
   {
     react: true,
     lessOpinionated: true,
@@ -217,3 +217,5 @@ export default eslintConfig(
     }
   }
 )
+
+export default eslintConfig

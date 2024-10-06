@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react'
 import tsconfigPaths from 'vite-tsconfig-paths'
 import { defineConfig } from 'vitest/config'
 
-export default defineConfig({
+const vitestConfig = defineConfig({
   plugins: [react(), tsconfigPaths()],
   logLevel: process.env['CI'] ? 'info' : 'warn',
   test: {
@@ -14,3 +14,5 @@ export default defineConfig({
     }
   }
 })
+
+export default vitestConfig
