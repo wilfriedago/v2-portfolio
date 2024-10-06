@@ -33,8 +33,9 @@ export default {
       }
     },
     fontFamily: {
-      mono: ['var(--font-jetbrains-mono)', ...fontFamily.mono],
-      sans: ['var(--font-inter)', ...fontFamily.sans]
+      sans: ['var(--font-inter)', ...fontFamily.sans],
+      display: ['var(--font-satoshi)', ...fontFamily.sans],
+      mono: ['var(--font-ibm-plex-mono)', ...fontFamily.mono]
     },
     fontSize: {
       'xs': ['0.8125rem', { lineHeight: '1.5rem' }],
