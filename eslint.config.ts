@@ -1,4 +1,4 @@
-import antfu from '@antfu/eslint-config'
+import eslintConfig from '@antfu/eslint-config'
 // @ts-expect-error missing types
 import next from '@next/eslint-plugin-next'
 // @ts-expect-error missing types
@@ -11,8 +11,9 @@ import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import sonarjs from 'eslint-plugin-sonarjs'
 import tailwind from 'eslint-plugin-tailwindcss'
 import unicorn from 'eslint-plugin-unicorn'
+import vitest from 'eslint-plugin-vitest'
 
-export default antfu(
+export default eslintConfig(
   {
     react: true,
     lessOpinionated: true,
@@ -125,6 +126,25 @@ export default antfu(
     rules: {
       'check-file/filename-naming-convention': ['error', { '**': 'KEBAB_CASE' }, { ignoreMiddleExtensions: true }],
       'check-file/folder-naming-convention': ['error', { '**/!((pages)|(routes))': 'KEBAB_CASE' }]
+    }
+  },
+  {
+    files: ['src/**/*.text.ts(x)'],
+    plugins: { vitest },
+    rules: {
+      ...vitest.configs.recommended.rules,
+      'vitest/no-unnecessary-text': 'error',
+      'vitest/max-nested-describe': ['error', { max: 3 }]
+    },
+    settings: {
+      vitest: {
+        typecheck: true
+      }
+    },
+    languageOptions: {
+      globals: {
+        ...vitest.environments.env.globals
+      }
     }
   },
   {
