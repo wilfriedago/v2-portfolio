@@ -65,6 +65,7 @@
     }
   ],
   "javascript.format.semicolons": "remove",
+  "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/public/pdfs",
   "npm.packageManager": "pnpm",
   // Disable the default formatter, use eslint instead
   "prettier.enable": false,
