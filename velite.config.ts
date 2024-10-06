@@ -1,22 +1,21 @@
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import rehypePrettyCode from 'rehype-pretty-code'
+import rehypeSlug from 'rehype-slug'
 import remarkSmartypants from 'remark-smartypants'
 import remarkSqueezeParagraphs from 'remark-squeeze-paragraphs'
 import remarkUnwrapImages from 'remark-unwrap-images'
 import { defineConfig } from 'velite'
 
+import { rehypeAutolinkHeadingsOptions, rehypePrettyCodeOptions, rehypeSlugOptions } from '@/configs/rehype'
+import { articles, categories, projects, tags } from '@/configs/velite'
 import { capitalizeSlug } from '@/utils/string'
 
-import { articles, categories, projects, tags } from './configs/velite/collections'
-import { rehypeAutolinkHeadingsOptions, rehypePrettyCodeOptions } from './configs/velite/plugins'
-
 export default defineConfig({
-  strict: true,
-  root: 'contents',
+  root: './src/contents',
   collections: { articles, categories, projects, tags },
   mdx: {
     minify: process.env.NODE_ENV !== 'development',
-    development: process.env.NODE_ENV === 'development',
+    // development: process.env.NODE_ENV === 'development',
     removeComments: process.env.NODE_ENV !== 'development',
     recmaPlugins: [],
     remarkPlugins: [
@@ -25,8 +24,9 @@ export default defineConfig({
       [remarkUnwrapImages, {}]
     ],
     rehypePlugins: [
-      [rehypeAutolinkHeadings, rehypeAutolinkHeadingsOptions],
-      [rehypePrettyCode, rehypePrettyCodeOptions]
+      [rehypeSlug, rehypeSlugOptions],
+      [rehypePrettyCode, rehypePrettyCodeOptions],
+      [rehypeAutolinkHeadings, rehypeAutolinkHeadingsOptions]
     ]
   },
   prepare: (collections) => {
@@ -55,10 +55,10 @@ export default defineConfig({
     }))
 
     Object.assign(collections, {
+      tags: publishableTags,
       articles: publishableArticles,
-      categories: publishableCategories,
       projects: publishableProjects,
-      tags: publishableTags
+      categories: publishableCategories
     })
   }
 })
