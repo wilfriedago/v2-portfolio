@@ -4,14 +4,14 @@ import { PAGES, SOCIAL_LINKS } from '@/constants'
 import { ArticleCard } from '@/features/articles/components'
 import { getAllArticles } from '@/features/articles/services'
 import { getMetadata } from '@/utils/metadata'
-import { getURL } from '@/utils/url'
+import { getUrl } from '@/utils/url'
 
 export const metadata = getMetadata({
   type: 'website',
   title: { absolute: 'Wilfried AGO – Full-stack Software Engineer' },
   description: 'I\'m a full-stack software engineer from Benin 🇧🇯. Visit my website to learn more about me and my projects',
   keywords: ['open-source', 'full-stack', 'software engineer', 'benin', 'bio', 'developer', 'portfolio', 'development', 'android', 'web'],
-  url: getURL(PAGES.HOME)
+  url: getUrl(PAGES.HOME)
 })
 
 export default function HomePage() {

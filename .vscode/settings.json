@@ -54,7 +54,18 @@
     "*.css": "tailwindcss",
     "*.scss": "tailwindcss"
   },
+  "github.copilot.chat.experimental.codeGeneration.instructions": [
+    {
+      "file": ".vscode/copilot-instructions.md"
+    }
+  ],
+  "github.copilot.chat.experimental.testGeneration.instructions": [
+    {
+      "file": ".vscode/copilot-test-instructions.md"
+    }
+  ],
   "javascript.format.semicolons": "remove",
+  "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/public/pdfs",
   "npm.packageManager": "pnpm",
   // Disable the default formatter, use eslint instead
   "prettier.enable": false,

@@ -1,14 +1,14 @@
 import { Image, Link } from '@/components/atoms'
 import { PAGES, SOCIAL_LINKS } from '@/constants'
 import { getMetadata } from '@/utils/metadata'
-import { getURL } from '@/utils/url'
+import { getUrl } from '@/utils/url'
 
 export const metadata = getMetadata({
   type: 'profile',
   title: 'About',
   description: 'I\'m Spencer Sharp. I live in New York City, where I design the future.',
   keywords: ['bio', 'biography', 'information', 'about', 'career'],
-  url: getURL(PAGES.ABOUT)
+  url: getUrl(PAGES.ABOUT)
 })
 
 export default function AboutPage() {

@@ -12,7 +12,7 @@ import { Footer, Header } from '@/components/organisms'
 import { METADATA } from '@/constants'
 import { cx } from '@/utils/cx'
 
-import { inter, jetbrainsMono } from './fonts'
+import { IBMPlexMono, inter, satoshi } from './fonts'
 import Providers from './providers'
 
 export const metadata: Metadata = {
@@ -52,8 +52,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" dir="ltr" className="scroll-smooth" suppressHydrationWarning>
       <body
         className={cx(
+          satoshi.variable,
           inter.variable,
-          jetbrainsMono.variable,
+          IBMPlexMono.variable,
           'h-full max-w-screen-2xl mx-auto selection:bg-emerald-500/30 antialiased bg-zinc-50 dark:bg-zinc-950 font-sans font-normal text-base leading-normal'
         )}
       >

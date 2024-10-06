@@ -11,8 +11,9 @@ import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import sonarjs from 'eslint-plugin-sonarjs'
 import tailwind from 'eslint-plugin-tailwindcss'
 import unicorn from 'eslint-plugin-unicorn'
+import vitest from 'eslint-plugin-vitest'
 
-export default antfu(
+const eslintConfig = antfu(
   {
     react: true,
     lessOpinionated: true,
@@ -128,6 +129,25 @@ export default antfu(
     }
   },
   {
+    files: ['src/**/*.text.ts(x)'],
+    plugins: { vitest },
+    rules: {
+      ...vitest.configs.recommended.rules,
+      'vitest/no-unnecessary-text': 'error',
+      'vitest/max-nested-describe': ['error', { max: 3 }]
+    },
+    settings: {
+      vitest: {
+        typecheck: true
+      }
+    },
+    languageOptions: {
+      globals: {
+        ...vitest.environments.env.globals
+      }
+    }
+  },
+  {
     rules: {
       'import/no-restricted-paths': [
         'error',
@@ -197,3 +217,5 @@ export default antfu(
     }
   }
 )
+
+export default eslintConfig

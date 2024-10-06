@@ -1,6 +1,6 @@
 - name: Blueprint
   description: Feature-rich dashboard for Android icon packs
   icon: assets/blueprint.jpg
-  preview: assets/blueprint.jpg
+  preview: /images/blueprint.jpg
   url: https://github.com/jahirfiquitiva/Blueprint
   repo: Blueprint

@@ -2,7 +2,7 @@ import { Feed } from 'feed'
 
 import { METADATA, PAGES, ROUTES } from '@/constants'
 import { getYear } from '@/utils/date'
-import { getURL } from '@/utils/url'
+import { getUrl } from '@/utils/url'
 
 import { articles } from 'contents'
 
@@ -12,14 +12,14 @@ export function GET(_request: Request) {
     language: 'en-US',
     title: 'Wilfried AGO, Blog',
     description: METADATA.description,
-    link: getURL(PAGES.BLOG),
-    favicon: getURL('favicon.ico'),
-    image: getURL('favicon.ico'), // TODO: Add a logo
-    feed: getURL(ROUTES.FEED),
+    link: getUrl(PAGES.BLOG),
+    favicon: getUrl('favicon.ico'),
+    image: getUrl('favicon.ico'), // TODO: Add a logo
+    feed: getUrl(ROUTES.FEED),
     author: {
       name: METADATA.author.name,
       email: METADATA.author.email,
-      link: getURL(PAGES.ABOUT)
+      link: getUrl(PAGES.ABOUT)
     },
     ttl: 60, // Time to live in minutes
     updated: new Date(),
@@ -36,15 +36,15 @@ export function GET(_request: Request) {
 
     feed.addItem({
       id: article.slug,
-      guid: getURL(article.permalink),
-      link: getURL(article.permalink),
+      guid: getUrl(article.permalink),
+      link: getUrl(article.permalink),
       title: article.title,
       description: article.description,
       category: [{ name: article.category }],
       author: authors,
       contributor: authors,
       // content: article.content,
-      image: getURL(article.cover?.src ?? 'article-fallback-image.jpg'), // TODO: Add a fallback image
+      image: getUrl(article.cover?.src ?? 'article-fallback-image.jpg'), // TODO: Add a fallback image
       date: new Date(article.publishedAt),
       published: new Date(article.publishedAt)
     })

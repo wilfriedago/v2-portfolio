@@ -9,7 +9,7 @@ import { getAllArticles, getArticle } from '@/features/articles/services'
 import { TagBadge } from '@/features/tags/components'
 import { formatDate } from '@/utils/date'
 import { getMetadata } from '@/utils/metadata'
-import { getURL } from '@/utils/url'
+import { getUrl } from '@/utils/url'
 
 type ArticlePageProps = {
   params: { slug: string }
@@ -29,7 +29,7 @@ export function generateMetadata({ params }: ArticlePageProps) {
 
   return getMetadata({
     type: 'article',
-    url: getURL(article.permalink),
+    url: getUrl(article.permalink),
     imageUrl: article.ogImageUrl,
     title: { absolute: `${article.title} – ${METADATA.author.name} Blog` },
     description: article.description,

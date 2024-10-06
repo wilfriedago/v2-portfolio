@@ -47,7 +47,7 @@ const isBuild = process.argv.includes('build')
 if (!process.env['VELITE_STARTED'] && (isDev || isBuild)) {
   process.env['VELITE_STARTED'] = '1'
   const { build } = await import('velite')
-  await build({ watch: isDev, clean: isBuild, strict: isBuild, logLevel: process.env.NODE_ENV === 'production' ? 'info' : 'debug' })
+  await build({ strict: true, watch: isDev, clean: isBuild, logLevel: process.env.NODE_ENV === 'production' ? 'info' : 'debug' })
 }
 
 /** @type {import('next').NextConfig} */
