@@ -34,7 +34,6 @@ const tailwindcssConfig: Config = {
     },
     fontFamily: {
       sans: ['var(--font-inter)', ...fontFamily.sans],
-      display: ['var(--font-satoshi)', ...fontFamily.sans],
       mono: ['var(--font-ibm-plex-mono)', ...fontFamily.mono]
     },
     fontSize: {

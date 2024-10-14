@@ -1,9 +1,9 @@
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import rehypePrettyCode from 'rehype-pretty-code'
 import rehypeSlug from 'rehype-slug'
+import rehypeUnwrapImages from 'rehype-unwrap-images'
 import remarkSmartypants from 'remark-smartypants'
 import remarkSqueezeParagraphs from 'remark-squeeze-paragraphs'
-import remarkUnwrapImages from 'remark-unwrap-images'
 import { defineConfig } from 'velite'
 
 import { rehypeAutolinkHeadingsOptions, rehypePrettyCodeOptions, rehypeSlugOptions } from '@/configs/rehype'
@@ -20,13 +20,13 @@ const veliteConfig = defineConfig({
     recmaPlugins: [],
     remarkPlugins: [
       [remarkSmartypants, {}],
-      [remarkSqueezeParagraphs, {}],
-      [remarkUnwrapImages, {}]
+      [remarkSqueezeParagraphs, {}]
     ],
     rehypePlugins: [
       [rehypeSlug, rehypeSlugOptions],
       [rehypePrettyCode, rehypePrettyCodeOptions],
-      [rehypeAutolinkHeadings, rehypeAutolinkHeadingsOptions]
+      [rehypeAutolinkHeadings, rehypeAutolinkHeadingsOptions],
+      [rehypeUnwrapImages]
     ]
   },
   prepare: (collections) => {

@@ -64,8 +64,8 @@ const eslintConfig = antfu(
             ['^node:'], // Node.js builtins.
             ['^react', '^react-dom', '^next'], // Packages. `react`, `react-dom`, `next` are grouped together
             [String.raw`^@?\w`, '^next-'], // External packages.
-            [String.raw`^@/`], // Internal packages.
             [String.raw`^contents`], // Custom imports.
+            [String.raw`^@/`], // Internal packages.
             [String.raw`^\.\.(?!/?$)`, String.raw`^\.\./?$`], // Parent imports. Put `..` last.
             [String.raw`^\.`] // Other relative imports. Put same-folder imports and `.` last.
           ]
