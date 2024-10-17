@@ -42,8 +42,18 @@ export function getMetadata({ url, title, description, keywords, imageUrl, ...re
     applicationName: METADATA.title,
     alternates: {
       canonical: url,
-      languages: { en: url },
-      types: { 'application/rss+xml': ROUTES.FEED }
+      languages: { en: [{ title: '', url }] },
+      types: {
+        'application/rss+xml': [
+          { title: 'Blog RSS Feed', url: ROUTES.RSS_FEED }
+        ],
+        'application/atom+xml': [
+          { title: 'Blog Atom Feed', url: ROUTES.ATOM_FEED }
+        ],
+        'application/json': [
+          { title: 'Blog JSON Feed', url: ROUTES.JSON_FEED }
+        ]
+      }
     },
     appleWebApp: {
       capable: true,

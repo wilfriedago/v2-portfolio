@@ -9,9 +9,9 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: getUrl('sitemap.xml'),
     rules: {
       userAgent: '*',
-      allow: [`${ROUTES.FEED}`, `${ROUTES.OG}/*`],
-      disallow: []
-      // crawlDelay: 3600 // TODO: Get more information on this
+      allow: [`${ROUTES.OG}/*`, ROUTES.RSS_FEED, ROUTES.ATOM_FEED, ROUTES.JSON_FEED],
+      disallow: [],
+      crawlDelay: 10
     }
   }
 }

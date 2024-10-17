@@ -1,4 +1,6 @@
 export const ROUTES = {
-  FEED: '/rss.xml',
+  RSS_FEED: '/feed/rss.xml',
+  ATOM_FEED: '/feed/atom.xml',
+  JSON_FEED: '/feed/feed.json',
   OG: '/og'
 } as const

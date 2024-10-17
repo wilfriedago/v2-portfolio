@@ -104,7 +104,7 @@ export const FOOTER_LINKS = [
       },
       {
         name: 'RSS Feed',
-        href: ROUTES.FEED,
+        href: ROUTES.RSS_FEED,
         title: 'Subscribe to my RSS feed'
       },
       {
