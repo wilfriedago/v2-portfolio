@@ -1,3 +1,5 @@
+import process from 'node:process'
+
 import { ImageResponse } from 'next/og'
 import type { NextRequest } from 'next/server'
 

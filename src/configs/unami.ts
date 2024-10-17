@@ -1,3 +1,5 @@
+import process from 'node:process'
+
 export const umamiConfig = {
   // We use an env variable for this site to avoid other users cloning our analytics ID
   umamiWebsiteId: process.env['NEXT_UMAMI_ID']
