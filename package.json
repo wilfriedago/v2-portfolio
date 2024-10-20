@@ -29,7 +29,7 @@
     "tsc": "tsc --strict --noEmit --pretty",
     "test": "vitest",
     "test:coverage": "vitest --coverage",
-    "clean": "git clean -xdf out .next .velite certificates .unlighthouse coverage"
+    "clean": "git clean -xdf out .next .velite certificates .unlighthouse coverage *.log *.aux *.fls *.synctex.gz *.fdb_latexmk"
   },
   "dependencies": {
     "@preact/signals": "^1.3.0",
