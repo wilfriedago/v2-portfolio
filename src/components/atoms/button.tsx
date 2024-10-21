@@ -1,6 +1,9 @@
+import { forwardRef } from 'react'
+
+import { Slot } from '@radix-ui/react-slot'
 import { tv, type VariantProps } from 'tailwind-variants'
 
-import { Link } from './link'
+import { cx } from '@/utils/cx'
 
 const buttonVariants = tv({
   base: 'inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm outline-offset-2 transition active:transition-none disabled:cursor-not-allowed disabled:opacity-50',
@@ -26,21 +29,22 @@ const buttonVariants = tv({
 })
 
 export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & VariantProps<typeof buttonVariants> & {
-  href?: string
+  asChild?: boolean
 }
 
-export function Button({ children, href, ...props }: ButtonProps) {
-  if (href) {
-    return (
-      <Link href={href} className={buttonVariants(props)}>
-        {children}
-      </Link>
-    )
-  }
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(({ className, variant, size, children, asChild, ...props }, ref) => {
+  const Comp = asChild ? Slot : 'button'
 
   return (
-    <button type="button" className={buttonVariants(props)}>
+    <Comp
+      type="button"
+      ref={ref}
+      className={cx(buttonVariants({ variant, size, className }))}
+      {...props}
+    >
       {children}
-    </button>
+    </Comp>
   )
-}
+})
+
+Button.displayName = 'Button'

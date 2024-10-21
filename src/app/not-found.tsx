@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 
-import { Button } from '@/components/atoms'
+import { Button, Link } from '@/components/atoms'
 import { PAGES } from '@/constants'
 
 export default function NotFound() {
@@ -21,8 +21,10 @@ export default function NotFound() {
         <div className="flex gap-4">
           <Button onClick={() => router.back()}>Go back</Button>
 
-          <Button href={PAGES.HOME} variant="secondary">
-            Go to homepage
+          <Button variant="secondary" asChild>
+            <Link href={PAGES.HOME}>
+              Go to homepage
+            </Link>
           </Button>
         </div>
       </div>

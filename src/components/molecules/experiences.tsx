@@ -1,6 +1,6 @@
 import { format } from 'date-fns'
 
-import { Button, Image } from '@/components/atoms'
+import { Button, Image, Link } from '@/components/atoms'
 import { BriefcaseIcon } from '@/components/icons'
 import { EXPERIENCES } from '@/constants'
 import { cx } from '@/utils/cx'
@@ -44,8 +44,10 @@ export function Experiences({ className, ...props }: ExperiencesProps) {
           </li>
         ))}
       </ol>
-      <Button title="Download my resume" href="/pdfs/WILFRIED_AGO_EN_RESUME.pdf" variant="secondary" className="w-full transition-colors">
-        Download resume
+      <Button variant="secondary" className="w-full transition-colors" asChild>
+        <Link title="Download my resume" href="/pdfs/WILFRIED_AGO_EN_RESUME.pdf" download>
+          Download resume
+        </Link>
       </Button>
     </div>
   )
