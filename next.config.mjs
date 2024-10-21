@@ -56,12 +56,7 @@ const nextConfig = {
   swcMinify: true,
   experimental: {
     turbo: {
-      rules: {
-        '*.scss': {
-          loaders: ['sass-loader'],
-          as: '*.css'
-        }
-      }
+      useSwcCss: true
     }
   },
   images: {

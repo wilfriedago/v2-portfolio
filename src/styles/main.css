@@ -12,8 +12,8 @@
   }
 }
 
-@import 'reset.scss';
-@import 'mdx.scss';
-@import 'variables.scss';
-@import 'animations.scss';
-@import 'typography.scss';
+@import 'reset.css';
+@import 'mdx.css';
+@import 'variables.css';
+@import 'animations.css';
+@import 'typography.css';
