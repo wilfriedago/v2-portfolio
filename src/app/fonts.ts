@@ -1,14 +1,4 @@
 import { IBM_Plex_Mono, Inter } from 'next/font/google'
-import localFont from 'next/font/local'
-
-export const satoshi = localFont({
-  preload: true,
-  display: 'swap',
-  variable: '--font-satoshi',
-  src: '../../public/fonts/satoshi/satoshi-variable.woff2',
-  weight: '300 900',
-  style: 'normal'
-})
 
 export const inter = Inter({
   preload: true,
