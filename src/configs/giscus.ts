@@ -1,5 +1,3 @@
-import process from 'node:process'
-
 export const giscusConfig = {
   // Visit the link below, and follow the steps in the 'configuration' section
   category: process.env['NEXT_PUBLIC_GISCUS_CATEGORY'],

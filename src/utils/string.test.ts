@@ -1,5 +1,3 @@
-import process from 'node:process'
-
 import bcrypt from 'bcrypt'
 import { afterAll, beforeAll, describe, it, vi } from 'vitest'
 
