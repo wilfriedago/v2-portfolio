@@ -65,6 +65,8 @@
     }
   ],
   "javascript.format.semicolons": "remove",
+  "javascript.suggest.paths": false,
+  "latex-workshop.formatting.latex": "latexindent",
   "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/public/pdfs",
   "npm.packageManager": "pnpm",
   // Disable the default formatter, use eslint instead
@@ -129,6 +131,7 @@
   "typescript.preferences.importModuleSpecifier": "project-relative",
   "typescript.preferences.preferTypeOnlyAutoImports": true,
   "typescript.preferences.quoteStyle": "double",
+  "typescript.suggest.paths": false,
   "typescript.surveys.enabled": false,
   "typescript.tsdk": "node_modules/typescript/lib",
   "workbench.editor.customLabels.patterns": {
