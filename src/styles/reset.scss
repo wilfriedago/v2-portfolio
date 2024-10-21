@@ -6,13 +6,16 @@
 }
 
 *:focus {
-  outline: 2px dashed var(--tw-outline-offset-color);
-  outline-offset: 4px;
+  @apply outline-dashed outline-2 outline-offset-4;
+  outline-color: var(--tw-outline-offset-color);
 }
 
-/* Images */
-img {
-  @apply rounded-3xl;
+*::selection {
+  background-color: var(--tw-selection-bg);
+}
+
+body {
+  @apply antialiased size-full;
 }
 
 /* Tables */

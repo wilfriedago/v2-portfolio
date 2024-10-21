@@ -1,138 +1,145 @@
-/* Headings */
-h1 {
-  @apply text-3xl font-bold tracking-tight leading-10 sm:text-5xl;
-}
+@layer base {
+  /* Headings */
+  h1 {
+    @apply text-3xl font-extrabold leading-10 sm:text-5xl;
+  }
 
-h2 {
-  @apply text-2xl;
-}
+  h2 {
+    @apply text-2xl font-bold leading-9 sm:text-4xl;
+  }
 
-h3 {
-  @apply text-xl;
-}
+  h3 {
+    @apply text-xl font-semibold leading-8 sm:text-3xl;
+  }
 
-h2,
-h3,
-h4 {
-  @apply font-semibold;
-}
+  h4 {
+    @apply text-lg font-medium leading-7 sm:text-2xl;
+  }
 
-h4 {
-  @apply text-base;
-}
+  h5 {
+    @apply text-base leading-6 sm:text-xl;
+  }
 
-h5 {
-  @apply text-sm;
-}
+  h6,
+  small {
+    @apply text-sm leading-5 sm:text-lg;
+  }
 
-h6,
-small {
-  @apply text-xs;
-}
+  h1,
+  h2,
+  h3 {
+    @apply inline-block tracking-tight;
+  }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  color: var(--tw-headings);
-}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--tw-headings);
+  }
 
-em,
-i {
-  @apply italic;
-}
+  :is(h2, h3) + * {
+    @apply mt-0;
+  }
 
-:is(h2, h3) + * {
-  @apply mt-0;
-}
+  :is(h2, h3) code {
+    @apply font-bold;
+  }
 
-:is(h2, h3) code {
-  @apply font-bold;
-}
+  /* Paragraphs */
+  p,
+  small {
+    @apply w-fit;
+  }
 
-/* Paragraphs */
-p,
-small {
-  @apply w-fit;
-}
+  p {
+    @apply text-base leading-7 break-words text-pretty;
+    color: var(--tw-body);
+  }
 
-/* Inline elements */
-a,
-a * {
-  @apply transition-colors;
-  text-decoration-thickness: 0.125rem;
-  text-underline-offset: 0.125rem;
-  text-decoration-color: var(--tw-underline);
-}
+  /* Inline elements */
+  a,
+  a * {
+    @apply transition-colors;
+    color: var(--tw-links);
+    text-decoration-thickness: 0.125rem;
+    text-underline-offset: 0.125rem;
+    text-decoration-color: var(--tw-underline);
+  }
 
-a:hover,
-a:focus {
-  text-decoration-color: var(--tw-underline-hover);
-}
+  a:hover,
+  a:focus {
+    text-decoration-color: var(--tw-underline-hover);
+  }
 
-a code {
-  color: inherit;
-}
+  a code {
+    color: inherit;
+  }
 
-b,
-strong {
-  @apply font-semibold;
-  color: var(--tw-bold);
-}
+  b,
+  strong {
+    color: var(--tw-bold);
+  }
 
-code {
-  @apply inline-block text-sm font-semibold rounded-lg px-1;
-  color: var(--tw-code);
-  background-color: var(--tw-code-bg);
-}
+  em,
+  i {
+    @apply italic;
+  }
 
-/* Quotes */
-blockquote {
-  @apply italic border-l-2 pl-6;
-  border-left-color: var(--tw-quote-borders);
-}
+  /* Quotes */
+  blockquote {
+    @apply italic border-l-2 pl-6;
+    border-left-color: var(--tw-quote-borders);
+  }
 
-/* Figures */
-figcaption {
-  @apply text-sm mt-3;
-  color: var(--tw-captions);
-}
+  /* Figures */
+  figcaption {
+    @apply text-sm mt-3;
+    color: var(--tw-captions);
+  }
 
-figcaption > p {
-  @apply m-0;
-}
+  figcaption > p {
+    @apply m-0;
+  }
 
-/* Lists */
-li::marker {
-  @apply text-sm font-semibold;
-}
+  /* Lists */
+  li::marker {
+    @apply text-sm font-semibold;
+  }
 
-ul > li::marker {
-  color: var(--tw-bullets);
-}
+  ul > li::marker {
+    color: var(--tw-bullets);
+  }
 
-ol > li::marker {
-  color: var(--tw-numbers);
-}
+  ol > li::marker {
+    color: var(--tw-numbers);
+  }
 
-/* Code blocks */
-pre {
-  @apply text-sm font-medium rounded-3xl p-8 overflow-x-auto border-solid border;
-  color: var(--tw-pre);
-  background-color: var(--tw-pre-bg);
-  border-color: var(--tw-pre-border);
-}
+  /* Code blocks */
+  pre {
+    @apply font-medium rounded-3xl p-8 overflow-x-auto border-solid border;
+    color: var(--tw-pre);
+    background-color: var(--tw-pre-bg);
+    border-color: var(--tw-pre-border);
+  }
 
-pre code {
-  @apply inline p-0 rounded-none text-inherit bg-transparent;
-  font-size: inherit;
-  font-weight: inherit;
-}
+  pre code {
+    @apply inline p-0 rounded-none text-inherit bg-transparent;
+    font-size: inherit;
+    font-weight: inherit;
+  }
 
-/* Horizontal rules */
-hr {
-  @apply my-20 border-t lg:mx-auto;
-  border-color: var(--tw-hr);
+  code {
+    @apply inline-block rounded-lg px-1;
+    color: var(--tw-code);
+    background-color: var(--tw-code-bg);
+  }
+
+  /* Horizontal rules */
+  hr {
+    @apply my-20 border-t lg:mx-auto;
+    border-color: var(--tw-hr);
+  }
 }

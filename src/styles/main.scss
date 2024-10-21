@@ -12,10 +12,8 @@
   }
 }
 
-@import 'easings.min.scss';
-@import 'colors.scss';
-@import 'core.scss';
+@import 'reset.scss';
 @import 'mdx.scss';
+@import 'variables.scss';
 @import 'animations.scss';
 @import 'typography.scss';
-@import 'theme-switch.scss';

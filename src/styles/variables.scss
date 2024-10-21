@@ -1,10 +1,11 @@
 :root {
-  --tw-body: theme('colors.zinc.600');
+  --tw-body: theme('colors.zinc.700');
   --tw-body-bg: theme('colors.zinc.200');
   --tw-headings: theme('colors.zinc.900');
   --tw-links-hover: theme('colors.emerald.700');
   --tw-underline: theme('colors.zinc.700 / 0.3');
   --tw-underline-hover: theme('colors.emerald.500');
+  --tw-selection-bg: theme('colors.emerald.500 / 0.5');
   --tw-bold: theme('colors.zinc.900');
   --tw-numbers: theme('colors.zinc.900');
   --tw-bullets: theme('colors.zinc.900');
@@ -22,16 +23,6 @@
   --tw-scrollbar-thumb-hover: theme('colors.emerald.400');
   --tw-scrollbar-track: theme('colors.zinc.100');
   --tw-outline-offset-color: theme('colors.zinc.800');
-
-  --shiki-color-text: theme('colors.white');
-  --shiki-token-constant: theme('colors.emerald.300');
-  --shiki-token-string: theme('colors.emerald.300');
-  --shiki-token-comment: theme('colors.zinc.500');
-  --shiki-token-keyword: theme('colors.sky.300');
-  --shiki-token-parameter: theme('colors.pink.300');
-  --shiki-token-function: theme('colors.violet.300');
-  --shiki-token-string-expression: theme('colors.emerald.300');
-  --shiki-token-punctuation: theme('colors.zinc.200');
 }
 
 html.dark {
@@ -41,6 +32,7 @@ html.dark {
   --tw-links-hover: theme('colors.emerald.400');
   --tw-underline: theme('colors.zinc.200 / 0.3');
   --tw-underline-hover: theme('colors.emerald.400');
+  --tw-selection-bg: theme('colors.emerald.800 / 0.5');
   --tw-bold: theme('colors.zinc.200');
   --tw-numbers: theme('colors.zinc.200');
   --tw-bullets: theme('colors.zinc.200');

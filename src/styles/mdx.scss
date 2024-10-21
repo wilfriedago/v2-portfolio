@@ -1,11 +1,5 @@
 article.mdx {
-  /* Basic layout definition */
   @apply flex flex-col gap-3 w-full -mt-4;
-
-  & > a,
-  & > button {
-    @apply self-start;
-  }
 
   & h1,
   & h2,
@@ -16,13 +10,8 @@ article.mdx {
     @apply relative self-start;
     &:hover > a[class*='anchor'],
     &:focus > a[class*='anchor'] {
-      @apply visible opacity-100;
+      @apply visible opacity-100 -ml-10;
     }
-  }
-
-  b,
-  strong {
-    @apply text-zinc-800;
   }
 
   /* Headings and paragraphs margin */
@@ -41,18 +30,19 @@ article.mdx {
 
   & h5,
   & h6 {
-    @apply mt-2 mb-px font-semibold;
+    @apply mt-2;
   }
 
   & > p {
     @apply w-full;
   }
 
-  /* Default styles for links */
-  a {
-    @apply hocus:text-zinc-900 dark:text-zinc-400 dark:hocus:text-emerald-500;
+  & > a,
+  & > button {
+    @apply self-start;
   }
 
+  /* Default styles for links */
   code[data-theme*=' '],
   code[data-theme*=' '] span {
     color: var(--shiki-light, inherit);
@@ -72,7 +62,7 @@ article.mdx {
   }
 
   code {
-    @apply p-0.5 text-xs rounded-md font-normal text-inherit;
+    @apply p-0.5 text-sm rounded-md font-normal text-inherit;
     box-decoration-break: clone;
   }
 
@@ -86,7 +76,7 @@ article.mdx {
 
   pre {
     @apply opacity-100 rounded-md border border-zinc-500/10 [html[class*='dark']_&]:border-zinc-100/5;
-    @apply bg-zinc-500/5 [html[class*='dark']_&]:bg-zinc-100/10;
+    @apply bg-zinc-500/5 [html[class*='dark']_&]:bg-zinc-500/5;
     @apply py-2.5 px-0 text-inherit overflow-x-auto;
     -ms-overflow-style: none; /* Internet Explorer 10+ */
     scrollbar-width: none; /* Firefox */

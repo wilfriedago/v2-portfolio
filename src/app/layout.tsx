@@ -1,4 +1,4 @@
-import '@/styles/tailwind.scss'
+import '@/styles/main.scss'
 
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
