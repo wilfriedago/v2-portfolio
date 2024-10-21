@@ -98,22 +98,18 @@ export function Pagination({
       {...props}
     >
       <p className="hidden text-sm text-zinc-500 md:block">
-        Showing
+        Showing&nbsp;
         <span className="font-medium">{firstItemPerPage}</span>
-        to
+        &nbsp;to&nbsp;
         <span className="font-medium">{lastItemPerPage}</span>
-        of
+        &nbsp;of&nbsp;
         <span className="font-medium">{totalItems}</span>
+        &nbsp;
         {collections}
         .
       </p>
       <div className="flex items-center">
-        <Button
-          variant="ghost"
-          title="Navigate to the previous page"
-          onClick={() => onPageChange(currentPage - 1)}
-          disabled={!hasPreviousPage}
-        >
+        <Button variant="ghost" title="Navigate to the previous page" onClick={() => onPageChange(currentPage - 1)} disabled={!hasPreviousPage}>
           <ArrowLeftIcon className="size-5" />
           Previous
         </Button>

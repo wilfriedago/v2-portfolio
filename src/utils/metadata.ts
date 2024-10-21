@@ -2,8 +2,6 @@ import type { Metadata } from 'next'
 
 import { METADATA, PAGES, ROUTES } from '@/constants'
 
-import { getUrl } from './url'
-
 export type BaseMetadata = {
   url: string
   title: Exclude<Metadata['title'], null | undefined>
@@ -62,7 +60,7 @@ export function getMetadata({ url, title, description, keywords, imageUrl, ...re
     },
     authors: {
       name: METADATA.author.name,
-      url: getUrl(PAGES.ABOUT)
+      url: PAGES.ABOUT
     },
     generator: 'Next.js',
     creator: METADATA.author.name,
@@ -71,8 +69,7 @@ export function getMetadata({ url, title, description, keywords, imageUrl, ...re
     keywords,
     other: {
       'google': 'notranslate',
-      'mobile-web-app-capable': 'yes',
-      'msapplication-config': '/browserconfig.xml'
+      'mobile-web-app-capable': 'yes'
     },
     referrer: 'strict-origin-when-cross-origin',
     manifest: '/manifest.webmanifest',

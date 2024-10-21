@@ -20,7 +20,7 @@ export function Logo({ className, ...props }: LogoProps) {
       className={cx('', className)}
       {...props}
     >
-      <Image src="/images/portrait.png" alt={METADATA.author.handle} width={38} height={38} priority />
+      <Image src="/images/portrait.png" alt={METADATA.author.handle} width={38} height={38} className="rounded-full" priority />
     </Link>
   )
 }

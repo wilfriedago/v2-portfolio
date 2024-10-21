@@ -13,9 +13,9 @@ export const CategoryList: React.FC<CategoryListProps> = ({ description, title }
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="mx-4 text-2xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100">{title ?? 'Categories'}</h2>
+      <h3 className="mx-4">{title ?? 'Categories'}</h3>
       {description && <p className="mx-4 text-base text-zinc-600 dark:text-zinc-400">{description}</p>}
-      <ul className="flex flex-wrap gap-x-2 gap-y-4 rounded-xl border border-zinc-100 p-5 dark:border-zinc-700/40 dark:bg-zinc-800/10">
+      <ul className="flex flex-wrap gap-2 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800/50 dark:bg-zinc-800/10">
         {categories.map((category) => (
           <li key={category.slug} className="w-full">
             <button

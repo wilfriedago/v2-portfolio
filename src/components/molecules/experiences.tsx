@@ -9,9 +9,9 @@ type ExperiencesProps = React.HTMLAttributes<HTMLDivElement>
 
 export function Experiences({ className, ...props }: ExperiencesProps) {
   return (
-    <div className={cx('rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40 dark:bg-zinc-800/10', className)} {...props}>
-      <h2 className="mb-6 flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-        <BriefcaseIcon className="size-6 flex-none" />
+    <div className={cx('max-w-md rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800/50 dark:bg-zinc-800/10', className)} {...props}>
+      <h2 className="mb-6 flex items-center text-lg">
+        <BriefcaseIcon aria-hidden="true" className="size-6 flex-none" />
         <span className="ml-3">Work Experiences</span>
       </h2>
       <ol className="mb-6 space-y-4">
@@ -26,7 +26,6 @@ export function Experiences({ className, ...props }: ExperiencesProps) {
               <dt className="sr-only">Role</dt>
               <dd className="text-xs text-zinc-500 dark:text-zinc-400">{title}</dd>
               <dt className="sr-only">Date</dt>
-              {/* TODO: This is ugly, find a better way to format the aria-label */}
               <dd
                 className="ml-auto text-xs text-zinc-500 dark:text-zinc-400"
                 title={`${end === 'present' ? 'I\'m currently working' : 'I worked'} at ${company} as a ${title} ${end === 'present' ? 'since' : 'from'} ${start}

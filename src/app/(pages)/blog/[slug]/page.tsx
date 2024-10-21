@@ -1,4 +1,3 @@
-import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import Script from 'next/script'
 
@@ -44,8 +43,6 @@ export function generateMetadata({ params }: ArticlePageProps) {
 }
 
 export default function ArticlePage({ params }: ArticlePageProps) {
-  const nonce = headers().get('x-nonce')!
-
   if (!params.slug) {
     notFound()
   }
@@ -61,42 +58,48 @@ export default function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <>
-      <header className="flex max-w-4xl flex-col gap-4">
-        <h1 className="text-4xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100 sm:text-5xl">{article.title}</h1>
-        <p className="text-zinc-600 dark:text-zinc-400">{article.description}</p>
-        <p className="flex flex-row flex-wrap items-center gap-2 text-xs tabular-nums">
-          <span title={`This article was published on ${publishedDate}`} aria-label={`This article was published on ${publishedDate}`}>
+      <header className="max-w-4xl space-y-4">
+        <h1>{article.title}</h1>
+        <p>{article.description}</p>
+        <p className="flex gap-2 font-mono text-xs">
+          <span title={`This article was published on ${publishedDate}.`}>
             <span className="sr-only">Published on</span>
             <time dateTime={article.publishedAt}>{publishedDate}</time>
           </span>
 
-          <span aria-hidden="true" className="font-bold">
+          <span aria-hidden="true">
             ·
           </span>
 
-          <span
-            title={`It takes ${readingTime} minutes to read this article`}
-            aria-label={`It takes ${readingTime} minutes to read this article`}
-          >
+          <span title={`It takes ${readingTime} minutes to read this article.`}>
             {`${readingTime} minutes read`}
           </span>
 
-          <span aria-hidden="true" className="font-bold">
+          <span aria-hidden="true">
             ·
           </span>
 
-          <span title={`This article has ${wordCount} words`} aria-label={`This article has ${wordCount} words`}>
+          <span title={`This article contains ${wordCount} words.`}>
             {`${wordCount} words`}
           </span>
         </p>
+        <ul className="flex gap-x-2">
+          {article.tags.map((tag) => (
+            <li key={tag}>
+              <Link href={`/tags/${tag}`}>
+                <TagBadge>{tag}</TagBadge>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </header>
 
       <div className="flex w-full justify-between">
-        <article className="mdx w-9/12">
+        <article className="mdx w-8/12">
           <MDX code={article.code} />
         </article>
-        <aside className="relative w-3/12">
-          <TableOfContent headings={article.toc} className="sticky top-0 ml-8 max-w-64 border-l-2 border-zinc-200 dark:border-zinc-700" />
+        <aside className="sticky top-6 hidden w-4/12 lg:block">
+          <TableOfContent headings={article.toc} className="ml-8 max-w-64 border-l-2 border-zinc-200 dark:border-zinc-700" />
         </aside>
       </div>
 
@@ -112,7 +115,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
         </ul>
       </footer>
 
-      <Script type="application/ld+json" id={`ld+json-${article.slug}`} nonce={nonce} strategy="afterInteractive">
+      <Script type="application/ld+json" id={`ld+json-${article.slug}`} nonce="ce40eb49" strategy="afterInteractive">
         {JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'BlogPosting',

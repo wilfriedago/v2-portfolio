@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react'
 
-import { Pagination } from '@/components/molecules'
-
 import type { Category, Tag } from 'contents'
+
+import { Pagination } from '@/components/molecules'
 
 import { getAllArticles, type GetAllArticlesOptions } from '../services'
 

@@ -3,7 +3,7 @@ import NextLink from 'next/link'
 
 const isLocalLink = (href?: string) => href && (href.startsWith('/') || href.startsWith('#'))
 
-type LinkProps = React.ComponentProps<typeof NextLink> & {
+export type LinkProps = React.ComponentProps<typeof NextLink> & {
   title?: string
   openInNewTab?: boolean
   ignoreNextLink?: boolean

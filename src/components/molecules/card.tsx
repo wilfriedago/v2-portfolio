@@ -35,9 +35,9 @@ type CardTitleProps<C extends React.ElementType = 'h2'> = React.ComponentPropsWi
   title?: string
 }
 
-function CardTitle({ as: Component = 'h2', href, title, children }: Readonly<CardTitleProps<React.ElementType>>) {
+function CardTitle({ as: Component = 'h3', href, title, children }: Readonly<CardTitleProps<React.ElementType>>) {
   return (
-    <Component className="text-base font-semibold tracking-tight text-zinc-800 transition-none dark:text-zinc-100">
+    <Component className="text-lg tracking-tight text-zinc-800 transition-none dark:text-zinc-100">
       {href
         ? (
             <CardLink title={title} href={href}>
