@@ -1,11 +1,5 @@
 // @ts-check
 
-import path from 'node:path'
-import url from 'node:url'
-
-const __filename = url.fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-
 const securityHeaders = {
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Embedder-Policy
   'Cross-Origin-Embedder-Policy': 'require-corp',
@@ -60,9 +54,6 @@ const nextConfig = {
       { hostname: 'raw.githubusercontent.com' },
       { hostname: 'avatars.githubusercontent.com' }
     ]
-  },
-  sassOptions: {
-    includePaths: [path.join(__dirname, 'src/styles')]
   },
   async headers() {
     return [{
