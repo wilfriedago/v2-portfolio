@@ -7,6 +7,7 @@
 
 *:focus {
   @apply outline-dashed outline-2 outline-offset-4;
+
   outline-color: var(--tw-outline-offset-color);
 }
 
@@ -25,11 +26,13 @@ table {
 
 thead {
   @apply border-b;
+
   border-bottom-color: var(--tw-th-borders);
 }
 
 thead th {
   @apply font-semibold align-bottom pb-2;
+
   color: var(--tw-headings);
 }
 
@@ -43,6 +46,7 @@ thead th:not(:last-child) {
 
 tbody tr {
   @apply border-b-2;
+
   border-bottom-color: var(--tw-th-borders);
 }
 
@@ -56,6 +60,7 @@ tbody td {
 
 tfoot {
   @apply border-t;
+
   border-top-color: var(--tw-th-borders);
 }
 
