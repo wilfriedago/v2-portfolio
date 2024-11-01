@@ -1,3 +1,5 @@
+// @ts-check
+
 import antfu from '@antfu/eslint-config'
 // @ts-expect-error missing types
 import next from '@next/eslint-plugin-next'
@@ -200,6 +202,8 @@ const eslintConfig = antfu(
       'react/prefer-destructuring-assignment': 'off', // Vscode doesn't support automatically destructuring
       'sort-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
       'import/first': 'error',
+      // 'react-hooks/rules-of-hooks': 'off', // Avoid conflicts with `react-hooks/exhaustive-deps`
+      'sonarjs/no-dead-store': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
       'import/newline-after-import': 'error',
       'import/no-duplicates': 'error',
       'style/arrow-parens': ['error', 'always'], // Use arrow function parens only when needed
