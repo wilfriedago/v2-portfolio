@@ -21,9 +21,11 @@
     "plist",
     "mdx"
   ],
+  "css.validate": false,
   // Prefer type-only imports
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",
+    "source.fixAll.stylelint": "explicit",
     "source.organizeImports": "never"
   },
   "editor.detectIndentation": false,
@@ -51,15 +53,17 @@
     "github-actions-workflow" // for GitHub Actions workflow files
   ],
   "files.associations": {
-    "*.css": "tailwindcss",
-    "*.scss": "tailwindcss"
+    "*.css": "css",
+    "*.scss": "scss"
   },
-  "github.copilot.chat.experimental.codeGeneration.instructions": [
+  "github.copilot.chat.codeGeneration.instructions": [
     {
       "file": ".vscode/copilot-instructions.md"
     }
   ],
-  "github.copilot.chat.experimental.testGeneration.instructions": [
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+  "github.copilot.chat.edits.enabled": true,
+  "github.copilot.chat.testGeneration.instructions": [
     {
       "file": ".vscode/copilot-test-instructions.md"
     }
@@ -68,9 +72,11 @@
   "javascript.suggest.paths": false,
   "latex-workshop.formatting.latex": "latexindent",
   "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/public/pdfs",
+  "less.validate": false,
   "npm.packageManager": "pnpm",
   // Disable the default formatter, use eslint instead
   "prettier.enable": false,
+  "scss.validate": false,
   "search.exclude": {
     "**/.next": true,
     "**/.velite": true,
@@ -78,6 +84,11 @@
     "**/out": true,
     "pnpm-lock.yaml": true
   },
+  "stylelint.packageManager": "pnpm",
+  "stylelint.validate": [
+    "css",
+    "scss"
+  ],
   // Tailwindcss
   "tailwindCSS.classAttributes": [
     "class",
