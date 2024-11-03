@@ -4,14 +4,13 @@ import { ArticleList } from '@/features/articles/components'
 import { CategoryList } from '@/features/categories/components'
 import { TagList } from '@/features/tags/components'
 import { getMetadata } from '@/utils/metadata'
-import { getUrl } from '@/utils/url'
 
 export const metadata = getMetadata({
   type: 'website',
+  path: PAGES.BLOG,
   title: 'Blog',
   description: 'Blog description',
-  keywords: ['blog'],
-  url: getUrl(PAGES.BLOG)
+  keywords: ['blog']
 })
 
 export default function BlogPage() {

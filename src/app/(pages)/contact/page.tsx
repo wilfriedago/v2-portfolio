@@ -1,13 +1,12 @@
 import { PAGES } from '@/constants'
 import { getMetadata } from '@/utils/metadata'
-import { getUrl } from '@/utils/url'
 
 export const metadata = getMetadata({
   type: 'website',
-  description: 'Contact description',
-  keywords: ['contact'],
+  path: PAGES.BLOG,
   title: 'Contact',
-  url: getUrl(PAGES.BLOG)
+  description: 'Contact description',
+  keywords: ['contact']
 })
 
 export default function ContactPage() {

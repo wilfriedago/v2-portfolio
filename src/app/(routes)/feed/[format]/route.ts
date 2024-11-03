@@ -6,7 +6,7 @@ import { articles } from 'contents'
 
 import { METADATA, PAGES, ROUTES } from '@/constants'
 import { getYear } from '@/utils/date'
-import { getUrl } from '@/utils/url'
+import { getURL } from '@/utils/url'
 
 const feedFormats = new Set(['rss.xml', 'atom.xml', 'feed.json'])
 
@@ -34,21 +34,20 @@ export function GET(_: Request, { params: { format } }: { params: { format: stri
     id: METADATA.url,
     language: 'en-US',
     title: 'Wilfried AGO, Blog',
-    description: METADATA.description,
-    link: getUrl(PAGES.BLOG),
-    favicon: getUrl('favicon.ico'),
-    image: getUrl('favicon.ico'), // TODO: Add a logo
+    description: 'Wilfried AGO, Blog',
+    favicon: getURL('favicon.ico'),
+    image: getURL('favicon.ico'), // TODO: Add a logo
     generator: 'Feed for Node.js',
-    feed: getUrl(ROUTES.RSS_FEED),
+    feed: getURL(ROUTES.RSS_FEED),
     feedLinks: {
-      rss: getUrl('rss.xml'),
-      atom: getUrl('atom.xml'),
-      json: getUrl('feed.json')
+      rss: getURL('rss.xml'),
+      atom: getURL('atom.xml'),
+      json: getURL('feed.json')
     },
     author: {
-      name: METADATA.author.name,
-      email: METADATA.author.email,
-      link: getUrl(PAGES.ABOUT)
+      name: author.name,
+      email: author.email,
+      link: getURL(PAGES.ABOUT)
     },
     ttl: 60, // Time to live in minutes
     updated: new Date(),
@@ -65,15 +64,15 @@ export function GET(_: Request, { params: { format } }: { params: { format: stri
 
     feed.addItem({
       id: article.slug,
-      guid: getUrl(article.permalink),
-      link: getUrl(article.permalink),
+      guid: getURL(article.permalink),
+      link: getURL(article.permalink),
       title: article.title,
       description: article.description,
       category: [{ name: article.category }, ...article.tags.map((tag) => ({ name: tag }))],
       author: authors,
       contributor: authors,
       // content: article.content,
-      image: getUrl(article.cover?.src ?? 'article-fallback-image.jpg'), // TODO: Add a fallback image
+      image: getURL(article.cover?.src ?? 'article-fallback-image.jpg'), // TODO: Add a fallback image
       date: new Date(article.publishedAt),
       published: new Date(article.publishedAt)
     })

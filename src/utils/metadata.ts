@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 
 import { METADATA, PAGES, ROUTES } from '@/constants'
+import { getURL } from '@/utils/url'
 
 export type BaseMetadata = {
-  url: string
+  path: string
   title: Exclude<Metadata['title'], null | undefined>
   description?: string
   imageUrl?: string
@@ -33,7 +34,9 @@ export type ArticleMetadata = BaseMetadata & {
   tags?: string[]
 }
 
-export function getMetadata({ url, title, description, keywords, imageUrl, ...rest }: WebsiteMetadata | ArticleMetadata | ProfileMetadata) {
+export function getMetadata({ path, title, description, keywords, imageUrl, ...rest }: WebsiteMetadata | ArticleMetadata | ProfileMetadata) {
+  const url = getURL(path)
+
   const defaultMetadata: Omit<Metadata, 'openGraph' | 'twitter'> = {
     title,
     description,
