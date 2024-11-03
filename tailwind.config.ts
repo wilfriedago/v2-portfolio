@@ -1,7 +1,6 @@
 import forms from '@tailwindcss/forms'
 import typography from '@tailwindcss/typography'
 import type { Config } from 'tailwindcss'
-import { fontFamily } from 'tailwindcss/defaultTheme'
 import hocus from 'tailwindcss-hocus'
 
 const tailwindcssConfig: Config = {
@@ -33,8 +32,8 @@ const tailwindcssConfig: Config = {
       }
     },
     fontFamily: {
-      sans: ['var(--font-inter)', ...fontFamily.sans],
-      mono: ['var(--font-ibm-plex-mono)', ...fontFamily.mono]
+      sans: ['var(--font-inter)'],
+      mono: ['var(--font-ibm-plex-mono)']
     },
     fontSize: {
       'xs': ['0.8125rem', { lineHeight: '1.5rem' }],
