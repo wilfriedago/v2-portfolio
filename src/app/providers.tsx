@@ -1,9 +1,11 @@
-import { ThemeProvider } from 'next-themes'
+import { SWRProvider, ThemeProvider } from '@/providers'
 
 export default function Providers({ children }: React.PropsWithChildren) {
   return (
-    <ThemeProvider attribute="class" storageKey="theme" nonce="ce40eb49" enableColorScheme enableSystem>
-      {children}
+    <ThemeProvider>
+      <SWRProvider>
+        {children}
+      </SWRProvider>
     </ThemeProvider>
   )
 }
