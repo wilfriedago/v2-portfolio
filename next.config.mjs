@@ -52,8 +52,12 @@ const nextConfig = {
     remotePatterns: [
       { hostname: 'github.com' },
       { hostname: 'raw.githubusercontent.com' },
-      { hostname: 'avatars.githubusercontent.com' }
+      { hostname: 'avatars.githubusercontent.com' },
+      { hostname: 'i.scdn.co' }
     ]
+  },
+  sassOptions: {
+    silenceDeprecations: ['legacy-js-api']
   },
   async headers() {
     return [{
@@ -63,34 +67,27 @@ const nextConfig = {
   },
   async rewrites() {
     return [
-      {
-        source: '/rss.xml',
-        destination: '/feed/rss.xml'
-      },
-      {
-        source: '/atom.xml',
-        destination: '/feed/atom.xml'
-      },
-      {
-        source: '/feed.json',
-        destination: '/feed/feed.json'
-      },
-      {
-        source: '/rss',
-        destination: '/feed/rss.xml'
-      },
-      {
-        source: '/feed',
-        destination: '/feed/rss.xml'
-      },
-      {
-        source: '/atom',
-        destination: '/feed/atom.xml'
-      },
-      {
-        source: '/json',
-        destination: '/feed/feed.json'
-      }
+      // Feed
+      { source: '/rss.xml', destination: '/feed/rss.xml' },
+      { source: '/atom.xml', destination: '/feed/atom.xml' },
+      { source: '/feed.json', destination: '/feed/feed.json' },
+      { source: '/feed', destination: '/feed/rss.xml' },
+      { source: '/rss', destination: '/feed/rss.xml' },
+      { source: '/atom', destination: '/feed/atom.xml' },
+      { source: '/json', destination: '/feed/feed.json' },
+      { source: '/blog/feed', destination: '/feed/rss.xml' },
+      { source: '/blog/rss', destination: '/feed/rss.xml' },
+      { source: '/blog/atom', destination: '/feed/atom.xml' },
+      { source: '/blog/json', destination: '/feed/feed.json' },
+      { source: '/blog/feed.xml', destination: '/feed/rss.xml' },
+      { source: '/blog/rss.xml', destination: '/feed/rss.xml' },
+      { source: '/blog/atom.xml', destination: '/feed/atom.xml' },
+      { source: '/blog/json.json', destination: '/feed/feed.json' },
+      // Misc
+      { source: '/resume', destination: '/pdfs/RESUME_WILFRIED_AGO.pdf' },
+      { source: '/resume.pdf', destination: '/pdfs/RESUME_WILFRIED_AGO.pdf' },
+      { source: '/cv', destination: '/pdfs/CV_WILFRIED_AGO.pdf' },
+      { source: '/cv.pdf', destination: '/pdfs/CV_WILFRIED_AGO.pdf' }
     ]
   }
 }
