@@ -3,11 +3,17 @@
 import { useTheme } from 'next-themes'
 
 import { MoonToSunLoopIcon, SunToMoonLoopIcon } from '@/components/icons'
+import { useHasMounted } from '@/hooks'
 
 type ThemeSwitchProps = React.HTMLAttributes<HTMLButtonElement>
 
 export function ThemeSwitch(props: ThemeSwitchProps) {
+  const hasMounted = useHasMounted()
   const { setTheme, theme } = useTheme()
+
+  if (!hasMounted) {
+    return null
+  }
 
   const isDark = theme === 'dark'
 
