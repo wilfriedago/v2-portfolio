@@ -1,10 +1,10 @@
-import { describe, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import { formatDate, getTodayUTC, getTodayZoned, getYear } from './date'
 
 describe('date utils', () => {
   describe('getTodayUTC', () => {
-    it('should return the current date in UTC', ({ expect }) => {
+    it('should return the current date in UTC', () => {
       const todayUTC = getTodayUTC()
       const now = new Date()
       const expectedUTC = new Date(now.getTime() + now.getTimezoneOffset() * 60_000)
@@ -22,7 +22,7 @@ describe('date utils', () => {
   })
 
   describe('getTodayZoned', () => {
-    it('should return the current date in the specified time zone', ({ expect }) => {
+    it('should return the current date in the specified time zone', () => {
       const timeZone = 'America/New_York'
       const todayZoned = getTodayZoned(timeZone)
       const todayUTC = getTodayUTC()
@@ -41,7 +41,7 @@ describe('date utils', () => {
   })
 
   describe('getYear', () => {
-    it('should return the current year in UTC', ({ expect }) => {
+    it('should return the current year in UTC', () => {
       const year = getYear()
       const todayUTC = getTodayUTC()
       const expectedYear = todayUTC.getFullYear()
@@ -51,7 +51,7 @@ describe('date utils', () => {
   })
 
   describe('formatDate', () => {
-    it('should format the date string to a long date format', ({ expect }) => {
+    it('should format the date string to a long date format', () => {
       const dateStr = '2023-10-01T00:00:00Z'
       const formattedDate = formatDate(dateStr)
       const expectedFormattedDate = new Date(dateStr).toLocaleDateString('en-US', { dateStyle: 'long' })

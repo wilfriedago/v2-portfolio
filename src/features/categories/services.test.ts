@@ -1,4 +1,4 @@
-import { describe, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import { categories } from 'contents'
 
@@ -6,7 +6,7 @@ import { MIN_CATEGORIES_PER_PAGE } from './constants'
 import { getAllCategories } from './services'
 
 describe('getAllCategories', () => {
-  it('should paginate categories with default values', ({ expect }) => {
+  it('should paginate categories with default values', () => {
     const result = getAllCategories()
 
     expect(result.page).toBe(1)
@@ -15,13 +15,13 @@ describe('getAllCategories', () => {
     expect(result.items).toEqual(categories.slice(0, MIN_CATEGORIES_PER_PAGE))
   })
 
-  it('should throw an error if page is not a positive integer', ({ expect }) => {
+  it('should throw an error if page is not a positive integer', () => {
     expect(() => getAllCategories({ page: 0 })).toThrow('Page number must be a positive integer')
     expect(() => getAllCategories({ page: -1 })).toThrow('Page number must be a positive integer')
     expect(() => getAllCategories({ page: 1.5 })).toThrow('Page number must be a positive integer')
   })
 
-  it('should throw an error if itemsPerPage is not a positive integer', ({ expect }) => {
+  it('should throw an error if itemsPerPage is not a positive integer', () => {
     expect(() => getAllCategories({ itemsPerPage: 0 })).toThrow('Items per page must be a positive integer')
     expect(() => getAllCategories({ itemsPerPage: -1 })).toThrow('Items per page must be a positive integer')
     expect(() => getAllCategories({ itemsPerPage: 2.5 })).toThrow('Items per page must be a positive integer')
@@ -54,7 +54,7 @@ describe('getAllCategories', () => {
     expect(result.items).toEqual([])
   })
 
-  it('should handle the case where itemsPerPage is greater than the total number of categories', ({ expect }) => {
+  it('should handle the case where itemsPerPage is greater than the total number of categories', () => {
     const itemsPerPage = categories.length + 1
     const result = getAllCategories({ itemsPerPage })
 
