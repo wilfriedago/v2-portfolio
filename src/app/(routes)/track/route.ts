@@ -17,7 +17,7 @@ function getTrackData(track: Track) {
     },
     album: {
       name: album.name,
-      cover: album.images[0],
+      cover: album.images[1],
       url: album.external_urls.spotify
     },
     timeTotal: getDuration(duration_ms)
