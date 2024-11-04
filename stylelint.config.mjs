@@ -8,6 +8,7 @@ const styleLintConfig = {
   ],
   rules: {
     'at-rule-no-unknown': null,
+    'max-nesting-depth': [3],
     'scss/at-rule-no-unknown': [true, { ignoreAtRules: ['tailwind'] }]
   }
 }
