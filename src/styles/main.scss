@@ -5,7 +5,6 @@
 @include meta.load-css('variables');
 @include meta.load-css('reset');
 @include meta.load-css('mdx');
-@include meta.load-css('animations');
 
 @layer base {
   /* Headings */

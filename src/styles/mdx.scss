@@ -1,4 +1,4 @@
-article.mdx {
+.mdx {
   @apply flex flex-col gap-3 w-full -mt-4;
 
   h1,
@@ -144,13 +144,7 @@ article.mdx {
 
   ul,
   ol {
-    @apply my-0;
-  }
-
-  ul,
-  ol {
-    @apply flex flex-col list-none relative;
-    @apply pl-5 mx-1.5 -mt-0.5 gap-1.5;
+    @apply flex flex-col list-none relative my-0 pl-5 mx-1.5 -mt-0.5 gap-1.5;
 
     counter-reset: start 1;
 
