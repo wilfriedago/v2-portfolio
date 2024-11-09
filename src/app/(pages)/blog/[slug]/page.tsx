@@ -96,6 +96,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       </header>
 
       <div className="flex w-full justify-between">
+        {/* eslint-disable-next-line tailwindcss/no-custom-classname */}
         <article className="mdx w-8/12">
           <MDX code={article.code} />
         </article>

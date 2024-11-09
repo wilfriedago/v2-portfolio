@@ -10,7 +10,7 @@ import noSecrets from 'eslint-plugin-no-secrets'
 import perfectionist from 'eslint-plugin-perfectionist'
 import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import sonarjs from 'eslint-plugin-sonarjs'
-import tailwind from 'eslint-plugin-tailwindcss'
+import tailwindcss from 'eslint-plugin-tailwindcss'
 import unicorn from 'eslint-plugin-unicorn'
 import vitest from 'eslint-plugin-vitest'
 
@@ -18,7 +18,6 @@ const eslintConfig = antfu(
   {
     react: true,
     lessOpinionated: true,
-
     formatters: {
       svg: true,
       css: true,
@@ -28,25 +27,20 @@ const eslintConfig = antfu(
         printWidth: 140
       }
     },
-
-    ignores: ['next-env.d.ts'],
-
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module'
     },
-
     settings: {
       tailwindcss: {
-        classRegex: '^className$|^tw$',
-        removeDuplicates: true
+        callees: ['classnames', 'cx', 'clsx', 'tw', 'css']
       },
       react: {
         version: 'detect'
       }
     }
   },
-  ...tailwind.configs['flat/recommended'],
+  ...tailwindcss.configs['flat/recommended'],
   {
     plugins: { 'jsx-a11y': jsxA11y },
     rules: {
@@ -210,14 +204,6 @@ const eslintConfig = antfu(
       'style/arrow-parens': ['error', 'always'], // Use arrow function parens only when needed
       'style/brace-style': ['error', '1tbs'], // Use the default brace style
       'style/comma-dangle': ['error', 'never'], // Avoid trailing commas
-      'tailwindcss/no-contradicting-classname': 'error',
-      'tailwindcss/no-custom-classname': [
-        'error',
-        {
-          whitelist: ['dot', 'dots-container', 'mdx']
-        }
-      ],
-      'tailwindcss/no-unnecessary-arbitrary-value': 'error',
       'ts/consistent-type-definitions': ['error', 'type'] // Use `type` instead of `interface`
     }
   }

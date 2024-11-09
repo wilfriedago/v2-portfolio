@@ -1,12 +1,13 @@
 import forms from '@tailwindcss/forms'
 import typography from '@tailwindcss/typography'
 import type { Config } from 'tailwindcss'
+import animate from 'tailwindcss-animate'
 import hocus from 'tailwindcss-hocus'
 
 const tailwindcssConfig: Config = {
-  content: ['./{src,contents}/**/*.{js,mjs,jsx,mdx,ts,mts,tsx}'],
+  content: ['./src/**/*.{js,mjs,jsx,mdx,ts,mts,tsx}'],
   darkMode: 'class',
-  plugins: [forms, typography, hocus],
+  plugins: [forms, typography, hocus, animate],
   theme: {
     extend: {
       aspectRatio: {

@@ -50,7 +50,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" dir="ltr" className="h-full" suppressHydrationWarning>
-      <body className={cx(inter.variable, IBMPlexMono.variable, 'max-w-screen-2xl mx-auto font-sans font-normal text-base leading-normal scroll-smooth h-full')}>
+      <body className={cx(inter.variable, IBMPlexMono.variable, 'mx-auto h-full max-w-screen-2xl scroll-smooth font-sans text-base font-normal leading-normal')}>
         <Providers>
           <Button variant="secondary" size="lg" className="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50" asChild>
             <Link href="#main">Skip to main content</Link>
