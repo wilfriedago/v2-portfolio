@@ -1,5 +1,5 @@
 import { Link } from '@/components/atoms'
-import { Experiences, Newsletter } from '@/components/molecules'
+import { Newsletter } from '@/components/molecules'
 import { PAGES, SOCIAL_LINKS } from '@/constants'
 import { ArticleCard } from '@/features/articles/components'
 import { getAllArticles } from '@/features/articles/services'
@@ -54,7 +54,6 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="flex flex-col gap-10 justify-self-end">
-          <Experiences />
           <Newsletter />
         </div>
       </section>
