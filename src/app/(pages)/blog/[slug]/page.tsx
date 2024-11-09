@@ -10,7 +10,7 @@ import { formatDate } from '@/utils/date'
 import { getMetadata } from '@/utils/metadata'
 
 type ArticlePageProps = {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export function generateStaticParams() {
@@ -18,11 +18,18 @@ export function generateStaticParams() {
   return articles.map(({ slug }) => ({ slug }))
 }
 
-export function generateMetadata({ params }: ArticlePageProps) {
-  const article = getArticle(params)
+export async function generateMetadata({ params }: ArticlePageProps) {
+  const { slug } = await params
+  const article = getArticle({ slug })
 
-  if (!params.slug || !article) {
-    notFound()
+  if (!slug || !article) {
+    return getMetadata({
+      type: 'website',
+      path: '/404',
+      title: 'PageNot Found',
+      description: 'This page could not be found.',
+      keywords: ['404', 'not found']
+    })
   }
 
   return getMetadata({
@@ -41,14 +48,11 @@ export function generateMetadata({ params }: ArticlePageProps) {
   })
 }
 
-export default function ArticlePage({ params }: ArticlePageProps) {
-  if (!params.slug) {
-    notFound()
-  }
+export default async function ArticlePage({ params }: ArticlePageProps) {
+  const { slug } = await params
+  const article = getArticle({ slug })
 
-  const article = getArticle(params)
-
-  if (!article) {
+  if (!slug || !article) {
     notFound()
   }
 
@@ -65,20 +69,18 @@ export default function ArticlePage({ params }: ArticlePageProps) {
             <span className="sr-only">Published on</span>
             <time dateTime={article.publishedAt}>{publishedDate}</time>
           </span>
-
           <span aria-hidden="true">
             ·
           </span>
-
           <span title={`It takes ${readingTime} minutes to read this article.`}>
+            <span className="sr-only">Reading time</span>
             {`${readingTime} minutes read`}
           </span>
-
           <span aria-hidden="true">
             ·
           </span>
-
           <span title={`This article contains ${wordCount} words.`}>
+            <span className="sr-only">Word count</span>
             {`${wordCount} words`}
           </span>
         </p>
@@ -97,7 +99,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
         <article className="mdx w-8/12">
           <MDX code={article.code} />
         </article>
-        <aside className="sticky top-6 hidden w-4/12 lg:block">
+        <aside className="sticky top-40 hidden h-fit w-4/12 lg:block">
           <TableOfContent headings={article.toc} className="ml-8 max-w-64 border-l-2 border-zinc-200 dark:border-zinc-700" />
         </aside>
       </div>
@@ -115,21 +117,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
       </footer>
 
       <Script type="application/ld+json" id={`ld+json-${article.slug}`} nonce="ce40eb49" strategy="afterInteractive">
-        {JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'BlogPosting',
-          'author': article.authors.map((author) => ({
-            '@type': 'Person',
-            'name': author.name,
-            'url': author.website
-          })),
-          'dateModified': article.modifiedAt,
-          'datePublished': article.publishedAt,
-          'description': article.description,
-          'headline': article.title,
-          'url': article.permalink,
-          'wordCount': article.metadata.wordCount
-        })}
+        {JSON.stringify(article.jsonLd)}
       </Script>
     </>
   )
