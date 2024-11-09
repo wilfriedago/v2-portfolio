@@ -6,7 +6,6 @@ import next from '@next/eslint-plugin-next'
 // @ts-expect-error missing types
 import checkFile from 'eslint-plugin-check-file'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
-// @ts-expect-error missing types
 import noSecrets from 'eslint-plugin-no-secrets'
 import perfectionist from 'eslint-plugin-perfectionist'
 import simpleImportSort from 'eslint-plugin-simple-import-sort'

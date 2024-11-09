@@ -61,7 +61,7 @@
     "postcss.config.mjs",
     "velite.config.ts",
     "vitest.config.ts",
-    "eslint.config.ts",
+    "eslint.config.mjs",
     "tailwind.config.ts",
     ".velite/**/*.ts",
     ".next/types/**/*.ts"
