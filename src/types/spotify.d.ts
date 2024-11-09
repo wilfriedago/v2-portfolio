@@ -4,10 +4,7 @@ type PlayedTrack = {
   explicit: boolean
   url: string
   previewUrl: string
-  artist: {
-    name: string
-    url: string
-  }
+  artists: { name: string, url: string }[]
   album: {
     name: string
     cover: Image
