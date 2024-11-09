@@ -1,4 +1,5 @@
-import bcrypt from 'bcrypt'
+import { Buffer } from 'node:buffer'
+import { pbkdf2Sync, randomBytes } from 'node:crypto'
 
 /** Represents an author of an article. */
 type Author = {
@@ -86,8 +87,49 @@ export function capitalizeSlug(slug: string) {
   return capitalizedWords.join(' ')
 }
 
+/**
+ * Generates a secure token for the given ID.
+ * @param {string} id - The ID to hash.
+ * @returns {Promise<string>} - The hashed token.
+ */
 export async function generateOgToken(id: string): Promise<string> {
-  const saltRounds = 10 // You can adjust the salt rounds for hashing difficulty
-  const hashedId = await bcrypt.hash(id, saltRounds)
-  return hashedId
+  const salt = randomBytes(16).toString('hex') // Generate a random salt
+  const iterations = 10_000 // Number of iterations for the hash function
+  const keyLength = 64 // Length of the generated hash
+  const digest = 'sha512' // Hashing algorithm
+
+  // Generate the hash using pbkdf2Sync
+  const hashedId = pbkdf2Sync(id, salt, iterations, keyLength, digest).toString('hex')
+
+  return `${salt}:${hashedId}` // Return the salt and hashed ID
+}
+
+/**
+ * Encodes a given string into Base64 format.
+ *
+ * @param input - The string to be encoded.
+ * @returns The Base64 encoded string.
+ */
+export function btoa(input: string): string {
+  return Buffer.from(input).toString('base64')
+}
+
+export function getDuration(duration?: number) {
+  if (duration === undefined) {
+    return '0:00'
+  }
+
+  const minutes = Math.floor(duration / 60_000)
+  const seconds = ((duration % 60_000) / 1000).toFixed(0)
+  return `${minutes}:${Number(seconds) < 10 ? '0' : ''}${seconds}`
+}
+
+export function getRandomInt(min: number, max: number) {
+  const randomValue = crypto?.getRandomValues(new Uint32Array(1))[0]
+
+  if (randomValue === undefined) {
+    throw new Error('crypto.getRandomValues returned undefined')
+  }
+
+  return randomValue % (max - min + 1) + min
 }
