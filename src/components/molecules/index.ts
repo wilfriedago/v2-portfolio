@@ -1,4 +1,5 @@
 export * from './card'
+export * from './coding-activity'
 export * from './dialog'
 export * from './experiences'
 export * from './grid-pattern'

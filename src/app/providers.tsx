@@ -1,10 +1,12 @@
-import { SWRProvider, ThemeProvider } from '@/providers'
+import { SWRProvider, ThemeProvider, TooltipProvider } from '@/providers'
 
 export default function Providers({ children }: React.PropsWithChildren) {
   return (
     <ThemeProvider>
       <SWRProvider>
-        {children}
+        <TooltipProvider>
+          {children}
+        </TooltipProvider>
       </SWRProvider>
     </ThemeProvider>
   )
