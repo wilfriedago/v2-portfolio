@@ -1,4 +1,3 @@
-import { Buffer } from 'node:buffer'
 import { pbkdf2Sync, randomBytes } from 'node:crypto'
 
 /** Represents an author of an article. */
@@ -102,16 +101,6 @@ export async function generateOgToken(id: string): Promise<string> {
   const hashedId = pbkdf2Sync(id, salt, iterations, keyLength, digest).toString('hex')
 
   return `${salt}:${hashedId}` // Return the salt and hashed ID
-}
-
-/**
- * Encodes a given string into Base64 format.
- *
- * @param input - The string to be encoded.
- * @returns The Base64 encoded string.
- */
-export function btoa(input: string): string {
-  return Buffer.from(input).toString('base64')
 }
 
 export function getDuration(duration?: number) {

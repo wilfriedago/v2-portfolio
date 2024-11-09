@@ -1,5 +1,3 @@
-import { btoa } from '@/utils/string'
-
 const baseUrl = 'https://api.wakatime.com/api/v1'
 const apiKey = process.env['WAKATIME_API_KEY'] || ''
 

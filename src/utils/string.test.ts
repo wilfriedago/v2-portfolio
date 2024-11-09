@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
-import { btoa, capitalizeSlug, generateOgToken, getDuration, parseAuthor } from './string'
+import { capitalizeSlug, generateOgToken, getDuration, parseAuthor } from './string'
 
 describe('parseAuthor', () => {
   it('should correctly parse a valid author string', () => {
@@ -92,67 +92,41 @@ describe('generateOgToken', () => {
     const token2 = await generateOgToken(id)
     expect(token1).not.toEqual(token2)
   })
+})
 
-  describe('btoa', () => {
-    it('should correctly encode a string to Base64', () => {
-      const input = 'Hello, World!'
-      const result = btoa(input)
-      expect(result).toBe('SGVsbG8sIFdvcmxkIQ==')
-    })
+describe('getDuration', () => {
+  it('should return "0:00" when duration is undefined', () => {
+    const result = getDuration()
+    expect(result).toBe('0:00')
+  })
 
-    it('should handle an empty string', () => {
-      const input = ''
-      const result = btoa(input)
-      expect(result).toBe('')
-    })
+  it('should correctly format duration less than a minute', () => {
+    const result = getDuration(45_000) // 45 seconds
+    expect(result).toBe('0:45')
+  })
 
-    it('should correctly encode a string with special characters', () => {
-      const input = 'Special chars: !@#$%^&*()_+'
-      const result = btoa(input)
-      expect(result).toBe('U3BlY2lhbCBjaGFyczogIUAjJCVeJiooKV8r')
-    })
+  it('should correctly format duration of exactly one minute', () => {
+    const result = getDuration(60_000) // 1 minute
+    expect(result).toBe('1:00')
+  })
 
-    it('should correctly encode a string with unicode characters', () => {
-      const input = 'こんにちは'
-      const result = btoa(input)
-      expect(result).toBe('44GT44KT44Gr44Gh44Gv')
-    })
+  it('should correctly format duration of multiple minutes', () => {
+    const result = getDuration(125_000) // 2 minutes and 5 seconds
+    expect(result).toBe('2:05')
+  })
 
-    describe('getDuration', () => {
-      it('should return "0:00" when duration is undefined', () => {
-        const result = getDuration()
-        expect(result).toBe('0:00')
-      })
+  it('should correctly format duration with seconds less than 10', () => {
+    const result = getDuration(61_000) // 1 minute and 1 second
+    expect(result).toBe('1:01')
+  })
 
-      it('should correctly format duration less than a minute', () => {
-        const result = getDuration(45_000) // 45 seconds
-        expect(result).toBe('0:45')
-      })
+  it('should correctly format duration with seconds exactly 10', () => {
+    const result = getDuration(70_000) // 1 minute and 10 seconds
+    expect(result).toBe('1:10')
+  })
 
-      it('should correctly format duration of exactly one minute', () => {
-        const result = getDuration(60_000) // 1 minute
-        expect(result).toBe('1:00')
-      })
-
-      it('should correctly format duration of multiple minutes', () => {
-        const result = getDuration(125_000) // 2 minutes and 5 seconds
-        expect(result).toBe('2:05')
-      })
-
-      it('should correctly format duration with seconds less than 10', () => {
-        const result = getDuration(61_000) // 1 minute and 1 second
-        expect(result).toBe('1:01')
-      })
-
-      it('should correctly format duration with seconds exactly 10', () => {
-        const result = getDuration(70_000) // 1 minute and 10 seconds
-        expect(result).toBe('1:10')
-      })
-
-      it('should correctly format duration with seconds more than 10', () => {
-        const result = getDuration(75_000) // 1 minute and 15 seconds
-        expect(result).toBe('1:15')
-      })
-    })
+  it('should correctly format duration with seconds more than 10', () => {
+    const result = getDuration(75_000) // 1 minute and 15 seconds
+    expect(result).toBe('1:15')
   })
 })
