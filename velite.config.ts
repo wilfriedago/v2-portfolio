@@ -15,7 +15,7 @@ const veliteConfig = defineConfig({
   collections: { articles, categories, projects, tags },
   mdx: {
     minify: process.env.NODE_ENV !== 'development',
-    // development: process.env.NODE_ENV === 'development',
+    development: process.env.NODE_ENV === 'development',
     removeComments: process.env.NODE_ENV !== 'development',
     recmaPlugins: [],
     remarkPlugins: [
