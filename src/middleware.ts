@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server'
 
-export function middleware({ headers }: NextRequest) {
+export function middleware(request: NextRequest) {
   const ContentSecurityPolicies = {
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/default-src
     'default-src': ['\'none\''],
@@ -46,6 +46,8 @@ export function middleware({ headers }: NextRequest) {
   }
 
   const contentSecurityPolicyHeaders = Object.entries(ContentSecurityPolicies).map(([key, value]) => `${key} ${value.join(' ')}`).join('; ')
+
+  const headers = new Headers(request.headers)
 
   headers.set('Content-Security-Policy', contentSecurityPolicyHeaders)
 
