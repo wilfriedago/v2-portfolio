@@ -102,23 +102,3 @@ export async function generateOgToken(id: string): Promise<string> {
 
   return `${salt}:${hashedId}` // Return the salt and hashed ID
 }
-
-export function getDuration(duration?: number) {
-  if (duration === undefined) {
-    return '0:00'
-  }
-
-  const minutes = Math.floor(duration / 60_000)
-  const seconds = ((duration % 60_000) / 1000).toFixed(0)
-  return `${minutes}:${Number(seconds) < 10 ? '0' : ''}${seconds}`
-}
-
-export function getRandomInt(min: number, max: number) {
-  const randomValue = crypto?.getRandomValues(new Uint32Array(1))[0]
-
-  if (randomValue === undefined) {
-    throw new Error('crypto.getRandomValues returned undefined')
-  }
-
-  return randomValue % (max - min + 1) + min
-}
