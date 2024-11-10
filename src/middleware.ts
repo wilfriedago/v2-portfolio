@@ -20,7 +20,7 @@ export function middleware(request: NextRequest) {
     'img-src': ['\'self\'', 'blob:', 'data:'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/script-src
-    'script-src': ['\'self\'', `'nonce-${nonce}'`, '*.vercel-scripts.com', ...(process.env.NODE_ENV === 'development' ? ['\'unsafe-eval\''] : [])],
+    'script-src': ['\'self\'', `'nonce-${nonce}'`, '*.vercel-scripts.com', '*.vercel.live', '*.cloudflareinsights.com', ...(process.env.NODE_ENV === 'development' ? ['\'unsafe-eval\''] : [])],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/style-src
     'style-src': ['\'self\'', ...(process.env.NODE_ENV === 'development' ? ['\'unsafe-inline\''] : [])],
