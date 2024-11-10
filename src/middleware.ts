@@ -18,7 +18,7 @@ export function middleware({ headers }: NextRequest) {
     'img-src': ['\'self\'', 'blob:', 'data:'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/script-src
-    'script-src': ['\'self\'', '\'nonce-ce40eb49\'', '*.vercel-scripts.com', '*.vercel.live', '*.cloudflareinsights.com'],
+    'script-src': ['\'self\'', '\'nonce-ce40eb49\'', '*.vercel-scripts.com', 'vercel.live', '*.cloudflareinsights.com'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/style-src
     'style-src': ['\'self\'', '\'nonce-ce40eb49\''],
