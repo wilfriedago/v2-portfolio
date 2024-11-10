@@ -98,13 +98,18 @@ export function Pagination({
       {...props}
     >
       <p className="hidden text-sm text-zinc-500 md:block">
-        Showing&nbsp;
+        Showing
+        {' '}
         <span className="font-medium">{firstItemPerPage}</span>
-        &nbsp;to&nbsp;
+        {' '}
+        to
+        {' '}
         <span className="font-medium">{lastItemPerPage}</span>
-        &nbsp;of&nbsp;
+        {' '}
+        of
+        {' '}
         <span className="font-medium">{totalItems}</span>
-        &nbsp;
+        {' '}
         {collections}
         .
       </p>

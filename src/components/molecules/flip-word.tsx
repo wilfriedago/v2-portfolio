@@ -91,7 +91,7 @@ export const FlipWords = ({ words, duration = 5000, className }: FlipWordsProps)
                 {letter}
               </motion.span>
             ))}
-            <span className="inline-block">&nbsp;</span>
+            <span className="inline-block">{' '}</span>
           </motion.span>
         ))}
       </motion.div>
