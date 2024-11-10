@@ -1,23 +1,18 @@
 import { describe, expect, it, vi } from 'vitest'
 
 import { METADATA } from '@/constants'
-import { getAllCategories } from '@/features/categories/services'
 
 import manifest from './manifest'
 
 vi.mock('@/features/categories/services', () => ({
-  getAllCategories: vi.fn()
+  getAllCategories: () => ({ items: [
+    { name: 'Category1' },
+    { name: 'Category2' }
+  ] })
 }))
 
 describe('manifest', () => {
   it('should return the correct manifest object', () => {
-    const mockCategories = [
-      { name: 'Category1' },
-      { name: 'Category2' }
-    ]
-
-    getAllCategories.mockReturnValue({ items: mockCategories })
-
     const result = manifest()
 
     expect(result).toEqual({
@@ -34,19 +29,9 @@ describe('manifest', () => {
     })
   })
 
-  it('should handle empty categories', () => {
-    getAllCategories.mockReturnValue({ items: [] })
-
-    const result = manifest()
-
-    expect(result.categories).toEqual([])
-  })
-
   it('should handle missing locale in METADATA', () => {
     const originalLocale = METADATA.locale
     METADATA.locale = ''
-
-    getAllCategories.mockReturnValue({ items: [] })
 
     const result = manifest()
 

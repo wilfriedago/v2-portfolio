@@ -1,8 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server'
 
-export function middleware(request: NextRequest) {
-  const nonce = 'ce40eb49'
-
+export function middleware({ headers }: NextRequest) {
   const ContentSecurityPolicies = {
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/default-src
     'default-src': ['\'none\''],
@@ -20,10 +18,10 @@ export function middleware(request: NextRequest) {
     'img-src': ['\'self\'', 'blob:', 'data:'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/script-src
-    'script-src': ['\'self\'', `'nonce-${nonce}'`, '*.vercel-scripts.com', '*.vercel.live', '*.cloudflareinsights.com', ...(process.env.NODE_ENV === 'development' ? ['\'unsafe-eval\''] : [])],
+    'script-src': ['\'self\'', '\'nonce-ce40eb49\'', '*.vercel-scripts.com', 'vercel.live', '*.cloudflareinsights.com'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/style-src
-    'style-src': ['\'self\'', ...(process.env.NODE_ENV === 'development' ? ['\'unsafe-inline\''] : [])],
+    'style-src': ['\'self\'', '\'nonce-ce40eb49\''],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/worker-src
     'worker-src': ['\'self\'', 'blob:'],
@@ -49,9 +47,6 @@ export function middleware(request: NextRequest) {
 
   const contentSecurityPolicyHeaders = Object.entries(ContentSecurityPolicies).map(([key, value]) => `${key} ${value.join(' ')}`).join('; ')
 
-  const headers = new Headers(request.headers)
-
-  headers.set('x-nonce', nonce)
   headers.set('Content-Security-Policy', contentSecurityPolicyHeaders)
 
   const response = NextResponse.next({ request: { headers } })

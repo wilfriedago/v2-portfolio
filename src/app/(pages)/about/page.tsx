@@ -45,9 +45,9 @@ export default function AboutPage() {
             <p>
               Today, I’m the founder of Planetary, where we’re working on civilian space suits and manned shuttle kits you can assemble at
               home so that the next generation of kids really
-              &nbsp;
+              {' '}
               <em>can</em>
-              &nbsp;
+              {' '}
               make it to orbit — from the comfort of their own backyards.
             </p>
           </div>

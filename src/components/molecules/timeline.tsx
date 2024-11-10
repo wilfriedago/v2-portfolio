@@ -23,7 +23,11 @@ export function Timeline({ experiences }: TimelineProps) {
                   </div>
                   {experience.title}
                 </h3>
-                <span className="hidden md:block">&nbsp;-&nbsp;</span>
+                <span className="hidden md:block">
+                  {' '}
+                  -
+                  {' '}
+                </span>
                 <Link href={experience.company.url} className="flex items-center gap-1">
                   <span className="text-sm font-medium text-emerald-600 dark:text-emerald-500">{experience.company.name}</span>
                 </Link>
