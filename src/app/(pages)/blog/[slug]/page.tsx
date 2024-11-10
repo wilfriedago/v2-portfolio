@@ -1,4 +1,3 @@
-import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import Script from 'next/script'
 
@@ -9,10 +8,9 @@ import { getAllArticles, getArticle } from '@/features/articles/services'
 import { TagBadge } from '@/features/tags/components'
 import { formatDate } from '@/utils/date'
 import { getMetadata } from '@/utils/metadata'
-import { getUrl } from '@/utils/url'
 
 type ArticlePageProps = {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export function generateStaticParams() {
@@ -20,16 +18,23 @@ export function generateStaticParams() {
   return articles.map(({ slug }) => ({ slug }))
 }
 
-export function generateMetadata({ params }: ArticlePageProps) {
-  const article = getArticle(params)
+export async function generateMetadata({ params }: ArticlePageProps) {
+  const { slug } = await params
+  const article = getArticle({ slug })
 
-  if (!params.slug || !article) {
-    notFound()
+  if (!slug || !article) {
+    return getMetadata({
+      type: 'website',
+      path: '/404',
+      title: 'PageNot Found',
+      description: 'This page could not be found.',
+      keywords: ['404', 'not found']
+    })
   }
 
   return getMetadata({
     type: 'article',
-    url: getUrl(article.permalink),
+    path: article.permalink,
     imageUrl: article.ogImageUrl,
     title: { absolute: `${article.title} – ${METADATA.author.name} Blog` },
     description: article.description,
@@ -43,16 +48,11 @@ export function generateMetadata({ params }: ArticlePageProps) {
   })
 }
 
-export default function ArticlePage({ params }: ArticlePageProps) {
-  const nonce = headers().get('x-nonce')!
+export default async function ArticlePage({ params }: ArticlePageProps) {
+  const { slug } = await params
+  const article = getArticle({ slug })
 
-  if (!params.slug) {
-    notFound()
-  }
-
-  const article = getArticle(params)
-
-  if (!article) {
+  if (!slug || !article) {
     notFound()
   }
 
@@ -61,42 +61,47 @@ export default function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <>
-      <header className="flex max-w-4xl flex-col gap-4">
-        <h1 className="text-4xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100 sm:text-5xl">{article.title}</h1>
-        <p className="text-zinc-600 dark:text-zinc-400">{article.description}</p>
-        <p className="flex flex-row flex-wrap items-center gap-2 text-xs tabular-nums">
-          <span title={`This article was published on ${publishedDate}`} aria-label={`This article was published on ${publishedDate}`}>
+      <header className="max-w-4xl space-y-4">
+        <h1>{article.title}</h1>
+        <p>{article.description}</p>
+        <p className="flex gap-2 font-mono text-xs">
+          <span title={`This article was published on ${publishedDate}.`}>
             <span className="sr-only">Published on</span>
             <time dateTime={article.publishedAt}>{publishedDate}</time>
           </span>
-
-          <span aria-hidden="true" className="font-bold">
+          <span aria-hidden="true">
             ·
           </span>
-
-          <span
-            title={`It takes ${readingTime} minutes to read this article`}
-            aria-label={`It takes ${readingTime} minutes to read this article`}
-          >
+          <span title={`It takes ${readingTime} minutes to read this article.`}>
+            <span className="sr-only">Reading time</span>
             {`${readingTime} minutes read`}
           </span>
-
-          <span aria-hidden="true" className="font-bold">
+          <span aria-hidden="true">
             ·
           </span>
-
-          <span title={`This article has ${wordCount} words`} aria-label={`This article has ${wordCount} words`}>
+          <span title={`This article contains ${wordCount} words.`}>
+            <span className="sr-only">Word count</span>
             {`${wordCount} words`}
           </span>
         </p>
+        <ul className="flex gap-x-2">
+          {article.tags.map((tag) => (
+            <li key={tag}>
+              <Link href={`/tags/${tag}`}>
+                <TagBadge>{tag}</TagBadge>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </header>
 
       <div className="flex w-full justify-between">
-        <article className="mdx w-9/12">
+        {/* eslint-disable-next-line tailwindcss/no-custom-classname */}
+        <article className="mdx w-8/12">
           <MDX code={article.code} />
         </article>
-        <aside className="relative w-3/12">
-          <TableOfContent headings={article.toc} className="sticky top-0 ml-8 max-w-64 border-l-2 border-zinc-200 dark:border-zinc-700" />
+        <aside className="sticky top-40 hidden h-fit w-4/12 lg:block">
+          <TableOfContent headings={article.toc} className="ml-8 max-w-64 border-l-2 border-zinc-200 dark:border-zinc-700" />
         </aside>
       </div>
 
@@ -112,22 +117,8 @@ export default function ArticlePage({ params }: ArticlePageProps) {
         </ul>
       </footer>
 
-      <Script type="application/ld+json" id={`ld+json-${article.slug}`} nonce={nonce} strategy="afterInteractive">
-        {JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'BlogPosting',
-          'author': article.authors.map((author) => ({
-            '@type': 'Person',
-            'name': author.name,
-            'url': author.website
-          })),
-          'dateModified': article.modifiedAt,
-          'datePublished': article.publishedAt,
-          'description': article.description,
-          'headline': article.title,
-          'url': article.permalink,
-          'wordCount': article.metadata.wordCount
-        })}
+      <Script type="application/ld+json" id={`ld+json-${article.slug}`} nonce="ce40eb49" strategy="afterInteractive">
+        {JSON.stringify(article.jsonLd)}
       </Script>
     </>
   )

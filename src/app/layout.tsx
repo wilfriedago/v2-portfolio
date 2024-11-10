@@ -1,4 +1,4 @@
-import '@/styles/tailwind.scss'
+import '@/styles/main.scss'
 
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
@@ -12,7 +12,7 @@ import { Footer, Header } from '@/components/organisms'
 import { METADATA } from '@/constants'
 import { cx } from '@/utils/cx'
 
-import { IBMPlexMono, inter, satoshi } from './fonts'
+import { IBMPlexMono, inter } from './fonts'
 import Providers from './providers'
 
 export const metadata: Metadata = {
@@ -42,30 +42,22 @@ export const viewport: Viewport = {
     { color: '#f5f5f5', media: '(prefers-color-scheme: light)' },
     { color: '#000', media: '(prefers-color-scheme: dark)' }
   ],
-  userScalable: true,
   viewportFit: 'auto',
   width: 'device-width'
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" dir="ltr" className="scroll-smooth" suppressHydrationWarning>
-      <body
-        className={cx(
-          satoshi.variable,
-          inter.variable,
-          IBMPlexMono.variable,
-          'h-full max-w-screen-2xl mx-auto selection:bg-emerald-500/30 antialiased bg-zinc-50 dark:bg-zinc-950 font-sans font-normal text-base leading-normal'
-        )}
-      >
+    <html lang="en" dir="ltr" className="h-full" suppressHydrationWarning>
+      <body className={cx(inter.variable, IBMPlexMono.variable, 'mx-auto h-full max-w-screen-2xl scroll-smooth font-sans text-base font-normal leading-normal')}>
         <Providers>
-          <Button variant="secondary" size="lg" className="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50">
+          <Button variant="secondary" size="lg" className="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50" asChild>
             <Link href="#main">Skip to main content</Link>
           </Button>
-          <div className="flex w-full">
+          <div className="flex w-full bg-white dark:bg-zinc-900/20">
             <div className="fixed inset-0 flex justify-center sm:px-8">
               <div className="flex w-full max-w-7xl lg:px-8">
-                <div className="w-full bg-white ring-1 ring-zinc-100 dark:bg-zinc-900 dark:ring-zinc-300/20" />
+                <div className="w-full bg-white ring-1 ring-zinc-100 dark:bg-zinc-900/80 dark:ring-zinc-300/20" />
               </div>
             </div>
             <div className="absolute inset-0 mx-0 max-w-none overflow-hidden">
@@ -89,13 +81,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 </svg>
               </div>
             </div>
-            <div className="relative flex w-full flex-col overflow-hidden">
+            <div className="relative flex min-h-screen w-full flex-col overflow-hidden">
               <Header />
-              <main className="flex-auto">
+              <main id="main" className="flex-auto">
                 <div className="mt-16 sm:mt-32 sm:px-8">
                   <div className="mx-auto w-full max-w-7xl lg:px-8">
-                    <div className="relative px-4 sm:px-8 lg:px-12">
-                      <div className="mx-auto max-w-2xl space-y-20 lg:max-w-5xl">{children}</div>
+                    <div className="relative px-4 sm:px-8">
+                      <div className="mx-auto max-w-2xl space-y-20 lg:max-w-6xl">{children}</div>
                     </div>
                   </div>
                 </div>

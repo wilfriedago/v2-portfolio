@@ -1,12 +1,13 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import type { BlogPosting } from 'schema-dts'
 import { defineCollection, s } from 'velite'
 
-import { ROUTES } from '@/constants'
+import { METADATA, PAGES, ROUTES } from '@/constants'
 import { getTodayUTC } from '@/utils/date'
 import { generateOgToken, parseAuthor } from '@/utils/string'
-import { getUrl } from '@/utils/url'
+import { getURL } from '@/utils/url'
 
 // Get the current file's directory
 const __filename = fileURLToPath(import.meta.url)
@@ -34,13 +35,56 @@ export const articles = defineCollection({
       title: s.string().min(3).max(99),
       toc: s.toc()
     })
-    .transform(async (article) => ({
-      ...article,
-      permalink: `/blog/${article.slug}`,
-      authors: article.authors.map((author) => parseAuthor(author)),
-      tags: article.tags.split(',').map((tag) => tag.trim().toLowerCase()),
-      ogImageUrl: getUrl(ROUTES.OG, { id: article.slug, token: await generateOgToken(article.slug) })
-    }))
+    .transform(async (article) => {
+      const permalink = `${PAGES.BLOG}/${article.slug}`
+      const url = getURL(permalink)
+      const tags = article.tags.split(',').map((tag) => tag.trim().toLowerCase())
+      const keywords = [...tags, article.category]
+      const authors = article.authors.map((author) => parseAuthor(author))
+      const ogImageUrl = getURL(ROUTES.OG, { id: article.slug, token: await generateOgToken(article.slug) })
+      const { author } = METADATA
+
+      const jsonLd: BlogPosting = {
+        '@type': 'BlogPosting',
+        '@id': url,
+        'url': url,
+        'headline': article.title,
+        'description': article.description,
+        'image': ogImageUrl,
+        'keywords': keywords,
+        'wordCount': article.metadata.wordCount,
+        'timeRequired': `PT${article.metadata.readingTime}M`,
+        'abstract': article.excerpt,
+        'articleSection': article.toc.map((section) => section.title),
+        'discussionUrl': `${url}#comments`,
+        'datePublished': article.publishedAt,
+        'dateModified': article.modifiedAt,
+        'publisher': {
+          '@type': 'Person',
+          '@id': author.website,
+          'url': author.website,
+          'name': author.name,
+          'description': author.description,
+          'email': author.email,
+          'image': getURL(author.avatarUrl)
+        },
+        'author': authors.map((author) => ({
+          '@type': 'Person',
+          '@id': author.website,
+          'url': author.website,
+          'name': author.name,
+          'hasOccupation': {
+            '@type': 'Occupation',
+            'name': 'Full-Stack Software Engineer'
+          },
+          'description': author.contribution,
+          'email': author.email,
+          'image': author.avatarUrl
+        }))
+      }
+
+      return ({ ...article, jsonLd, permalink, authors, tags, ogImageUrl })
+    })
 })
 
 export const projects = defineCollection({

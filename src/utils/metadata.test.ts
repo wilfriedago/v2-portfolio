@@ -1,4 +1,4 @@
-import { describe, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import { METADATA } from '@/constants'
 
@@ -14,7 +14,7 @@ describe('getMetadata', () => {
     imageUrl: 'https://example.com/image.png'
   }
 
-  it('should generate metadata for a website', ({ expect }) => {
+  it('should generate metadata for a website', () => {
     const websiteMetadata: WebsiteMetadata = {
       ...commonMetadata,
       type: 'website'
@@ -25,16 +25,16 @@ describe('getMetadata', () => {
     expect(result.title).toBe(websiteMetadata.title)
     expect(result.description).toBe(websiteMetadata.description)
     expect(result.applicationName).toBe(METADATA.title)
-    expect(result.alternates?.canonical).toBe(websiteMetadata.url)
+    expect(result.alternates?.canonical).toBe(websiteMetadata.path)
     expect(result.generator).toBe('Next.js')
     expect(result.keywords).toEqual(websiteMetadata.keywords)
-    expect(result.openGraph.url).toBe(websiteMetadata.url)
+    expect(result.openGraph.url).toBe(websiteMetadata.path)
     expect(result.openGraph.title).toBe(websiteMetadata.title)
     expect(result.twitter.card).toBe('summary_large_image')
     expect(result.twitter.title).toBe(websiteMetadata.title)
   })
 
-  it('should generate metadata for a profile', ({ expect }) => {
+  it('should generate metadata for a profile', () => {
     const profileMetadata: ProfileMetadata = {
       ...commonMetadata,
       type: 'profile',
@@ -47,13 +47,13 @@ describe('getMetadata', () => {
 
     expect(result.title).toBe(profileMetadata.title)
     expect(result.description).toBe(profileMetadata.description)
-    expect(result.openGraph.url).toBe(profileMetadata.url)
+    expect(result.openGraph.url).toBe(profileMetadata.path)
     expect(result.openGraph.title).toBe(profileMetadata.title)
     expect(result.twitter.card).toBe('summary_large_image')
     expect(result.twitter.title).toBe(profileMetadata.title)
   })
 
-  it('should generate metadata for an article', ({ expect }) => {
+  it('should generate metadata for an article', () => {
     const articleMetadata: ArticleMetadata = {
       ...commonMetadata,
       type: 'article',
@@ -69,7 +69,7 @@ describe('getMetadata', () => {
 
     expect(result.title).toBe(articleMetadata.title)
     expect(result.description).toBe(articleMetadata.description)
-    expect(result.openGraph.url).toBe(articleMetadata.url)
+    expect(result.openGraph.url).toBe(articleMetadata.path)
     expect(result.openGraph.title).toBe(articleMetadata.title)
     expect(result.twitter.card).toBe('summary_large_image')
     expect(result.twitter.title).toBe(articleMetadata.title)

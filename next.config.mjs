@@ -1,11 +1,5 @@
 // @ts-check
 
-import path from 'node:path'
-import url from 'node:url'
-
-const __filename = url.fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-
 const securityHeaders = {
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Embedder-Policy
   'Cross-Origin-Embedder-Policy': 'require-corp',
@@ -52,32 +46,49 @@ if (!process.env['VELITE_STARTED'] && (isDev || isBuild)) {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  reactStrictMode: true,
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    remotePatterns: [
+      { hostname: 'github.com' },
+      { hostname: 'raw.githubusercontent.com' },
+      { hostname: 'avatars.githubusercontent.com' },
+      { hostname: 'i.scdn.co' }
+    ]
+  },
+  sassOptions: {
+    silenceDeprecations: ['legacy-js-api']
+  },
   async headers() {
     return [{
       source: '/(.*)',
       headers: Object.entries(securityHeaders).map(([key, value]) => ({ key, value }))
     }]
   },
-  experimental: {
-    turbo: {
-      rules: {
-        '*.scss': {
-          loaders: ['sass-loader'],
-          as: '*.css'
-        }
-      }
-    }
-  },
-  images: {
-    formats: ['image/avif', 'image/webp'],
-    remotePatterns: [
-      { hostname: 'github.com' },
-      { hostname: 'raw.githubusercontent.com' },
-      { hostname: 'avatars.githubusercontent.com' }
+  async rewrites() {
+    return [
+      // Feed
+      { source: '/rss.xml', destination: '/feed/rss.xml' },
+      { source: '/atom.xml', destination: '/feed/atom.xml' },
+      { source: '/feed.json', destination: '/feed/feed.json' },
+      { source: '/feed', destination: '/feed/rss.xml' },
+      { source: '/rss', destination: '/feed/rss.xml' },
+      { source: '/atom', destination: '/feed/atom.xml' },
+      { source: '/json', destination: '/feed/feed.json' },
+      { source: '/blog/feed', destination: '/feed/rss.xml' },
+      { source: '/blog/rss', destination: '/feed/rss.xml' },
+      { source: '/blog/atom', destination: '/feed/atom.xml' },
+      { source: '/blog/json', destination: '/feed/feed.json' },
+      { source: '/blog/feed.xml', destination: '/feed/rss.xml' },
+      { source: '/blog/rss.xml', destination: '/feed/rss.xml' },
+      { source: '/blog/atom.xml', destination: '/feed/atom.xml' },
+      { source: '/blog/json.json', destination: '/feed/feed.json' },
+      // Misc
+      { source: '/resume', destination: '/pdfs/RESUME_WILFRIED_AGO.pdf' },
+      { source: '/resume.pdf', destination: '/pdfs/RESUME_WILFRIED_AGO.pdf' },
+      { source: '/cv', destination: '/pdfs/CV_WILFRIED_AGO.pdf' },
+      { source: '/cv.pdf', destination: '/pdfs/CV_WILFRIED_AGO.pdf' }
     ]
-  },
-  sassOptions: {
-    includePaths: [path.join(__dirname, 'src/styles')]
   }
 }
 

@@ -1,11 +1,10 @@
 import type { Metadata } from 'next'
 
 import { METADATA, PAGES, ROUTES } from '@/constants'
-
-import { getUrl } from './url'
+import { getURL } from '@/utils/url'
 
 export type BaseMetadata = {
-  url: string
+  path: string
   title: Exclude<Metadata['title'], null | undefined>
   description?: string
   imageUrl?: string
@@ -35,15 +34,27 @@ export type ArticleMetadata = BaseMetadata & {
   tags?: string[]
 }
 
-export function getMetadata({ url, title, description, keywords, imageUrl, ...rest }: WebsiteMetadata | ArticleMetadata | ProfileMetadata) {
+export function getMetadata({ path, title, description, keywords, imageUrl, ...rest }: WebsiteMetadata | ArticleMetadata | ProfileMetadata) {
+  const url = getURL(path)
+
   const defaultMetadata: Omit<Metadata, 'openGraph' | 'twitter'> = {
     title,
     description,
     applicationName: METADATA.title,
     alternates: {
       canonical: url,
-      languages: { en: url },
-      types: { 'application/rss+xml': ROUTES.FEED }
+      languages: { en: [{ title: '', url }] },
+      types: {
+        'application/rss+xml': [
+          { title: 'Blog RSS Feed', url: ROUTES.RSS_FEED }
+        ],
+        'application/atom+xml': [
+          { title: 'Blog Atom Feed', url: ROUTES.ATOM_FEED }
+        ],
+        'application/json': [
+          { title: 'Blog JSON Feed', url: ROUTES.JSON_FEED }
+        ]
+      }
     },
     appleWebApp: {
       capable: true,
@@ -52,7 +63,7 @@ export function getMetadata({ url, title, description, keywords, imageUrl, ...re
     },
     authors: {
       name: METADATA.author.name,
-      url: getUrl(PAGES.ABOUT)
+      url: PAGES.ABOUT
     },
     generator: 'Next.js',
     creator: METADATA.author.name,
@@ -61,8 +72,7 @@ export function getMetadata({ url, title, description, keywords, imageUrl, ...re
     keywords,
     other: {
       'google': 'notranslate',
-      'mobile-web-app-capable': 'yes',
-      'msapplication-config': '/browserconfig.xml'
+      'mobile-web-app-capable': 'yes'
     },
     referrer: 'strict-origin-when-cross-origin',
     manifest: '/manifest.webmanifest',

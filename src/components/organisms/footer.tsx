@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation'
 
 import { Link } from '@/components/atoms'
-import { FOOTER_LINKS } from '@/constants'
+import { FOOTER_LINKS, METADATA } from '@/constants'
 import { cx } from '@/utils/cx'
 import { getYear } from '@/utils/date'
 
@@ -43,9 +43,8 @@ export function Footer({ className, ...props }: FooterProps) {
                   </div>
                 </div>
               </div>
-              <span className="flex w-full flex-1 justify-center border-t border-zinc-200 py-6 text-sm text-zinc-400 dark:border-zinc-700/40">
-                &copy;&nbsp;
-                {`${getYear()} Wilfried AGO. All rights reserved.`}
+              <span className="flex w-full flex-1 justify-center border-t border-zinc-200 py-6 text-xs text-zinc-400 dark:border-zinc-700/40">
+                {`© 2022 - ${getYear()} ${METADATA.author.name}. All Rights Reserved.`}
               </span>
             </div>
           </div>

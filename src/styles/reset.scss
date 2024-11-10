@@ -1,0 +1,81 @@
+*,
+*::before,
+*::after {
+  scrollbar-color: var(--tw-scrollbar-thumb) var(--tw-scrollbar-track);
+  scrollbar-width: thin;
+}
+
+*:focus {
+  @apply outline-dashed outline-2 outline-offset-4;
+
+  outline-color: var(--tw-outline-offset-color);
+}
+
+*::selection {
+  background-color: var(--tw-selection-bg);
+}
+
+body {
+  @apply antialiased size-full;
+}
+
+/* Tables */
+table {
+  @apply w-full table-auto text-sm text-left;
+}
+
+thead {
+  @apply border-b;
+
+  border-bottom-color: var(--tw-th-borders);
+}
+
+thead th {
+  @apply font-semibold align-bottom pb-2;
+
+  color: var(--tw-headings);
+}
+
+thead th:not(:first-child) {
+  @apply pl-2;
+}
+
+thead th:not(:last-child) {
+  @apply pr-2;
+}
+
+tbody tr {
+  @apply border-b-2;
+
+  border-bottom-color: var(--tw-th-borders);
+}
+
+tbody tr:last-child {
+  @apply border-b-0;
+}
+
+tbody td {
+  @apply align-baseline;
+}
+
+tfoot {
+  @apply border-t;
+
+  border-top-color: var(--tw-th-borders);
+}
+
+tfoot td {
+  @apply align-top;
+}
+
+:is(tbody, tfoot) tr {
+  @apply py-2;
+}
+
+:is(tbody, tfoot) td:not(:first-child) {
+  @apply pl-2;
+}
+
+:is(tbody, tfoot) td:not(:last-child) {
+  @apply pr-2;
+}

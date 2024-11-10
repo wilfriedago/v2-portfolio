@@ -189,7 +189,7 @@ function DialogContainer({ children, className, ...props }: DialogContainerProps
         <>
           <motion.div
             key={`backdrop-${id}`}
-            className={cx('fixed inset-0 bg-black bg-opacity-50 z-40', className)}
+            className={cx('fixed inset-0 z-40 bg-black/50', className)}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -268,7 +268,7 @@ type DialogImageProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLImag
 function DialogImage({ alt, className, src, ...props }: DialogImageProps) {
   const { id } = useDialog()
 
-  return <motion.img src={src} alt={alt} layoutId={`dialog-img-${id}`} className={cx('w-full h-auto', className)} {...props} />
+  return <motion.img src={src} alt={alt} layoutId={`dialog-img-${id}`} className={cx('h-auto w-full', className)} {...props} />
 }
 
 type DialogCloseProps = React.ComponentPropsWithRef<ForwardRefComponent<HTMLButtonElement, HTMLMotionProps<'button'>>> & {

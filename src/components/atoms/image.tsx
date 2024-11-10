@@ -10,7 +10,7 @@ export function Image({ placeholder, priority, src, unoptimized, ...props }: Ima
 
   const getPlaceholder = () => {
     if (typeof src !== 'string') {
-      return (src as StaticImageData).blurDataURL ? 'blur' : placeholder
+      return (src as StaticImageData)?.blurDataURL ? 'blur' : placeholder
     }
 
     return placeholder

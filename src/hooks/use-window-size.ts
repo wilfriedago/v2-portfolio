@@ -3,12 +3,12 @@
 import { useLayoutEffect, useState } from 'react'
 
 type Size = {
-  width?: number
-  height?: number
+  width: number
+  height: number
 }
 
 export function useWindowSize() {
-  const [size, setSize] = useState<Size>({})
+  const [size, setSize] = useState<Size>({ width: 0, height: 0 })
 
   useLayoutEffect(() => {
     const handleResize = () => setSize({ height: window.innerHeight, width: window.innerWidth })

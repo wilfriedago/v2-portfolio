@@ -1,3 +1,5 @@
+import { forwardRef } from 'react'
+
 import { Link } from '@/components/atoms'
 import { ChevronRightIcon } from '@/components/icons'
 import { cx } from '@/utils/cx'
@@ -7,7 +9,7 @@ type CardProps<C extends React.ElementType = 'div'> = React.ComponentPropsWithou
   className?: string
 }
 
-function Card({ as: Component = 'div', className, children, ...props }: Readonly<CardProps<React.ElementType>>) {
+export const Card = ({ as: Component = 'div', className, children, ...props }: Readonly<CardProps<React.ElementType>>) => {
   return (
     <Component className={cx(className, 'group relative flex flex-col items-start')} {...props}>
       {children}
@@ -17,10 +19,10 @@ function Card({ as: Component = 'div', className, children, ...props }: Readonly
 
 type CardLinkProps = React.ComponentPropsWithoutRef<typeof Link>
 
-function CardLink({ children, ...props }: Readonly<CardLinkProps>) {
+export const CardLink = ({ children, ...props }: Readonly<CardLinkProps>) => {
   return (
     <>
-      <span className="absolute -inset-x-4 -inset-y-6 z-0 scale-95 bg-zinc-50 opacity-0 transition group-hover:scale-100 group-hover:opacity-100 dark:bg-zinc-800/50 sm:-inset-x-6 sm:rounded-2xl" />
+      <span className="absolute -inset-x-4 -inset-y-6 z-0 scale-95 bg-zinc-50 opacity-0 transition group-hocus:scale-100 group-hocus:opacity-100 dark:bg-zinc-800/50 sm:-inset-x-6 sm:rounded-2xl" />
       <Link {...props}>
         <span className="absolute -inset-x-4 -inset-y-6 z-20 sm:-inset-x-6 sm:rounded-2xl" />
         <span className="relative z-10">{children}</span>
@@ -35,9 +37,9 @@ type CardTitleProps<C extends React.ElementType = 'h2'> = React.ComponentPropsWi
   title?: string
 }
 
-function CardTitle({ as: Component = 'h2', href, title, children }: Readonly<CardTitleProps<React.ElementType>>) {
+export const CardTitle = ({ as: Component = 'h3', href, title, children }: Readonly<CardTitleProps<React.ElementType>>) => {
   return (
-    <Component className="text-base font-semibold tracking-tight text-zinc-800 transition-none dark:text-zinc-100">
+    <Component className="text-lg tracking-tight text-zinc-800 transition-none dark:text-zinc-100">
       {href
         ? (
             <CardLink title={title} href={href}>
@@ -53,13 +55,13 @@ function CardTitle({ as: Component = 'h2', href, title, children }: Readonly<Car
 
 type CardDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>
 
-function CardDescription({ className, children }: Readonly<CardDescriptionProps>) {
+export const CardDescription = ({ className, children }: Readonly<CardDescriptionProps>) => {
   return <p className={cx('relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400', className)}>{children}</p>
 }
 
 type CardCtaProps = React.HTMLAttributes<HTMLDivElement>
 
-function CardCta({ children }: Readonly<CardCtaProps>) {
+export const CardCta = ({ children }: Readonly<CardCtaProps>) => {
   return (
     <div aria-hidden="true" className="relative z-10 mt-4 flex items-center text-sm font-medium text-emerald-500">
       {children}
@@ -74,22 +76,9 @@ type CardEyebrowProps<C extends React.ElementType> = React.ComponentPropsWithout
   className?: string
 }
 
-function CardEyebrow({
-  as: Component = 'div',
-  decorate = false,
-  className,
-  children,
-  ...props
-}: Readonly<CardEyebrowProps<React.ElementType>>) {
+export const CardEyebrow = ({ as: Component = 'div', decorate = false, className, children, ...props }: Readonly<CardEyebrowProps<React.ElementType>>) => {
   return (
-    <Component
-      className={cx(
-        className,
-        'relative z-10 order-first mb-3 flex items-center text-sm text-zinc-400 dark:text-zinc-500',
-        decorate && 'pl-3.5'
-      )}
-      {...props}
-    >
+    <Component className={cx(className, 'relative z-10 order-first mb-3 flex items-center text-sm text-zinc-400 dark:text-zinc-500', decorate && 'pl-3.5')} {...props}>
       {decorate && (
         <span className="absolute inset-y-0 left-0 flex items-center" aria-hidden="true">
           <span className="h-4 w-0.5 rounded-full bg-zinc-200 dark:bg-zinc-500" />
@@ -100,4 +89,25 @@ function CardEyebrow({
   )
 }
 
-export { Card, CardCta, CardDescription, CardEyebrow, CardTitle }
+export const CardHeader = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
+  <div
+    ref={ref}
+    className={cx('flex flex-col space-y-1.5 p-6', className)}
+    {...props}
+  />
+))
+CardHeader.displayName = 'CardHeader'
+
+export const CardContent = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
+  <div ref={ref} className={cx('p-6 pt-0', className)} {...props} />
+))
+CardContent.displayName = 'CardContent'
+
+export const CardFooter = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
+  <div
+    ref={ref}
+    className={cx('flex items-center p-6 pt-0', className)}
+    {...props}
+  />
+))
+CardFooter.displayName = 'CardFooter'

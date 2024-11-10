@@ -14,13 +14,13 @@ export function Logo({ className, ...props }: LogoProps) {
   return (
     <Link
       href={PAGES.HOME}
-      title="Navigate to the Home page"
       aria-label="Home"
+      title="Navigate to the Home page"
       aria-current={pathname === PAGES.HOME ? 'page' : undefined}
-      className={cx('', className)}
+      className={cx('rounded-full', className)}
       {...props}
     >
-      <Image src="/images/portrait.png" alt={METADATA.author.handle} width={38} height={38} priority />
+      <Image src="/images/portrait.png" alt={METADATA.author.handle} width={38} height={38} className="rounded-full" priority />
     </Link>
   )
 }

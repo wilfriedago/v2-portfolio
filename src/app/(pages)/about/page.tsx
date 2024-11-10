@@ -1,73 +1,64 @@
-import { Image, Link } from '@/components/atoms'
-import { PAGES, SOCIAL_LINKS } from '@/constants'
+import { Image } from '@/components/atoms'
+import { FlipWords } from '@/components/molecules'
+import { Activities, Experiences, Skills, Socials } from '@/components/organisms'
+import { METADATA, PAGES } from '@/constants'
 import { getMetadata } from '@/utils/metadata'
-import { getUrl } from '@/utils/url'
 
 export const metadata = getMetadata({
   type: 'profile',
+  path: PAGES.ABOUT,
   title: 'About',
   description: 'I\'m Spencer Sharp. I live in New York City, where I design the future.',
-  keywords: ['bio', 'biography', 'information', 'about', 'career'],
-  url: getUrl(PAGES.ABOUT)
+  keywords: ['bio', 'biography', 'information', 'about', 'career']
 })
+
+const { author } = METADATA
 
 export default function AboutPage() {
   return (
-    <section className="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
-      <div className="flex justify-center pl-0 lg:pl-20">
+    <div className="grid grid-cols-1 gap-x-5 gap-y-12 sm:gap-y-32 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+      <figure className="flex flex-col items-center pl-0 lg:pl-28">
         <Image
-          className="aspect-square rotate-0 rounded-2xl bg-zinc-100 object-cover dark:bg-zinc-800 lg:rotate-3"
-          src="/images/portrait.png"
-          alt="Spencer Sharp"
+          className="block aspect-square rotate-0 rounded-2xl bg-zinc-100 object-cover grayscale transition-all duration-500 hover:grayscale-0 dark:bg-zinc-800 sm:mb-5 lg:rotate-3 lg:hover:rotate-0"
+          src={author.avatarUrl}
+          alt={author.name}
           height={400}
           width={400}
           priority
         />
-      </div>
-      <div className="lg:order-first lg:row-span-2">
-        <h1 className="mt-0 text-4xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100 sm:text-5xl lg:mt-20">
-          I’m Spencer Sharp. I live in New York City, where I design the future.
-        </h1>
-        <div className="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">
-          <p>
-            I’ve loved making things for as long as I can remember, and wrote my first program when I was 6 years old, just two weeks after
-            my mom brought home the brand new Macintosh LC 550 that I taught myself to type on.
-          </p>
-          <p>
-            The only thing I loved more than computers as a kid was space. When I was 8, I climbed the 40-foot oak tree at the back of our
-            yard while wearing my older sister’s motorcycle helmet, counted down from three, and jumped — hoping the tree was tall enough
-            that with just a bit of momentum I’d be able to get to orbit.
-          </p>
-          <p>
-            I spent the next few summers indoors working on a rocket design, while I recovered from the multiple surgeries it took to fix my
-            badly broken legs. It took nine iterations, but when I was 15 I sent my dad’s Blackberry into orbit and was able to transmit a
-            photo back down to our family computer from space.
-          </p>
-          <p>
-            Today, I’m the founder of Planetary, where we’re working on civilian space suits and manned shuttle kits you can assemble at
-            home so that the next generation of kids really
-            {' '}
-            <em>can</em>
-            {' '}
-            make it to orbit — from the comfort of their own backyards.
-          </p>
+        <figcaption className="pr-0 text-xs italic text-zinc-500 dark:text-zinc-400 lg:self-end lg:pr-20">
+          What a handsome devil I am — and so modest, too!
+        </figcaption>
+      </figure>
+
+      <div className="flex flex-col gap-y-14 lg:order-first lg:row-span-2">
+        <div>
+          <h1 className="mb-10 mt-0 lg:mt-20">
+            I’m Will. I design the
+            <FlipWords words={['better.', 'cute.', 'beautiful.', 'modern.']} className="tracking-[-0.10em]" />
+          </h1>
+          <div className="space-y-5">
+            <p>
+              I’ve loved making things for as long as I can remember, and wrote my first program when I was 6 years old, just two weeks after
+              my mom brought home the brand new Macintosh LC 550 that I taught myself to type on.
+            </p>
+            <p>
+              Today, I’m the founder of Planetary, where we’re working on civilian space suits and manned shuttle kits you can assemble at
+              home so that the next generation of kids really
+              &nbsp;
+              <em>can</em>
+              &nbsp;
+              make it to orbit — from the comfort of their own backyards.
+            </p>
+          </div>
         </div>
+        <Skills />
+        <Experiences />
       </div>
-      <div className="lg:pl-20">
-        <ul className="flex flex-col gap-y-6">
-          {SOCIAL_LINKS.map(({ href, icon: Icon, title }) => (
-            <Link
-              key={`about-social-link-${href}`}
-              title={title}
-              href={href}
-              className="group flex gap-x-4 text-sm text-zinc-800 transition-colors hocus:text-emerald-500 dark:text-zinc-200 dark:hocus:text-emerald-500"
-            >
-              <Icon className="size-6 fill-zinc-500 group-hocus:fill-emerald-500 dark:group-hocus:fill-emerald-500" />
-              {title}
-            </Link>
-          ))}
-        </ul>
+      <div className="flex flex-col gap-y-14 p-0 lg:pl-20">
+        <Socials className="lg:order-last lg:self-end lg:pr-10" />
+        <Activities className="order-first lg:order-last" />
       </div>
-    </section>
+    </div>
   )
 }

@@ -1,13 +1,12 @@
 import { PAGES } from '@/constants'
 import { getMetadata } from '@/utils/metadata'
-import { getUrl } from '@/utils/url'
 
 export const metadata = getMetadata({
   type: 'website',
-  description: 'Colophon description',
-  keywords: ['colophon'],
+  path: PAGES.BLOG,
   title: 'Colophon',
-  url: getUrl(PAGES.BLOG)
+  description: 'Colophon description',
+  keywords: ['colophon']
 })
 
 export default function ColophonPage() {

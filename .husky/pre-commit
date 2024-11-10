@@ -1,8 +1,6 @@
 #!/bin/sh
 . "$(dirname "$0")/_/husky.sh"
 
-echo ">> Checking branch name..."
-
 branch=$(git rev-parse --abbrev-ref HEAD)
 protected_branches="^(main|master|develop|dev|staging|test|testing|release|production|prod)$"
 
@@ -14,8 +12,5 @@ if [[ $branch =~ $protected_branches ]]; then
   echo "" >&2
   exit 1
 fi
-
-echo ">> Finish checking branch name"
-echo ">> Linting your files and fixing them if needed..."
 
 pnpm lint-staged

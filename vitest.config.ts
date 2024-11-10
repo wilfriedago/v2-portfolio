@@ -7,6 +7,7 @@ const vitestConfig = defineConfig({
   logLevel: process.env['CI'] ? 'info' : 'warn',
   test: {
     include: ['src/**/*.{test,spec}.?(c|m)[jt]s?(x)'],
+    environment: 'jsdom',
     reporters: process.env['CI'] ? ['github-actions'] : ['verbose'],
     coverage: {
       reporter: ['text', 'json', 'html'],

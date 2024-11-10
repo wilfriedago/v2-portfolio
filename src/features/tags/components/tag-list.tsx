@@ -2,9 +2,9 @@
 
 import { useState } from 'react'
 
-import { Link } from '@/components/atoms'
-
 import type { Tag } from 'contents'
+
+import { Link } from '@/components/atoms'
 
 import { MAX_TAGS_PER_PAGE } from '../constants'
 import { getAllTags, type GetAllTagsOptions } from '../services'
@@ -16,7 +16,7 @@ type TagListProps = {
 }
 
 export function TagList({ filteredTags }: TagListProps) {
-  const [options, setOptions] = useState<GetAllTagsOptions>({})
+  const [options, setOptions] = useState<GetAllTagsOptions | undefined>()
 
   const { hasNextPage, items: tags } = getAllTags(options)
 
@@ -26,8 +26,8 @@ export function TagList({ filteredTags }: TagListProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="mx-4 text-2xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100">Tags</h2>
-      <ul className="flex flex-wrap gap-2 rounded-xl border border-zinc-100 p-5 dark:border-zinc-700/40 dark:bg-zinc-800/10">
+      <h3 className="mx-4">Tags</h3>
+      <ul className="flex flex-wrap gap-2 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800/50 dark:bg-zinc-800/10">
         {tags.map((tag) => (
           <li key={`tag-list-${tag.slug}`}>
             <Link title={`Show all articles related to ${tag.slug}`} href={`/tag/${tag.slug}`}>

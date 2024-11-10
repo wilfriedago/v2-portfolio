@@ -3,34 +3,6 @@ import { GithubIcon, InstagramIcon, LinkedInIcon, XIcon } from '@/components/ico
 import { PAGES } from './pages'
 import { ROUTES } from './routes'
 
-/** Social media links */
-export const SOCIAL_LINKS = [
-  {
-    name: 'GitHub',
-    icon: GithubIcon,
-    href: 'https://github.com/wilfriedago',
-    title: 'Check out my GitHub profile'
-  },
-  {
-    name: 'LinkedIn',
-    icon: LinkedInIcon,
-    href: 'https://www.linkedin.com/in/wilfriedago',
-    title: 'Connect with me on LinkedIn'
-  },
-  {
-    name: 'X',
-    icon: XIcon,
-    href: 'https://x.com/wilfriedago_',
-    title: 'Follow me on X'
-  },
-  {
-    name: 'Instagram',
-    icon: InstagramIcon,
-    href: 'https://www.instagram.com/wilfriedago_/',
-    title: 'Follow me on Instagram'
-  }
-]
-
 /** Header links */
 export const HEADER_LINKS = [
   {
@@ -104,51 +76,42 @@ export const FOOTER_LINKS = [
       },
       {
         name: 'RSS Feed',
-        href: ROUTES.FEED,
+        href: ROUTES.RSS_FEED,
         title: 'Subscribe to my RSS feed'
       },
       {
         name: 'Colophon',
         href: PAGES.COLOPHON,
         title: 'Learn more about this website'
-      },
-      {
-        name: 'Back to Top',
-        href: '#header',
-        title: 'Navigate to the top of the page'
       }
     ]
   }
 ]
 
-/** Experiences */
-export const EXPERIENCES = [
+/** Social media links */
+export const SOCIAL_LINKS = [
   {
-    company: 'Planetaria',
-    end: 'present',
-    logoUrl: '/images/logos/planetaria.svg',
-    start: '2020-09-01',
-    title: 'CEO'
+    name: 'GitHub',
+    icon: GithubIcon,
+    href: 'https://github.com/wilfriedago',
+    title: 'Check out my GitHub profile'
   },
   {
-    company: 'Airbnb',
-    end: '2019-09-01',
-    logoUrl: '/images/logos/airbnb.svg',
-    start: '2014-03-01',
-    title: 'Product Designer'
+    name: 'LinkedIn',
+    icon: LinkedInIcon,
+    href: 'https://www.linkedin.com/in/wilfriedago',
+    title: 'Connect with me on LinkedIn'
   },
   {
-    company: 'Facebook',
-    end: '2014-02-01',
-    logoUrl: '/images/logos/facebook.svg',
-    start: '2012-12-01',
-    title: 'iOS Software Engineer'
+    name: 'X',
+    icon: XIcon,
+    href: 'https://x.com/wilfriedago_',
+    title: 'Follow me on X'
   },
   {
-    company: 'Starbucks',
-    end: '2012-08-01',
-    logoUrl: '/images/logos/starbucks.svg',
-    start: '2010-01-01',
-    title: 'Shift Supervisor'
+    name: 'Instagram',
+    icon: InstagramIcon,
+    href: 'https://www.instagram.com/wilfriedago_/',
+    title: 'Follow me on Instagram'
   }
 ]

@@ -18,8 +18,8 @@ export function Newsletter({ className, description, submitText, title, ...props
   // TODO: Add form submission logic
 
   return (
-    <form aria-label={defaultProps.title} className={cx('rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40 dark:bg-zinc-800/10', className)} {...props}>
-      <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+    <form aria-label={defaultProps.title} className={cx('max-w-md rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800/50 dark:bg-zinc-800/10', className)} {...props}>
+      <h2 className="mb-6 flex items-center text-lg">
         <EnvelopeIcon className="size-6 flex-none fill-zinc-500" />
         <span className="ml-3">{title ?? defaultProps.title}</span>
       </h2>

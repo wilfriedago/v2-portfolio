@@ -1,13 +1,13 @@
-import { headers } from 'next/headers'
-
-import { ThemeProvider } from 'next-themes'
+import { SWRProvider, ThemeProvider, TooltipProvider } from '@/providers'
 
 export default function Providers({ children }: React.PropsWithChildren) {
-  const nonce = headers().get('x-nonce')!
-
   return (
-    <ThemeProvider attribute="class" storageKey="theme" nonce={nonce} enableColorScheme enableSystem>
-      {children}
+    <ThemeProvider>
+      <SWRProvider>
+        <TooltipProvider>
+          {children}
+        </TooltipProvider>
+      </SWRProvider>
     </ThemeProvider>
   )
 }

@@ -1,17 +1,16 @@
 import { Link } from '@/components/atoms'
-import { Experiences, Newsletter } from '@/components/molecules'
+import { Newsletter } from '@/components/molecules'
 import { PAGES, SOCIAL_LINKS } from '@/constants'
 import { ArticleCard } from '@/features/articles/components'
 import { getAllArticles } from '@/features/articles/services'
 import { getMetadata } from '@/utils/metadata'
-import { getUrl } from '@/utils/url'
 
 export const metadata = getMetadata({
   type: 'website',
+  path: PAGES.HOME,
   title: { absolute: 'Wilfried AGO – Full-stack Software Engineer' },
   description: 'I\'m a full-stack software engineer from Benin 🇧🇯. Visit my website to learn more about me and my projects',
-  keywords: ['open-source', 'full-stack', 'software engineer', 'benin', 'bio', 'developer', 'portfolio', 'development', 'android', 'web'],
-  url: getUrl(PAGES.HOME)
+  keywords: ['open-source', 'full-stack', 'software engineer', 'benin', 'bio', 'developer', 'portfolio', 'development', 'android', 'web']
 })
 
 export default function HomePage() {
@@ -19,13 +18,13 @@ export default function HomePage() {
 
   return (
     <>
-      <section aria-label="Hero section" className="max-w-3xl space-y-6">
-        <h1 className="text-zinc-900 dark:text-zinc-200">Full-stack software engineer, OSS contributor, and occasional blogger.</h1>
-        <p className="text-zinc-600 dark:text-zinc-400">
+      <section aria-label="Hero section" className="max-w-4xl space-y-6">
+        <h1>Full-stack software engineer, OSS contributor, and occasional blogger.</h1>
+        <p>
           I’m Spencer, a software designer and entrepreneur based in New York City. I’m the founder and CEO of Planetary, where we develop
           technologies that empower regular people to explore space on their own terms.
         </p>
-        <ul className="flex gap-x-6 leading-6">
+        <ul className="flex">
           {SOCIAL_LINKS.map((link) => (
             <li key={`hero-${link.href}`}>
               <Link
@@ -40,9 +39,9 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
-      <section aria-label="Main section" className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
+      <section aria-label="Main section" className="mx-auto grid max-w-xl grid-cols-1 gap-20 px-0 lg:max-w-none lg:grid-cols-2 lg:px-5">
         <div className="flex flex-col gap-10">
-          <h2 className="text-zinc-900 dark:text-zinc-200">Latest articles</h2>
+          <h2>Latest articles</h2>
 
           <div className="flex flex-col gap-16">
             {articles.map((article) => (
@@ -54,8 +53,7 @@ export default function HomePage() {
             View all articles
           </Link>
         </div>
-        <div className="space-y-10 lg:pl-16 xl:pl-24">
-          <Experiences />
+        <div className="flex flex-col gap-10 justify-self-end">
           <Newsletter />
         </div>
       </section>

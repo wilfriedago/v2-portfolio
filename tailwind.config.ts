@@ -1,13 +1,13 @@
 import forms from '@tailwindcss/forms'
 import typography from '@tailwindcss/typography'
 import type { Config } from 'tailwindcss'
-import { fontFamily } from 'tailwindcss/defaultTheme'
+import animate from 'tailwindcss-animate'
 import hocus from 'tailwindcss-hocus'
 
 const tailwindcssConfig: Config = {
-  content: ['./{src,contents}/**/*.{js,mjs,jsx,mdx,ts,mts,tsx}'],
+  content: ['./src/**/*.{js,mjs,jsx,mdx,ts,mts,tsx}'],
   darkMode: 'class',
-  plugins: [forms, typography, hocus],
+  plugins: [forms, typography, hocus, animate],
   theme: {
     extend: {
       aspectRatio: {
@@ -33,9 +33,8 @@ const tailwindcssConfig: Config = {
       }
     },
     fontFamily: {
-      sans: ['var(--font-inter)', ...fontFamily.sans],
-      display: ['var(--font-satoshi)', ...fontFamily.sans],
-      mono: ['var(--font-ibm-plex-mono)', ...fontFamily.mono]
+      sans: ['var(--font-inter)'],
+      mono: ['var(--font-ibm-plex-mono)']
     },
     fontSize: {
       'xs': ['0.8125rem', { lineHeight: '1.5rem' }],
