@@ -1,38 +1,33 @@
 import { NextResponse } from 'next/server'
 
 import { getCurrentlyPlaying, getRecentlyPlayed } from '@/libs/spotify'
-import { getDuration } from '@/utils/string'
 
 function getTrackData(track: Track) {
-  const { name, explicit, external_urls, preview_url, artists, album, duration_ms } = track
+  const { name, explicit, external_urls, preview_url, artists, album } = track
 
   return {
     name,
     explicit,
     url: external_urls.spotify,
     previewUrl: preview_url,
-    artist: {
-      name: artists.map((artist) => artist.name).join(', '),
-      url: artists[0]?.external_urls.spotify
-    },
+    artists: artists.map((artist) => ({ name: artist.name, url: artist.external_urls.spotify })),
     album: {
       name: album.name,
       cover: album.images[1],
       url: album.external_urls.spotify
-    },
-    timeTotal: getDuration(duration_ms)
+    }
   }
 }
 
 export async function GET() {
   try {
-    const { item, progress_ms, currently_playing_type } = await getCurrentlyPlaying()
+    const { item, currently_playing_type } = await getCurrentlyPlaying()
 
     if (currently_playing_type !== 'track') {
       throw new Error('Currently Not Playing')
     }
 
-    return NextResponse.json({ isPlaying: true, ...getTrackData(item), timePlayed: getDuration(progress_ms) }, {
+    return NextResponse.json({ isPlaying: true, ...getTrackData(item) }, {
       headers: {
         'Cache-Control': 'no-store',
         'Content-Type': 'application/json'
@@ -54,7 +49,7 @@ export async function GET() {
           })
         }
 
-        return NextResponse.json({ isPlaying: false, ...getTrackData(track), timePlayed: getDuration(track.duration_ms) }, {
+        return NextResponse.json({ isPlaying: false, ...getTrackData(track) }, {
           headers: {
             'Cache-Control': 'no-store',
             'Content-Type': 'application/json'

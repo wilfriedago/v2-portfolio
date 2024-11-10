@@ -94,7 +94,7 @@ export function Pagination({
   return (
     <nav
       aria-label="Pagination"
-      className={cx('flex items-center px-0 justify-end md:justify-between md:border-t md:border-zinc-100 md:dark:border-zinc-700/40', className)}
+      className={cx('flex items-center justify-end px-0 md:justify-between md:border-t md:border-zinc-100 md:dark:border-zinc-700/40', className)}
       {...props}
     >
       <p className="hidden text-sm text-zinc-500 md:block">

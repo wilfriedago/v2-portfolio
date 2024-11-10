@@ -1,76 +1,67 @@
-'use client'
+import { format } from 'date-fns'
 
-import { useState } from 'react'
+import { Image, Link } from '@/components/atoms'
+import { BusinessCaseIcon, GraduationCapIcon } from '@/components/icons'
+import type { Experience } from '@/constants'
 
-import { motion } from 'framer-motion'
-
-import { cx } from '@/utils/cx'
-
-type TimelineProps = React.HTMLAttributes<HTMLDivElement> & {
-  start: number
-  end: number
+export type TimelineProps = {
+  experiences: Experience[]
 }
 
-export function Timeline({ className, end, start, ...props }: TimelineProps) {
-  const years = Array.from({ length: end - start + 1 }, (_, i) => 2024 - i)
-
-  const [selected, setSelected] = useState<number | null>(null)
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
-
-  const handleMouseEnter = (index: number) => {
-    setHoveredIndex(index)
-  }
-
-  const handleMouseLeave = () => {
-    setHoveredIndex(null)
-  }
-
-  const calculateScale = (index: number) => {
-    if (hoveredIndex === null) {
-      return 0.4
-    }
-    return Math.max(1 - Math.abs(index - hoveredIndex) * 0.2, 0.4)
-  }
-
+export function Timeline({ experiences }: TimelineProps) {
   return (
-    <div className={cx('flex h-[500px] w-full items-center justify-center', className)} {...props}>
-      <div className="flex flex-col">
-        {years.map((year, index) => {
-          const isSelectedIndex = selected === index
+    <div className="relative mx-auto flex max-w-3xl items-center divide-zinc-800">
+      <div className="absolute left-4 hidden h-full w-0.5 bg-gradient-to-b from-emerald-600 to-transparent md:block" />
+      <ul className="ml-0 divide-y pb-0 dark:divide-zinc-800 md:ml-16 md:pb-20">
+        {experiences.map((experience) => (
+          <li key={experience.title} className="py-8 first:pt-0">
+            <div>
+              <div className="flex flex-col md:flex-row">
+                <h3 className="relative text-sm">
+                  <div className="absolute left-[-72px] hidden size-12 items-center justify-center rounded-full border-2 border-emerald-600 bg-zinc-50 dark:bg-zinc-800 md:flex">
+                    {experience.type === 'education' ? (<GraduationCapIcon className="size-6" />) : (<BusinessCaseIcon className="size-6" />)}
+                  </div>
+                  {experience.title}
+                </h3>
+                <span className="hidden md:block">&nbsp;-&nbsp;</span>
+                <Link href={experience.company.url} className="flex items-center gap-1">
+                  <span className="text-sm font-medium text-emerald-600 dark:text-emerald-500">{experience.company.name}</span>
+                </Link>
+              </div>
+              <div className="relative flex w-full justify-between">
+                <p>
+                  {experience.type === 'work' && (
+                    <time className="text-sm" dateTime={experience.start.toISOString()}>
+                      {`${format(experience.start, 'MMM yyyy')} - `}
+                    </time>
+                  )}
+                  <time className="text-sm" dateTime={experience.end.toISOString()}>
+                    {format(experience.end, 'MMM yyyy')}
+                  </time>
+                </p>
+                <Link href={experience.company.url} className="flex items-center gap-1">
+                  <Image src={experience.company.logo} alt={experience.company.name} className="absolute right-0" width={100} height={30} unoptimized />
+                </Link>
+              </div>
+              <p className="text-sm">{experience.location}</p>
+            </div>
 
-          return (
-            <button
-              key={year}
-              type="button"
-              className="relative inline-flex items-end justify-center py-1"
-              onMouseEnter={() => handleMouseEnter(index)}
-              onMouseLeave={handleMouseLeave}
-              onClick={() => setSelected(index)}
-              onTouchStart={() => handleMouseEnter(index)}
-              onTouchEnd={handleMouseLeave}
-            >
-              <motion.div
-                initial={{ scale: 0.4 }}
-                animate={{ scale: calculateScale(index) }}
-                transition={{ damping: 20, stiffness: 300, type: 'spring' }}
-                className={`h-1 w-10 rounded-[4px] ${isSelectedIndex ? 'text-yellow-600' : 'text-orange-600 dark:text-orange-400'}`}
-              />
-              {hoveredIndex === index
-                ? (
-                    <motion.span
-                      initial={{ filter: `blur(4px)`, opacity: 0, scale: 0.4 }}
-                      animate={{ filter: `blur(0px)`, opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.1, duration: 0.15 }}
-                      className={`absolute -top-0.5 left-12 text-[11px] ${isSelectedIndex ? 'text-yellow-600' : 'text-orange-600 dark:text-orange-400'}`}
-                    >
-                      {year}
-                    </motion.span>
-                  )
-                : null}
-            </button>
-          )
-        })}
-      </div>
+            {
+              experience.highlights.length > 0 && (
+                <ul className="mt-4 list-disc">
+                  {experience.highlights.map((highlight) => (
+                    <li key={highlight} className="ml-4">
+                      <p className="text-sm">
+                        {highlight}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              )
+            }
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

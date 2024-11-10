@@ -1,6 +1,6 @@
 import { METADATA } from '@/constants'
 
-export function getUrl(path: string, searchParams?: Record<string, string>, baseUrl: string = METADATA.url) {
+export function getURL(path: string, searchParams?: Record<string, string>, baseUrl: string = METADATA.url) {
   const url = new URL(baseUrl)
 
   url.pathname = path

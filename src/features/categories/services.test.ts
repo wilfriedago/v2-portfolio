@@ -27,10 +27,7 @@ describe('getAllCategories', () => {
     expect(() => getAllCategories({ itemsPerPage: 2.5 })).toThrow('Items per page must be a positive integer')
   })
 
-  it('should correctly paginate based on page and itemsPerPage', ({ expect, skip }) => {
-    // TODO: Fix this test
-    skip()
-
+  it('should correctly paginate based on page and itemsPerPage', () => {
     const itemsPerPage = 3
     const page = 2
     const result = getAllCategories({ itemsPerPage, page })
@@ -41,10 +38,7 @@ describe('getAllCategories', () => {
     expect(result.items).toEqual(categories.slice((page - 1) * itemsPerPage, page * itemsPerPage))
   })
 
-  it('should return an empty array if page exceeds total pages', ({ expect, skip }) => {
-    // TODO: Fix this test
-    skip()
-
+  it('should return an empty array if page exceeds total pages', () => {
     const itemsPerPage = 10
     const page = Math.ceil(categories.length / itemsPerPage) + 1
     const result = getAllCategories({ itemsPerPage, page })

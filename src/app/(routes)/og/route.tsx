@@ -29,7 +29,12 @@ export async function GET(request: NextRequest) {
         code: 'error.missing_parameters',
         error: 'Missing required parameters: `id` and `token`'
       }),
-      { status: 400 }
+      {
+        status: 400,
+        headers: {
+          'Content-Type': 'application/problem+json'
+        }
+      }
     )
   }
 
@@ -38,10 +43,16 @@ export async function GET(request: NextRequest) {
   if (token !== verifyToken) {
     return new Response(
       JSON.stringify({
-        code: 'error.invalid_token',
-        error: 'Invalid token provided'
+        type: 'https://httpstatuses.com/401',
+        title: 'Invalid token',
+        detail: 'The token provided is invalid, please provide a valid token'
       }),
-      { status: 401 }
+      {
+        status: 401,
+        headers: {
+          'Content-Type': 'application/problem+json'
+        }
+      }
     )
   }
 
@@ -49,11 +60,18 @@ export async function GET(request: NextRequest) {
 
   if (!article) {
     return new Response(
-      JSON.stringify({
-        code: 'error.http.not_found',
-        error: 'Article not found'
-      }),
-      { status: 404 }
+      JSON.stringify(
+        {
+          code: 'error.http.not_found',
+          error: 'Article not found'
+        }
+      ),
+      {
+        status: 404,
+        headers: {
+          'Content-Type': 'application/problem+json'
+        }
+      }
     )
   }
 
@@ -74,9 +92,6 @@ export async function GET(request: NextRequest) {
         </div>
       </div>
     ),
-    {
-      height: 630,
-      width: 1200
-    }
+    { height: 630, width: 1200 }
   )
 }

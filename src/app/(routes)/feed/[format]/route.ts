@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server'
+import { type NextRequest, NextResponse } from 'next/server'
 
 import { type Author, Feed } from 'feed'
 
@@ -14,7 +14,13 @@ export async function generateStaticParams() {
   return [...feedFormats].map((format) => ({ format }))
 }
 
-export function GET(_: Request, { params: { format } }: { params: { format: string } }) {
+type GetFeedContext = {
+  params: Promise<{ format: 'rss.xml' | 'atom.xml' | 'feed.json' }>
+}
+
+export async function GET(_: NextRequest, { params }: GetFeedContext) {
+  const { format } = await params
+
   if (!feedFormats.has(format)) {
     return new NextResponse(JSON.stringify(
       {
@@ -30,8 +36,12 @@ export function GET(_: Request, { params: { format } }: { params: { format: stri
     })
   }
 
+  const { author } = METADATA
+  const blogUrl = getURL(PAGES.BLOG)
+
   const feed = new Feed({
-    id: METADATA.url,
+    id: blogUrl,
+    link: blogUrl,
     language: 'en-US',
     title: 'Wilfried AGO, Blog',
     description: 'Wilfried AGO, Blog',
@@ -71,7 +81,7 @@ export function GET(_: Request, { params: { format } }: { params: { format: stri
       category: [{ name: article.category }, ...article.tags.map((tag) => ({ name: tag }))],
       author: authors,
       contributor: authors,
-      // content: article.content,
+      content: 'test',
       image: getURL(article.cover?.src ?? 'article-fallback-image.jpg'), // TODO: Add a fallback image
       date: new Date(article.publishedAt),
       published: new Date(article.publishedAt)
