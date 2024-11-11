@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server'
 
-const devPolicies = process.env.NODE_ENV === 'development' ? ['\'unsafe-inline\'', '\'unsafe-eval\''] : ['\'nonce-ce40eb49\'']
+// const devPolicies = process.env.NODE_ENV === 'development' ? ['\'unsafe-inline\'', '\'unsafe-eval\''] : ['\'nonce-ce40eb49\'']
 
 export function middleware(request: NextRequest) {
   const ContentSecurityPolicies = {
@@ -20,10 +20,12 @@ export function middleware(request: NextRequest) {
     'img-src': ['\'self\'', 'blob:', 'data:'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/script-src
-    'script-src': ['\'self\'', '*.vercel-scripts.com', 'vercel.live', '*.cloudflareinsights.com', ...devPolicies],
+    // 'script-src': ['\'self\'', '*.vercel-scripts.com', 'vercel.live', '*.cloudflareinsights.com', ...devPolicies],
+    'script-src': ['\'self\'', '*.vercel-scripts.com', 'vercel.live', '*.cloudflareinsights.com', '\'unsafe-inline\'', '\'unsafe-eval\''], // FIXME: Remove unsafe-inline and unsafe-eval, this is a temporary fix for the issue in production
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/style-src
-    'style-src': ['\'self\'', ...devPolicies],
+    // 'style-src': ['\'self\'', ...devPolicies],
+    'style-src': ['\'self\'', '\'unsafe-inline\'', '\'unsafe-eval\''], // FIXME: Remove unsafe-inline and unsafe-eval, this is a temporary fix for the issue in production
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/worker-src
     'worker-src': ['\'self\'', 'blob:'],
