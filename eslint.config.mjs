@@ -33,7 +33,8 @@ const eslintConfig = antfu(
     },
     settings: {
       tailwindcss: {
-        callees: ['classnames', 'cx', 'clsx', 'tw', 'css']
+        callees: ['classnames', 'cx', 'clsx', 'tw', 'css'],
+        classRegex: '^class(Name)?$|^tw?$' // can be modified to support custom attributes. E.g. "^tw$" for `twin.macro`
       },
       react: {
         version: 'detect'
