@@ -78,7 +78,8 @@ const eslintConfig = antfu(
         { ignore: ['tw'] } // Allow using `tw` property
       ],
       'sonarjs/sonar-no-unused-vars': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
-      'sonarjs/todo-tag': 'warn'
+      'sonarjs/todo-tag': 'warn',
+      'sonarjs/fixme-tag': 'warn'
     }
   },
   {

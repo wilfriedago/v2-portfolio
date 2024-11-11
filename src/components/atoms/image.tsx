@@ -26,6 +26,7 @@ export function Image({ placeholder, priority, src, unoptimized, ...props }: Ima
       decoding="async"
       placeholder={getPlaceholder()}
       onError={handleOnError}
+      priority={priority}
       loading={priority ? undefined : 'lazy'}
       className={cx('object-cover object-center', props.className)}
       unoptimized={hasError || unoptimized}

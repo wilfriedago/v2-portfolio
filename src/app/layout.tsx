@@ -3,9 +3,6 @@ import '@/styles/main.scss'
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 
-import { Analytics } from '@vercel/analytics/next'
-import { SpeedInsights } from '@vercel/speed-insights/next'
-
 import { Button } from '@/components/atoms'
 import { GridPattern } from '@/components/molecules'
 import { Footer, Header } from '@/components/organisms'
@@ -96,8 +93,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </div>
           </div>
         </Providers>
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   )
