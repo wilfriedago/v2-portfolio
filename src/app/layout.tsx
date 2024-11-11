@@ -5,7 +5,7 @@ import Link from 'next/link'
 
 import { Button } from '@/components/atoms'
 import { GridPattern } from '@/components/molecules'
-import { Footer, Header } from '@/components/organisms'
+import { Banner, Footer, Header } from '@/components/organisms'
 import { METADATA } from '@/constants'
 import { cx } from '@/utils/cx'
 
@@ -79,6 +79,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </div>
             </div>
             <div className="relative flex min-h-screen w-full flex-col overflow-hidden">
+              <Banner>🚧 Please excuse my dust. This site is under construction 🚧</Banner>
               <Header />
               <main id="main" className="flex-auto">
                 <div className="mt-16 sm:mt-32 sm:px-8">
