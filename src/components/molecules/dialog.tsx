@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
+import { XIcon } from 'lucide-react'
 import {
   AnimatePresence,
   type ForwardRefComponent,
@@ -11,8 +12,7 @@ import {
   MotionConfig,
   type Transition,
   type Variant
-} from 'framer-motion'
-import { XIcon } from 'lucide-react'
+} from 'motion/react'
 
 import { useClickOutside, useHasMounted } from '@/hooks'
 import { cx } from '@/utils/cx'
