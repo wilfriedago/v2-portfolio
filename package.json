@@ -36,6 +36,7 @@
     "clean": "git clean -xdf out .next .velite certificates coverage public/*.log public/*.aux public/*.fls public/*.synctex.gz public/*.fdb_latexmk"
   },
   "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.2",
     "@radix-ui/react-slot": "^1.1.0",
     "@radix-ui/react-tooltip": "^1.1.4",
     "@vercel/analytics": "^1.4.1",
