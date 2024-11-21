@@ -4,6 +4,7 @@ import { type Author, Feed } from 'feed'
 
 import { articles } from 'contents'
 
+import { MDX } from '@/components/atoms'
 import { METADATA, PAGES, ROUTES } from '@/constants'
 import { getYear } from '@/utils/date'
 import { getURL } from '@/utils/url'
@@ -19,6 +20,9 @@ type GetFeedContext = {
 }
 
 export async function GET(_: NextRequest, { params }: GetFeedContext) {
+  // eslint-disable-next-line unicorn/no-await-expression-member
+  const ReactDOM = (await import('react-dom/server')).default
+
   const { format } = await params
 
   if (!feedFormats.has(format)) {
@@ -81,7 +85,7 @@ export async function GET(_: NextRequest, { params }: GetFeedContext) {
       category: [{ name: article.category }, ...article.tags.map((tag) => ({ name: tag }))],
       author: authors,
       contributor: authors,
-      content: 'test',
+      content: ReactDOM.renderToString(<MDX code={article.code} />),
       image: getURL(article.cover?.src ?? 'article-fallback-image.jpg'), // TODO: Add a fallback image
       date: new Date(article.publishedAt),
       published: new Date(article.publishedAt)
