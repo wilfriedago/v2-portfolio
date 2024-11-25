@@ -35,15 +35,18 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light dark',
   initialScale: 1,
+  userScalable: false,
+  minimumScale: 1,
+  maximumScale: 1,
   themeColor: [
-    { color: '#f5f5f5', media: '(prefers-color-scheme: light)' },
-    { color: '#000', media: '(prefers-color-scheme: dark)' }
+    { color: '#f5f5f5', media: '(prefers-color-scheme: light)' }, // TODO: Update the color
+    { color: '#000', media: '(prefers-color-scheme: dark)' } // TODO: Update the color
   ],
   viewportFit: 'auto',
   width: 'device-width'
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: NextLayoutProps) {
   return (
     <html lang="en" dir="ltr" className={cx(inter.variable, IBMPlexMono.variable)} suppressHydrationWarning>
       <body className="mx-auto h-full max-w-screen-2xl scroll-smooth font-sans text-base font-normal leading-normal">

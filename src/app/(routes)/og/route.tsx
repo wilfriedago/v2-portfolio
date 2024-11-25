@@ -5,6 +5,8 @@ import { getArticle } from '@/features/articles/services'
 
 export const runtime = 'edge'
 
+export const revalidate = 86_400
+
 function toHex(arrayBuffer: ArrayBuffer) {
   return Array.prototype.map.call(new Uint8Array(arrayBuffer), (n: number) => n.toString(16).padStart(2, '0')).join('')
 }
@@ -17,9 +19,7 @@ const key = crypto.subtle.importKey(
   ['sign']
 )
 
-export async function GET(request: NextRequest) {
-  const { searchParams } = request.nextUrl
-
+export async function GET({ nextUrl: { searchParams } }: NextRequest) {
   const id = searchParams.get('id')
   const token = searchParams.get('token')
 
@@ -92,6 +92,15 @@ export async function GET(request: NextRequest) {
         </div>
       </div>
     ),
-    { height: 630, width: 1200 }
+    {
+      height: 630,
+      width: 1200,
+      emoji: 'twemoji',
+      headers: new Headers([
+        ['content-type', 'image/svg+xml'],
+        ['cache-control', 'max-age=3600, s-maxage=3600, stale-while-revalidate=600'],
+        ['cdn-cache-control', 'max-age=3600, stale-while-revalidate=600']
+      ])
+    }
   )
 }
