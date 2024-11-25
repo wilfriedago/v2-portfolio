@@ -35,18 +35,21 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light dark',
   initialScale: 1,
+  userScalable: false,
+  minimumScale: 1,
+  maximumScale: 1,
   themeColor: [
-    { color: '#f5f5f5', media: '(prefers-color-scheme: light)' },
-    { color: '#000', media: '(prefers-color-scheme: dark)' }
+    { color: '#f5f5f5', media: '(prefers-color-scheme: light)' }, // TODO: Update the color
+    { color: '#000', media: '(prefers-color-scheme: dark)' } // TODO: Update the color
   ],
   viewportFit: 'auto',
   width: 'device-width'
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: NextLayoutProps) {
   return (
-    <html lang="en" dir="ltr" className="h-full" suppressHydrationWarning>
-      <body className={cx(inter.variable, IBMPlexMono.variable, 'mx-auto h-full max-w-screen-2xl scroll-smooth font-sans text-base font-normal leading-normal')}>
+    <html lang="en" dir="ltr" className={cx(inter.variable, IBMPlexMono.variable)} suppressHydrationWarning>
+      <body className="mx-auto h-full max-w-screen-2xl scroll-smooth font-sans text-base font-normal leading-normal">
         <Providers>
           <Button variant="secondary" size="lg" className="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50" asChild>
             <Link href="#main">Skip to main content</Link>

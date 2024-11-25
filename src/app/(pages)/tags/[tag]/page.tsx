@@ -1,6 +1,4 @@
-type TagPageProps = {
-  params: Promise<{ tag: string }>
-}
+type TagPageProps = NextPageProps<{ tag: string }>
 
 export default async function TagPage({ params }: TagPageProps) {
   const { tag } = await params

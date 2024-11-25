@@ -34,21 +34,18 @@ export default function AboutPage() {
       <div className="flex flex-col gap-y-14 lg:order-first lg:row-span-2">
         <div>
           <h1 className="mb-10 mt-0 lg:mt-20">
-            I’m Will. I design the
-            <FlipWords words={['better.', 'cute.', 'beautiful.', 'modern.']} className="tracking-[-0.10em]" />
+            Hi I'm Will, and I build digital experiences that people
+            <FlipWords words={['remember.', 'love.', 'trust.', 'use.']} />
           </h1>
           <div className="space-y-5">
             <p>
-              I’ve loved making things for as long as I can remember, and wrote my first program when I was 6 years old, just two weeks after
-              my mom brought home the brand new Macintosh LC 550 that I taught myself to type on.
+              Computers have been keeping me awake for as long as I can remember. It all started with a Windows XP 32(x86), P55C, 512MB RAM, and 32GB HDD. I was 13 years old, and I was hooked. I spent my days and nights learning how to make the computer do what I wanted it to do. I was a gamer, a beat-maker, a graphic-designer, a hacker, a coder, and a dreamer.
             </p>
             <p>
-              Today, I’m the founder of Planetary, where we’re working on civilian space suits and manned shuttle kits you can assemble at
-              home so that the next generation of kids really
-              {' '}
-              <em>can</em>
-              {' '}
-              make it to orbit — from the comfort of their own backyards.
+              Nowadays I spend most of my time architecting, and developing APIs. I'm a software engineer by trade, but at heart, I'm still that curious kid who loves solving problems, pushing boundaries, and creating something out of nothing. Whether it's crafting elegant code, building intuitive interfaces, or optimizing performance, I thrive on bringing ideas to life and making technology more human.
+            </p>
+            <p>
+              When I'm not coding, you can find me exploring new productivity tools, reading about the latest tech trends, or listening to podcasts. I'm also a big fan of music. I'm always up for a good conversation, so feel free to reach out if you want to chat about tech, design, or anything in between.
             </p>
           </div>
         </div>

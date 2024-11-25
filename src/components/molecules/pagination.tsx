@@ -1,5 +1,5 @@
 import { Button } from '@/components/atoms'
-import { ArrowLeftIcon, ArrowRightIcon } from '@/components/icons'
+import { ArrowLeftIcon, ArrowRightIcon } from '@/components/atoms/icons'
 import { cx } from '@/utils/cx'
 import type { PaginateMetadata } from '@/utils/paginate'
 

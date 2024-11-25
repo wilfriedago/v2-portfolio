@@ -1,4 +1,4 @@
-import { GithubIcon, InstagramIcon, LinkedInIcon, XIcon } from '@/components/icons'
+import { GithubIcon, InstagramIcon, LinkedInIcon, XIcon } from '@/components/atoms/icons'
 
 import { PAGES } from './pages'
 import { ROUTES } from './routes'
@@ -75,9 +75,14 @@ export const FOOTER_LINKS = [
         title: 'Feel free to reach out'
       },
       {
-        name: 'RSS Feed',
+        name: 'RSS',
         href: ROUTES.RSS_FEED,
         title: 'Subscribe to my RSS feed'
+      },
+      {
+        name: 'Sitemap',
+        href: ROUTES.SITEMAP,
+        title: 'View the sitemap of this website'
       },
       {
         name: 'Colophon',

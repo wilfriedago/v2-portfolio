@@ -1,7 +1,7 @@
 import { format } from 'date-fns'
 
 import { Link } from '@/components/atoms'
-import { BusinessCaseIcon, GraduationCapIcon } from '@/components/icons'
+import { BusinessCaseIcon, GraduationCapIcon } from '@/components/atoms/icons'
 import { EXPERIENCES } from '@/constants'
 import { cx } from '@/utils/cx'
 

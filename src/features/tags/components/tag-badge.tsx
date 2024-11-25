@@ -1,4 +1,4 @@
-import { CrossIcon } from '@/components/icons'
+import { CrossIcon } from '@/components/atoms/icons'
 import { cx } from '@/utils/cx'
 
 type TagBadgeProps = {
