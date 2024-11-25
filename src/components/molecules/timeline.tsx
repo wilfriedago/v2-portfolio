@@ -1,7 +1,7 @@
 import { format } from 'date-fns'
 
 import { Image, Link } from '@/components/atoms'
-import { BusinessCaseIcon, GraduationCapIcon } from '@/components/icons'
+import { BusinessCaseIcon, GraduationCapIcon } from '@/components/atoms/icons'
 import type { Experience } from '@/constants'
 
 export type TimelineProps = {

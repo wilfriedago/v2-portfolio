@@ -1,7 +1,7 @@
 import { forwardRef } from 'react'
 
 import { Link } from '@/components/atoms'
-import { ChevronRightIcon } from '@/components/icons'
+import { ChevronRightIcon } from '@/components/atoms/icons'
 import { cx } from '@/utils/cx'
 
 type CardProps<C extends React.ElementType = 'div'> = React.ComponentPropsWithoutRef<C> & {

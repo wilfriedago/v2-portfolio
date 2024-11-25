@@ -5,7 +5,7 @@ import { Fragment } from 'react'
 import useSWR from 'swr'
 
 import { Image, Link } from '@/components/atoms'
-import { BarsLoading, BarsPlaying } from '@/components/icons'
+import { BarsLoading, BarsPlaying } from '@/components/atoms/icons'
 import { ROUTES } from '@/constants'
 import { cx } from '@/utils/cx'
 

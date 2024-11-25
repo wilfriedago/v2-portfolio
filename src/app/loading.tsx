@@ -1,4 +1,4 @@
-import { BlocksWave } from '@/components/icons'
+import { BlocksWave } from '@/components/atoms/icons'
 
 export default function Loading() {
   return (
