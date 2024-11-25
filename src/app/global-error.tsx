@@ -4,14 +4,8 @@ import { useEffect } from 'react'
 
 import { Button } from '@/components/atoms'
 
-type ErrorPageProps = {
-  error: Error & { digest?: string }
-  reset: () => void
-}
-
-export default function ErrorPage({ error, reset }: ErrorPageProps) {
+export default function GlobalErrorPage({ error, reset }: NextErrorProps) {
   useEffect(() => {
-    // Log the error to an error reporting service
     console.error(error)
   }, [error])
 

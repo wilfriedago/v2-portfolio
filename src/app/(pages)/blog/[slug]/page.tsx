@@ -9,14 +9,12 @@ import { TagBadge } from '@/features/tags/components'
 import { formatDate } from '@/utils/date'
 import { getMetadata } from '@/utils/metadata'
 
-type ArticlePageProps = {
-  params: Promise<{ slug: string }>
-}
-
 export function generateStaticParams() {
   const { items: articles } = getAllArticles({ itemsPerPage: Number.MAX_SAFE_INTEGER })
   return articles.map(({ slug }) => ({ slug }))
 }
+
+type ArticlePageProps = NextPageProps<{ slug: string }>
 
 export async function generateMetadata({ params }: ArticlePageProps) {
   const { slug } = await params
