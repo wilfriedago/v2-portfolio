@@ -19,6 +19,9 @@ type GetFeedContext = {
   params: Promise<{ format: 'rss.xml' | 'atom.xml' | 'feed.json' }>
 }
 
+export const dynamic = 'force-dynamic'
+export const revalidate = 86_400 // 1 day
+
 export async function GET(_: NextRequest, { params }: GetFeedContext) {
   // eslint-disable-next-line unicorn/no-await-expression-member
   const ReactDOM = (await import('react-dom/server')).default
@@ -63,7 +66,7 @@ export async function GET(_: NextRequest, { params }: GetFeedContext) {
       email: author.email,
       link: getURL(PAGES.ABOUT)
     },
-    ttl: 60, // Time to live in minutes
+    ttl: 86_400,
     updated: new Date(),
     copyright: `Copyright ${getYear()}, ${METADATA.author.name}`,
     docs: 'https://www.rssboard.org/rss-specification'
@@ -76,10 +79,12 @@ export async function GET(_: NextRequest, { params }: GetFeedContext) {
       link: author.website
     }))
 
+    const link = getURL(article.permalink)
+
     feed.addItem({
+      link,
       id: article.slug,
-      guid: getURL(article.permalink),
-      link: getURL(article.permalink),
+      guid: link,
       title: article.title,
       description: article.description,
       category: [{ name: article.category }, ...article.tags.map((tag) => ({ name: tag }))],
@@ -102,7 +107,11 @@ export async function GET(_: NextRequest, { params }: GetFeedContext) {
 
   return new NextResponse(response.content, {
     headers: {
-      'Content-Type': response.contentType
+      'Content-Type': response.contentType,
+      'Cache-Control': 'max-age=60, s-maxage=86400',
+      'CDN-Cache-Control': 'max-age=86400',
+      'Cloudflare-CDN-Cache-Control': 'max-age=86400',
+      'Vercel-CDN-Cache-Control': 'max-age=86400'
     }
   })
 }
