@@ -88,18 +88,31 @@ export const articles = defineCollection({
 })
 
 export const projects = defineCollection({
-  name: 'Project',
-  pattern: 'projects.yml',
+  name: 'Project', // The name of the collection
+  pattern: 'projects.yml', // The pattern for identifying project files
   schema: s.object({
-    name: s.string(), // The name of the project
-    description: s.string(), // The description of the project
-    url: s.string().url(), // The URL of the project
-    icon: s.string(), // The icon of the project
-    preview: s.image({ absoluteRoot }).optional(), // The preview image of the project
-    owner: s.string().optional(), // The owner of the project
-    private: s.boolean().optional().default(false), // Hide a project from the public
-    repo: s.string().optional(), // The repository URL of the project
-    createdAt: s.isodate().default(getTodayUTC().toISOString()) // The creation date of the project
+    name: s.string(), // The name of the project, e.g., "Portfolio Website"
+    description: s.string(), // A short, concise description of the project
+    url: s.string().url(), // The live URL or main link for the project
+    icon: s.string(), // A small icon representing the project, e.g., a logo
+    preview: s.image({ absoluteRoot }).optional(), // A preview image or screenshot of the project, useful for visual representation
+    owner: s.string().optional(), // The owner of the project (useful for collaborative or team projects)
+    private: s.boolean().optional().default(false), // Indicates if the project is private and should not be displayed publicly
+    repo: s.string().optional(), // The repository URL (e.g., GitHub, GitLab) for the project source code
+    createdAt: s.isodate().default(getTodayUTC().toISOString()), // The ISO 8601 format date when the project was created
+    updatedAt: s.isodate().optional(), // The date when the project was last updated
+    tags: s.array(s.string()).optional().default([]), // Tags or categories associated with the project, e.g., ["React", "Design"]
+    technologies: s.array(s.string()).optional(), // A list of technologies used in the project, e.g., ["React", "Node.js", "PostgreSQL"]
+    status: s.enum(['completed', 'in-progress', 'paused']).default('completed'), // The current status of the project
+    contributors: s.array(
+      s.object({
+        name: s.string(), // Contributor's name
+        role: s.string().optional(), // Role or contribution of the person (e.g., "Frontend Developer")
+        profileUrl: s.string().url().optional() // Link to the contributor's profile (e.g., LinkedIn, GitHub)
+      })
+    ).optional(), // A list of contributors to the project
+    features: s.array(s.string()).optional().default([]), // Highlighted features or functionalities of the project
+    visibility: s.enum(['public', 'restricted', 'private']).default('public') // Defines who can view the project
   })
 })
 
