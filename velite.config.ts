@@ -7,12 +7,12 @@ import remarkSqueezeParagraphs from 'remark-squeeze-paragraphs'
 import { defineConfig } from 'velite'
 
 import { rehypeAutolinkHeadingsOptions, rehypePrettyCodeOptions, rehypeSlugOptions } from '@/configs/rehype'
-import { articles, categories, projects, tags } from '@/configs/velite'
+import { articles, projects } from '@/configs/velite'
 import { capitalizeSlug } from '@/utils/string'
 
 const veliteConfig = defineConfig({
-  root: './src/contents',
-  collections: { articles, categories, projects, tags },
+  root: './contents',
+  collections: { articles, projects },
   mdx: {
     minify: process.env.NODE_ENV !== 'development',
     development: process.env.NODE_ENV === 'development',

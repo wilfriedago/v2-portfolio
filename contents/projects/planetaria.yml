@@ -1,0 +1,23 @@
+name: Planetaria
+description: Creating technology to empower civilians to explore space on their own terms.
+url: 'https://planetaria.tech'
+icon: /images/projects/planetaria.svg
+preview: /images/projects/planetaria-preview.jpg # Placeholder for a preview image
+owner: Planetaria Inc. # Placeholder owner
+private: false
+repo: 'https://github.com/planetaria' # Placeholder repo URL
+createdAt: 2024-11-27 # Placeholder date
+tags:
+  - Space
+  - Civilians
+technologies:
+  - React
+  - Node.js
+status: completed
+contributors:
+  - name: Jane Doe
+    role: Lead Engineer
+    profileUrl: 'https://linkedin.com/in/janedoe'
+features:
+  - Civilian space exploration
+  - User-friendly interface

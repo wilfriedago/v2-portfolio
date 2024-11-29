@@ -1,0 +1,21 @@
+name: cosmOS
+description: The operating system that powers our Planetaria space shuttles.
+url: 'https://cosmos.com'
+icon: /images/projects/cosmos.svg
+preview: /images/projects/cosmos-preview.avif
+owner: Planetaria Inc.
+private: true
+repo: 'https://github.com/cosmos' # Placeholder repo URL
+createdAt: 2024-11-27
+updatedAt: 2024-11-25
+tags:
+  - OS
+  - Space
+technologies:
+  - 'C++'
+  - Embedded Systems
+status: completed
+contributors: []
+features:
+  - Space shuttle operation
+  - High reliability

@@ -1,7 +1,7 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import type { BlogPosting } from 'schema-dts'
+import type { BlogPosting, Project } from 'schema-dts'
 import { defineCollection, s } from 'velite'
 
 import { METADATA, PAGES, ROUTES } from '@/constants'
@@ -89,49 +89,67 @@ export const articles = defineCollection({
 
 export const projects = defineCollection({
   name: 'Project', // The name of the collection
-  pattern: 'projects.yml', // The pattern for identifying project files
+  pattern: 'projects/*.yml', // The pattern for identifying project files
   schema: s.object({
-    name: s.string(), // The name of the project, e.g., "Portfolio Website"
-    description: s.string(), // A short, concise description of the project
-    url: s.string().url(), // The live URL or main link for the project
-    icon: s.string(), // A small icon representing the project, e.g., a logo
-    preview: s.image({ absoluteRoot }).optional(), // A preview image or screenshot of the project, useful for visual representation
-    owner: s.string().optional(), // The owner of the project (useful for collaborative or team projects)
-    private: s.boolean().optional().default(false), // Indicates if the project is private and should not be displayed publicly
-    repo: s.string().optional(), // The repository URL (e.g., GitHub, GitLab) for the project source code
-    createdAt: s.isodate().default(getTodayUTC().toISOString()), // The ISO 8601 format date when the project was created
-    updatedAt: s.isodate().optional(), // The date when the project was last updated
-    tags: s.array(s.string()).optional().default([]), // Tags or categories associated with the project, e.g., ["React", "Design"]
-    technologies: s.array(s.string()).optional(), // A list of technologies used in the project, e.g., ["React", "Node.js", "PostgreSQL"]
-    status: s.enum(['completed', 'in-progress', 'paused']).default('completed'), // The current status of the project
+    // The name of the project, e.g., "Portfolio Website"
+    name: s.string(),
+    // A short, concise description of the project
+    description: s.string(),
+    // The live URL or main link for the project
+    url: s.string().url(),
+    // The current status of the project
+    status: s.enum(['completed', 'in-progress', 'paused']).default('completed'),
+    // A small icon representing the project, e.g., a logo
+    icon: s.string(),
+    // A preview image or screenshot of the project, useful for visual representation
+    preview: s.image({ absoluteRoot }).optional(),
+    // The owner of the project (useful for collaborative or team projects)
+    owner: s.string().optional(),
+    // Indicates if the project is private and should not be displayed publicly
+    private: s.boolean().optional().default(false),
+    // The repository URL (e.g., GitHub, GitLab) for the project source code
+    repo: s.string().url().optional(),
+    // The ISO 8601 format date when the project was created
+    createdAt: s.isodate().default(getTodayUTC().toISOString()),
+    // The date when the project was last updated
+    updatedAt: s.isodate().optional(),
+    // Tags or categories associated with the project, e.g., ["React", "Design"]
+    tags: s.array(s.string()).optional().default([]),
+    // A list of technologies used in the project, e.g., ["React", "Node.js", "PostgreSQL"]
+    technologies: s.array(s.string()).optional(),
+    // Highlighted features or functionalities of the project
+    features: s.array(s.string()).optional().default([]),
+    // A list of contributors to the project
     contributors: s.array(
       s.object({
-        name: s.string(), // Contributor's name
-        role: s.string().optional(), // Role or contribution of the person (e.g., "Frontend Developer")
-        profileUrl: s.string().url().optional() // Link to the contributor's profile (e.g., LinkedIn, GitHub)
+        // Contributor's name
+        name: s.string(),
+        // Role or contribution of the person (e.g., "Frontend Developer")
+        role: s.string().optional(),
+        // Link to the contributor's profile (e.g., LinkedIn, GitHub)
+        profileUrl: s.string().url().optional()
       })
-    ).optional(), // A list of contributors to the project
-    features: s.array(s.string()).optional().default([]), // Highlighted features or functionalities of the project
-    visibility: s.enum(['public', 'restricted', 'private']).default('public') // Defines who can view the project
-  })
-})
+    ).optional()
+  }).transform(({ tags, technologies, ...project }) => {
+    const projectTags = tags.map((tag) => tag.toLowerCase())
+    const projectTechnologies = technologies?.map((tech) => tech.toLowerCase()) ?? []
 
-export const categories = defineCollection({
-  name: 'Category',
-  pattern: 'categories.yml',
-  schema: s.object({
-    count: s.number().optional(), // count of articles in the category
-    name: s.string(), // name of the category
-    slug: s.slug('categories') // slug of the category
-  })
-})
+    const jsonLd: Project = {
+      '@type': 'Project',
+      '@id': project.url,
+      'url': project.url,
+      'name': project.name,
+      'description': project.description,
+      'image': project.preview?.src,
+      'logo': project.icon,
+      'keywords': [...new Set([...projectTags, ...projectTechnologies])].sort()
+    }
 
-export const tags = defineCollection({
-  name: 'Tag',
-  pattern: 'tags.yml',
-  schema: s.object({
-    count: s.number().optional(), // count of articles with the tag
-    name: s.string(), // name of the tag
-    slug: s.slug('tags') // slug of the tag
+    return {
+      ...project,
+      tags: projectTags,
+      technologies: projectTechnologies,
+      jsonLd
+    }
   })
 })
