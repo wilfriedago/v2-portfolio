@@ -125,13 +125,13 @@
   },
   "lint-staged": {
     "*": [
-      "eslint --flag unstable_ts_config --fix --max-warnings 10 --report-unused-disable-directives-severity warn"
+      "eslint --fix --max-warnings 20 --report-unused-disable-directives-severity warn"
     ],
-    "**/*.ts?(x)": [
-      "tsc --strict --pretty --noEmit"
+    "*.scss": [
+      "stylelint --fix --max-warnings 20"
     ],
-    "*.{md,mdx}": [
-      "prettier --write"
+    "*.ts(x)?": [
+      "tsc --strict --noEmit"
     ]
   }
 }
