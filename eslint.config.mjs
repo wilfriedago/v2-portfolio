@@ -19,9 +19,7 @@ const eslintConfig = antfu(
     react: true,
     lessOpinionated: true,
     formatters: {
-      svg: true,
       css: true,
-      html: true,
       markdown: true,
       prettierOptions: {
         printWidth: 140
