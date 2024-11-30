@@ -1,0 +1,23 @@
+name: OpenShuttle
+description: The schematics for the first rocket I designed that successfully made it to orbit.
+url: 'https://openshuttle.com'
+icon: /images/projects/open-shuttle.svg
+preview: /images/projects/open-shuttle-preview.jpg
+owner: OpenSpace Community
+private: false
+repo: 'https://github.com/openshuttle' # Placeholder repo URL
+createdAt: 2024-11-27T00:00:00.000Z
+tags:
+  - Rocket
+  - Design
+technologies:
+  - CAD
+  - Aerospace Engineering
+status: completed
+contributors:
+  - name: Alice Brown
+    role: Aerospace Engineer
+    profileUrl: 'https://linkedin.com/in/alicebrown'
+features:
+  - Open-source schematics
+  - Successful orbit entry
