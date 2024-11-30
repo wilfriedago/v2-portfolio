@@ -18,7 +18,7 @@ export type GetAllArticlesOptions = Partial<PaginateOptions> & {
  * Retrieves articles based on the provided parameters.
  * @throws {Error} If page number of items per page are invalid.
  */
-export function getAllArticles({ filters = {}, itemsPerPage = MIN_ARTICLES_PER_PAGE, page = 1 }: GetAllArticlesOptions = {}): PaginateResult<Article> {
+export const getAllArticles = ({ filters = {}, itemsPerPage = MIN_ARTICLES_PER_PAGE, page = 1 }: GetAllArticlesOptions = {}): PaginateResult<Article> => {
   if (!Number.isInteger(page) || page < 1) {
     throw new Error('Page number must be a positive integer')
   }
@@ -50,7 +50,7 @@ export type GetArticleOptions = {
 /**
  * Retrieves a single article by slug.
  */
-export function getArticle({ slug }: GetArticleOptions): Article | null {
+export const getArticle = ({ slug }: GetArticleOptions): Article | null => {
   if (!slug) {
     return null
   }

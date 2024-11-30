@@ -1,6 +1,6 @@
 export type IconProps = React.SVGProps<SVGSVGElement>
 
-export function XIcon(props: IconProps) {
+export const XIcon = (props: IconProps) => {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" {...props}>
       <path d="M13.3174 10.7749L19.1457 4H17.7646L12.7039 9.88256L8.66193 4H4L10.1122 12.8955L4 20H5.38119L10.7254 13.7878L14.994 20H19.656L13.3171 10.7749H13.3174ZM11.4257 12.9738L10.8064 12.0881L5.87886 5.03974H8.00029L11.9769 10.728L12.5962 11.6137L17.7652 19.0075H15.6438L11.4257 12.9742V12.9738Z" />
@@ -8,7 +8,7 @@ export function XIcon(props: IconProps) {
   )
 }
 
-export function InstagramIcon(props: IconProps) {
+export const InstagramIcon = (props: IconProps) => {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" {...props}>
       <path d="M12 3c-2.444 0-2.75.01-3.71.054-.959.044-1.613.196-2.185.418A4.412 4.412 0 0 0 4.51 4.511c-.5.5-.809 1.002-1.039 1.594-.222.572-.374 1.226-.418 2.184C3.01 9.25 3 9.556 3 12s.01 2.75.054 3.71c.044.959.196 1.613.418 2.185.23.592.538 1.094 1.039 1.595.5.5 1.002.808 1.594 1.038.572.222 1.226.374 2.184.418C9.25 20.99 9.556 21 12 21s2.75-.01 3.71-.054c.959-.044 1.613-.196 2.185-.419a4.412 4.412 0 0 0 1.595-1.038c.5-.5.808-1.002 1.038-1.594.222-.572.374-1.226.418-2.184.044-.96.054-1.267.054-3.711s-.01-2.75-.054-3.71c-.044-.959-.196-1.613-.419-2.185A4.412 4.412 0 0 0 19.49 4.51c-.5-.5-1.002-.809-1.594-1.039-.572-.222-1.226-.374-2.184-.418C14.75 3.01 14.444 3 12 3Zm0 1.622c2.403 0 2.688.009 3.637.052.877.04 1.354.187 1.67.31.421.163.72.358 1.036.673.315.315.51.615.673 1.035.123.317.27.794.31 1.671.043.95.052 1.234.052 3.637s-.009 2.688-.052 3.637c-.04.877-.187 1.354-.31 1.67-.163.421-.358.72-.673 1.036a2.79 2.79 0 0 1-1.035.673c-.317.123-.794.27-1.671.31-.95.043-1.234.052-3.637.052s-2.688-.009-3.637-.052c-.877-.04-1.354-.187-1.67-.31a2.789 2.789 0 0 1-1.036-.673 2.79 2.79 0 0 1-.673-1.035c-.123-.317-.27-.794-.31-1.671-.043-.95-.052-1.234-.052-3.637s.009-2.688.052-3.637c.04-.877.187-1.354.31-1.67.163-.421.358-.72.673-1.036.315-.315.615-.51 1.035-.673.317-.123.794-.27 1.671-.31.95-.043 1.234-.052 3.637-.052Z" />
@@ -17,7 +17,7 @@ export function InstagramIcon(props: IconProps) {
   )
 }
 
-export function LinkedInIcon(props: IconProps) {
+export const LinkedInIcon = (props: IconProps) => {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" {...props}>
       <path d="M18.335 18.339H15.67v-4.177c0-.996-.02-2.278-1.39-2.278-1.389 0-1.601 1.084-1.601 2.205v4.25h-2.666V9.75h2.56v1.17h.035c.358-.674 1.228-1.387 2.528-1.387 2.7 0 3.2 1.778 3.2 4.091v4.715zM7.003 8.575a1.546 1.546 0 01-1.548-1.549 1.548 1.548 0 111.547 1.549zm1.336 9.764H5.666V9.75H8.34v8.589zM19.67 3H4.329C3.593 3 3 3.58 3 4.297v15.406C3 20.42 3.594 21 4.328 21h15.338C20.4 21 21 20.42 21 19.703V4.297C21 3.58 20.4 3 19.666 3h.003z" />
@@ -25,7 +25,7 @@ export function LinkedInIcon(props: IconProps) {
   )
 }
 
-export function GithubIcon(props: IconProps) {
+export const GithubIcon = (props: IconProps) => {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" {...props}>
       <path d="M12 2C6.475 2 2 6.588 2 12.253c0 4.537 2.862 8.369 6.838 9.727.5.09.687-.218.687-.487 0-.243-.013-1.05-.013-1.91C7 20.059 6.35 18.957 6.15 18.38c-.113-.295-.6-1.205-1.025-1.448-.35-.192-.85-.667-.013-.68.788-.012 1.35.744 1.538 1.051.9 1.551 2.338 1.116 2.912.846.088-.666.35-1.115.638-1.371-2.225-.256-4.55-1.14-4.55-5.062 0-1.115.387-2.038 1.025-2.756-.1-.256-.45-1.307.1-2.717 0 0 .837-.269 2.75 1.051.8-.23 1.65-.346 2.5-.346.85 0 1.7.115 2.5.346 1.912-1.333 2.75-1.05 2.75-1.05.55 1.409.2 2.46.1 2.716.637.718 1.025 1.628 1.025 2.756 0 3.934-2.337 4.806-4.562 5.062.362.32.675.936.675 1.897 0 1.371-.013 2.473-.013 2.82 0 .268.188.589.688.486a10.039 10.039 0 0 0 4.932-3.74A10.447 10.447 0 0 0 22 12.253C22 6.588 17.525 2 12 2Z" />
@@ -33,7 +33,7 @@ export function GithubIcon(props: IconProps) {
   )
 }
 
-export function EnvelopeIcon(props: IconProps) {
+export const EnvelopeIcon = (props: IconProps) => {
   return (
     <svg aria-hidden="true" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" {...props}>
       <path
@@ -44,7 +44,7 @@ export function EnvelopeIcon(props: IconProps) {
   )
 }
 
-export function BriefcaseIcon(props: IconProps) {
+export const BriefcaseIcon = (props: IconProps) => {
   return (
     <svg aria-hidden="true" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" {...props}>
       <path
@@ -59,7 +59,7 @@ export function BriefcaseIcon(props: IconProps) {
   )
 }
 
-export function ChevronRightIcon(props: IconProps) {
+export const ChevronRightIcon = (props: IconProps) => {
   return (
     <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" {...props}>
       <path d="m13.292 12l-4.6-4.6l.708-.708L14.708 12L9.4 17.308l-.708-.708z" fill="currentColor" />
@@ -75,7 +75,7 @@ export const RawIcon: React.FC<IconProps> = ({ path, ...props }) => {
   )
 }
 
-export function ArrowRightIcon(props: IconProps) {
+export const ArrowRightIcon = (props: IconProps) => {
   return (
     <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" {...props}>
       <path
@@ -87,7 +87,7 @@ export function ArrowRightIcon(props: IconProps) {
   )
 }
 
-export function ArrowLeftIcon(props: IconProps) {
+export const ArrowLeftIcon = (props: IconProps) => {
   return (
     <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" {...props}>
       <path
@@ -99,7 +99,7 @@ export function ArrowLeftIcon(props: IconProps) {
   )
 }
 
-export function CrossIcon(props: IconProps) {
+export const CrossIcon = (props: IconProps) => {
   return (
     <svg aria-hidden="true" height="1em" viewBox="0 0 16 16" width="1em" xmlns="http://www.w3.org/2000/svg" {...props}>
       <path
@@ -114,7 +114,7 @@ export function CrossIcon(props: IconProps) {
   )
 }
 
-export function TypescriptIcon(props: IconProps) {
+export const TypescriptIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" style={{ color: '#3178c6' }} {...props}>
       <g fill="none">
@@ -125,7 +125,7 @@ export function TypescriptIcon(props: IconProps) {
   )
 }
 
-export function JavascriptIcon(props: IconProps) {
+export const JavascriptIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" style={{ color: '#f7df1e' }} {...props}>
       <g fill="none">
@@ -136,7 +136,7 @@ export function JavascriptIcon(props: IconProps) {
   )
 }
 
-export function VitestIcon(props: IconProps) {
+export const VitestIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}>
       <path fill="#FCC72B" d="m96.058 40.82l-30.6 44.244a2.635 2.635 0 0 1-4.339-.007a2.6 2.6 0 0 1-.451-1.601l1.225-24.428l-19.772-4.192a2.63 2.63 0 0 1-1.891-1.59a2.6 2.6 0 0 1 .278-2.451l30.6-44.244a2.63 2.63 0 0 1 3.009-.998a2.62 2.62 0 0 1 1.33 1.005c.322.47.48 1.032.451 1.601l-1.224 24.428l19.77 4.192c.423.09.817.282 1.147.56a2.605 2.605 0 0 1 .467 3.48Z"></path>
@@ -146,7 +146,7 @@ export function VitestIcon(props: IconProps) {
   )
 }
 
-export function ReactIcon(props: IconProps) {
+export const ReactIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}>
       <g fill="#61DAFB">
@@ -157,7 +157,7 @@ export function ReactIcon(props: IconProps) {
   )
 }
 
-export function NextjsIcon(props: IconProps) {
+export const NextjsIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <g fill="none">
@@ -168,25 +168,25 @@ export function NextjsIcon(props: IconProps) {
   )
 }
 
-export function TailwindIcon(props: IconProps) {
+export const TailwindIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}><path fill="#38bdf8" d="M64.004 25.602c-17.067 0-27.73 8.53-32 25.597c6.398-8.531 13.867-11.73 22.398-9.597c4.871 1.214 8.352 4.746 12.207 8.66C72.883 56.629 80.145 64 96.004 64c17.066 0 27.73-8.531 32-25.602q-9.6 12.803-22.399 9.602c-4.87-1.215-8.347-4.746-12.207-8.66c-6.27-6.367-13.53-13.738-29.394-13.738M32.004 64c-17.066 0-27.73 8.531-32 25.602Q9.603 76.799 22.402 80c4.871 1.215 8.352 4.746 12.207 8.66c6.274 6.367 13.536 13.738 29.395 13.738c17.066 0 27.73-8.53 32-25.597q-9.6 12.797-22.399 9.597c-4.87-1.214-8.347-4.746-12.207-8.66C55.128 71.371 47.868 64 32.004 64m0 0"></path></svg>
   )
 }
 
-export function HtmlIcon(props: IconProps) {
+export const HtmlIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}><path fill="#e34f26" d="m9.032 2l10.005 112.093l44.896 12.401l45.02-12.387L118.968 2zm89.126 26.539l-.627 7.172L97.255 39H44.59l1.257 14h50.156l-.336 3.471l-3.233 36.119l-.238 2.27L64 102.609v.002l-.034.018l-28.177-7.423L33.876 74h13.815l.979 10.919L63.957 89H64v-.546l15.355-3.875L80.959 67H33.261l-3.383-38.117L29.549 25h68.939z"></path></svg>
   )
 }
 
-export function CssIcon(props: IconProps) {
+export const CssIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}><path fill="#3572b5" d="m8.76 1l10.055 112.883l45.118 12.58l45.244-12.626L119.24 1zm89.591 25.862l-3.347 37.605l.01.203l-.014.467v-.004l-2.378 26.294l-.262 2.336L64 101.607v.001l-.022.019l-28.311-7.888L33.75 72h13.883l.985 11.054l15.386 4.17l-.004.008v-.002l15.443-4.229L81.075 65H48.792l-.277-3.043l-.631-7.129L47.553 51h34.749l1.264-14H30.64l-.277-3.041l-.63-7.131L29.401 23h69.281z"></path></svg>
   )
 }
 
-export function KotlinIcon(props: IconProps) {
+export const KotlinIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}>
       <defs>
@@ -201,13 +201,13 @@ export function KotlinIcon(props: IconProps) {
   )
 }
 
-export function GitIcon(props: IconProps) {
+export const GitIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}><path fill="#F34F29" d="M124.737 58.378L69.621 3.264c-3.172-3.174-8.32-3.174-11.497 0L46.68 14.71l14.518 14.518c3.375-1.139 7.243-.375 9.932 2.314c2.703 2.706 3.461 6.607 2.294 9.993l13.992 13.993c3.385-1.167 7.292-.413 9.994 2.295c3.78 3.777 3.78 9.9 0 13.679a9.673 9.673 0 0 1-13.683 0a9.68 9.68 0 0 1-2.105-10.521L68.574 47.933l-.002 34.341a9.7 9.7 0 0 1 2.559 1.828c3.778 3.777 3.778 9.898 0 13.683c-3.779 3.777-9.904 3.777-13.679 0c-3.778-3.784-3.778-9.905 0-13.683a9.7 9.7 0 0 1 3.167-2.11V47.333a9.6 9.6 0 0 1-3.167-2.111c-2.862-2.86-3.551-7.06-2.083-10.576L41.056 20.333L3.264 58.123a8.133 8.133 0 0 0 0 11.5l55.117 55.114c3.174 3.174 8.32 3.174 11.499 0l54.858-54.858a8.135 8.135 0 0 0-.001-11.501"></path></svg>
   )
 }
 
-export function MongodbIcon(props: IconProps) {
+export const MongodbIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}>
       <path fill="#439934" fillRule="evenodd" d="M88.038 42.812c1.605 4.643 2.761 9.383 3.141 14.296c.472 6.095.256 12.147-1.029 18.142c-.035.165-.109.32-.164.48c-.403.001-.814-.049-1.208.012c-3.329.523-6.655 1.065-9.981 1.604c-3.438.557-6.881 1.092-10.313 1.687c-1.216.21-2.721-.041-3.212 1.641c-.014.046-.154.054-.235.08l.166-10.051l-.169-24.252l1.602-.275c2.62-.429 5.24-.864 7.862-1.281c3.129-.497 6.261-.98 9.392-1.465c1.381-.215 2.764-.412 4.148-.618" clipRule="evenodd"></path>
@@ -230,13 +230,13 @@ export function MongodbIcon(props: IconProps) {
   )
 }
 
-export function NodejsIcon(props: IconProps) {
+export const NodejsIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="0.89em" height="1em" viewBox="0 0 256 289" {...props}><path fill="#539E43" d="M128 288.464c-3.975 0-7.685-1.06-11.13-2.915l-35.247-20.936c-5.3-2.915-2.65-3.975-1.06-4.505c7.155-2.385 8.48-2.915 15.9-7.156c.796-.53 1.856-.265 2.65.265l27.032 16.166c1.06.53 2.385.53 3.18 0l105.74-61.217c1.06-.53 1.59-1.59 1.59-2.915V83.08c0-1.325-.53-2.385-1.59-2.915l-105.74-60.953c-1.06-.53-2.385-.53-3.18 0L20.405 80.166c-1.06.53-1.59 1.855-1.59 2.915v122.17c0 1.06.53 2.385 1.59 2.915l28.887 16.695c15.636 7.95 25.44-1.325 25.44-10.6V93.68c0-1.59 1.326-3.18 3.181-3.18h13.516c1.59 0 3.18 1.325 3.18 3.18v120.58c0 20.936-11.396 33.126-31.272 33.126c-6.095 0-10.865 0-24.38-6.625l-27.827-15.9C4.24 220.885 0 213.465 0 205.515V83.346C0 75.396 4.24 67.976 11.13 64L116.87 2.783c6.625-3.71 15.635-3.71 22.26 0L244.87 64C251.76 67.975 256 75.395 256 83.346v122.17c0 7.95-4.24 15.37-11.13 19.345L139.13 286.08c-3.445 1.59-7.42 2.385-11.13 2.385m32.596-84.009c-46.377 0-55.917-21.2-55.917-39.221c0-1.59 1.325-3.18 3.18-3.18h13.78c1.59 0 2.916 1.06 2.916 2.65c2.12 14.045 8.215 20.936 36.306 20.936c22.261 0 31.802-5.035 31.802-16.96c0-6.891-2.65-11.926-37.367-15.372c-28.886-2.915-46.907-9.275-46.907-32.33c0-21.467 18.02-34.187 48.232-34.187c33.921 0 50.617 11.66 52.737 37.101q0 1.193-.795 2.385c-.53.53-1.325 1.06-2.12 1.06h-13.78c-1.326 0-2.65-1.06-2.916-2.385c-3.18-14.575-11.395-19.345-33.126-19.345c-24.38 0-27.296 8.48-27.296 14.84c0 7.686 3.445 10.07 36.306 14.31c32.597 4.24 47.967 10.336 47.967 33.127c-.265 23.321-19.345 36.571-53.002 36.571"></path></svg>
   )
 }
 
-export function PostgresqlIcon(props: IconProps) {
+export const PostgresqlIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}>
       <path d="M93.809 92.112c.785-6.533.55-7.492 5.416-6.433l1.235.108c3.742.17 8.637-.602 11.513-1.938c6.191-2.873 9.861-7.668 3.758-6.409c-13.924 2.873-14.881-1.842-14.881-1.842c14.703-21.815 20.849-49.508 15.543-56.287c-14.47-18.489-39.517-9.746-39.936-9.52l-.134.025c-2.751-.571-5.83-.912-9.289-.968c-6.301-.104-11.082 1.652-14.709 4.402c0 0-44.683-18.409-42.604 23.151c.442 8.841 12.672 66.898 27.26 49.362c5.332-6.412 10.484-11.834 10.484-11.834c2.558 1.699 5.622 2.567 8.834 2.255l.249-.212c-.078.796-.044 1.575.099 2.497c-3.757 4.199-2.653 4.936-10.166 6.482c-7.602 1.566-3.136 4.355-.221 5.084c3.535.884 11.712 2.136 17.238-5.598l-.22.882c1.474 1.18 1.375 8.477 1.583 13.69c.209 5.214.558 10.079 1.621 12.948s2.317 10.256 12.191 8.14c8.252-1.764 14.561-4.309 15.136-27.985"></path>
@@ -247,13 +247,13 @@ export function PostgresqlIcon(props: IconProps) {
   )
 }
 
-export function SpringBootIcon(props: IconProps) {
+export const SpringBootIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}><path fill="#6db33f" d="m23.693 10.706l-4.73-8.185c-.41-.71-1.417-1.294-2.24-1.294h-9.45c-.82 0-1.831.584-2.24 1.294L.306 10.706c-.41.71-.41 1.873 0 2.584l4.725 8.189c.41.71 1.417 1.294 2.24 1.294h9.455c.82 0 1.826-.584 2.24-1.294l4.726-8.19c.41-.71.41-1.873 0-2.583zM10.976 5.755c0-.537.438-.975.974-.975s.975.438.975.975v5.821a.976.976 0 0 1-1.948 0zm.974 12.43a6.616 6.616 0 0 1-6.607-6.609A6.64 6.64 0 0 1 8.01 6.272a.866.866 0 0 1 1.214.18a.866.866 0 0 1-.178 1.213a4.876 4.876 0 0 0 5.812 7.827a4.88 4.88 0 0 0 1.967-3.916a4.9 4.9 0 0 0-1.986-3.925a.87.87 0 0 1-.183-1.214a.87.87 0 0 1 1.214-.183a6.63 6.63 0 0 1 2.687 5.322a6.613 6.613 0 0 1-6.608 6.608"></path></svg>
   )
 }
 
-export function JavaIcon(props: IconProps) {
+export const JavaIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}>
       <path fill="#0074BD" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092c0 0 2.871 1.795 6.873 3.351c-24.439 10.47-55.308-.607-36.115-5.969m-2.988-13.665s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6c0 0 1.993 2.025 5.132 3.131c-29.542 8.64-62.446.68-41.309-6.336"></path>
@@ -265,13 +265,13 @@ export function JavaIcon(props: IconProps) {
   )
 }
 
-export function LiquibaseIcon(props: IconProps) {
+export const LiquibaseIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}><path fill="#ff3c00" d="M64.43 0c4.113.23 7.418.273 10.683.594c7.598.73 15.063 2.332 22.172 5.351c4.11 1.782 8 3.93 10.996 7.453c2.992 3.563 3.172 7.223.356 10.743a21.6 21.6 0 0 1-3.887 3.703c-4.563 3.43-9.79 5.351-15.2 6.906c-9.609 2.695-19.398 3.566-29.323 3.063c-4.872-.231-9.7-1.008-14.48-1.739c-5.454-.824-10.642-2.515-15.602-4.89c-3.352-1.555-6.391-3.477-8.852-6.22c-2.816-3.062-3.484-6.308-1.61-9.554c.985-1.738 2.462-3.293 3.981-4.574c3.621-3.063 7.91-5.027 12.383-6.402C40.023 3.246 44.09 2.285 48.16 1.37c1.61-.367 3.305-.504 4.961-.64C57.187.41 61.211.183 64.43 0m45.644 67.04c.047.64.133 1.097.133 1.554v10.605c0 4.254-1.785 7.637-4.824 10.38c-4.293 3.886-9.434 6.218-14.797 8.003c-6.035 2.012-12.16 3.746-18.281 5.438c-5.766 1.554-11.668 2.835-17.434 4.347c-8.137 2.149-16.226 4.434-23.824 8.227a50 50 0 0 0-4.293 2.426c-.758.457-1.383.5-2.055-.047c-1.387-1.235-2.949-2.38-4.203-3.75c-3.039-3.383-2.86-7.453-.98-11.246c2.011-4.07 5.539-6.586 9.34-8.688c5.722-3.156 11.89-5.258 18.148-6.86c6.437-1.69 12.918-3.199 19.398-4.847c5.098-1.277 10.192-2.559 15.29-3.793c5.855-1.418 11.663-3.156 17.163-5.668c3.262-1.465 6.305-3.43 9.43-5.168c.403-.23.762-.504 1.164-.73c.133-.047.27-.094.625-.184Zm.137-22.497c0 1.598-.047 3.2 0 4.8c.266 5.259-2.191 9.009-6.172 11.934c-4.512 3.293-9.61 5.348-14.84 6.996c-4.469 1.418-8.984 2.696-13.5 3.887c-5.136 1.324-10.277 2.422-15.418 3.656c-3.355.825-6.75 1.649-10.058 2.516c-3.532.914-7.063 1.875-10.551 2.973c-7.063 2.238-13.945 4.937-19.934 9.507c-.36.278-.851.368-1.254.551c-.086-.457-.265-.914-.265-1.418c-.09-5.898 1.07-11.43 4.336-16.37c2.77-4.204 6.433-7.36 10.593-9.966c5.497-3.43 11.442-5.898 17.61-7.683c5.992-1.735 12.07-3.336 18.105-4.89c6.258-1.645 12.606-3.063 18.864-4.755c6.12-1.648 12.203-3.476 17.699-6.77c1.164-.683 2.234-1.507 3.351-2.238c.317-.23.715-.32 1.075-.457c.132.364.312.73.359 1.141c.043 2.152 0 4.344 0 6.586m-.18 51.941c.09.594.18 1.004.18 1.371v10.516c-.047 3.477-2.012 5.852-4.426 8c-3.129 2.746-6.75 4.527-10.55 6.035c-4.56 1.832-9.297 3.02-14.079 3.844c-6.304 1.05-12.652 1.555-19 1.371c-1.652-.047-3.261-.094-4.914-.23c-6.082-.364-12.07-1.325-17.926-2.926c-1.43-.41-2.863-.914-4.293-1.418v-.457c.942-.457 1.88-.961 2.864-1.371c5.855-2.422 11.843-4.254 17.968-5.762c6.391-1.598 12.782-3.152 19.176-4.8c7.375-1.919 14.75-3.887 21.813-6.813c4.156-1.692 8.18-3.656 11.758-6.492c.355-.32.847-.504 1.43-.868Zm0 0"></path></svg>
   )
 }
 
-export function CloudDownloadIcon(props: IconProps) {
+export const CloudDownloadIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
@@ -292,7 +292,7 @@ export function CloudDownloadIcon(props: IconProps) {
   )
 }
 
-export function CloudDownloadLoopIcon(props: IconProps) {
+export const CloudDownloadLoopIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
@@ -314,7 +314,7 @@ export function CloudDownloadLoopIcon(props: IconProps) {
   )
 }
 
-export function MoonToSunLoopIcon(props: IconProps) {
+export const MoonToSunLoopIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
@@ -346,7 +346,7 @@ export function MoonToSunLoopIcon(props: IconProps) {
   )
 }
 
-export function SunToMoonLoopIcon(props: IconProps) {
+export const SunToMoonLoopIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <g fill="none" stroke="currentColor" strokeDasharray="4" strokeDashoffset="4" strokeLinecap="round" strokeLinejoin="round">
@@ -403,7 +403,7 @@ export function SunToMoonLoopIcon(props: IconProps) {
   )
 }
 
-export function BusinessCaseIcon(props: IconProps) {
+export const BusinessCaseIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <path fill="currentColor" d="M10 16v-1H3.01v6H21v-6h-7v1zm12-9h-6V5l-2-2h-4L8 5v2H2v7h8v-2h4v2h8zm-8 0h-4V5h4z"></path>
@@ -411,7 +411,7 @@ export function BusinessCaseIcon(props: IconProps) {
   )
 }
 
-export function GraduationCapIcon(props: IconProps) {
+export const GraduationCapIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <path fill="currentColor" d="M5 13.18v4L12 21l7-3.82v-4L12 17zM12 3L1 9l11 6l9-4.91V17h2V9z"></path>
@@ -419,7 +419,7 @@ export function GraduationCapIcon(props: IconProps) {
   )
 }
 
-export function BarsLoading(props: IconProps) {
+export const BarsLoading = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <rect width="2.8" height="12" x="1" y="6" fill="currentColor">
@@ -446,7 +446,7 @@ export function BarsLoading(props: IconProps) {
   )
 }
 
-export function BarsPlaying(props: IconProps) {
+export const BarsPlaying = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <rect width="2.8" height="12" x="1" y="6" fill="currentColor">
@@ -473,7 +473,7 @@ export function BarsPlaying(props: IconProps) {
   )
 }
 
-export function BlocksWave(props: IconProps) {
+export const BlocksWave = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <rect width="7.33" height="7.33" x="1" y="1" fill="currentColor">
@@ -534,7 +534,7 @@ export function BlocksWave(props: IconProps) {
   )
 }
 
-export function SpotifyIcon(props: IconProps) {
+export const SpotifyIcon = (props: IconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <mask id="lineMdSpotifyFilled0">

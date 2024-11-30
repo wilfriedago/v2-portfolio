@@ -5,7 +5,7 @@ import { cx } from '@/utils/cx'
 
 type HeaderProps = React.HTMLAttributes<HTMLDivElement>
 
-export function Header({ className, ...props }: HeaderProps) {
+export const Header = ({ className, ...props }: HeaderProps) => {
   return (
     <header id="header" className={cx('pointer-events-none relative z-50 flex flex-none flex-col', className)} {...props}>
       <div className="top-0 z-10 h-16 pt-6">

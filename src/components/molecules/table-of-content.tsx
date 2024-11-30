@@ -12,7 +12,7 @@ const defaultProps: TableOfContentProps = {
   headings: []
 }
 
-export function TableOfContent({ headings, title, ...props }: TableOfContentProps) {
+export const TableOfContent = ({ headings, title, ...props }: TableOfContentProps) => {
   return (
     <nav aria-label={title ?? defaultProps.title} {...props}>
       <h3 className="mb-4 pl-4 text-sm font-semibold leading-6">{title ?? defaultProps.title}</h3>

@@ -7,7 +7,7 @@ type Size = {
   height: number
 }
 
-export function useWindowSize() {
+export const useWindowSize = () => {
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
 
   useLayoutEffect(() => {

@@ -8,7 +8,7 @@ export type TimelineProps = {
   experiences: Experience[]
 }
 
-export function Timeline({ experiences }: TimelineProps) {
+export const Timeline = ({ experiences }: TimelineProps) => {
   return (
     <div className="relative mx-auto flex max-w-3xl items-center divide-zinc-800">
       <div className="absolute left-4 hidden h-full w-0.5 bg-gradient-to-b from-emerald-600 to-transparent md:block" />

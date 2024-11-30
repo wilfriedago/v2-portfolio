@@ -9,7 +9,7 @@ import { getYear } from '@/utils/date'
 
 type FooterProps = React.HTMLAttributes<HTMLDivElement>
 
-export function Footer({ className, ...props }: FooterProps) {
+export const Footer = ({ className, ...props }: FooterProps) => {
   const pathname = usePathname()
 
   return (

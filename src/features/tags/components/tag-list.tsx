@@ -15,7 +15,7 @@ type TagListProps = {
   filteredTags?: Tag['slug'][]
 }
 
-export function TagList({ filteredTags }: TagListProps) {
+export const TagList = ({ filteredTags }: TagListProps) => {
   const [options, setOptions] = useState<GetAllTagsOptions | undefined>()
 
   const { hasNextPage, items: tags } = getAllTags(options)

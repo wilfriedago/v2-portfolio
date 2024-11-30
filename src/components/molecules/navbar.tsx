@@ -13,7 +13,7 @@ type NavbarProps = {
   }[]
 }
 
-export function Navbar({ items }: NavbarProps) {
+export const Navbar = ({ items }: NavbarProps) => {
   const pathname = usePathname()
 
   return (

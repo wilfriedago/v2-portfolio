@@ -9,7 +9,7 @@ import { TagBadge } from '@/features/tags/components'
 import { formatDate } from '@/utils/date'
 import { getMetadata } from '@/utils/metadata'
 
-export function generateStaticParams() {
+export const generateStaticParams = () => {
   const { items: articles } = getAllArticles({ itemsPerPage: Number.MAX_SAFE_INTEGER })
   return articles.map(({ slug }) => ({ slug }))
 }
