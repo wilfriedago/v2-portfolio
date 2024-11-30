@@ -6,6 +6,7 @@ import { defineCollection, s } from 'velite'
 
 import { METADATA, PAGES, ROUTES } from '@/constants'
 import { getTodayUTC } from '@/utils/date'
+import { timestamp } from '@/utils/schema'
 import { generateOgToken, parseAuthor } from '@/utils/string'
 import { getURL } from '@/utils/url'
 
@@ -20,28 +21,44 @@ export const articles = defineCollection({
   pattern: 'articles/**/*.md(x)',
   schema: s
     .object({
-      authors: s.array(s.string()),
-      category: s.string(),
-      code: s.mdx(),
-      cover: s.image({ absoluteRoot }).optional(),
-      description: s.string().max(999).optional(),
-      status: s.enum(['draft', 'published']).default('published'),
-      excerpt: s.excerpt(),
-      metadata: s.metadata(),
-      modifiedAt: s.isodate().optional(),
-      publishedAt: s.isodate(),
+      // The slug of the article (e.g., "how-to-build-a-blog-with-velite")
       slug: s.slug('articles'),
-      tags: s.string(),
+      // The title of the article (e.g., "How to Build a Blog with Velite")
       title: s.string().min(3).max(99),
-      toc: s.toc()
+      // A concise description of the article (e.g., "Learn how to build a blog with Velite, a static site generator.")
+      description: s.string().max(999).optional(),
+      // A short excerpt or summary of the article (e.g., "Learn how to build a blog with Velite.")
+      excerpt: s.excerpt(),
+      // The current status of the article (e.g., "draft", "published")
+      status: s.enum(['draft', 'published']).default('published'),
+      // The main content of the article, written in Markdown or MDX format
+      cover: s.image({ absoluteRoot }).optional(),
+      // The category or topic of the article (e.g., "Web Development")
+      category: s.string(),
+      // A comma-separated list of tags associated with the article (e.g., "web development, static site generator")
+      tags: s.string(),
+      // The author(s) of the article
+      authors: s.array(s.string()),
+      // The main content of the article, written in Markdown or MDX format (e.g., "## Hello, World!")
+      code: s.mdx(),
+      // The table of contents (TOC) of the article (e.g., [{ title: "Introduction", slug: "introduction" }])
+      toc: s.toc(),
+      // The metadata of the article, including word count and reading time (e.g., { wordCount: 1000, readingTime: 5 })
+      metadata: s.metadata(),
+      // The ISO 8601 format date when the article was published (e.g., "2022-01-01T00:00:00Z")
+      publishedAt: s.isodate(),
+      // The date when the article was last updated (e.g., "2022-01-01T00:00:00Z")
+      modifiedAt: timestamp().optional()
     })
-    .transform(async (article) => {
+    .transform(async ({ tags, category, authors, ...article }) => {
       const permalink = `${PAGES.BLOG}/${article.slug}`
       const url = getURL(permalink)
-      const tags = article.tags.split(',').map((tag) => tag.trim().toLowerCase())
-      const keywords = [...tags, article.category]
-      const authors = article.authors.map((author) => parseAuthor(author))
+
+      const articleCategory = category.toLowerCase()
+      const articleTags = tags.split(',').map((tag) => tag.trim().toLowerCase())
+      const articleAuthors = authors.map((author) => parseAuthor(author))
       const ogImageUrl = getURL(ROUTES.OG, { id: article.slug, token: await generateOgToken(article.slug) })
+
       const { author } = METADATA
 
       const jsonLd: BlogPosting = {
@@ -51,7 +68,7 @@ export const articles = defineCollection({
         'headline': article.title,
         'description': article.description,
         'image': ogImageUrl,
-        'keywords': keywords,
+        'keywords': [...tags, articleCategory],
         'wordCount': article.metadata.wordCount,
         'timeRequired': `PT${article.metadata.readingTime}M`,
         'abstract': article.excerpt,
@@ -68,7 +85,7 @@ export const articles = defineCollection({
           'email': author.email,
           'image': getURL(author.avatarUrl)
         },
-        'author': authors.map((author) => ({
+        'author': articleAuthors.map((author) => ({
           '@type': 'Person',
           '@id': author.website,
           'url': author.website,
@@ -83,13 +100,21 @@ export const articles = defineCollection({
         }))
       }
 
-      return ({ ...article, jsonLd, permalink, authors, tags, ogImageUrl })
+      return {
+        ...article,
+        jsonLd,
+        permalink,
+        category: articleCategory,
+        tags: articleTags,
+        authors: articleAuthors,
+        ogImageUrl
+      }
     })
 })
 
 export const projects = defineCollection({
   name: 'Project', // The name of the collection
-  pattern: 'projects/*.yml', // The pattern for identifying project files
+  pattern: 'projects/**/*.yml', // The pattern for identifying project files
   schema: s.object({
     // The name of the project, e.g., "Portfolio Website"
     name: s.string(),
@@ -151,5 +176,27 @@ export const projects = defineCollection({
       technologies: projectTechnologies,
       jsonLd
     }
+  })
+})
+
+export const categories = defineCollection({
+  name: 'Category',
+  pattern: 'categories/**/*.yml',
+  schema: s.object({
+    name: s.string(),
+    description: s.string().optional(),
+    icon: s.string().optional(),
+    color: s.string().optional()
+  })
+})
+
+export const tags = defineCollection({
+  name: 'Tag',
+  pattern: 'tags/**/*.yml',
+  schema: s.object({
+    name: s.string(),
+    description: s.string().optional(),
+    icon: s.string().optional(),
+    color: s.string().optional()
   })
 })
