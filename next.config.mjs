@@ -47,6 +47,11 @@ if (!process.env['VELITE_STARTED'] && (isDev || isBuild)) {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  logging: {
+    fetches: {
+      fullUrl: process.env.NODE_ENV === 'development'
+    }
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
