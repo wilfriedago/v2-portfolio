@@ -139,7 +139,8 @@ Ensure you have the following installed:
 
 ## 📁 Project Structure
 
-The project structure follows a modular architecture inspired by the [Bulletproof React Project Structure](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md), with a little customization and personal preference.
+> [!NOTE]
+> The project structure follows a modular architecture inspired by the [Bulletproof React Project Structure](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md), with a little customization and personal preference.
 
 Here's an overview of the project structure:
 
