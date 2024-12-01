@@ -8,6 +8,7 @@ import checkFile from 'eslint-plugin-check-file'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import noSecrets from 'eslint-plugin-no-secrets'
 import perfectionist from 'eslint-plugin-perfectionist'
+import security from 'eslint-plugin-security'
 import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import sonarjs from 'eslint-plugin-sonarjs'
 import tailwindcss from 'eslint-plugin-tailwindcss'
@@ -40,6 +41,12 @@ const eslintConfig = antfu(
     }
   },
   ...tailwindcss.configs['flat/recommended'],
+  {
+    plugins: { security },
+    rules: {
+      ...security.configs.recommended.rules
+    }
+  },
   {
     plugins: { 'jsx-a11y': jsxA11y },
     rules: {
