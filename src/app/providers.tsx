@@ -10,15 +10,15 @@ export default async function Providers({ children }: { children: React.ReactNod
 
   return (
     <NextIntlClientProvider messages={messages}>
-    <ThemeProvider>
-      <SWRProvider>
-        <TooltipProvider>
-          {children}
-          <Analytics />
-          <SpeedInsights />
-        </TooltipProvider>
-      </SWRProvider>
-    </ThemeProvider>
+      <ThemeProvider>
+        <SWRProvider>
+          <TooltipProvider>
+            {children}
+            <Analytics />
+            <SpeedInsights />
+          </TooltipProvider>
+        </SWRProvider>
+      </ThemeProvider>
     </NextIntlClientProvider>
   )
 }
