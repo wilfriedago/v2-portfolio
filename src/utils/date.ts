@@ -10,8 +10,12 @@ export const getTodayZoned = (timeZone: string) => {
 
 export const getYear = () => getTodayUTC().getFullYear()
 
-export const format = (date: string) => {
-  return new Date(date).toLocaleDateString(navigator.language, { dateStyle: 'long' })
+export const format = (date: string | Date) => {
+  if (typeof date === 'string') {
+    date = new Date(date)
+  }
+
+  return date.toLocaleDateString('en-US', { dateStyle: 'long' })
 }
 
 // export const format = (date: string | Date) => {
