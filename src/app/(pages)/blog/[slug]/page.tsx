@@ -59,7 +59,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <>
-      <BackLink href={PAGES.BLOG} title="Back to projects" />
+      <BackLink href={PAGES.BLOG} title="Back to blog" />
       <header className="max-w-4xl space-y-4">
         <h1>{article.title}</h1>
         <p>{article.description}</p>
