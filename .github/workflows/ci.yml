@@ -92,6 +92,9 @@ jobs:
       - name: 📥 Installing project dependencies
         run: pnpm install --no-frozen-lockfile
 
+      - name: 📝 Generate contents types
+        run: pnpm velite:build
+
       - name: 🧪 Testing
         run: pnpm test
 
@@ -118,6 +121,9 @@ jobs:
 
       - name: 📥 Installing project dependencies
         run: pnpm install --no-frozen-lockfile
+
+      - name: 📝 Generate contents types
+        run: pnpm velite:build
 
       - name: 📊 Coverage report
         run: pnpm test:coverage
