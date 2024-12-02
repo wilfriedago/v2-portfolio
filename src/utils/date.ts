@@ -32,13 +32,13 @@ export const format = (date: string | Date) => {
 //   }).format(date)
 // }
 
-export const numberFormatter = new Intl.NumberFormat(navigator.language, {
-  notation: 'compact'
-})
+// export const numberFormatter = new Intl.NumberFormat(navigator.language, {
+//   notation: 'compact'
+// })
 
-export const timeFormatter = new Intl.RelativeTimeFormat(navigator.language, {
-  style: 'narrow'
-})
+// export const timeFormatter = new Intl.RelativeTimeFormat(navigator.language, {
+//   style: 'narrow'
+// })
 
 // const maximums: [number, Intl.RelativeTimeFormatUnit][] = [
 //   [60, 'seconds'],
