@@ -8,6 +8,7 @@ import checkFile from 'eslint-plugin-check-file'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import noSecrets from 'eslint-plugin-no-secrets'
 import perfectionist from 'eslint-plugin-perfectionist'
+import security from 'eslint-plugin-security'
 import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import sonarjs from 'eslint-plugin-sonarjs'
 import tailwindcss from 'eslint-plugin-tailwindcss'
@@ -25,6 +26,11 @@ const eslintConfig = antfu(
         printWidth: 140
       }
     },
+    typescript: {
+      overrides: {
+        'ts/consistent-type-definitions': ['error', 'interface']
+      }
+    },
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module'
@@ -40,6 +46,12 @@ const eslintConfig = antfu(
     }
   },
   ...tailwindcss.configs['flat/recommended'],
+  {
+    plugins: { security },
+    rules: {
+      ...security.configs.recommended.rules
+    }
+  },
   {
     plugins: { 'jsx-a11y': jsxA11y },
     rules: {
@@ -78,6 +90,7 @@ const eslintConfig = antfu(
       ],
       'sonarjs/sonar-no-unused-vars': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
       'sonarjs/todo-tag': 'warn',
+      'sonarjs/no-nested-conditional': 'off', // Avoid conflicts with `unicorn/no-nested-ternary`
       'sonarjs/fixme-tag': 'warn'
     }
   },
@@ -204,7 +217,14 @@ const eslintConfig = antfu(
       'style/arrow-parens': ['error', 'always'], // Use arrow function parens only when needed
       'style/brace-style': ['error', '1tbs'], // Use the default brace style
       'style/comma-dangle': ['error', 'never'], // Avoid trailing commas
-      'ts/consistent-type-definitions': ['error', 'type'] // Use `type` instead of `interface`
+      'ts/consistent-type-definitions': ['error', 'type'], // Use `type` instead of `interface`
+      'tailwindcss/classnames-order': 'off', // conflicts with prettier-plugin-tailwindcss
+      'tailwindcss/enforces-negative-arbitrary-values': 'error',
+      'tailwindcss/enforces-shorthand': 'error',
+      'tailwindcss/migration-from-tailwind-2': 'error',
+      'tailwindcss/no-custom-classname': ['error', {
+        cssFiles: ['**/*.css', '**/*.scss', '!**/node_modules', '!**/.*', '!**/dist', '!**/build']
+      }]
     }
   }
 )

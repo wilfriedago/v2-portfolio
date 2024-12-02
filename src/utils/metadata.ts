@@ -34,7 +34,7 @@ export type ArticleMetadata = BaseMetadata & {
   tags?: string[]
 }
 
-export function getMetadata({ path, title, description, keywords, imageUrl, ...rest }: WebsiteMetadata | ArticleMetadata | ProfileMetadata) {
+export const getMetadata = ({ path, title, description, keywords, imageUrl, ...rest }: WebsiteMetadata | ArticleMetadata | ProfileMetadata) => {
   const url = getURL(path)
 
   const defaultMetadata: Omit<Metadata, 'openGraph' | 'twitter'> = {

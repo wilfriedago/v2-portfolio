@@ -1,20 +1,21 @@
 import { forwardRef } from 'react'
-import NextLink from 'next/link'
+
+import { Link as NextViewTransitionLink } from 'next-view-transitions'
 
 const isLocalLink = (href?: string) => href && (href.startsWith('/') || href.startsWith('#'))
 
-export type LinkProps = React.ComponentProps<typeof NextLink> & {
+export type LinkProps = React.ComponentProps<typeof NextViewTransitionLink> & {
   title?: string
   openInNewTab?: boolean
   ignoreNextLink?: boolean
 }
 
-const Link = forwardRef<HTMLAnchorElement, LinkProps>(({ href, rel, prefetch, target, ...props }, ref) => {
+export const Link = forwardRef<HTMLAnchorElement, LinkProps>(({ href, rel, prefetch, target, ...props }, ref) => {
   const linkHref = typeof href === 'object' && href !== null ? (href.pathname ?? '') : String(href)
 
   const { ignoreNextLink, openInNewTab = !isLocalLink(linkHref), ...rest } = props
 
-  const LinkComponent = linkHref.includes('#') || ignoreNextLink ? 'a' : NextLink
+  const LinkComponent = linkHref.includes('#') || ignoreNextLink ? 'a' : NextViewTransitionLink
 
   const prefetchValue = LinkComponent === 'a' && (openInNewTab || target === '_blank') ? false : prefetch
 
@@ -28,7 +29,4 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(({ href, rel, prefetch, ta
     />
   )
 })
-
 Link.displayName = 'Link'
-
-export { Link }

@@ -1,5 +1,4 @@
 export * from './button'
-export * from './dialog'
 export * from './image'
 export * from './input'
 export * from './link'

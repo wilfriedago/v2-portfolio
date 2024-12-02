@@ -1,12 +1,12 @@
-type TagPageProps = NextPageProps<{ tag: string }>
+type TagPageProps = NextPageProps<{ slug: string }>
 
 export default async function TagPage({ params }: TagPageProps) {
-  const { tag } = await params
+  const { slug } = await params
 
   return (
     <h1>
       Tag:
-      {tag}
+      {slug}
     </h1>
   )
 }

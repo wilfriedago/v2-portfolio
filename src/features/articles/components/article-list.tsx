@@ -15,7 +15,7 @@ type ArticleListProps = {
   filteredCategories?: Category['slug'][]
 }
 
-export function ArticleList({ filteredCategories, filteredTags }: ArticleListProps) {
+export const ArticleList = ({ filteredCategories, filteredTags }: ArticleListProps) => {
   const [options, setOptions] = useState<GetAllArticlesOptions>({ filters: { categories: filteredCategories, tags: filteredTags } })
 
   const { items: articles, ...rest } = getAllArticles(options)

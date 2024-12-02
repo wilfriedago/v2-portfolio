@@ -1,3 +1,5 @@
+export * from './avatar'
+export * from './back-link'
 export * from './card'
 export * from './coding-activity'
 export * from './dialog'

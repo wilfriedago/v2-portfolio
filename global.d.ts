@@ -12,7 +12,7 @@ declare global {
     searchParams: NextSearchParams
   }
 
-  export type NextLayoutProps = { children: React.ReactNode }
+  export type NextLayoutProps = Readonly<{ children: React.ReactNode }>
 
   export type ComponentType<P = object> = { className?: string } & PropsWithChildren & P
 

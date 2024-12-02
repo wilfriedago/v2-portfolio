@@ -40,7 +40,7 @@ type Author = {
  * @returns {Author} An object containing the parsed author details.
  * @throws {Error} Throws an error with detailed context if the input string does not match the expected format.
  */
-export function parseAuthor(input: string): Author {
+export const parseAuthor = (input: string): Author => {
   // Define the regex pattern to match the expected format
   const pattern = /^([^<]+)\s<([^>]*)>\s\|\s([^|]*)\s\|\s([^|]*)\s\|\s'([^']*)'$/
 
@@ -72,7 +72,7 @@ export function parseAuthor(input: string): Author {
   }
 }
 
-export function capitalizeSlug(slug: string) {
+export const capitalizeSlug = (slug: string) => {
   // Replace "-" and "_" with spaces
   const stringWithSpaces = slug.replaceAll(/[_-]/g, ' ')
 

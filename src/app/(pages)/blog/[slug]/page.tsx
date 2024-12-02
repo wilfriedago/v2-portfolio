@@ -2,15 +2,15 @@ import { notFound } from 'next/navigation'
 import Script from 'next/script'
 
 import { Link, MDX } from '@/components/atoms'
-import { TableOfContent } from '@/components/molecules'
-import { METADATA } from '@/constants'
+import { BackLink, TableOfContent } from '@/components/molecules'
+import { METADATA, PAGES } from '@/constants'
 import { getAllArticles, getArticle } from '@/features/articles/services'
 import { TagBadge } from '@/features/tags/components'
-import { formatDate } from '@/utils/date'
+import { format } from '@/utils/date'
 import { getMetadata } from '@/utils/metadata'
 
-export function generateStaticParams() {
-  const { items: articles } = getAllArticles({ itemsPerPage: Number.MAX_SAFE_INTEGER })
+export const generateStaticParams = () => {
+  const { items: articles } = getAllArticles({ itemsPerPage: 100 })
   return articles.map(({ slug }) => ({ slug }))
 }
 
@@ -54,11 +54,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     notFound()
   }
 
-  const publishedDate = formatDate(article.publishedAt)
+  const publishedDate = format(article.publishedAt)
   const { wordCount, readingTime } = article.metadata
 
   return (
     <>
+      <BackLink href={PAGES.BLOG} title="Back to blog" />
       <header className="max-w-4xl space-y-4">
         <h1>{article.title}</h1>
         <p>{article.description}</p>
@@ -94,7 +95,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       </header>
 
       <div className="flex w-full justify-between">
-        {/* eslint-disable-next-line tailwindcss/no-custom-classname */}
         <article className="mdx w-8/12">
           <MDX code={article.code} />
         </article>

@@ -7,7 +7,7 @@ import { cx } from '@/utils/cx'
 
 type ExperiencesProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>
 
-export function Experiences({ className, ...props }: ExperiencesProps) {
+export const Experiences = ({ className, ...props }: ExperiencesProps) => {
   return (
     <section id="experiences" className={cx('relative space-y-5', className)} {...props}>
       <header className="space-y-2.5">

@@ -8,7 +8,7 @@ import { cx } from '@/utils/cx'
 
 type LogoProps = React.AnchorHTMLAttributes<HTMLAnchorElement>
 
-export function Logo({ className, ...props }: LogoProps) {
+export const Logo = ({ className, ...props }: LogoProps) => {
   const pathname = usePathname()
 
   return (

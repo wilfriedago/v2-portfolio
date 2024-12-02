@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { formatDate, getTodayUTC, getTodayZoned, getYear } from './date'
+import { format, getTodayUTC, getTodayZoned, getYear } from './date'
 
 describe('date utils', () => {
   describe('getTodayUTC', () => {
@@ -53,7 +53,7 @@ describe('date utils', () => {
   describe('formatDate', () => {
     it('should format the date string to a long date format', () => {
       const dateStr = '2023-10-01T00:00:00Z'
-      const formattedDate = formatDate(dateStr)
+      const formattedDate = format(dateStr)
       const expectedFormattedDate = new Date(dateStr).toLocaleDateString('en-US', { dateStyle: 'long' })
 
       expect(formattedDate).toBe(expectedFormattedDate)

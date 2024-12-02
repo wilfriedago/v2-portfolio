@@ -169,4 +169,35 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  @supports (view-transition-name: none) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 300ms;
+    }
+  }
+
+  // Fallback for unsupported browsers
+  @supports not (view-transition-name: none) {
+    .animate-page-transition {
+      opacity: 0;
+      animation: fade-in 300ms ease-out forwards;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer components {
+  .center {
+    @apply flex items-center justify-center;
+  }
 }

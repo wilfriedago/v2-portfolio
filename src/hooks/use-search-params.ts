@@ -3,7 +3,7 @@
 import { useCallback, useMemo } from 'react'
 import { usePathname, useRouter, useSearchParams as useNextSearchParams } from 'next/navigation'
 
-export function useSearchParams() {
+export const useSearchParams = () => {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useNextSearchParams()
