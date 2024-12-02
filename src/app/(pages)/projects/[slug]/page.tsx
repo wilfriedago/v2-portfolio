@@ -8,7 +8,7 @@ import { format } from '@/utils/date'
 import { getMetadata } from '@/utils/metadata'
 
 export function generateStaticParams() {
-  const { items: projects } = getAllProjects({ itemsPerPage: Number.MAX_SAFE_INTEGER })
+  const { items: projects } = getAllProjects({ itemsPerPage: 100 }) // Adjust limit based on expected maximum projects
   return projects.map(({ slug }) => ({ slug }))
 }
 

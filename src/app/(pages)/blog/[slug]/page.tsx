@@ -10,7 +10,7 @@ import { format } from '@/utils/date'
 import { getMetadata } from '@/utils/metadata'
 
 export const generateStaticParams = () => {
-  const { items: articles } = getAllArticles({ itemsPerPage: Number.MAX_SAFE_INTEGER })
+  const { items: articles } = getAllArticles({ itemsPerPage: 100 })
   return articles.map(({ slug }) => ({ slug }))
 }
 
