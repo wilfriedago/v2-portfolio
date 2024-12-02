@@ -6,7 +6,7 @@ import { BackLink, TableOfContent } from '@/components/molecules'
 import { METADATA, PAGES } from '@/constants'
 import { getAllArticles, getArticle } from '@/features/articles/services'
 import { TagBadge } from '@/features/tags/components'
-import { formatDate } from '@/utils/date'
+import { format } from '@/utils/date'
 import { getMetadata } from '@/utils/metadata'
 
 export const generateStaticParams = () => {
@@ -54,7 +54,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     notFound()
   }
 
-  const publishedDate = formatDate(article.publishedAt)
+  const publishedDate = format(article.publishedAt)
   const { wordCount, readingTime } = article.metadata
 
   return (
