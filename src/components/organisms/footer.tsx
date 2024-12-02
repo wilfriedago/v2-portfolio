@@ -20,13 +20,27 @@ export const Footer = ({ className, ...props }: FooterProps) => {
             <div className="relative px-4 sm:px-8 lg:px-12">
               <div className="mx-auto max-w-2xl py-10 lg:max-w-5xl">
                 <div className="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row md:items-end">
+                  <div className="max-w-lg">
+                    <p className="text-sm">
+                      Loosely designed in&nbsp;
+                      <Link href="https://www.figma.com/" className="underline font-medium text-zinc-800 dark:text-zinc-200">Figma</Link>
+                      &nbsp;and coded in&nbsp;
+                      <Link href="https://code.visualstudio.com/" className="underline font-medium text-zinc-800 dark:text-zinc-200">Visual Studio Code</Link>
+                      &nbsp;by yours truly. Built with&nbsp;
+                      <Link href="https://nextjs.org/" className="underline font-medium text-zinc-800 dark:text-zinc-200">Next.js</Link>
+                      &nbsp;and&nbsp;
+                      <Link href="https://tailwindcss.com/" className="underline font-medium text-zinc-800 dark:text-zinc-200">Tailwind CSS</Link>
+                      &nbsp;, deployed with&nbsp;
+                      <Link href="https://vercel.com/" className="underline font-medium text-zinc-800 dark:text-zinc-200">Vercel</Link>
+                      &nbsp;. All text is set in the&nbsp;
+                      <Link href="https://rsms.me/inter/" className="underline font-medium text-zinc-800 dark:text-zinc-200">Inter</Link>
+                      &nbsp;typeface.
+                    </p>
+                  </div>
                   <div className="flex justify-end gap-x-40 md:flex-1">
                     {FOOTER_LINKS.map((group) => (
                       <div key={group.title} className="flex flex-col gap-3 sm:row-span-2">
-                        <h3
-                          title={group.alt}
-                          className="m-0 select-none text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400"
-                        >
+                        <h3 title={group.alt} className="m-0 select-none text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                           {group.title}
                         </h3>
                         <ul className="flex flex-col flex-wrap justify-center gap-2 gap-x-6 gap-y-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
