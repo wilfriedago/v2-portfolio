@@ -147,39 +147,3 @@ export const SKILLS = [
 ]
 
 export type Skill = typeof SKILLS[number]
-
-/** Projects */
-export const PROJECTS = [
-  {
-    title: 'Planetaria',
-    description: 'Creating technology to empower civilians to explore space on their own terms.',
-    link: { href: 'https://planetaria.tech', label: 'planetaria.tech' },
-    logo: '/images/projects/planetaria.png'
-  },
-  {
-    title: 'Animaginary',
-    description: 'High performance web animation library, hand-written in optimized WASM.',
-    link: { href: '#', label: 'github.com' },
-    logo: '/images/projects/animaginary.png'
-  },
-  {
-    title: 'HelioStream',
-    description: 'Real-time video streaming library, optimized for interstellar transmission.',
-    link: { href: '#', label: 'github.com' },
-    logo: '/images/projects/heliostream.png'
-  },
-  {
-    title: 'cosmOS',
-    description: 'The operating system that powers our Planetaria space shuttles.',
-    link: { href: '#', label: 'github.com' },
-    logo: '/images/projects/cosmos.png'
-  },
-  {
-    title: 'OpenShuttle',
-    description: 'The schematics for the first rocket I designed that successfully made it to orbit.',
-    link: { href: '#', label: 'github.com' },
-    logo: '/images/projects/openshuttle.png'
-  }
-]
-
-export type Project = typeof PROJECTS[number]

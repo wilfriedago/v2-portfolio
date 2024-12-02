@@ -4,7 +4,7 @@ import { cx } from '@/utils/cx'
 
 type SocialsProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>
 
-export function Socials({ className, ...props }: SocialsProps) {
+export const Socials = ({ className, ...props }: SocialsProps) => {
   return (
     <section id="socials" className={cx('relative space-y-5', className)} {...props}>
       <ul className="flex flex-col gap-y-5">

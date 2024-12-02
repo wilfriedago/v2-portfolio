@@ -4,7 +4,7 @@ import { METADATA } from '@/constants'
 import { getAllCategories } from '@/features/categories/services'
 
 export default function manifest(): MetadataRoute.Manifest {
-  const { items: categories } = getAllCategories({ itemsPerPage: Number.MAX_SAFE_INTEGER })
+  const { items: categories } = getAllCategories({ itemsPerPage: 100 })
 
   return {
     dir: 'ltr',

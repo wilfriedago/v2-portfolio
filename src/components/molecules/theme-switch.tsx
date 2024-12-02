@@ -7,7 +7,7 @@ import { useHasMounted } from '@/hooks'
 
 type ThemeSwitchProps = React.HTMLAttributes<HTMLButtonElement>
 
-export function ThemeSwitch(props: ThemeSwitchProps) {
+export const ThemeSwitch = (props: ThemeSwitchProps) => {
   const hasMounted = useHasMounted()
   const { setTheme, theme } = useTheme()
 

@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl'
+
 import { Link } from '@/components/atoms'
 import { Newsletter } from '@/components/molecules'
 import { PAGES, SOCIAL_LINKS } from '@/constants'
@@ -14,16 +16,14 @@ export const metadata = getMetadata({
 })
 
 export default function HomePage() {
+  const t = useTranslations('pages.home')
   const { items: articles } = getAllArticles()
 
   return (
     <>
       <section aria-label="Hero section" className="max-w-4xl space-y-6">
-        <h1>Full-stack software engineer, OSS contributor, and occasional blogger.</h1>
-        <p>
-          I’m Spencer, a software designer and entrepreneur based in New York City. I’m the founder and CEO of Planetary, where we develop
-          technologies that empower regular people to explore space on their own terms.
-        </p>
+        <h1>{t('hero.title')}</h1>
+        <p>{t('hero.description')}</p>
         <ul className="flex">
           {SOCIAL_LINKS.map((link) => (
             <li key={`hero-${link.href}`}>

@@ -5,7 +5,7 @@ import { getAllArticles } from '@/features/articles/services'
 import { getURL } from '@/utils/url'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const { items: articles } = getAllArticles({ itemsPerPage: Number.MAX_SAFE_INTEGER })
+  const { items: articles } = getAllArticles({ itemsPerPage: 100 })
 
   const routes: MetadataRoute.Sitemap = Object.values(PAGES).map((route) => ({
     priority: 0.8,

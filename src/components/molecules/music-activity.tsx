@@ -9,7 +9,7 @@ import { BarsLoading, BarsPlaying } from '@/components/atoms/icons'
 import { ROUTES } from '@/constants'
 import { cx } from '@/utils/cx'
 
-export function MusicActivity() {
+export const MusicActivity = () => {
   const { isLoading, data: track, error } = useSWR<PlayedTrack, { message: string }>(ROUTES.TRACK)
 
   return (

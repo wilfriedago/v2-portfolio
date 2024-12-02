@@ -49,3 +49,5 @@ if [ "$push_targets_protected_branch" = "1" ]; then
   echo "" >&2
   exit 1
 fi
+
+pnpm build

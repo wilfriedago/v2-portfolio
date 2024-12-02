@@ -1,5 +1,7 @@
 // @ts-check
 
+import createNextIntlPlugin from 'next-intl/plugin'
+
 const securityHeaders = {
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Embedder-Policy
   'Cross-Origin-Embedder-Policy': 'require-corp',
@@ -47,13 +49,18 @@ if (!process.env['VELITE_STARTED'] && (isDev || isBuild)) {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  logging: {
+    fetches: {
+      fullUrl: process.env.NODE_ENV === 'development'
+    }
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
+      { hostname: 'i.scdn.co' },
       { hostname: 'github.com' },
       { hostname: 'raw.githubusercontent.com' },
-      { hostname: 'avatars.githubusercontent.com' },
-      { hostname: 'i.scdn.co' }
+      { hostname: 'avatars.githubusercontent.com' }
     ]
   },
   sassOptions: {
@@ -71,10 +78,17 @@ const nextConfig = {
       { source: '/rss.xml', destination: '/feed/rss.xml' },
       { source: '/atom.xml', destination: '/feed/atom.xml' },
       { source: '/feed.json', destination: '/feed/feed.json' },
+      { source: '/feed.xml', destination: '/feed/rss.xml' },
       { source: '/feed', destination: '/feed/rss.xml' },
       { source: '/rss', destination: '/feed/rss.xml' },
       { source: '/atom', destination: '/feed/atom.xml' },
       { source: '/json', destination: '/feed/feed.json' },
+      { source: '/blog.rss', destination: '/feed/rss.xml' },
+      { source: '/blog.atom', destination: '/feed/atom.xml' },
+      { source: '/blog.json', destination: '/feed/feed.json' },
+      { source: '/blog.feed', destination: '/feed/rss.xml' },
+      { source: '/blog.rss.xml', destination: '/feed/rss.xml' },
+      { source: '/blog.atom.xml', destination: '/feed/atom.xml' },
       { source: '/blog/feed', destination: '/feed/rss.xml' },
       { source: '/blog/rss', destination: '/feed/rss.xml' },
       { source: '/blog/atom', destination: '/feed/atom.xml' },
@@ -92,4 +106,6 @@ const nextConfig = {
   }
 }
 
-export default nextConfig
+const withNextIntl = createNextIntlPlugin('./src/configs/i18n.ts')
+
+export default withNextIntl(nextConfig)

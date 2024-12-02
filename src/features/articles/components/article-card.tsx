@@ -3,7 +3,7 @@ import type { Article } from 'contents'
 import { Card, CardCta, CardDescription, CardEyebrow, CardTitle } from '@/components/molecules'
 import { TagBadge } from '@/features/tags/components'
 import { cx } from '@/utils/cx'
-import { formatDate } from '@/utils/date'
+import { format } from '@/utils/date'
 
 type ArticleCardProps = {
   article: Article
@@ -15,18 +15,18 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = 'de
     <>
       {variant === 'large' && (
         <CardEyebrow as="time" dateTime={article.publishedAt} className="mt-1 hidden md:block">
-          {formatDate(article.publishedAt)}
+          {format(article.publishedAt)}
         </CardEyebrow>
       )}
 
       <Card key={article.slug} as={variant === 'large' ? 'div' : 'article'} className={cx(variant === 'large' && 'md:col-span-3')}>
         {variant === 'default' && (
           <CardEyebrow as="time" dateTime={article.publishedAt} decorate>
-            {formatDate(article.publishedAt)}
+            {format(article.publishedAt)}
           </CardEyebrow>
         )}
 
-        <CardTitle title={`Read ${article.title} by ${article.authors.map((author) => author.name).join(', ')}`} href={article.permalink}>
+        <CardTitle title={`Read ${article.title} by ${article.authors.map((author) => author.name).join(', ')}`} href={article.permalink} style={{ viewTransitionName: `article-${article.slug}-title` }}>
           {article.title}
         </CardTitle>
 
@@ -35,7 +35,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = 'de
         </CardDescription>
 
         {article.tags.length > 0 && (
-          <ul className="mt-4 flex flex-wrap gap-2">
+          <ul className="mt-4 flex flex-wrap gap-2 z-10">
             {article.tags.slice(0, variant === 'default' ? 5 : 4).map((tag) => (
               <li key={`${article.slug}-${tag}`}>
                 <TagBadge>{tag}</TagBadge>

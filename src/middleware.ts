@@ -2,16 +2,19 @@ import { type NextRequest, NextResponse } from 'next/server'
 
 // const devPolicies = process.env.NODE_ENV === 'development' ? ['\'unsafe-inline\'', '\'unsafe-eval\''] : ['\'nonce-ce40eb49\'']
 
-export function middleware(request: NextRequest) {
+export const middleware = (request: NextRequest) => {
   const ContentSecurityPolicies = {
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/default-src
     'default-src': ['\'none\''],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/connect-src
-    'connect-src': ['\'self\''],
+    'connect-src': ['\'self\'', '*.scdn.co'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/font-src
     'font-src': ['\'self\'', 'data:'],
+
+    // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/media-src
+    'media-src': ['\'self\'', 'blob:', '*.scdn.co'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/frame-src
     'frame-src': ['*.vercel-scripts.com'],

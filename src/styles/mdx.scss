@@ -118,7 +118,7 @@
     }
   }
 
-  span[role='img'][aria-label] {
+  [role='img'][aria-label] {
     @apply mx-0.5;
   }
 
@@ -126,7 +126,6 @@
   > img,
   > [class*='grid'] img,
   > figure > p > img {
-    /* @apply my-1.5 rounded-1.5; */
     @apply my-1.5 rounded-md;
   }
 

@@ -14,7 +14,7 @@ const defaultProps: NewsletterProps = {
   title: 'Sign up for my newsletter'
 }
 
-export function Newsletter({ className, description, submitText, title, ...props }: NewsletterProps) {
+export const Newsletter = ({ className, description, submitText, title, ...props }: NewsletterProps) => {
   // TODO: Add form submission logic
 
   return (

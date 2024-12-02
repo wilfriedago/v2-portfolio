@@ -1,0 +1,18 @@
+{
+  "pages": {
+    "home": {
+      "hero": {
+        "title": "Full-stack software engineer, OSS contributor, and occasional blogger.",
+        "description": "I’m Spencer, a software designer and entrepreneur based in New York City. I’m the founder and CEO of Planetary, where we develop technologies that empower regular people to explore space on their own terms."
+      }
+    }
+  },
+  "components": {
+    "header": {
+      "home": "Home",
+      "about": "About",
+      "projects": "Projects",
+      "contact": "Contact"
+    }
+  }
+}

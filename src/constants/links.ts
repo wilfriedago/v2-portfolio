@@ -11,14 +11,14 @@ export const HEADER_LINKS = [
     title: 'Learn more about me'
   },
   {
-    name: 'Blog',
-    href: PAGES.BLOG,
-    title: 'Read my latest articles'
-  },
-  {
     name: 'Projects',
     href: PAGES.PROJECTS,
     title: 'Explore my projects'
+  },
+  {
+    name: 'Blog',
+    href: PAGES.BLOG,
+    title: 'Read my latest articles'
   },
   {
     name: 'Contact',
