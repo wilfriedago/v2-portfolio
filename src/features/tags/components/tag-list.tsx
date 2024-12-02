@@ -2,9 +2,9 @@
 
 import { useState } from 'react'
 
-import type { Tag } from 'contents'
+import { Link } from 'next-view-transitions'
 
-import { Link } from '@/components/atoms'
+import type { Tag } from 'contents'
 
 import { MAX_TAGS_PER_PAGE } from '../constants'
 import { getAllTags, type GetAllTagsOptions } from '../services'
@@ -30,7 +30,7 @@ export const TagList = ({ filteredTags }: TagListProps) => {
       <ul className="flex flex-wrap gap-2 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800/50 dark:bg-zinc-800/10">
         {tags.map((tag) => (
           <li key={`tag-list-${tag.slug}`}>
-            <Link title={`Show all articles related to ${tag.slug}`} href={`/tag/${tag.slug}`}>
+            <Link title={`Show all articles related to ${tag.slug}`} href={`/tags/${tag.slug}`}>
               <TagBadge selected={filteredTags?.includes(tag.slug)}>{tag.slug}</TagBadge>
             </Link>
           </li>
