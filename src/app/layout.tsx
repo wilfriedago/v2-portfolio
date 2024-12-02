@@ -3,6 +3,8 @@ import '@/styles/main.scss'
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 
+import { ViewTransitions } from 'next-view-transitions'
+
 import { Button } from '@/components/atoms'
 import { GridPattern } from '@/components/molecules'
 import { Banner, Footer, Header } from '@/components/organisms'
@@ -48,6 +50,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: NextLayoutProps) {
   return (
+    <ViewTransitions>
     <html lang="en" dir="ltr" className={cx(inter.variable, IBMPlexMono.variable)} suppressHydrationWarning>
       <body className="mx-auto h-full max-w-screen-2xl scroll-smooth font-sans text-base font-normal leading-normal">
         <Providers>
@@ -99,5 +102,6 @@ export default function RootLayout({ children }: NextLayoutProps) {
         </Providers>
       </body>
     </html>
+    </ViewTransitions>
   )
 }

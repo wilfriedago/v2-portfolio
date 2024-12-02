@@ -2,8 +2,8 @@ import { notFound } from 'next/navigation'
 import Script from 'next/script'
 
 import { Link, MDX } from '@/components/atoms'
-import { TableOfContent } from '@/components/molecules'
-import { METADATA } from '@/constants'
+import { BackLink, TableOfContent } from '@/components/molecules'
+import { METADATA, PAGES } from '@/constants'
 import { getAllArticles, getArticle } from '@/features/articles/services'
 import { TagBadge } from '@/features/tags/components'
 import { formatDate } from '@/utils/date'
@@ -59,6 +59,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <>
+      <BackLink href={PAGES.BLOG} title="Back to projects" />
       <header className="max-w-4xl space-y-4">
         <h1>{article.title}</h1>
         <p>{article.description}</p>
@@ -94,7 +95,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       </header>
 
       <div className="flex w-full justify-between">
-        {/* eslint-disable-next-line tailwindcss/no-custom-classname */}
         <article className="mdx w-8/12">
           <MDX code={article.code} />
         </article>
