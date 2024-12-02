@@ -3,6 +3,7 @@ import '@/styles/main.scss'
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 
+import { getLocale } from 'next-intl/server'
 import { ViewTransitions } from 'next-view-transitions'
 
 import { Button } from '@/components/atoms'
@@ -48,10 +49,12 @@ export const viewport: Viewport = {
   width: 'device-width'
 }
 
-export default function RootLayout({ children }: NextLayoutProps) {
+export default async function RootLayout({ children }: NextLayoutProps) {
+  const locale = await getLocale()
+
   return (
     <ViewTransitions>
-    <html lang="en" dir="ltr" className={cx(inter.variable, IBMPlexMono.variable)} suppressHydrationWarning>
+      <html lang={locale} dir="ltr" className={cx(inter.variable, IBMPlexMono.variable)} suppressHydrationWarning>
       <body className="mx-auto h-full max-w-screen-2xl scroll-smooth font-sans text-base font-normal leading-normal">
         <Providers>
           <Button variant="secondary" size="lg" className="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50" asChild>

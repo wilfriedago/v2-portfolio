@@ -1,5 +1,7 @@
 // @ts-check
 
+import createNextIntlPlugin from 'next-intl/plugin'
+
 const securityHeaders = {
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Embedder-Policy
   'Cross-Origin-Embedder-Policy': 'require-corp',
@@ -104,4 +106,6 @@ const nextConfig = {
   }
 }
 
-export default nextConfig
+const withNextIntl = createNextIntlPlugin('./src/configs/i18n.ts')
+
+export default withNextIntl(nextConfig)

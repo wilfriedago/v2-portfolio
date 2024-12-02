@@ -147,5 +147,8 @@
   "typescript.tsdk": "node_modules/typescript/lib",
   "workbench.editor.customLabels.patterns": {
     "**/app/**/{page,layout,route}.{ts,tsx}": "${dirname} - ${filename}"
-  }
+  },
+  "i18n-ally.localesPaths": [
+    "locales"
+  ]
 }
