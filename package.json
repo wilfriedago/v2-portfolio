@@ -33,7 +33,7 @@
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage",
-    "clean": "git clean -xdf out .next .velite .sonar certificates coverage public/*.log public/*.aux public/*.fls public/*.synctex.gz public/*.fdb_latexmk"
+    "clean": "git clean -xdf out .next .velite certificates coverage public/*.log public/*.aux public/*.fls public/*.synctex.gz public/*.fdb_latexmk"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.1.1",
@@ -106,7 +106,6 @@
     "sass": "^1.82.0",
     "schema-dts": "^1.1.2",
     "shiki": "^1.24.0",
-    "sonarqube-scanner": "^4.2.6",
     "stylelint": "^16.11.0",
     "stylelint-config-clean-order": "^6.1.0",
     "stylelint-config-sass-guidelines": "^12.1.0",
