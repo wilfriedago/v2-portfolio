@@ -119,7 +119,7 @@
     "velite": "0.2.1",
     "vite-tsconfig-paths": "^5.1.3",
     "vitest": "^2.1.6",
-    "webpack": "^5.96.1"
+    "webpack": "^5.97.0"
   },
   "commitlint": {
     "extends": [
