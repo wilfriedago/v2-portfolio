@@ -167,12 +167,12 @@ export default antfu(
     plugins: { sonarjs },
     rules: {
       ...sonarjs.configs.recommended.rules,
-      'sonarjs/fixme-tag': 'warn',
+      'sonarjs/fixme-tag': 'off', // Already handled by the vscode extension
+      'sonarjs/todo-tag': 'off', // Already handled by the vscode extension
       'sonarjs/no-array-index-key': 'off', // Avoid conflicts with `react/no-array-index-key`
       'sonarjs/no-dead-store': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
       'sonarjs/no-nested-conditional': 'off', // Avoid conflicts with `unicorn/no-nested-ternary`
-      'sonarjs/sonar-no-unused-vars': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
-      'sonarjs/todo-tag': 'warn'
+      'sonarjs/sonar-no-unused-vars': 'off' // Avoid conflicts with `@typescript-eslint/no-unused-vars`
     }
   },
   // Next.js

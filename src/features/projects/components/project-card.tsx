@@ -1,8 +1,7 @@
 'use client'
 
-import { AnimatePresence, motion } from 'motion/react'
-
 import type { Project } from 'contents'
+import { AnimatePresence, motion } from 'motion/react'
 
 import { Image, Link } from '@/components/atoms'
 import { SharpArrowOutwardIcon } from '@/components/atoms/icons'

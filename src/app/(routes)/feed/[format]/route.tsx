@@ -1,10 +1,9 @@
 import { type NextRequest, NextResponse } from 'next/server'
 
+import { articles } from 'contents'
 import { type Author, Feed } from 'feed'
 
-import { articles } from 'contents'
-
-import { MDX } from '@/components/atoms'
+import { Mdx } from '@/components/atoms'
 import { METADATA, PAGES, ROUTES } from '@/constants'
 import { getYear } from '@/utils/date'
 import { getURL } from '@/utils/url'
@@ -23,7 +22,6 @@ export const dynamic = 'force-dynamic'
 export const revalidate = 86_400 // 1 day
 
 export async function GET(_: NextRequest, { params }: GetFeedContext) {
-  // eslint-disable-next-line unicorn/no-await-expression-member
   const ReactDOM = (await import('react-dom/server')).default
 
   const { format } = await params
@@ -90,7 +88,7 @@ export async function GET(_: NextRequest, { params }: GetFeedContext) {
       category: [{ name: article.category }, ...article.tags.map((tag) => ({ name: tag }))],
       author: authors,
       contributor: authors,
-      content: ReactDOM.renderToString(<MDX code={article.code} />),
+      content: ReactDOM.renderToString(<Mdx code={article.code} />),
       image: getURL(article.cover?.src ?? 'article-fallback-image.jpg'), // TODO: Add a fallback image
       date: new Date(article.publishedAt),
       published: new Date(article.publishedAt)

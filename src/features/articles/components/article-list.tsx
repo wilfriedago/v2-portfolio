@@ -7,7 +7,6 @@ import type { Category, Tag } from 'contents'
 import { Pagination } from '@/components/molecules'
 
 import { getAllArticles, type GetAllArticlesOptions } from '../services'
-
 import { ArticleCard } from './article-card'
 
 type ArticleListProps = {

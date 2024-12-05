@@ -1,5 +1,4 @@
 import { getAllProjects } from '../services'
-
 import { ProjectCard } from './project-card'
 
 // type ProjectGridProps = {

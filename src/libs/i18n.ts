@@ -20,7 +20,7 @@ export const getLocales = async () => {
 /**
  * Utility function to validate a locale.
  */
-async function validateLocale(locale?: string) {
+export async function validateLocale(locale?: string) {
   if (!locale) {
     return
   }
@@ -31,7 +31,7 @@ async function validateLocale(locale?: string) {
 /**
  * Extract locale from headers.
  */
-async function getLocaleFromHeaders() {
+export async function getLocaleFromHeaders() {
   const headers = await getHeaders()
   const locale = headers.get('accept-language')?.split(',')[0]?.split('-')[0]
   return validateLocale(locale)
@@ -40,7 +40,7 @@ async function getLocaleFromHeaders() {
 /**
  * Extract locale from cookies.
  */
-async function getLocaleFromCookies() {
+export async function getLocaleFromCookies() {
   const cookies = await getCookies()
   const locale = cookies.get(COOKIE_NAME)?.value
   return validateLocale(locale)
@@ -58,7 +58,7 @@ export async function setLocaleCookie(locale: string) {
  * Resolve the effective locale based on precedence:
  * requestLocale > cookies > headers > defaultLocale.
  */
-async function resolveLocale(requestLocale: Promise<string | undefined>) {
+export async function resolveLocale(requestLocale: Promise<string | undefined>) {
   return (
     (await requestLocale)
     ?? (await getLocaleFromCookies())

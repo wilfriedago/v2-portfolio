@@ -8,7 +8,7 @@ import { ViewTransitions } from 'next-view-transitions'
 
 import { Button } from '@/components/atoms'
 import { GridPattern } from '@/components/molecules'
-import { Banner, Footer, Header } from '@/components/organisms'
+import { Footer, Header } from '@/components/organisms'
 import { METADATA } from '@/constants'
 import { cx } from '@/utils/cx'
 
@@ -49,7 +49,7 @@ export const viewport: Viewport = {
   width: 'device-width'
 }
 
-export default async function RootLayout({ children }: NextLayoutProps) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const locale = await getLocale()
 
   return (
@@ -78,17 +78,12 @@ export default async function RootLayout({ children }: NextLayoutProps) {
                       className="absolute -inset-y-1/2 inset-x-0 h-[200%] w-full skew-y-[-18deg] fill-black/40 stroke-black/50 mix-blend-overlay dark:fill-white/2.5 dark:stroke-white/5"
                     />
                   </div>
-                  <svg
-                    viewBox="0 0 1113 440"
-                    aria-hidden="true"
-                    className="absolute left-1/2 top-0 ml-[-19rem] w-[69.5625rem] fill-white blur-[26px] dark:hidden"
-                  >
+                  <svg viewBox="0 0 1113 440" aria-hidden="true" className="absolute left-1/2 top-0 ml-[-19rem] w-[69.5625rem] fill-white blur-[26px] dark:hidden">
                     <path d="M.016 439.5s-9.5-300 434-300S882.516 20 882.516 20V0h230.004v439.5H.016Z" />
                   </svg>
                 </div>
               </div>
               <div className="relative flex min-h-screen w-full flex-col overflow-hidden">
-                <Banner>🚧 Please excuse my dust. This site is under construction 🚧</Banner>
                 <Header />
                 <main id="main" className="flex-auto">
                   <div className="mt-16 sm:mt-32 sm:px-8">

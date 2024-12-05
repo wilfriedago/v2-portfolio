@@ -2,13 +2,11 @@
 
 import { useState } from 'react'
 
-import { Link } from 'next-view-transitions'
-
 import type { Tag } from 'contents'
+import { Link } from 'next-view-transitions'
 
 import { MAX_TAGS_PER_PAGE } from '../constants'
 import { getAllTags, type GetAllTagsOptions } from '../services'
-
 import { TagBadge } from './tag-badge'
 
 type TagListProps = {

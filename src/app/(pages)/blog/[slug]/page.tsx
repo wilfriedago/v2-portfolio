@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import Script from 'next/script'
 
-import { Link, MDX } from '@/components/atoms'
+import { Link, Mdx } from '@/components/atoms'
 import { BackLink, TableOfContent } from '@/components/molecules'
 import { METADATA, PAGES } from '@/constants'
 import { getAllArticles, getArticle } from '@/features/articles/services'
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: ArticlePageProps) {
   })
 }
 
-export default async function ArticlePage({ params }: ArticlePageProps) {
+export default async function ArticlePage({ params }: Readonly<ArticlePageProps>) {
   const { slug } = await params
   const article = getArticle({ slug })
 
@@ -61,7 +61,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     <>
       <BackLink href={PAGES.BLOG} title="Back to blog" />
       <header className="max-w-4xl space-y-4">
-        <h1>{article.title}</h1>
+        <h1 style={{ viewTransitionName: `article-${slug}-title` }}>{article.title}</h1>
         <p>{article.description}</p>
         <p className="flex gap-2 font-mono text-xs">
           <span title={`This article was published on ${publishedDate}.`}>
@@ -83,7 +83,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             {`${wordCount} words`}
           </span>
         </p>
-        <ul className="flex gap-x-2">
+        <ul className="flex flex-wrap gap-2">
           {article.tags.map((tag) => (
             <li key={tag}>
               <Link href={`/tags/${tag}`}>
@@ -96,7 +96,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
       <div className="flex w-full justify-between">
         <article className="mdx w-8/12">
-          <MDX code={article.code} />
+          <Mdx code={article.code} />
         </article>
         <aside className="sticky top-40 hidden h-fit w-4/12 lg:block">
           <TableOfContent headings={article.toc} className="ml-8 max-w-64 border-l-2 border-zinc-200 dark:border-zinc-700" />
@@ -104,7 +104,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       </div>
 
       <footer>
-        <ul className="flex gap-x-2">
+        <ul className="flex flex-wrap gap-2">
           {article.tags.map((tag) => (
             <li key={tag}>
               <Link href={`/tags/${tag}`}>

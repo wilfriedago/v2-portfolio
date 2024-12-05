@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 
-import { Image, Link, MDX } from '@/components/atoms'
+import { Image, Link, Mdx } from '@/components/atoms'
 import { Avatar, AvatarFallback, AvatarImage, BackLink } from '@/components/molecules'
 import { PAGES } from '@/constants'
 import { getAllProjects, getProject } from '@/features/projects/services'
@@ -79,7 +79,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </header>
       <hr className="mb-14 mt-7" />
       <div className="mdx max-w-4xl mx-auto">
-        <MDX code={project.code} />
+        <Mdx code={project.code} />
       </div>
     </div>
   )

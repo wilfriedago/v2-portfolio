@@ -20,11 +20,15 @@ export type GetAllArticlesOptions = Partial<PaginateOptions> & {
  */
 export const getAllArticles = ({ filters = {}, itemsPerPage = MIN_ARTICLES_PER_PAGE, page = 1 }: GetAllArticlesOptions = {}): PaginateResult<Article> => {
   if (!Number.isInteger(page) || page < 1) {
-    throw new Error('Page number must be a positive integer')
+    throw new Error('Page number must be a positive integer', {
+      cause: ''
+    })
   }
 
   if (!Number.isInteger(itemsPerPage) || itemsPerPage < 1) {
-    throw new Error('Items per page must be a positive integer')
+    throw new Error('Items per page must be a positive integer', {
+      cause: ''
+    })
   }
 
   let filteredArticles = articles

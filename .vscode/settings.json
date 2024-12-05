@@ -134,12 +134,6 @@
   // Typescript
   "typescript.enablePromptUseWorkspaceTsdk": true,
   "typescript.format.semicolons": "remove",
-  "typescript.preferences.autoImportFileExcludePatterns": [
-    "next/router.d.ts", // useRouter should be imported from `next/navigation` instead of `next/router`
-    "next/dist/client/router.d.ts",
-    "lucide-react" // give priority for Link to next/link instead of lucide-react
-  ],
-  "typescript.preferences.importModuleSpecifier": "project-relative",
   "typescript.preferences.preferTypeOnlyAutoImports": true,
   "typescript.preferences.quoteStyle": "double",
   "typescript.suggest.paths": false,
@@ -150,5 +144,9 @@
   },
   "i18n-ally.localesPaths": [
     "locales"
-  ]
+  ],
+  "sonarlint.connectedMode.project": {
+    "connectionId": "http://localhost:9000",
+    "projectKey": "portfolio"
+  }
 }

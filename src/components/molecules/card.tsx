@@ -19,7 +19,7 @@ export const Card = ({ as: Component = 'div', className, children, ...props }: R
 
 type CardLinkProps = React.ComponentPropsWithoutRef<typeof Link>
 
-export const CardLink = ({ children, ...props }: Readonly<CardLinkProps>) => {
+export const CardLink = ({ children, style, ...props }: Readonly<CardLinkProps>) => {
   return (
     <>
       <span className="absolute -inset-x-4 -inset-y-6 z-0 scale-95 bg-zinc-50 opacity-0 transition group-hocus:scale-100 group-hocus:opacity-100 dark:bg-zinc-800/50 sm:-inset-x-6 sm:rounded-2xl" />
@@ -37,21 +37,24 @@ type CardTitleProps<C extends React.ElementType = 'h2'> = React.ComponentPropsWi
   title?: string
 }
 
-export const CardTitle = ({ as: Component = 'h3', href, title, children }: Readonly<CardTitleProps<React.ElementType>>) => {
-  return (
-    <Component className="text-lg tracking-tight text-zinc-800 transition-none dark:text-zinc-100">
-      {href
-        ? (
-            <CardLink title={title} href={href}>
-              {children}
-            </CardLink>
-          )
-        : (
-            children
-          )}
-    </Component>
-  )
-}
+export const CardTitle = forwardRef<HTMLElement, CardTitleProps<React.ElementType>>(
+  ({ as: Component = 'h3', href, title, children, style, ...props }, ref) => {
+    return (
+      <Component ref={ref} className="text-lg tracking-tight text-zinc-800 transition-none dark:text-zinc-100" {...props}>
+        {href
+          ? (
+              <CardLink title={title} href={href} style={style}>
+                {children}
+              </CardLink>
+            )
+          : (
+              children
+            )}
+      </Component>
+    )
+  }
+)
+CardTitle.displayName = 'CardTitle'
 
 type CardDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>
 
