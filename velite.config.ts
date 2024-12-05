@@ -10,7 +10,7 @@ import { rehypeAutolinkHeadingsOptions, rehypePrettyCodeOptions, rehypeSlugOptio
 import { articles, categories, projects, tags } from '@/configs/velite'
 import { capitalizeSlug } from '@/utils/string'
 
-const veliteConfig = defineConfig({
+export default defineConfig({
   root: 'contents',
   collections: { articles, projects, categories, tags },
   mdx: {
@@ -62,5 +62,3 @@ const veliteConfig = defineConfig({
     })
   }
 })
-
-export default veliteConfig

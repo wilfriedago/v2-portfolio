@@ -1,7 +1,7 @@
 // @ts-check
 
 /** @type {import('stylelint').Config} */
-const styleLintConfig = {
+export default {
   extends: [
     'stylelint-config-standard-scss',
     'stylelint-config-sass-guidelines'
@@ -12,5 +12,3 @@ const styleLintConfig = {
     'scss/at-rule-no-unknown': [true, { ignoreAtRules: ['tailwind'] }]
   }
 }
-
-export default styleLintConfig

@@ -1,10 +1,12 @@
+// @ts-check
+
 import forms from '@tailwindcss/forms'
 import typography from '@tailwindcss/typography'
-import type { Config } from 'tailwindcss'
 import animate from 'tailwindcss-animate'
 import hocus from 'tailwindcss-hocus'
 
-const tailwindcssConfig: Config = {
+/** @type {import('tailwindcss').Config} */
+export default {
   content: ['./src/**/*.{js,mjs,jsx,mdx,ts,mts,tsx}'],
   darkMode: 'class',
   plugins: [forms, typography, hocus, animate],
@@ -53,5 +55,3 @@ const tailwindcssConfig: Config = {
     }
   }
 }
-
-export default tailwindcssConfig
