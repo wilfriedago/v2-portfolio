@@ -18,9 +18,7 @@ const fetcher = async (input: string | URL | globalThis.Request, init?: RequestI
     throw error
   }
 
-  return res.json().catch((error) => {
-    throw new Error('Failed to parse JSON response')
-  })
+  return res.json()
 }
 
 export const SWRProvider = ({ children }: Readonly<{ children: React.ReactNode }>) => {
