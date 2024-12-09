@@ -107,7 +107,7 @@
     "remark-squeeze-paragraphs": "^6.0.0",
     "sass": "^1.82.0",
     "schema-dts": "^1.1.2",
-    "shiki": "^1.24.0",
+    "shiki": "^1.24.1",
     "stylelint": "^16.11.0",
     "stylelint-config-clean-order": "^6.1.0",
     "stylelint-config-sass-guidelines": "^12.1.0",
