@@ -1,18 +1,18 @@
 {
+  "components": {
+    "header": {
+      "about": "À propos",
+      "contact": "Contact",
+      "home": "Accueil",
+      "projects": "Projets"
+    }
+  },
   "pages": {
     "home": {
       "hero": {
-        "title": "Développeur full-stack, contributeur OSS et blogueur occasionnel.",
-        "description": "Je suis Wilfried, un designer de logiciels et entrepreneur basé à Abidjan. Je suis le fondateur et PDG de Wilfried AGO, où nous développons des technologies qui permettent aux gens ordinaires d'explorer l'espace à leurs propres conditions."
+        "description": "Je suis Wilfried, un designer de logiciels et entrepreneur basé à Abidjan. Je suis le fondateur et PDG de Wilfried AGO, où nous développons des technologies qui permettent aux gens ordinaires d'explorer l'espace à leurs propres conditions.",
+        "title": "Développeur full-stack, contributeur OSS et blogueur occasionnel."
       }
-    }
-  },
-  "components": {
-    "header": {
-      "home": "Accueil",
-      "about": "À propos",
-      "projects": "Projets",
-      "contact": "Contact"
     }
   }
 }
