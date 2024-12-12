@@ -24,9 +24,9 @@
     "build": "next build",
     "velite:dev": "velite dev --debug --verbose --strict --clean --watch",
     "velite:build": "velite build --debug --verbose --strict --clean",
-    "lint": "eslint --max-warnings 20 --report-unused-disable-directives-severity warn",
-    "lint:fix": "eslint --fix --max-warnings 20 --report-unused-disable-directives-severity warn",
-    "lint:debug": "eslint --debug --max-warnings 20 --report-unused-disable-directives-severity warn",
+    "lint": "eslint --max-warnings 20",
+    "lint:fix": "eslint --fix --max-warnings 20",
+    "lint:debug": "eslint --debug --max-warnings 20",
     "stylelint": "stylelint '**.scss' --max-warnings 20",
     "stylelint:fix": "stylelint '**.scss' --fix --max-warnings 20",
     "tsc": "tsc --strict --noEmit",
@@ -127,7 +127,7 @@
   },
   "lint-staged": {
     "*": [
-      "eslint --fix --max-warnings 20 --report-unused-disable-directives-severity warn"
+      "eslint --fix --max-warnings 20"
     ],
     "*.scss": [
       "stylelint --fix --max-warnings 20"

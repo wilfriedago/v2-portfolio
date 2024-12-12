@@ -25,6 +25,9 @@ export default antfu(
         printWidth: 140
       }
     },
+    linterOptions: {
+      reportUnusedDisableDirectives: 'warn'
+    },
     settings: {
       react: {
         version: 'detect'
