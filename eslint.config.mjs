@@ -5,6 +5,7 @@ import antfu from '@antfu/eslint-config'
 import next from '@next/eslint-plugin-next'
 // @ts-expect-error missing types
 import checkFile from 'eslint-plugin-check-file'
+import i18next from 'eslint-plugin-i18next'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import noSecrets from 'eslint-plugin-no-secrets'
 import security from 'eslint-plugin-security'
@@ -255,6 +256,18 @@ export default antfu(
       ...vitest.configs.recommended.rules,
       'vitest/max-nested-describe': ['error', { max: 3 }],
       'vitest/no-unnecessary-text': 'error'
+    }
+  },
+
+  // i18next
+  {
+    files: ['**/*.ts(x)'],
+    plugins: { i18next },
+    settings: {
+      ...i18next.configs['flat/recommended'].settings
+    },
+    rules: {
+      ...i18next.configs['flat/recommended'].rules
     }
   }
 )
