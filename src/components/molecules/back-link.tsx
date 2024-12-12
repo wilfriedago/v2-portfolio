@@ -37,7 +37,7 @@ export const BackLink = ({ className, href, title, ...props }: BackLinkProps) =>
   return (
     <Link href={href} className={cx('w-fit flex gap-x-4', className)} {...props}>
       <AnimatePresence mode="wait">
-        <motion.span initial="initial" exit="exit" whileHover="animate" className="flex gap-x-2 items-center">
+        <motion.span initial="initial" exit="exit" whileHover="animate" className="flex items-center gap-x-2">
           <motion.svg
             variants={iconVariants}
             xmlns="http://www.w3.org/2000/svg"

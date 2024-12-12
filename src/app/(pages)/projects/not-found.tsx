@@ -6,7 +6,7 @@ export default function ProjectNotFoundPage() {
   return (
     <>
       <header className="flex flex-col gap-y-4">
-        <Link href={PAGES.PROJECTS} className="w-fit flex justify-center">
+        <Link href={PAGES.PROJECTS} className="flex w-fit justify-center">
           <ArrowLeftIcon className="size-6" />
           <span className="text-sm">Back to projects</span>
         </Link>

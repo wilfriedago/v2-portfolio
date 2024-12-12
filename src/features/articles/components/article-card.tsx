@@ -35,7 +35,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = 'de
         </CardDescription>
 
         {article.tags.length > 0 && (
-          <ul className="mt-4 flex flex-wrap gap-2 z-10">
+          <ul className="z-10 mt-4 flex flex-wrap gap-2">
             {article.tags.slice(0, variant === 'default' ? 5 : 4).map((tag) => (
               <li key={`${article.slug}-${tag}`}>
                 <TagBadge>{tag}</TagBadge>

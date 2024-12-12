@@ -58,17 +58,17 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           height={350}
           blurDataURL={preview.blurDataURL}
           style={{ viewTransitionName: `project-${slug}-image` }}
-          className="object-cover object-center aspect-video w-4/5 rounded-lg mb-10"
+          className="mb-10 aspect-video w-4/5 rounded-lg object-cover object-center"
         />
-        <h6 className="text-sm mb-5 font-mono">{format(project.createdAt)}</h6>
-        <h1 className="text-4xl font-bold mb-5" style={{ viewTransitionName: `project-${slug}-title` }}>{project.title}</h1>
+        <h6 className="mb-5 font-mono text-sm">{format(project.createdAt)}</h6>
+        <h1 className="mb-5 text-4xl font-bold" style={{ viewTransitionName: `project-${slug}-title` }}>{project.title}</h1>
         <p className="mb-5 text-sm">{project.description}</p>
         <ul className="flex gap-x-5">
           {project.contributors.map(({ name, role, avatarUrl, profileUrl }) => (
-            <li key={name} className="flex gap-2 items-center" title={`${name} worked on this project as a ${role}`}>
+            <li key={name} className="flex items-center gap-2" title={`${name} worked on this project as a ${role}`}>
               <Avatar className="size-8">
                 <AvatarImage src={avatarUrl} />
-                <AvatarFallback className="pointer-events-none select-none font-medium text-sm">
+                <AvatarFallback className="pointer-events-none select-none text-sm font-medium">
                   {name.split(' ').map((_) => _[0]?.toUpperCase()).join('')}
                 </AvatarFallback>
               </Avatar>
@@ -78,7 +78,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </ul>
       </header>
       <hr className="mb-14 mt-7" />
-      <div className="mdx max-w-4xl mx-auto">
+      <div className="mdx mx-auto max-w-4xl">
         <Mdx code={project.code} />
       </div>
     </div>

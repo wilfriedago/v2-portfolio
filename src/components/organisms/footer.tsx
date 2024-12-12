@@ -23,17 +23,17 @@ export const Footer = ({ className, ...props }: FooterProps) => {
                   <div className="max-w-lg">
                     <p className="text-sm">
                       Loosely designed in&nbsp;
-                      <Link href="https://www.figma.com/" className="underline font-medium text-zinc-800 dark:text-zinc-200">Figma</Link>
+                      <Link href="https://www.figma.com/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Figma</Link>
                       &nbsp;and coded in&nbsp;
-                      <Link href="https://code.visualstudio.com/" className="underline font-medium text-zinc-800 dark:text-zinc-200">Visual Studio Code</Link>
+                      <Link href="https://code.visualstudio.com/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Visual Studio Code</Link>
                       &nbsp;by yours truly. Built with&nbsp;
-                      <Link href="https://nextjs.org/" className="underline font-medium text-zinc-800 dark:text-zinc-200">Next.js</Link>
+                      <Link href="https://nextjs.org/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Next.js</Link>
                       &nbsp;and&nbsp;
-                      <Link href="https://tailwindcss.com/" className="underline font-medium text-zinc-800 dark:text-zinc-200">Tailwind CSS</Link>
+                      <Link href="https://tailwindcss.com/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Tailwind CSS</Link>
                       &nbsp;, deployed with&nbsp;
-                      <Link href="https://vercel.com/" className="underline font-medium text-zinc-800 dark:text-zinc-200">Vercel</Link>
+                      <Link href="https://vercel.com/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Vercel</Link>
                       &nbsp;. All text is set in the&nbsp;
-                      <Link href="https://rsms.me/inter/" className="underline font-medium text-zinc-800 dark:text-zinc-200">Inter</Link>
+                      <Link href="https://rsms.me/inter/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Inter</Link>
                       &nbsp;typeface.
                     </p>
                   </div>
