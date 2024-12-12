@@ -31,13 +31,7 @@
   "editor.detectIndentation": false,
   "editor.formatOnSave": false,
   "editor.wordBasedSuggestions": "off",
-  "eslint.options": {
-    "flags": [
-      "unstable_ts_config"
-    ]
-  },
   // Eslint
-  "eslint.runtime": "node",
   "eslint.validate": [
     "javascript",
     "javascriptreact",
@@ -52,16 +46,11 @@
     "toml",
     "github-actions-workflow" // for GitHub Actions workflow files
   ],
-  "files.associations": {
-    "*.css": "css",
-    "*.scss": "scss"
-  },
   "github.copilot.chat.codeGeneration.instructions": [
     {
       "file": ".github/copilot-instructions.md"
     }
   ],
-  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
   "github.copilot.chat.commitMessageGeneration.instructions": [
     {
       "file": ".github/copilot-commit-instructions.md"
@@ -69,10 +58,7 @@
   ],
   "github.copilot.chat.reviewSelection.instructions": [
     {
-      "file": ".github/copilot-instructions.md"
-    },
-    {
-      "text": "Resolve all TODO tasks."
+      "file": ".github/copilot-review-instructions.md"
     }
   ],
   "github.copilot.chat.testGeneration.instructions": [
@@ -80,10 +66,21 @@
       "file": ".github/copilot-test-instructions.md"
     }
   ],
+  "i18n-ally.indent": 2,
+  "i18n-ally.keepFulfilled": true,
   "i18n-ally.keystyle": "nested",
   "i18n-ally.localesPaths": [
     "locales"
   ],
+  "i18n-ally.sortKeys": true,
+  "i18n-ally.tabStyle": "space",
+  "i18n-ally.translate.deepl.enableLog": true,
+  "i18n-ally.translate.deepl.useFreeApiEntry": true,
+  "i18n-ally.translate.engines": [
+    "deepl",
+    "google"
+  ],
+  "i18n-ally.translate.parallels": 5,
   "javascript.format.semicolons": "remove",
   "javascript.suggest.paths": false,
   "latex-workshop.formatting.latex": "latexindent",
@@ -91,7 +88,6 @@
   "less.validate": false,
   "npm.packageManager": "pnpm",
   // Disable the default formatter, use eslint instead
-  "prettier.enable": false,
   "scss.validate": false,
   "search.exclude": {
     "**/.next": true,
@@ -147,7 +143,6 @@
   // Testing
   "terminal.integrated.scrollback": 10000, // Ensure enough terminal history is preserved when running tests.
   "testing.automaticallyOpenTestResults": "neverOpen",
-  "testing.openTesting": "neverOpen", // Don't open the testing view automatically when running tests
   // Typescript
   "typescript.enablePromptUseWorkspaceTsdk": true,
   "typescript.format.semicolons": "remove",
