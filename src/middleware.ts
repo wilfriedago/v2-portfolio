@@ -20,7 +20,7 @@ export const middleware = (request: NextRequest) => {
     'frame-src': ['*.vercel-scripts.com'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/img-src
-    'img-src': ['\'self\'', 'blob:', 'data:'],
+    'img-src': ['\'self\'', 'blob:', 'data:', '*.scdn.co'],
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/script-src
     // 'script-src': ['\'self\'', '*.vercel-scripts.com', 'vercel.live', '*.cloudflareinsights.com', ...devPolicies],
