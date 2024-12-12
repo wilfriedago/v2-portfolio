@@ -123,8 +123,8 @@ export default antfu(
         groups: [
           ['side-effect', 'side-effect-style'],
           ['builtin', 'builtin-type'],
-          ['react'],
-          ['next'],
+          'react',
+          'next',
           ['external', 'external-type'],
           ['internal', 'internal-type'],
           ['parent', 'parent-type', 'sibling', 'sibling-type', 'index', 'index-type'],
