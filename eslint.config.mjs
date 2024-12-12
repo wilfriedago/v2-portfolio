@@ -42,26 +42,37 @@ export default antfu(
         'error',
         {
           zones: [
+            // e.g. src/features/articles can import from src/features but not the other way around
             {
+              target: './src/features/articles',
+              from: './src/features',
               except: ['./articles'],
-              from: './src/features',
-              message: 'Articles should not import from other features',
-              target: './src/features/articles'
-            },
-            {
-              except: ['./categories'],
-              from: './src/features',
-              message: 'Categories should not import from other features',
-              target: './src/features/categories'
-            },
-            {
-              except: ['./tags/*'],
-              from: './src/features',
-              message: 'Tags should not import from other features',
-              target: './src/features/tags'
+              message: 'Articles components should not import from other features'
             },
 
-            // enforce unidirectional codebase:
+            // e.g. src/features/categories can import from src/features but not the other way around
+            {
+              target: './src/features/categories',
+              from: './src/features',
+              except: ['./categories'],
+              message: 'Categories components should not import from other features'
+            },
+
+            // e.g. src/features/tags can import from src/features but not the other way around
+            {
+              target: './src/features/tags',
+              from: './src/features',
+              except: ['./tags/*'],
+              message: 'Tags components should not import from other features'
+            },
+
+            {
+              target: './src/features/projects',
+              from: './src/features',
+              except: ['./projects'],
+              message: 'Projects components should not import from other features'
+            },
+
             // e.g. src/app can import from src/features but not the other way around
             {
               from: './src/app',
@@ -82,6 +93,16 @@ export default antfu(
           ]
         }
       ],
+
+      // ESLint comments rules
+      'eslint-comments/disable-enable-pair': ['error', { allowWholeFile: true }],
+      'eslint-comments/no-aggregating-enable': 'error',
+      'eslint-comments/no-duplicate-disable': 'error',
+      'eslint-comments/no-unlimited-disable': 'error',
+      'eslint-comments/no-unused-disable': 'error',
+      'eslint-comments/no-unused-enable': 'error',
+
+      'unused-imports/no-unused-imports': 'off', // Avoid conflicts with `no-unused-vars`
 
       // Perfectionist rules
       'perfectionist/sort-imports': ['error', {
@@ -129,12 +150,12 @@ export default antfu(
       'unicorn/prevent-abbreviations': 'off' // Allow using abbreviations
     }
   },
+
   // Tailwind CSS
   {
     plugins: { tailwindcss },
     rules: {
       ...tailwindcss.configs.recommended.rules,
-      'tailwindcss/classnames-order': 'off', // conflicts with prettier-plugin-tailwindcss
       'tailwindcss/enforces-negative-arbitrary-values': 'error',
       'tailwindcss/enforces-shorthand': 'error',
       'tailwindcss/migration-from-tailwind-2': 'error',
@@ -147,6 +168,7 @@ export default antfu(
       classRegex: '^class(Name)?$|^tw?$' // can be modified to support custom attributes. E.g. "^tw$" for `twin.macro`
     }
   },
+
   // Security
   {
     plugins: { security },
@@ -154,6 +176,7 @@ export default antfu(
       ...security.configs.recommended.rules
     }
   },
+
   // A11y
   {
     plugins: { 'jsx-a11y': jsxA11y },
@@ -162,19 +185,25 @@ export default antfu(
       'jsx-a11y/anchor-is-valid': 'off' // Allow using `href` without `href` attribute
     }
   },
+
   // SonarJS
   {
     plugins: { sonarjs },
     rules: {
       ...sonarjs.configs.recommended.rules,
-      'sonarjs/fixme-tag': 'off', // Already handled by the vscode extension
-      'sonarjs/todo-tag': 'off', // Already handled by the vscode extension
+      'sonarjs/fixme-tag': 'warn',
+      'sonarjs/todo-tag': 'warn',
+      'sonarjs/cognitive-complexity': 'error',
+      'sonarjs/no-identical-expressions': 'error',
+      'sonarjs/unused-import': 'off', // Avoid conflicts with `no-unused-vars`
+      'sonarjs/prefer-object-literal': 'warn', // Prefer using object literals
       'sonarjs/no-array-index-key': 'off', // Avoid conflicts with `react/no-array-index-key`
       'sonarjs/no-dead-store': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
       'sonarjs/no-nested-conditional': 'off', // Avoid conflicts with `unicorn/no-nested-ternary`
       'sonarjs/sonar-no-unused-vars': 'off' // Avoid conflicts with `@typescript-eslint/no-unused-vars`
     }
   },
+
   // Next.js
   {
     plugins: { '@next/next': next },
@@ -188,6 +217,7 @@ export default antfu(
       '@next/next/no-sync-scripts': 'off' // Allow using synchronous scripts
     }
   },
+
   // No secrets
   {
     files: ['**/*.ts(x)'],
@@ -196,6 +226,7 @@ export default antfu(
       'no-secrets/no-secrets': 'warn'
     }
   },
+
   // Check file
   {
     files: ['src/**/*'],
