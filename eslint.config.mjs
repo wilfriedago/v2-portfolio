@@ -205,9 +205,10 @@ export default antfu(
       'check-file/folder-naming-convention': ['error', { '**/!((pages)|(routes))': 'KEBAB_CASE' }]
     }
   },
+
   // Vitest
   {
-    files: ['src/**/*.text.ts(x)'],
+    files: ['**/*.test.ts(x)'],
     plugins: { vitest },
     languageOptions: {
       globals: {
