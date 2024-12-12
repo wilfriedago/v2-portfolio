@@ -264,13 +264,8 @@ export default antfu(
 
   // i18next
   {
-    files: ['**/*.ts(x)'],
+    files: ['src/**/*.{ts,tsx,js,jsx}'],
     plugins: { i18next },
-    settings: {
-      ...i18next.configs['flat/recommended'].settings
-    },
-    rules: {
-      ...i18next.configs['flat/recommended'].rules
-    }
+    ...i18next.configs['flat/recommended']
   }
 )
