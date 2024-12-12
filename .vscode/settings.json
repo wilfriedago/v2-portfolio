@@ -146,6 +146,7 @@
   ],
   // Testing
   "terminal.integrated.scrollback": 10000, // Ensure enough terminal history is preserved when running tests.
+  "testing.automaticallyOpenTestResults": "neverOpen",
   "testing.openTesting": "neverOpen", // Don't open the testing view automatically when running tests
   // Typescript
   "typescript.enablePromptUseWorkspaceTsdk": true,

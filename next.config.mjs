@@ -37,13 +37,13 @@ const securityHeaders = {
   'Access-Control-Allow-Origin': '*'
 }
 
-const isDev = process.argv.includes('dev')
-const isBuild = process.argv.includes('build')
+const __IS_DEV__ = process.argv.includes('dev')
+const __IS_BUILD__ = process.argv.includes('build')
 
-if (!process.env['VELITE_STARTED'] && (isDev || isBuild)) {
+if (!process.env['VELITE_STARTED'] && (__IS_DEV__ || __IS_BUILD__)) {
   process.env['VELITE_STARTED'] = '1'
   const { build } = await import('velite')
-  await build({ strict: true, watch: isDev, clean: isBuild, logLevel: process.env.NODE_ENV === 'development' ? 'debug' : 'info' })
+  await build({ strict: true, watch: __IS_DEV__, clean: __IS_BUILD__, logLevel: __IS_DEV__ ? 'debug' : 'info' })
 }
 
 /** @type {import('next').NextConfig} */
@@ -51,7 +51,8 @@ const nextConfig = {
   reactStrictMode: true,
   logging: {
     fetches: {
-      fullUrl: process.env.NODE_ENV === 'development'
+      hmrRefreshes: __IS_DEV__,
+      fullUrl: __IS_DEV__
     }
   },
   images: {
