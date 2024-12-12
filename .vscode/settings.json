@@ -80,6 +80,10 @@
       "file": ".github/copilot-test-instructions.md"
     }
   ],
+  "i18n-ally.keystyle": "nested",
+  "i18n-ally.localesPaths": [
+    "locales"
+  ],
   "javascript.format.semicolons": "remove",
   "javascript.suggest.paths": false,
   "latex-workshop.formatting.latex": "latexindent",
@@ -153,8 +157,5 @@
   "typescript.tsdk": "node_modules/typescript/lib",
   "workbench.editor.customLabels.patterns": {
     "**/app/**/{page,layout,route}.{ts,tsx}": "${dirname} - ${filename}"
-  },
-  "i18n-ally.localesPaths": [
-    "locales"
-  ]
+  }
 }
