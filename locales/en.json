@@ -50,6 +50,10 @@
       },
       "title": "Hi I'm Will, and I build digital experiences that people"
     },
+    "blog": {
+      "description": "All of my long-form thoughts on programming, leadership, product design, and more, collected in chronological order.",
+      "title": "Writing on software design, company building, and the aerospace industry."
+    },
     "home": {
       "articles": {
         "title": "Latest articles",
