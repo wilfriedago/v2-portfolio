@@ -58,14 +58,26 @@
   },
   "github.copilot.chat.codeGeneration.instructions": [
     {
-      "file": ".vscode/copilot-instructions.md"
+      "file": ".github/copilot-instructions.md"
     }
   ],
   "github.copilot.chat.codeGeneration.useInstructionFiles": true,
-  "github.copilot.chat.edits.enabled": true,
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "file": ".github/copilot-commit-instructions.md"
+    }
+  ],
+  "github.copilot.chat.reviewSelection.instructions": [
+    {
+      "file": ".github/copilot-instructions.md"
+    },
+    {
+      "text": "Resolve all TODO tasks."
+    }
+  ],
   "github.copilot.chat.testGeneration.instructions": [
     {
-      "file": ".vscode/copilot-test-instructions.md"
+      "file": ".github/copilot-test-instructions.md"
     }
   ],
   "javascript.format.semicolons": "remove",
