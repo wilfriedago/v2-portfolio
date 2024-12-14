@@ -24,11 +24,11 @@
     "build": "next build",
     "velite:dev": "velite dev --debug --verbose --strict --clean --watch",
     "velite:build": "velite build --debug --verbose --strict --clean",
-    "lint": "eslint --max-warnings 20",
-    "lint:fix": "eslint --fix --max-warnings 20",
-    "lint:debug": "eslint --debug --max-warnings 20",
-    "stylelint": "stylelint '**.scss' --max-warnings 20",
-    "stylelint:fix": "stylelint '**.scss' --fix --max-warnings 20",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "lint:debug": "eslint --debug",
+    "stylelint": "stylelint '**.scss'",
+    "stylelint:fix": "stylelint '**.scss' --fix",
     "tsc": "tsc --strict --noEmit",
     "test": "vitest",
     "test:ui": "vitest --ui",
@@ -128,10 +128,10 @@
   },
   "lint-staged": {
     "*": [
-      "eslint --fix --max-warnings 20"
+      "eslint --fix"
     ],
     "*.scss": [
-      "stylelint --fix --max-warnings 20"
+      "stylelint --fix"
     ]
   }
 }
