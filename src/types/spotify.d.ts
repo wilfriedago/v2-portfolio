@@ -1,4 +1,5 @@
-type PlayedTrack = {
+/* eslint-disable no-unused-vars */
+interface PlayedTrack {
   isPlaying: boolean
   name: string
   explicit: boolean
@@ -14,7 +15,7 @@ type PlayedTrack = {
   timeTotal?: string
 }
 
-type RecentlyPlayed = {
+interface RecentlyPlayed {
   cursors: Cursors
   href: string
   items: Item[]
@@ -22,29 +23,29 @@ type RecentlyPlayed = {
   next: string
 }
 
-type Cursors = {
+interface Cursors {
   after: string
   before: string
 }
 
-type Item = {
+interface Item {
   context: Context
   played_at: Date
   track: Track
 }
 
-type Context = {
+interface Context {
   external_urls: ExternalUrls
   href: string
   type: string
   uri: string
 }
 
-type ExternalUrls = {
+interface ExternalUrls {
   spotify: string
 }
 
-type Track = {
+interface Track {
   name: string
   album: Album
   artists: Artist[]
@@ -63,7 +64,7 @@ type Track = {
   uri: string
 }
 
-type Album = {
+interface Album {
   name: string
   album_type: string
   artists: Artist[]
@@ -78,7 +79,7 @@ type Album = {
   uri: string
 }
 
-type Artist = {
+interface Artist {
   name: string
   external_urls: ExternalUrls
   href: string
@@ -87,17 +88,17 @@ type Artist = {
   uri: string
 }
 
-type Image = {
+interface Image {
   height: number
   url: string
   width: number
 }
 
-type ExternalIDS = {
+interface ExternalIDS {
   isrc: string
 }
 
-type CurrentlyPlaying = {
+interface CurrentlyPlaying {
   actions: Actions
   context: Context
   currently_playing_type: string
@@ -107,10 +108,10 @@ type CurrentlyPlaying = {
   timestamp: number
 }
 
-type Actions = {
+interface Actions {
   disallows: Disallows
 }
 
-type Disallows = {
+interface Disallows {
   resuming: boolean
 }

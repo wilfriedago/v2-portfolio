@@ -1,26 +1,12 @@
 import querystring from 'node:querystring'
 
+import { endpoints, SPOTIFY_ERROR_CODE } from '@/configs/spotify'
+
 const clientId = process.env['SPOTIFY_CLIENT_ID'] ?? ''
 const clientSecret = process.env['SPOTIFY_CLIENT_SECRET'] ?? ''
 const refreshToken = process.env['SPOTIFY_REFRESH_TOKEN'] ?? ''
 
-const basic = btoa(`${clientId}:${clientSecret}`)
-
-const baseUrl = 'https://api.spotify.com/v1'
-
-const endpoints = {
-  token: 'https://accounts.spotify.com/api/token',
-  currentlyPlaying: `${baseUrl}/me/player/currently-playing`,
-  recentlyPlayed: `${baseUrl}/me/player/recently-played?limit=1`
-}
-
-// TODO: Make this global to avoid duplication
-export const SPOTIFY_ERROR_CODE = {
-  NOT_PLAYING: 'Currently Not Playing',
-  UNABLE_TO_FETCH: 'Unable to Fetch Song',
-  RATE_LIMITED: 'Rate Limited',
-  SERVER_ERROR: 'Server Error'
-}
+export const basic = btoa(`${clientId}:${clientSecret}`)
 
 /**
  * Fetches a new access token from the Spotify API using a refresh token.
