@@ -4,7 +4,7 @@ import { Image, Link } from '@/components/atoms'
 import { BusinessCaseIcon, GraduationCapIcon } from '@/components/atoms/icons'
 import type { Experience } from '@/constants'
 
-export type TimelineProps = {
+export interface TimelineProps {
   experiences: Experience[]
 }
 

@@ -1,49 +1,64 @@
-import { type Article, articles, type Category, type Tag } from 'contents'
+import { type Article, articles } from 'contents'
 
-import { paginate, type PaginateOptions, type PaginateResult } from '@/utils/paginate'
+import { paginate, type PaginateOptions } from '@/utils/paginate'
 
 import { MIN_ARTICLES_PER_PAGE } from './constants'
+import {
+  filterArticles,
+  type FilterArticlesOptions,
+  searchArticles,
+  type SearchArticlesOptions,
+  sortArticles,
+  type SortArticlesOptions
+} from './utils'
 
 /**
  * Parameters for retrieving articles with paginate and filters.
  */
 export type GetAllArticlesOptions = Partial<PaginateOptions> & {
-  filters?: {
-    tags?: Tag['slug'][]
-    categories?: Category['slug'][]
-  }
+  filters?: FilterArticlesOptions
+  sort?: SortArticlesOptions
+  search?: SearchArticlesOptions
 }
 
 /**
  * Retrieves articles based on the provided parameters.
  * @throws {Error} If page number of items per page are invalid.
  */
-export const getAllArticles = ({ filters = {}, itemsPerPage = MIN_ARTICLES_PER_PAGE, page = 1 }: GetAllArticlesOptions = {}): PaginateResult<Article> => {
+export const getAllArticles = ({ filters, sort, search, itemsPerPage = MIN_ARTICLES_PER_PAGE, page = 1 }: GetAllArticlesOptions = {}) => {
   if (!Number.isInteger(page) || page < 1) {
-    throw new Error('Page number must be a positive integer')
+    throw new Error('Page number must be a positive integer', {
+      cause: ''
+    })
   }
 
   if (!Number.isInteger(itemsPerPage) || itemsPerPage < 1) {
-    throw new Error('Items per page must be a positive integer')
+    throw new Error('Items per page must be a positive integer', {
+      cause: ''
+    })
   }
 
-  let filteredArticles = articles
+  let processedArticles = articles
 
-  if (filters.categories?.length) {
-    filteredArticles = filteredArticles.filter((article) => filters.categories?.includes(article.category))
+  if (filters) {
+    processedArticles = filterArticles(processedArticles, filters)
   }
 
-  if (filters.tags?.length) {
-    filteredArticles = filteredArticles.filter((article) => filters.tags?.every((tag) => article.tags.includes(tag)))
+  if (sort) {
+    processedArticles = sortArticles(processedArticles, sort)
   }
 
-  return paginate<Article>({ items: filteredArticles, itemsPerPage, page })
+  if (search) {
+    processedArticles = searchArticles(processedArticles, search)
+  }
+
+  return paginate({ items: processedArticles, itemsPerPage, page })
 }
 
 /**
  * Parameters for retrieving a single article by slug.
  */
-export type GetArticleOptions = {
+export interface GetArticleOptions {
   slug?: Article['slug']
 }
 

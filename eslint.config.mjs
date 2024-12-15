@@ -5,18 +5,17 @@ import antfu from '@antfu/eslint-config'
 import next from '@next/eslint-plugin-next'
 // @ts-expect-error missing types
 import checkFile from 'eslint-plugin-check-file'
+import i18next from 'eslint-plugin-i18next'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import noSecrets from 'eslint-plugin-no-secrets'
-import perfectionist from 'eslint-plugin-perfectionist'
 import security from 'eslint-plugin-security'
-import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import sonarjs from 'eslint-plugin-sonarjs'
 import tailwindcss from 'eslint-plugin-tailwindcss'
-import unicorn from 'eslint-plugin-unicorn'
 import vitest from 'eslint-plugin-vitest'
 
-const eslintConfig = antfu(
+export default antfu(
   {
+    name: 'eslint-config',
     react: true,
     lessOpinionated: true,
     formatters: {
@@ -26,109 +25,200 @@ const eslintConfig = antfu(
         printWidth: 140
       }
     },
-    typescript: {
-      overrides: {
-        'ts/consistent-type-definitions': ['error', 'interface']
+    linterOptions: {
+      reportUnusedDisableDirectives: 'warn'
+    },
+    settings: {
+      react: {
+        version: 'detect'
       }
     },
-    languageOptions: {
-      ecmaVersion: 'latest',
-      sourceType: 'module'
-    },
+    rules: {
+      'dot-notation': ['error', { allowPattern: '^[A-Z]+(_[A-Z]+)*$' }], // Allow using dot notation for pascal case variables
+      'node/prefer-global/process': 'off', // Allow using `process` global object
+      'sort-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
+      'no-unused-vars': ['error', {
+        argsIgnorePattern: '^_',
+        destructuredArrayIgnorePattern: '^_',
+        reportUsedIgnorePattern: true
+      }],
+
+      // ESLint comments rules
+      'eslint-comments/disable-enable-pair': ['error', { allowWholeFile: true }],
+      'eslint-comments/no-unused-disable': 'error',
+
+      // Unused imports rules
+      'unused-imports/no-unused-imports': 'off', // Avoid conflicts with `no-unused-vars`
+      'unused-imports/no-unused-vars': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
+
+      // Perfectionist rules
+      'perfectionist/sort-imports': ['error', {
+        customGroups: {
+          type: {
+            next: ['^next', '^next/'],
+            react: ['^react$', '^react-dom$']
+          },
+          value: {
+            next: ['^next$', '^next/'],
+            react: ['^react$', '^react-dom$']
+          }
+        },
+        groups: [
+          ['side-effect', 'side-effect-style'],
+          ['builtin', 'builtin-type'],
+          'react',
+          'next',
+          ['external', 'external-type'],
+          ['internal', 'internal-type'],
+          ['parent', 'parent-type', 'sibling', 'sibling-type', 'index', 'index-type'],
+          'object',
+          'unknown'
+        ],
+        ignoreCase: true,
+        internalPattern: ['^@/.+'],
+        newlinesBetween: 'always',
+        sortSideEffects: true
+      }],
+
+      // Stylistic rules
+      'style/arrow-parens': ['error', 'always'], // Use arrow function parens only when needed
+      'style/brace-style': ['error', '1tbs'], // Use the default brace style
+      'style/comma-dangle': ['error', 'never'], // Avoid trailing commas
+
+      // Unicorn rules
+      'unicorn/filename-case': 'off', // Allow using any filename case
+      'unicorn/no-null': 'off', // Allow using `null` keyword
+
+      // Import rules
+      'import/newline-after-import': 'error',
+      'import/no-restricted-paths': [
+        'error',
+        {
+          zones: [
+            // e.g. src/features/articles can import from src/features but not the other way around
+            {
+              target: './src/features/articles',
+              from: './src/features',
+              except: ['./articles'],
+              message: 'Articles components should not import from other features'
+            },
+
+            // e.g. src/features/categories can import from src/features but not the other way around
+            {
+              target: './src/features/categories',
+              from: './src/features',
+              except: ['./categories'],
+              message: 'Categories components should not import from other features'
+            },
+
+            // e.g. src/features/tags can import from src/features but not the other way around
+            {
+              target: './src/features/tags',
+              from: './src/features',
+              except: ['./tags/*'],
+              message: 'Tags components should not import from other features'
+            },
+
+            {
+              target: './src/features/projects',
+              from: './src/features',
+              except: ['./projects'],
+              message: 'Projects components should not import from other features'
+            },
+
+            // e.g. src/app can import from src/features but not the other way around
+            {
+              from: './src/app',
+              target: './src/features'
+            },
+
+            // e.g src/features and src/app can import from these shared modules but not the other way around
+            {
+              from: ['./src/features', './src/app'],
+              target: [
+                './src/components',
+                './src/hooks',
+                './src/lib',
+                './src/types',
+                './src/utils'
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+
+  // Tailwind CSS
+  {
+    plugins: { tailwindcss },
     settings: {
       tailwindcss: {
         callees: ['classnames', 'cx', 'clsx', 'tw', 'css'],
         classRegex: '^class(Name)?$|^tw?$' // can be modified to support custom attributes. E.g. "^tw$" for `twin.macro`
-      },
-      react: {
-        version: 'detect'
       }
+    },
+    rules: {
+      ...tailwindcss.configs['flat/recommended'][1]?.rules,
+      'tailwindcss/no-custom-classname': ['warn', {
+        cssFiles: ['**/*.css', '**/*.scss', '!**/node_modules', '!**/.*', '!**/dist', '!**/build']
+      }]
     }
   },
-  ...tailwindcss.configs['flat/recommended'],
+
+  // Security
   {
     plugins: { security },
     rules: {
       ...security.configs.recommended.rules
     }
   },
+
+  // A11y
   {
     plugins: { 'jsx-a11y': jsxA11y },
     rules: {
-      ...jsxA11y.configs.recommended.rules,
-      'jsx-a11y/anchor-is-valid': 'off' // Allow using `href` without `href` attribute
+      ...jsxA11y.configs.strict.rules
     }
   },
-  {
-    plugins: { 'simple-import-sort': simpleImportSort },
-    rules: {
-      'simple-import-sort/exports': 'error',
-      'simple-import-sort/imports': [
-        'error',
-        {
-          groups: [
-            [String.raw`^\u0000`], // Side effect imports.
-            ['^node:'], // Node.js builtins.
-            ['^react', '^react-dom', '^next'], // Packages. `react`, `react-dom`, `next` are grouped together
-            [String.raw`^@?\w`, '^next-'], // External packages.
-            [String.raw`^contents`], // Custom imports.
-            [String.raw`^@/`], // Internal packages.
-            [String.raw`^\.\.(?!/?$)`, String.raw`^\.\./?$`], // Parent imports. Put `..` last.
-            [String.raw`^\.`] // Other relative imports. Put same-folder imports and `.` last.
-          ]
-        }
-      ]
-    }
-  },
+
+  // SonarJS
   {
     plugins: { sonarjs },
     rules: {
       ...sonarjs.configs.recommended.rules,
-      'sonarjs/no-unknown-property': [
-        'error',
-        { ignore: ['tw'] } // Allow using `tw` property
-      ],
-      'sonarjs/sonar-no-unused-vars': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
+      'sonarjs/fixme-tag': 'warn',
       'sonarjs/todo-tag': 'warn',
+      'sonarjs/cognitive-complexity': 'error',
+      'sonarjs/no-identical-expressions': 'error',
+      'sonarjs/unused-import': 'off', // Avoid conflicts with `no-unused-vars`
+      'sonarjs/prefer-object-literal': 'warn', // Prefer using object literals
+      'sonarjs/no-array-index-key': 'off', // Avoid conflicts with `react/no-array-index-key`
+      'sonarjs/no-dead-store': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
       'sonarjs/no-nested-conditional': 'off', // Avoid conflicts with `unicorn/no-nested-ternary`
-      'sonarjs/fixme-tag': 'warn'
+      'sonarjs/no-unused-vars': 'off' // Avoid conflicts with `@typescript-eslint/no-unused-vars`
     }
   },
+
+  // Next.js
   {
     plugins: { '@next/next': next },
     rules: {
-      ...next.configs.recommended.rules,
-      ...next.configs['core-web-vitals'].rules,
-      '@next/next/no-duplicate-head': 'off', // Allow duplicate head tags
-      '@next/next/no-html-link-for-pages': 'off', // Allow using `Link` with `href` attribute
-      '@next/next/no-img-element': 'off', // Allow using `img` element
-      '@next/next/no-page-custom-font': 'off', // Allow using custom fonts
-      '@next/next/no-sync-scripts': 'off' // Allow using synchronous scripts
+      ...next.configs.recommended.rules
     }
   },
+
+  // No secrets
   {
     files: ['src/**/*.ts(x)'],
     plugins: { 'no-secrets': noSecrets },
     rules: {
-      'no-secrets/no-secrets': 'warn'
+      'no-secrets/no-secrets': 'warn',
+      'no-secrets/no-pattern-match': 'warn'
     }
   },
-  {
-    plugins: { unicorn },
-    rules: {
-      ...unicorn.configs.recommended.rules,
-      'unicorn/filename-case': 'off', // Allow using any filename case
-      'unicorn/no-null': 'off', // Allow using `null`
-      'unicorn/prevent-abbreviations': 'off' // Allow using abbreviations
-    }
-  },
-  {
-    files: ['src/**/*.ts(x)'],
-    plugins: { perfectionist },
-    rules: {
-      'perfectionist/sort-objects': 'error' // Sort object properties
-    }
-  },
+
+  // Check file
   {
     files: ['src/**/*'],
     plugins: { 'check-file': checkFile },
@@ -137,96 +227,32 @@ const eslintConfig = antfu(
       'check-file/folder-naming-convention': ['error', { '**/!((pages)|(routes))': 'KEBAB_CASE' }]
     }
   },
+
+  // Vitest
   {
-    files: ['src/**/*.text.ts(x)'],
+    files: ['src/**/*.test.ts(x)'],
     plugins: { vitest },
-    rules: {
-      ...vitest.configs.recommended.rules,
-      'vitest/no-unnecessary-text': 'error',
-      'vitest/max-nested-describe': ['error', { max: 3 }]
+    languageOptions: {
+      globals: {
+        ...vitest.environments.env.globals
+      }
     },
     settings: {
       vitest: {
         typecheck: true
       }
     },
-    languageOptions: {
-      globals: {
-        ...vitest.environments.env.globals
-      }
+    rules: {
+      ...vitest.configs.all.rules,
+      'vitest/max-nested-describe': ['error', { max: 3 }],
+      'vitest/no-unnecessary-text': 'error'
     }
   },
+
+  // i18next
   {
-    rules: {
-      'import/no-restricted-paths': [
-        'error',
-        {
-          zones: [
-            {
-              target: './src/features/articles',
-              from: './src/features',
-              except: ['./articles'],
-              message: 'Articles should not import from other features'
-            },
-            {
-              target: './src/features/categories',
-              from: './src/features',
-              except: ['./categories'],
-              message: 'Categories should not import from other features'
-            },
-            {
-              target: './src/features/tags',
-              from: './src/features',
-              except: ['./tags/*'],
-              message: 'Tags should not import from other features'
-            },
-
-            // enforce unidirectional codebase:
-            // e.g. src/app can import from src/features but not the other way around
-            {
-              target: './src/features',
-              from: './src/app'
-            },
-
-            // e.g src/features and src/app can import from these shared modules but not the other way around
-            {
-              target: [
-                './src/components',
-                './src/hooks',
-                './src/lib',
-                './src/types',
-                './src/utils'
-              ],
-              from: ['./src/features', './src/app']
-            }
-          ]
-        }
-      ],
-      'perfectionist/sort-named-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
-      'perfectionist/sort-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
-      'dot-notation': 'off', // Allow using bracket notation
-      'node/prefer-global/process': 'off', // Allow using `process.env` instead of `global.process.env`
-      'react/prefer-destructuring-assignment': 'off', // Vscode doesn't support automatically destructuring
-      'sort-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
-      'import/first': 'error',
-      'react-hooks/rules-of-hooks': 'off', // Avoid conflicts with `react-hooks/exhaustive-deps`
-      'sonarjs/no-array-index-key': 'off', // Avoid conflicts with `react/no-array-index-key`
-      'sonarjs/no-dead-store': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
-      'import/newline-after-import': 'error',
-      'import/no-duplicates': 'error',
-      'style/arrow-parens': ['error', 'always'], // Use arrow function parens only when needed
-      'style/brace-style': ['error', '1tbs'], // Use the default brace style
-      'style/comma-dangle': ['error', 'never'], // Avoid trailing commas
-      'ts/consistent-type-definitions': ['error', 'type'], // Use `type` instead of `interface`
-      'tailwindcss/classnames-order': 'off', // conflicts with prettier-plugin-tailwindcss
-      'tailwindcss/enforces-negative-arbitrary-values': 'error',
-      'tailwindcss/enforces-shorthand': 'error',
-      'tailwindcss/migration-from-tailwind-2': 'error',
-      'tailwindcss/no-custom-classname': ['error', {
-        cssFiles: ['**/*.css', '**/*.scss', '!**/node_modules', '!**/.*', '!**/dist', '!**/build']
-      }]
-    }
+    files: ['src/**/*.{ts,tsx}'],
+    plugins: { i18next },
+    ...i18next.configs['flat/recommended']
   }
 )
-
-export default eslintConfig

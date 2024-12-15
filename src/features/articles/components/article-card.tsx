@@ -1,32 +1,47 @@
 import type { Article } from 'contents'
+import { useTranslations } from 'next-intl'
 
 import { Card, CardCta, CardDescription, CardEyebrow, CardTitle } from '@/components/molecules'
 import { TagBadge } from '@/features/tags/components'
 import { cx } from '@/utils/cx'
 import { format } from '@/utils/date'
 
-type ArticleCardProps = {
+interface ArticleCardProps {
   article: Article
   variant?: 'default' | 'large'
 }
 
 export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = 'default' }) => {
+  const t = useTranslations('component.features.articles.article-card')
+
   const content = (
     <>
       {variant === 'large' && (
-        <CardEyebrow as="time" dateTime={article.publishedAt} className="mt-1 hidden md:block">
+        <CardEyebrow
+          as="time"
+          dateTime={article.publishedAt}
+          className="mt-1 hidden md:block"
+        >
           {format(article.publishedAt)}
         </CardEyebrow>
       )}
 
       <Card key={article.slug} as={variant === 'large' ? 'div' : 'article'} className={cx(variant === 'large' && 'md:col-span-3')}>
         {variant === 'default' && (
-          <CardEyebrow as="time" dateTime={article.publishedAt} decorate>
+          <CardEyebrow
+            as="time"
+            decorate
+            dateTime={article.publishedAt}
+          >
             {format(article.publishedAt)}
           </CardEyebrow>
         )}
 
-        <CardTitle title={`Read ${article.title} by ${article.authors.map((author) => author.name).join(', ')}`} href={article.permalink} style={{ viewTransitionName: `article-${article.slug}-title` }}>
+        <CardTitle
+          href={article.permalink}
+          title={`Read ${article.title} by ${article.authors.map((author) => author.name).join(', ')}`}
+          style={{ viewTransitionName: `article-${article.slug}-title` }}
+        >
           {article.title}
         </CardTitle>
 
@@ -35,7 +50,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = 'de
         </CardDescription>
 
         {article.tags.length > 0 && (
-          <ul className="mt-4 flex flex-wrap gap-2 z-10">
+          <ul className="z-10 mt-4 flex flex-wrap gap-2">
             {article.tags.slice(0, variant === 'default' ? 5 : 4).map((tag) => (
               <li key={`${article.slug}-${tag}`}>
                 <TagBadge>{tag}</TagBadge>
@@ -44,7 +59,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = 'de
           </ul>
         )}
 
-        <CardCta>Read article</CardCta>
+        <CardCta>{t('read-article')}</CardCta>
       </Card>
     </>
   )

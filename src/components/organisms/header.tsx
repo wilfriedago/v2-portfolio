@@ -1,5 +1,4 @@
-import { Logo, ThemeSwitch } from '@/components/molecules'
-import { Navbar } from '@/components/molecules/navbar'
+import { Logo, Navbar, ThemeSwitch } from '@/components/molecules'
 import { HEADER_LINKS } from '@/constants'
 import { cx } from '@/utils/cx'
 
@@ -26,8 +25,8 @@ export const Header = ({ className, ...props }: HeaderProps) => {
                     </div>
                   </div>
 
-                  <div className="flex justify-end md:flex-1">
-                    <div className="pointer-events-auto flex size-10 items-center justify-center rounded-full p-0.5 transition-all duration-300 hocus:ring-emerald-500/20 dark:ring-2 dark:ring-white/10 dark:hocus:ring-emerald-500/20">
+                  <div className="flex justify-end gap-x-4 md:flex-1">
+                    <div className="pointer-events-auto flex size-10 items-center justify-center rounded-full p-0.5 ring-2 ring-zinc-950/10 transition-all duration-300 hocus:ring-emerald-500/20 dark:ring-white/10 dark:hocus:ring-emerald-500/20">
                       <ThemeSwitch className="rounded-full" />
                     </div>
                   </div>

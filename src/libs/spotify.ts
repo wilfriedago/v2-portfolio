@@ -1,26 +1,12 @@
 import querystring from 'node:querystring'
 
-const clientId = process.env['SPOTIFY_CLIENT_ID'] || ''
-const clientSecret = process.env['SPOTIFY_CLIENT_SECRET'] || ''
-const refreshToken = process.env['SPOTIFY_REFRESH_TOKEN'] || ''
+import { endpoints, SPOTIFY_ERROR_CODE } from '@/configs/spotify'
 
-const basic = btoa(`${clientId}:${clientSecret}`)
+const clientId = process.env['SPOTIFY_CLIENT_ID'] ?? ''
+const clientSecret = process.env['SPOTIFY_CLIENT_SECRET'] ?? ''
+const refreshToken = process.env['SPOTIFY_REFRESH_TOKEN'] ?? ''
 
-const baseUrl = 'https://api.spotify.com/v1'
-
-const endpoints = {
-  token: 'https://accounts.spotify.com/api/token',
-  currentlyPlaying: `${baseUrl}/me/player/currently-playing`,
-  recentlyPlayed: `${baseUrl}/me/player/recently-played?limit=1`
-}
-
-// TODO: Make this global to avoid duplication
-export const SPOTIFY_ERROR_CODE = {
-  NOT_PLAYING: 'Currently Not Playing',
-  UNABLE_TO_FETCH: 'Unable to Fetch Song',
-  RATE_LIMITED: 'Rate Limited',
-  SERVER_ERROR: 'Server Error'
-}
+export const basic = btoa(`${clientId}:${clientSecret}`)
 
 /**
  * Fetches a new access token from the Spotify API using a refresh token.
@@ -133,25 +119,25 @@ export async function getRecentlyPlayed(): Promise<RecentlyPlayed> {
     switch (response.status) {
       case 401: {
         throw new Error('Unable to Fetch Song', {
-          cause: errorResponse.message || 'Bad or expired token. Please re-authenticate the user.'
+          cause: errorResponse.message ?? 'Bad or expired token. Please re-authenticate the user.'
         })
       }
 
       case 403: {
         throw new Error('Unable to Fetch Song', {
-          cause: errorResponse.message || 'Bad OAuth request. Re-authenticating the user won\'t help here.'
+          cause: errorResponse.message ?? 'Bad OAuth request. Re-authenticating the user won\'t help here.'
         })
       }
 
       case 429: {
         throw new Error('Rate Limited', {
-          cause: errorResponse.message || 'The app has exceeded its rate limits.'
+          cause: errorResponse.message ?? 'The app has exceeded its rate limits.'
         })
       }
 
       default: {
         throw new Error('Server Error', {
-          cause: errorResponse.message || 'There was an error on the server.'
+          cause: errorResponse.message ?? 'There was an error on the server.'
         })
       }
     }

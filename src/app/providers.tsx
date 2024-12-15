@@ -3,9 +3,10 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 
+import { ArticlesProvider } from '@/features/articles/provider'
 import { SWRProvider, ThemeProvider, TooltipProvider } from '@/providers'
 
-export default async function Providers({ children }: { children: React.ReactNode }) {
+export default async function Providers({ children }: Readonly<{ children: React.ReactNode }>) {
   const messages = await getMessages()
 
   return (
@@ -13,7 +14,9 @@ export default async function Providers({ children }: { children: React.ReactNod
       <ThemeProvider>
         <SWRProvider>
           <TooltipProvider>
-            {children}
+            <ArticlesProvider>
+              {children}
+            </ArticlesProvider>
             <Analytics />
             <SpeedInsights />
           </TooltipProvider>

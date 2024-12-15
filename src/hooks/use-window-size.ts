@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useState } from 'react'
 
-type Size = {
+interface Size {
   width: number
   height: number
 }

@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl'
+
 import { PAGES } from '@/constants'
 import { getMetadata } from '@/utils/metadata'
 
@@ -10,9 +12,11 @@ export const metadata = getMetadata({
 })
 
 export default function UsesPage() {
+  const t = useTranslations('page.uses')
+
   return (
     <div>
-      <h1>Uses</h1>
+      <h1>{t('title')}</h1>
       {/* Add your content here */}
     </div>
   )

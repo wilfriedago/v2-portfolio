@@ -10,13 +10,13 @@ import { rehypeAutolinkHeadingsOptions, rehypePrettyCodeOptions, rehypeSlugOptio
 import { articles, categories, projects, tags } from '@/configs/velite'
 import { capitalizeSlug } from '@/utils/string'
 
-const veliteConfig = defineConfig({
+const __IS_DEV__ = process.env.NODE_ENV === 'development'
+
+export default defineConfig({
   root: 'contents',
   collections: { articles, projects, categories, tags },
   mdx: {
-    minify: process.env.NODE_ENV !== 'development',
-    development: process.env.NODE_ENV === 'development',
-    removeComments: process.env.NODE_ENV !== 'development',
+    development: __IS_DEV__,
     recmaPlugins: [],
     remarkPlugins: [
       [remarkSmartypants, {}],
@@ -31,14 +31,15 @@ const veliteConfig = defineConfig({
   },
   prepare: (collections) => {
     const publishableArticles = collections.articles
-      .filter((article) => process.env.NODE_ENV !== 'production' || article.status !== 'draft') // Filter drafts in production
+      .filter((article) => !__IS_DEV__ || article.status !== 'draft') // Filter drafts in production
       .sort((articleA, articleB) => (articleA.publishedAt > articleB.publishedAt ? -1 : 1)) // Sort articles by date
 
     const publishableProjects = collections.projects
       .filter((project) => !project.private) // Filter hidden projects
       .sort((projectA, projectB) => (projectA.createdAt > projectB.createdAt ? -1 : 1)) // Sort projects by date
 
-    const categorySlugs = [...new Set(publishableArticles.flatMap((article) => article.category))].sort()
+    const categorySlugs = [...new Set(publishableArticles.flatMap((article) => article.category))] // Get unique categories
+      .sort((categoryA, categoryB) => (categoryA > categoryB ? 1 : -1)) // Sort categories by name
 
     const publishableCategories = categorySlugs.map((categorySlug) => ({
       count: publishableArticles.filter((article) => article.category === categorySlug).length,
@@ -46,7 +47,8 @@ const veliteConfig = defineConfig({
       slug: categorySlug
     }))
 
-    const tagSlugs = [...new Set(publishableArticles.flatMap((article) => article.tags))].sort()
+    const tagSlugs = [...new Set(publishableArticles.flatMap((article) => article.tags))] // Get unique tags
+      .sort((tagA, tagB) => (tagA > tagB ? 1 : -1)) // Sort tags by name
 
     const publishableTags = tagSlugs.map((tagSlug) => ({
       count: publishableArticles.filter((article) => article.tags.includes(tagSlug)).length,
@@ -62,5 +64,3 @@ const veliteConfig = defineConfig({
     })
   }
 })
-
-export default veliteConfig

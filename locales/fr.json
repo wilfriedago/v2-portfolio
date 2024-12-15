@@ -1,18 +1,178 @@
 {
-  "pages": {
-    "home": {
-      "hero": {
-        "title": "Développeur full-stack, contributeur OSS et blogueur occasionnel.",
-        "description": "Je suis Wilfried, un designer de logiciels et entrepreneur basé à Abidjan. Je suis le fondateur et PDG de Wilfried AGO, où nous développons des technologies qui permettent aux gens ordinaires d'explorer l'espace à leurs propres conditions."
+  "common": {
+    "skip-to-content": "Aller au contenu principal"
+  },
+  "component": {
+    "article-card": {
+      "read-article": "Lire l'article"
+    },
+    "atoms": {},
+    "features": {
+      "articles": {
+        "article-card": {
+          "read-article": "Lire l'article"
+        }
+      },
+      "projects": {
+        "view-project": "Voir le projet"
+      }
+    },
+    "molecules": {
+      "article-card": {
+        "read-article": "Lire l'article"
+      },
+      "coding-activity": {
+        "loading": "Chargement...",
+        "no-data": "Aucune donnée à afficher."
+      },
+      "music-activity": {
+        "album-cover": "Couverture de l'album pour {albumName}",
+        "currently-playing": "Je joue actuellement",
+        "discover-artist": "Découvrez {artistName} sur Spotify",
+        "error": "Erreur",
+        "error-occurred": "Une erreur s'est produite lors de la récupération des données.",
+        "explicit": "Explicite",
+        "listen-on-spotify": "Écoutez {trackName} sur Spotify",
+        "loading": "Chargement...",
+        "please-wait": "S'il vous plaît, attendez...",
+        "recently-played": "Joué récemment",
+        "unknown-error": "Nous ne savons pas ce qui s'est passé, mais nous y travaillons."
+      },
+      "pagination": {
+        "details": "Affichage de {firstItemPerPage} à {lastItemPerPage} sur {totalItems} {collections}.",
+        "navigate-to-page": "Accédez à la page {page}",
+        "next": "Suivant",
+        "next-title": "Accédez à la page suivante",
+        "previous": "Précédent",
+        "previous-title": "Accédez à la page précédente",
+        "title": "Pagination"
+      },
+      "theme-switch": {
+        "toggle-dark": "Activer le thème sombre",
+        "toggle-light": "Basculer le thème de la lumière",
+        "toggle-theme": "Changer de thème"
+      }
+    },
+    "organisms": {
+      "footer": {
+        "copyright": "© 2022 - {currentYear} {authorName}. \nTous droits réservés."
+      },
+      "header": {
+        "about": "À propos",
+        "contact": "Contact",
+        "home": "Accueil",
+        "projects": "Projets"
       }
     }
   },
-  "components": {
-    "header": {
-      "home": "Accueil",
-      "about": "À propos",
-      "projects": "Projets",
-      "contact": "Contact"
+  "page": {
+    "about": {
+      "activities": {
+        "coding": {
+          "editors": {
+            "description": "Les éditeurs que j'utilise récemment.",
+            "title": "Éditeurs"
+          },
+          "languages": {
+            "description": "Les langages que j'utilise récemment.",
+            "title": "Langages"
+          }
+        },
+        "description": "J'aime apprendre de nouvelles choses et travailler sur des projets. Voici quelques-unes de mes activités récentes.",
+        "music": {
+          "description": "J'aime écouter de la musique pendant que je travaille. Voici ce que j'écoute récemment.",
+          "title": "Musique"
+        },
+        "title": "Activités"
+      },
+      "avatar-caption": "Quel beau diable je suis — et tellement modeste, en plus !",
+      "description": [
+        "Les ordinateurs m'ont tenu éveillé depuis que je me souvienne. Tout a commencé avec un Windows XP 32(x86), P55C, 512 Mo de RAM et un disque dur de 32 Go. J'avais 13 ans, et j'étais fasciné. Je passais mes jours et mes nuits à apprendre à faire faire à l'ordinateur ce que je voulais. J'étais un gamer, un beatmaker, un graphiste, un hacker, un développeur et un rêveur.",
+        "Aujourd'hui, je passe la plupart de mon temps à concevoir et à développer des API. Je suis ingénieur logiciel de profession, mais au fond, je suis toujours ce gamin curieux qui aime résoudre des problèmes, repousser les limites et créer quelque chose à partir de rien. Que ce soit en écrivant du code élégant, en construisant des interfaces intuitives ou en optimisant les performances, j'adore donner vie aux idées et rendre la technologie plus humaine.",
+        "Quand je ne code pas, vous pouvez me trouver en train d'explorer de nouveaux outils de productivité, de lire les dernières tendances technologiques ou d'écouter des podcasts. Je suis aussi un grand amateur de musique. Je suis toujours ouvert à une bonne conversation, n'hésitez donc pas à me contacter si vous voulez discuter de technologie, de design ou de tout autre sujet."
+      ],
+      "experiences": {
+        "description": "J'ai eu l'opportunité de travailler avec des entreprises remarquables et d'apprendre des meilleurs de l'industrie. Voici un résumé de mon parcours professionnel et académique.",
+        "title": "Expériences"
+      },
+      "flipWords": [
+        "aime.",
+        "fait confiance.",
+        "utilise.",
+        "apprécie.",
+        "se souvient."
+      ],
+      "skills": {
+        "description": "Je travaille récemment avec ces technologies et outils. Voici une liste de ce que j'utilise.",
+        "title": "Compétences"
+      },
+      "title": "Salut, je suis Will, et je crée des expériences numériques que les gens"
+    },
+    "blog": {
+      "article": {
+        "published-on": "Publié le",
+        "reading-time": "Temps de lecture",
+        "word-count": "Nombre de mots"
+      },
+      "categories": {
+        "description": "Une description",
+        "title": "Catégories"
+      },
+      "description": "Toutes mes réflexions approfondies sur la programmation, le leadership, la conception de produits et plus encore, rassemblées dans l'ordre chronologique.",
+      "not-found": {
+        "button": {
+          "contact": "Me contacter",
+          "home": "Retour au blog"
+        },
+        "description": "Un problème est survenu et l'article que vous recherchez n'a pas pu être trouvé. Vous pouvez retourner au blog ou me contacter si vous avez besoin d'aide.",
+        "title": "Il était une fois, un article qui a disparu"
+      },
+      "tags": {
+        "description": "Une description",
+        "title": "Balises"
+      },
+      "title": "Écrits sur la conception de logiciels, la construction d'entreprise et l'industrie aérospatiale."
+    },
+    "colophon": {
+      "title": "Colophon"
+    },
+    "contact": {
+      "title": "Contact"
+    },
+    "global-error": {
+      "reset": "Essayer à nouveau",
+      "title": "Quelque chose s'est mal passé !"
+    },
+    "home": {
+      "articles": {
+        "title": "Derniers articles",
+        "view-more": "Voir tous les articles"
+      },
+      "hero": {
+        "description": "Je suis Spencer, un designer de logiciels et entrepreneur basé à New York. Je suis le fondateur et PDG de Planetary, où nous développons des technologies qui permettent aux gens ordinaires d'explorer l'espace à leurs propres conditions.",
+        "title": "Développeur full-stack, contributeur open-source et blogueur occasionnel."
+      }
+    },
+    "not-found": {
+      "button": {
+        "back": "",
+        "contact": "Me contacter",
+        "home": "Retour à la page d'accueil"
+      },
+      "description": "La page que vous recherchez n'existe pas. Vous pouvez retourner à la page d'accueil ou me contacter si vous avez besoin d'aide.",
+      "title": "Désolé, nous n'avons pas trouvé cette page."
+    },
+    "projects": {
+      "description": "J'ai travaillé sur de nombreux petits projets au fil des années, mais ce sont ceux dont je suis le plus fier. Beaucoup sont open-source, donc si quelque chose vous intéresse, n'hésitez pas à consulter le code et à contribuer si vous avez des idées pour l'améliorer.",
+      "not-found": {
+        "description": "Description",
+        "suggestions": "",
+        "title": "le projet introuvable"
+      },
+      "title": "Ce que j'ai créé en essayant de laisser ma marque dans l'univers."
+    },
+    "uses": {
+      "title": "Utilisations"
     }
   }
 }

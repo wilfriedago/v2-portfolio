@@ -1,6 +1,5 @@
-import { describe, expect, it } from 'vitest'
-
 import { articles } from 'contents'
+import { describe, expect, it } from 'vitest'
 
 import { MIN_ARTICLES_PER_PAGE } from './constants'
 import { getAllArticles, getArticle } from './services'

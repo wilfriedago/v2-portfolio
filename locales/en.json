@@ -1,18 +1,178 @@
 {
-  "pages": {
-    "home": {
-      "hero": {
-        "title": "Full-stack software engineer, OSS contributor, and occasional blogger.",
-        "description": "I’m Spencer, a software designer and entrepreneur based in New York City. I’m the founder and CEO of Planetary, where we develop technologies that empower regular people to explore space on their own terms."
+  "common": {
+    "skip-to-content": "Skip to main content"
+  },
+  "component": {
+    "article-card": {
+      "read-article": ""
+    },
+    "atoms": {},
+    "features": {
+      "articles": {
+        "article-card": {
+          "read-article": "Read article"
+        }
+      },
+      "projects": {
+        "view-project": "View project"
+      }
+    },
+    "molecules": {
+      "article-card": {
+        "read-article": "Read article"
+      },
+      "coding-activity": {
+        "loading": "Loading",
+        "no-data": "No data"
+      },
+      "music-activity": {
+        "album-cover": "Album cover for {albumName}",
+        "currently-playing": "Currently playing",
+        "discover-artist": "Discover {artistName} on Spotify",
+        "error": "Error",
+        "error-occurred": "An error occurred while fetching the data.",
+        "explicit": "Explicit",
+        "listen-on-spotify": "Listen to {trackName} on Spotify",
+        "loading": "Loading...",
+        "please-wait": "Please wait...",
+        "recently-played": "Recently Played",
+        "unknown-error": "We do no know what happened, but we are working on it."
+      },
+      "pagination": {
+        "details": "Showing {firstItemPerPage} to {lastItemPerPage} of {totalItems} {collections}.",
+        "navigate-to-page": "Navigate to page {page}",
+        "next": "Next",
+        "next-title": "Navigate to the next page",
+        "previous": "Previous",
+        "previous-title": "Navigate to the previous page",
+        "title": "Pagination"
+      },
+      "theme-switch": {
+        "toggle-dark": "Toggle dark theme",
+        "toggle-light": "Toggle light theme",
+        "toggle-theme": "Toggle theme"
+      }
+    },
+    "organisms": {
+      "footer": {
+        "copyright": "© 2022 - {currentYear} {authorName}. All Rights Reserved."
+      },
+      "header": {
+        "about": "About",
+        "contact": "Contact",
+        "home": "Home",
+        "projects": "Projects"
       }
     }
   },
-  "components": {
-    "header": {
-      "home": "Home",
-      "about": "About",
-      "projects": "Projects",
-      "contact": "Contact"
+  "page": {
+    "about": {
+      "activities": {
+        "coding": {
+          "editors": {
+            "description": "The editors I've been using lately.",
+            "title": "Editors"
+          },
+          "languages": {
+            "description": "The languages I've been using lately.",
+            "title": "Languages"
+          }
+        },
+        "description": "I enjoy learning new things and working on projects. Here are some of the things I've been up to lately.",
+        "music": {
+          "description": "I enjoy listening to music while I work. Here's what I've been listening to lately.",
+          "title": "Music"
+        },
+        "title": "Activities"
+      },
+      "avatar-caption": "What a handsome devil I am — and so modest, too!",
+      "description": [
+        "Computers have been keeping me awake for as long as I can remember. It all started with a Windows XP 32(x86), P55C, 512MB RAM, and 32GB HDD. I was 13 years old, and I was hooked. I spent my days and nights learning how to make the computer do what I wanted it to do. I was a gamer, a beat-maker, a graphic-designer, a hacker, a coder, and a dreamer.",
+        "Nowadays I spend most of my time architecting, and developing APIs. I'm a software engineer by trade, but at heart, I'm still that curious kid who loves solving problems, pushing boundaries, and creating something out of nothing. Whether it's crafting elegant code, building intuitive interfaces, or optimizing performance, I thrive on bringing ideas to life and making technology more human.",
+        "When I'm not coding, you can find me exploring new productivity tools, reading about the latest tech trends, or listening to podcasts. I'm also a big fan of music. I'm always up for a good conversation, so feel free to reach out if you want to chat about tech, design, or anything in between."
+      ],
+      "experiences": {
+        "description": "I've had the opportunity to work with some amazing companies and learn from some of the best in the industry. Here's a summary of my work and education history.",
+        "title": "Experiences"
+      },
+      "flipWords": [
+        "love.",
+        "trust.",
+        "use.",
+        "enjoy.",
+        "remember."
+      ],
+      "skills": {
+        "description": "I've been working with these technologies and tools lately. Here's a list of the things I've been using.",
+        "title": "Skills"
+      },
+      "title": "Hi I'm Will, and I build digital experiences that people"
+    },
+    "blog": {
+      "article": {
+        "published-on": "Published on",
+        "reading-time": "Reading time",
+        "word-count": "Word count"
+      },
+      "categories": {
+        "description": "Some description",
+        "title": "Categories"
+      },
+      "description": "All of my long-form thoughts on programming, leadership, product design, and more, collected in chronological order.",
+      "not-found": {
+        "button": {
+          "contact": "Contact me",
+          "home": "Go back to the blog"
+        },
+        "description": "Something went wrong and the article you're looking for couldn't be found. You can go back to the blog or contact me if you need help.",
+        "title": "Once upon a time, an article went missing"
+      },
+      "tags": {
+        "description": "Some description",
+        "title": "Tags"
+      },
+      "title": "Writing on software design, company building, and the aerospace industry."
+    },
+    "colophon": {
+      "title": "Colophon"
+    },
+    "contact": {
+      "title": "Contact"
+    },
+    "global-error": {
+      "reset": "Try again",
+      "title": "Something went wrong!"
+    },
+    "home": {
+      "articles": {
+        "title": "Latest articles",
+        "view-more": "View all articles"
+      },
+      "hero": {
+        "description": "I'm Spencer, a software designer and entrepreneur based in New York City. I'm the founder and CEO of Planetary, where we develop technologies that empower regular people to explore space on their own terms.",
+        "title": "Full-stack software engineer, OSS contributor, and occasional blogger."
+      }
+    },
+    "not-found": {
+      "button": {
+        "back": "Go back",
+        "contact": "",
+        "home": "Go to the homepage"
+      },
+      "description": "The page you're looking for doesn't exist. You can go back to the homepage or contact me if you need help.",
+      "title": "Sorry we couldn't find this page."
+    },
+    "projects": {
+      "description": "I've worked on tons of little projects over the years but these are the ones that I'm most proud of. Many of them are open-source, so if you see something that piques your interest, check out the code and contribute if you have ideas for how it can be improved.",
+      "not-found": {
+        "description": "Description",
+        "suggestions": "Sorry, the project you are looking for does not exist.",
+        "title": "the not found project"
+      },
+      "title": "Things I've made trying to put my dent in the universe."
+    },
+    "uses": {
+      "title": "Uses"
     }
   }
 }

@@ -10,13 +10,13 @@ import { getMetadata } from '@/utils/metadata'
 export const metadata = getMetadata({
   type: 'website',
   path: PAGES.HOME,
-  title: { absolute: 'Wilfried AGO – Full-stack Software Engineer' },
+  title: { absolute: 'Wilfried AGO - Full-stack Software Engineer' },
   description: 'I\'m a full-stack software engineer from Benin 🇧🇯. Visit my website to learn more about me and my projects',
   keywords: ['open-source', 'full-stack', 'software engineer', 'benin', 'bio', 'developer', 'portfolio', 'development', 'android', 'web']
 })
 
 export default function HomePage() {
-  const t = useTranslations('pages.home')
+  const t = useTranslations('page.home')
   const { items: articles } = getAllArticles()
 
   return (
@@ -41,7 +41,7 @@ export default function HomePage() {
       </section>
       <section aria-label="Main section" className="mx-auto grid max-w-xl grid-cols-1 gap-20 px-0 lg:max-w-none lg:grid-cols-2 lg:px-5">
         <div className="flex flex-col gap-10">
-          <h2>Latest articles</h2>
+          <h2>{t('articles.title')}</h2>
 
           <div className="flex flex-col gap-16">
             {articles.map((article) => (
@@ -50,7 +50,7 @@ export default function HomePage() {
           </div>
 
           <Link href={PAGES.BLOG} title="View more articles" className="mt-5 w-fit text-sm underline">
-            View all articles
+            {t('articles.view-more')}
           </Link>
         </div>
         <div className="flex flex-col gap-10 justify-self-end">

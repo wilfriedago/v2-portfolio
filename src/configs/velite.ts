@@ -30,7 +30,7 @@ export const articles = defineCollection({
       // A short excerpt or summary of the article (e.g., "Learn how to build a blog with Velite.")
       excerpt: s.excerpt(),
       // The current status of the article (e.g., "draft", "published")
-      status: s.enum(['draft', 'published']).default('published'),
+      status: s.enum(['draft', 'published']).default('draft'),
       // The main content of the article, written in Markdown or MDX format
       cover: s.image({ absoluteRoot }).optional(),
       // The category or topic of the article (e.g., "Web Development")

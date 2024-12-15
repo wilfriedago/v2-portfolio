@@ -48,6 +48,9 @@ tsconfig.tsbuildinfo
 # million
 .million
 
+# sonar
+.sonar
+
 # worktrees
 .worktrees
 
