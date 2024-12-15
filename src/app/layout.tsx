@@ -20,17 +20,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: {
       default: METADATA.author.name,
-      template: `%s – ${METADATA.author.name}`
+      template: `%s - ${METADATA.author.name}`
     }
   },
   title: {
     default: METADATA.author.name,
-    template: `%s – ${METADATA.author.name}`
+    template: `%s - ${METADATA.author.name}`
   },
   twitter: {
     title: {
       default: METADATA.author.name,
-      template: `%s – ${METADATA.author.name}`
+      template: `%s - ${METADATA.author.name}`
     }
   }
 }

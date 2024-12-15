@@ -86,18 +86,18 @@ export const utm = (url: string): MarketingParams => {
   const urlObject = new URL(url)
   const urlParams = new URLSearchParams(urlObject.search)
 
-  const utmSource = urlParams.get('utm_source') || urlParams.get('source') || urlParams.get('ref')
+  const utmSource = urlParams.get('utm_source') ?? urlParams.get('source') ?? urlParams.get('ref')
   const utmTerm = urlParams.get('utm_term')
   const utmMedium = urlParams.get('utm_medium')
   const utmContent = urlParams.get('utm_content')
   const utmCampaign = urlParams.get('utm_campaign')
 
   return {
-    term: utmTerm || undefined,
-    source: utmSource || undefined,
-    medium: utmMedium || undefined,
-    content: utmContent || undefined,
-    campaign: utmCampaign || undefined
+    term: utmTerm ?? undefined,
+    source: utmSource ?? undefined,
+    medium: utmMedium ?? undefined,
+    content: utmContent ?? undefined,
+    campaign: utmCampaign ?? undefined
   }
 }
 

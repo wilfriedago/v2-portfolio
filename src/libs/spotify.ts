@@ -1,8 +1,8 @@
 import querystring from 'node:querystring'
 
-const clientId = process.env['SPOTIFY_CLIENT_ID'] || ''
-const clientSecret = process.env['SPOTIFY_CLIENT_SECRET'] || ''
-const refreshToken = process.env['SPOTIFY_REFRESH_TOKEN'] || ''
+const clientId = process.env['SPOTIFY_CLIENT_ID'] ?? ''
+const clientSecret = process.env['SPOTIFY_CLIENT_SECRET'] ?? ''
+const refreshToken = process.env['SPOTIFY_REFRESH_TOKEN'] ?? ''
 
 const basic = btoa(`${clientId}:${clientSecret}`)
 
@@ -133,25 +133,25 @@ export async function getRecentlyPlayed(): Promise<RecentlyPlayed> {
     switch (response.status) {
       case 401: {
         throw new Error('Unable to Fetch Song', {
-          cause: errorResponse.message || 'Bad or expired token. Please re-authenticate the user.'
+          cause: errorResponse.message ?? 'Bad or expired token. Please re-authenticate the user.'
         })
       }
 
       case 403: {
         throw new Error('Unable to Fetch Song', {
-          cause: errorResponse.message || 'Bad OAuth request. Re-authenticating the user won\'t help here.'
+          cause: errorResponse.message ?? 'Bad OAuth request. Re-authenticating the user won\'t help here.'
         })
       }
 
       case 429: {
         throw new Error('Rate Limited', {
-          cause: errorResponse.message || 'The app has exceeded its rate limits.'
+          cause: errorResponse.message ?? 'The app has exceeded its rate limits.'
         })
       }
 
       default: {
         throw new Error('Server Error', {
-          cause: errorResponse.message || 'There was an error on the server.'
+          cause: errorResponse.message ?? 'There was an error on the server.'
         })
       }
     }

@@ -13,11 +13,12 @@ interface FlipWordsProps {
 }
 
 export const FlipWords = ({ words, duration = 5000, className }: FlipWordsProps) => {
-  const [currentWord, setCurrentWord] = useState<string>(words[0] as string)
+  const [currentWord, setCurrentWord] = useState(words[0] as string)
   const [isAnimating, setIsAnimating] = useState(false)
 
   const startAnimation = useCallback(() => {
-    const word = words[words.indexOf(currentWord) + 1] || words[0] as string
+    const word = words[words.indexOf(currentWord) + 1] ?? words[0] as string
+
     setCurrentWord(word)
     setIsAnimating(true)
   }, [currentWord, words])

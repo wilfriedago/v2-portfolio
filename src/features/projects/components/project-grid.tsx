@@ -1,10 +1,6 @@
 import { getAllProjects } from '../services'
 import { ProjectCard } from './project-card'
 
-// type ProjectGridProps = {
-//   projects: Project[]
-// }
-
 export const ProjectGrid = () => {
   const projects = getAllProjects()
 
