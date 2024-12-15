@@ -12,7 +12,7 @@ export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }))
 }
 
-type ProjectPageProps = NextPageProps<{ slug: string }>
+type ProjectPageProps = Readonly<NextPageProps<{ slug: string }>>
 
 export async function generateMetadata({ params }: ProjectPageProps) {
   const { slug } = await params
@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: ProjectPageProps) {
     return getMetadata({
       type: 'website',
       path: '/404',
-      title: 'PageNot Found',
-      description: 'This page could not be found.',
+      title: 'Project Not Found',
+      description: 'Sorry, the project you are looking for does not exist.',
       keywords: ['404', 'not found']
     })
   }
@@ -45,42 +45,41 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     notFound()
   }
 
-  const { title, preview } = project
-
   return (
-    <div>
+    <>
       <BackLink href={PAGES.PROJECTS} title="Back to projects" className="mb-10" />
-      <header className="flex flex-col items-center">
+      <div className="flex flex-col items-center border-b border-zinc-200/10 pb-10">
         <Image
-          src={preview.src}
-          alt={title}
+          src={project.preview.src}
+          alt={project.title}
           width={500}
           height={350}
-          blurDataURL={preview.blurDataURL}
+          blurDataURL={project.preview.blurDataURL}
           style={{ viewTransitionName: `project-${slug}-image` }}
           className="mb-10 aspect-video w-4/5 rounded-lg object-cover object-center"
         />
-        <h6 className="mb-5 font-mono text-sm">{format(project.createdAt)}</h6>
+        <span className="mb-5 font-mono text-xs">{format(project.createdAt)}</span>
         <h1 className="mb-5 text-4xl font-bold" style={{ viewTransitionName: `project-${slug}-title` }}>{project.title}</h1>
         <p className="mb-5 text-sm">{project.description}</p>
         <ul className="flex gap-x-5">
-          {project.contributors.map(({ name, role, avatarUrl, profileUrl }) => (
-            <li key={name} className="flex items-center gap-2" title={`${name} worked on this project as a ${role}`}>
+          {project.contributors.map((contributor) => (
+            <li key={contributor.name} className="flex items-center gap-2" title={`${contributor.name} worked on this project as a ${contributor.role}`}>
               <Avatar className="size-8">
-                <AvatarImage src={avatarUrl} />
+                <AvatarImage src={contributor.avatarUrl} />
                 <AvatarFallback className="pointer-events-none select-none text-sm font-medium">
-                  {name.split(' ').map((_) => _[0]?.toUpperCase()).join('')}
+                  {contributor.name.split(' ').map((word) => word[0]?.toUpperCase()).join('')}
                 </AvatarFallback>
               </Avatar>
-              {profileUrl ? (<Link href={profileUrl} className="text-sm font-medium underline">{name}</Link>) : (<span className="text-sm font-medium">{name}</span>)}
+              {contributor.profileUrl
+                ? <Link href={contributor.profileUrl} className="text-sm font-medium underline">{contributor.name}</Link>
+                : <span className="text-sm font-medium">{contributor.name}</span>}
             </li>
           ))}
         </ul>
-      </header>
-      <hr className="mb-14 mt-7" />
+      </div>
       <div className="mdx mx-auto max-w-4xl">
         <Mdx code={project.code} />
       </div>
-    </div>
+    </>
   )
 }

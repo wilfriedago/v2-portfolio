@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
-import Script from 'next/script'
+
+import { getTranslations } from 'next-intl/server'
 
 import { Link, Mdx } from '@/components/atoms'
 import { BackLink, TableOfContent } from '@/components/molecules'
@@ -14,7 +15,7 @@ export const generateStaticParams = () => {
   return articles.map(({ slug }) => ({ slug }))
 }
 
-type ArticlePageProps = NextPageProps<{ slug: string }>
+type ArticlePageProps = Readonly<NextPageProps<{ slug: string }>>
 
 export async function generateMetadata({ params }: ArticlePageProps) {
   const { slug } = await params
@@ -23,9 +24,9 @@ export async function generateMetadata({ params }: ArticlePageProps) {
   if (!slug || !article) {
     return getMetadata({
       type: 'website',
-      path: '/404',
-      title: 'PageNot Found',
-      description: 'This page could not be found.',
+      path: '/blog/404',
+      title: { absolute: `Article Not Found - ${METADATA.author.name} Blog` },
+      description: 'Something went wrong and the article you\'re looking for couldn\'t be found.',
       keywords: ['404', 'not found']
     })
   }
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: ArticlePageProps) {
     type: 'article',
     path: article.permalink,
     imageUrl: article.ogImageUrl,
-    title: { absolute: `${article.title} – ${METADATA.author.name} Blog` },
+    title: { absolute: `${article.title} - ${METADATA.author.name} Blog` },
     description: article.description,
     section: article.category,
     category: article.category,
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: ArticlePageProps) {
   })
 }
 
-export default async function ArticlePage({ params }: Readonly<ArticlePageProps>) {
+export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params
   const article = getArticle({ slug })
 
@@ -54,33 +55,35 @@ export default async function ArticlePage({ params }: Readonly<ArticlePageProps>
     notFound()
   }
 
+  const t = await getTranslations('page.blog.article')
+
   const publishedDate = format(article.publishedAt)
   const { wordCount, readingTime } = article.metadata
 
   return (
-    <>
+    <section className="flex flex-col items-start space-y-8">
       <BackLink href={PAGES.BLOG} title="Back to blog" />
       <header className="max-w-4xl space-y-4">
         <h1 style={{ viewTransitionName: `article-${slug}-title` }}>{article.title}</h1>
         <p>{article.description}</p>
         <p className="flex gap-2 font-mono text-xs">
           <span title={`This article was published on ${publishedDate}.`}>
-            <span className="sr-only">Published on</span>
+            <span className="sr-only">{t('published-on')}</span>
             <time dateTime={article.publishedAt}>{publishedDate}</time>
           </span>
           <span aria-hidden="true">
             ·
           </span>
           <span title={`It takes ${readingTime} minutes to read this article.`}>
-            <span className="sr-only">Reading time</span>
-            {`${readingTime} minutes read`}
+            <span className="sr-only">{t('reading-time')}</span>
+            <span>{`${readingTime} minutes read`}</span>
           </span>
           <span aria-hidden="true">
             ·
           </span>
           <span title={`This article contains ${wordCount} words.`}>
-            <span className="sr-only">Word count</span>
-            {`${wordCount} words`}
+            <span className="sr-only">{t('word-count')}</span>
+            <span>{`${wordCount} words`}</span>
           </span>
         </p>
         <ul className="flex flex-wrap gap-2">
@@ -103,21 +106,19 @@ export default async function ArticlePage({ params }: Readonly<ArticlePageProps>
         </aside>
       </div>
 
+      {/*
       <footer>
-        <ul className="flex flex-wrap gap-2">
-          {article.tags.map((tag) => (
-            <li key={tag}>
-              <Link href={`/tags/${tag}`}>
-                <TagBadge>{tag}</TagBadge>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        test
       </footer>
+      */}
 
-      <Script type="application/ld+json" id={`ld+json-${article.slug}`} nonce="ce40eb49" strategy="afterInteractive">
-        {JSON.stringify(article.jsonLd)}
-      </Script>
-    </>
+      {/* eslint-disable-next-line react-dom/no-dangerously-set-innerhtml */}
+      <script
+        type="application/ld+json"
+        id={`ld+json-${article.slug}`}
+        nonce="ce40eb49"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(article.jsonLd) }}
+      />
+    </section>
   )
 }

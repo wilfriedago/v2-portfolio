@@ -1,12 +1,14 @@
+import { useTranslations } from 'next-intl'
+
 import { Button } from '@/components/atoms'
 import { ArrowLeftIcon, ArrowRightIcon } from '@/components/atoms/icons'
 import { cx } from '@/utils/cx'
 import type { PaginateMetadata } from '@/utils/paginate'
 
-type PaginationProps = React.HTMLAttributes<HTMLDivElement> &
+type PaginationProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> &
   PaginateMetadata & {
     collections?: string
-    onPageChange: (newPage: number) => void
+    onPageChange: (_page: number) => void
   }
 
 export function Pagination({
@@ -21,11 +23,13 @@ export function Pagination({
   totalPages,
   ...props
 }: PaginationProps) {
+  const t = useTranslations('component.molecules.pagination')
+
   const firstItemPerPage = itemsPerPage * (currentPage - 1) + 1
   const lastItemPerPage = Math.min(itemsPerPage * currentPage, totalItems)
 
   // eslint-disable-next-line sonarjs/cognitive-complexity
-  const renderPageLinks = () => {
+  const renderPageLinks = () => { // FIXME: This function has a Cognitive Complexity of 17 (exceeds 15 allowed). Consider refactoring.
     const pageLinks = []
     const displayedPages = []
 
@@ -75,7 +79,7 @@ export function Pagination({
         <Button
           key={`pagination-${page}`}
           variant="ghost"
-          title={`Navigate to page ${page}`}
+          title={t('navigate-to-page', { page })}
           aria-current={page === currentPage ? 'page' : undefined}
           className={cx(
             page === currentPage ? 'border-t-2 border-emerald-700' : '',
@@ -93,34 +97,21 @@ export function Pagination({
 
   return (
     <nav
-      aria-label="Pagination"
-      className={cx('flex items-center justify-end px-0 md:justify-between md:border-t md:border-zinc-100 md:dark:border-zinc-700/40', className)}
+      aria-label={t('title')}
+      className={cx('flex items-center md:justify-between md:border-t md:border-zinc-100 md:dark:border-zinc-700/40', className)}
       {...props}
     >
-      <p className="hidden text-sm text-zinc-500 md:block">
-        Showing
-        {' '}
-        <span className="font-medium">{firstItemPerPage}</span>
-        {' '}
-        to
-        {' '}
-        <span className="font-medium">{lastItemPerPage}</span>
-        {' '}
-        of
-        {' '}
-        <span className="font-medium">{totalItems}</span>
-        {' '}
-        {collections}
-        .
+      <p className="hidden text-sm md:block">
+        {t('details', { firstItemPerPage, lastItemPerPage, totalItems, collections })}
       </p>
       <div className="flex items-center">
-        <Button variant="ghost" title="Navigate to the previous page" onClick={() => onPageChange(currentPage - 1)} disabled={!hasPreviousPage}>
+        <Button variant="ghost" title={t('previous-title')} onClick={() => onPageChange(currentPage - 1)} disabled={!hasPreviousPage}>
           <ArrowLeftIcon className="size-5" />
-          Previous
+          <span>{t('previous')}</span>
         </Button>
         <div>{renderPageLinks()}</div>
-        <Button variant="ghost" title="Navigate to the next page" onClick={() => onPageChange(currentPage + 1)} disabled={!hasNextPage}>
-          Next
+        <Button variant="ghost" title={t('next-title')} onClick={() => onPageChange(currentPage + 1)} disabled={!hasNextPage}>
+          <span>{t('next')}</span>
           <ArrowRightIcon className="size-5" />
         </Button>
       </div>

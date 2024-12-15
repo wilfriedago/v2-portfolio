@@ -3,7 +3,7 @@ import '@/styles/main.scss'
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 
-import { getLocale } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { ViewTransitions } from 'next-view-transitions'
 
 import { Button } from '@/components/atoms'
@@ -51,6 +51,7 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const locale = await getLocale()
+  const t = await getTranslations('common')
 
   return (
     <ViewTransitions>
@@ -58,7 +59,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <body className="mx-auto h-full max-w-screen-2xl scroll-smooth font-sans text-base font-normal leading-normal">
           <Providers>
             <Button variant="secondary" size="lg" className="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50" asChild>
-              <Link href="#main">Skip to main content</Link>
+              <Link href="#main">{t('skip-to-content')}</Link>
             </Button>
             <div className="flex w-full bg-white dark:bg-zinc-900/20">
               <div className="fixed inset-0 flex justify-center sm:px-8">

@@ -13,7 +13,7 @@ export const metadata = getMetadata({
 })
 
 export default function ProjectsPage() {
-  const t = useTranslations('pages.projects')
+  const t = useTranslations('page.projects')
 
   return (
     <>

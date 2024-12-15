@@ -2,6 +2,8 @@
 
 import { usePathname } from 'next/navigation'
 
+import { useTranslations } from 'next-intl'
+
 import { Link } from '@/components/atoms'
 import { FOOTER_LINKS, METADATA } from '@/constants'
 import { cx } from '@/utils/cx'
@@ -10,6 +12,7 @@ import { getYear } from '@/utils/date'
 type FooterProps = React.HTMLAttributes<HTMLDivElement>
 
 export const Footer = ({ className, ...props }: FooterProps) => {
+  const t = useTranslations('component.organisms.footer')
   const pathname = usePathname()
 
   return (
@@ -21,7 +24,7 @@ export const Footer = ({ className, ...props }: FooterProps) => {
               <div className="mx-auto max-w-2xl py-10 lg:max-w-5xl">
                 <div className="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row md:items-end">
                   <div className="max-w-lg">
-                    <p className="text-sm">
+                    {/* <p className="text-sm">
                       Loosely designed in&nbsp;
                       <Link href="https://www.figma.com/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Figma</Link>
                       &nbsp;and coded in&nbsp;
@@ -35,7 +38,7 @@ export const Footer = ({ className, ...props }: FooterProps) => {
                       &nbsp;. All text is set in the&nbsp;
                       <Link href="https://rsms.me/inter/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Inter</Link>
                       &nbsp;typeface.
-                    </p>
+                    </p> */}
                   </div>
                   <div className="flex justify-end gap-x-40 md:flex-1">
                     {FOOTER_LINKS.map((group) => (
@@ -58,7 +61,7 @@ export const Footer = ({ className, ...props }: FooterProps) => {
                 </div>
               </div>
               <span className="flex w-full flex-1 justify-center border-t border-zinc-200 py-6 text-xs text-zinc-400 dark:border-zinc-700/40">
-                {`© 2022 - ${getYear()} ${METADATA.author.name}. All Rights Reserved.`}
+                {t('copyright', { currentYear: getYear(), authorName: METADATA.author.name })}
               </span>
             </div>
           </div>

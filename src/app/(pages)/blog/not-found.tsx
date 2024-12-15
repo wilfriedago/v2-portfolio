@@ -1,33 +1,75 @@
-'use client'
+import { useTranslations } from 'next-intl'
 
-import { useRouter } from 'next/navigation'
-
-import { Button, Link } from '@/components/atoms'
+import { BackLink } from '@/components/molecules'
 import { PAGES } from '@/constants'
+import { getMetadata } from '@/utils/metadata'
 
-export default function NotFoundPage() {
-  const router = useRouter()
+export const metadata = getMetadata({
+  type: 'website',
+  path: PAGES.BLOG,
+  title: 'Article Not Found',
+  description: 'Blog description',
+  keywords: ['blog']
+})
+
+export default function ArticleNotFoundPage() {
+  const t = useTranslations('page.blog.not-found')
 
   return (
-    <div className="flex flex-col items-start justify-start md:flex-row md:items-center md:justify-center md:space-x-6">
-      <div className="space-x-2 pb-8 pt-6 md:space-y-5">
-        <h1 className="text-6xl md:border-r-2 md:px-6 md:text-8xl">
-          404
-        </h1>
-      </div>
-      <div className="max-w-md">
-        <h3 className="mb-4">Sorry we couldn&apos;t find this page.</h3>
-        <p className="mb-8">But don&apos;t worry, you can find plenty of other things on our homepage.</p>
-        <div className="flex gap-4">
-          <Button onClick={() => router.back()}>Go back</Button>
+    <section className="space-y-8">
+      <BackLink href={PAGES.BLOG} title="Back to blog" />
+      <header className="max-w-4xl space-y-4">
+        <h1>{t('title')}</h1>
+        <p>{t('description')}</p>
+        {/* <p className="flex gap-2 font-mono text-xs">
+          <span title={`This article was published on ${publishedDate}.`}>
+            <span className="sr-only">{t('published-on')}</span>
+            <time dateTime={article.publishedAt}>{publishedDate}</time>
+          </span>
+          <span aria-hidden="true">
+            ·
+          </span>
+          <span title={`It takes ${readingTime} minutes to read this article.`}>
+            <span className="sr-only">{t('reading-time')}</span>
+            <span>{`${readingTime} minutes read`}</span>
+          </span>
+          <span aria-hidden="true">
+            ·
+          </span>
+          <span title={`This article contains ${wordCount} words.`}>
+            <span className="sr-only">{t('word-count')}</span>
+            <span>{`${wordCount} words`}</span>
+          </span>
+        </p> */}
+        {/* <ul className="flex flex-wrap gap-2">
+          {article.tags.map((tag) => (
+            <li key={tag}>
+              <Link href={`/tags/${tag}`}>
+                <TagBadge>{tag}</TagBadge>
+              </Link>
+            </li>
+          ))}
+        </ul> */}
+      </header>
 
-          <Button variant="secondary" asChild>
-            <Link href={PAGES.HOME}>
-              Go to homepage
-            </Link>
-          </Button>
-        </div>
-      </div>
-    </div>
+      {/* <div className="flex w-full justify-between">
+        <article className="mdx w-8/12">test</article>
+        <aside className="sticky top-40 hidden h-fit w-4/12 lg:block">
+          <TableOfContent headings={article.toc} className="ml-8 max-w-64 border-l-2 border-zinc-200 dark:border-zinc-700" />
+        </aside>
+      </div> */}
+
+      {/* <footer>
+        <ul className="flex flex-wrap gap-2">
+          {article.tags.map((tag) => (
+            <li key={tag}>
+              <Link href={`/tags/${tag}`}>
+                <TagBadge>{tag}</TagBadge>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </footer> */}
+    </section>
   )
 }

@@ -18,7 +18,7 @@ export const metadata = getMetadata({
 const { author } = METADATA
 
 export default function AboutPage() {
-  const t = useTranslations('pages.about')
+  const t = useTranslations('page.about')
 
   return (
     <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:gap-y-20 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
@@ -32,7 +32,7 @@ export default function AboutPage() {
           priority
         />
         <figcaption className="pr-0 text-xs italic text-zinc-500 dark:text-zinc-400 lg:self-end lg:pr-20">
-          {t('avatarCaption')}
+          {t('avatar-caption')}
         </figcaption>
       </figure>
 
