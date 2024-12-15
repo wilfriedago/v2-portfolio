@@ -14,7 +14,7 @@ export const getAllProjects = (options: GetAllProjectsOptions = {}): PaginateRes
 /**
  * Parameters for retrieving a single project by slug.
  */
-export type GetProjectOptions = {
+export interface GetProjectOptions {
   slug?: Project['slug']
 }
 

@@ -1,16 +1,19 @@
 import type { Article } from 'contents'
+import { useTranslations } from 'next-intl'
 
 import { Card, CardCta, CardDescription, CardEyebrow, CardTitle } from '@/components/molecules'
 import { TagBadge } from '@/features/tags/components'
 import { cx } from '@/utils/cx'
 import { format } from '@/utils/date'
 
-type ArticleCardProps = {
+interface ArticleCardProps {
   article: Article
   variant?: 'default' | 'large'
 }
 
 export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = 'default' }) => {
+  const t = useTranslations('component.features.articles.article-card')
+
   const content = (
     <>
       {variant === 'large' && (
@@ -44,7 +47,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = 'de
           </ul>
         )}
 
-        <CardCta>Read article</CardCta>
+        <CardCta>{t('read-article')}</CardCta>
       </Card>
     </>
   )

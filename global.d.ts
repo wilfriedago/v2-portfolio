@@ -10,7 +10,10 @@ declare global {
    * @property reset - Function to reset the error state.
    * @property error - Error object with an optional digest property.
    */
-  type NextErrorProps = { reset: () => void, error: Error & { digest?: string } }
+  export interface NextErrorProps {
+    reset: () => void
+    error: Error & { digest?: string }
+  }
 
   /**
    * Type definition for Next.js parameters.
@@ -29,7 +32,7 @@ declare global {
    * @property params - Promise resolving to the parameters object.
    * @property searchParams - Promise resolving to the search parameters object.
    */
-  type NextPageProps<P extends object> = {
+  export interface NextPageProps<P extends object> {
     params: NextParams<P>
     searchParams: NextSearchParams
   }
@@ -38,17 +41,19 @@ declare global {
    * Type definition for Next.js layout properties.
    * @property children - ReactNode representing the children components.
    */
-  type NextLayoutProps = { children: ReactNode }
+  export interface NextLayoutProps {
+    children: ReactNode
+  }
 
   /**
    * Nullable<T> is a type that allows null and undefined values.
    * @template T - Type of the value.
    */
-  type Nullable<T> = T | null | undefined
+  export type Nullable<T> = T | null | undefined
 
   /**
    * Optional<T> is a type that makes a property optional.
    * @template T - Type of the value.
    */
-  type Optional<T> = T | undefined
+  export type Optional<T> = T | undefined
 }

@@ -2,7 +2,7 @@
 
 import { getAllCategories } from '../services'
 
-export type CategoryListProps = {
+export interface CategoryListProps {
   title?: string
   description?: string
 }
