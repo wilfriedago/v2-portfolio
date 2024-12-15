@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes: MetadataRoute.Sitemap = Object.values(PAGES).map((route) => ({
     priority: 0.8,
+    changeFrequency: 'monthly',
     lastModified: new Date().toISOString(),
     url: getURL(route)
   }))

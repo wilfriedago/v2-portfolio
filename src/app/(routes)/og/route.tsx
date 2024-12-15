@@ -79,8 +79,20 @@ export async function GET({ nextUrl: { searchParams } }: NextRequest) {
     (
       <div tw="flex h-[630px] w-[1200px] items-center justify-center bg-white text-black">
         <div tw="flex h-full w-1/2 flex-col items-center justify-center">
-          <p tw="text-xl">Top Stories</p>
-          <p tw="-mt-4 text-lg text-[#828282]">As of (PST)</p>
+          <p tw="text-xl">
+            {new Date().toLocaleString('en-US', {
+              weekday: 'long',
+              month: 'long',
+              day: 'numeric',
+              year: 'numeric',
+              hour: 'numeric',
+              minute: 'numeric',
+              second: 'numeric'
+            })}
+          </p>
+          <p tw="-mt-4 text-lg text-[#828282]">
+            {article.authors.map((author) => author.name).join(', ')}
+          </p>
         </div>
         <div tw="flex h-full w-1/2 items-center justify-center">
           <div tw="flex flex-col px-6">

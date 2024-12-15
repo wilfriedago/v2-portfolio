@@ -2,10 +2,13 @@
 
 import { useRouter } from 'next/navigation'
 
+import { useTranslations } from 'next-intl'
+
 import { Button, Link } from '@/components/atoms'
 import { PAGES } from '@/constants'
 
 export default function NotFoundPage() {
+  const t = useTranslations('page.not-found')
   const router = useRouter()
 
   return (
@@ -16,15 +19,13 @@ export default function NotFoundPage() {
         </h1>
       </div>
       <div className="max-w-md">
-        <h3 className="mb-4">Sorry we couldn&apos;t find this page.</h3>
-        <p className="mb-8">But don&apos;t worry, you can find plenty of other things on our homepage.</p>
+        <h3 className="mb-4">{t('title')}</h3>
+        <p className="mb-8">{t('description')}</p>
         <div className="flex gap-4">
-          <Button onClick={() => router.back()}>Go back</Button>
+          <Button onClick={() => router.back()}>{t('button.back')}</Button>
 
           <Button variant="secondary" asChild>
-            <Link href={PAGES.HOME}>
-              Go to homepage
-            </Link>
+            <Link href={PAGES.HOME}>{t('button.home')}</Link>
           </Button>
         </div>
       </div>

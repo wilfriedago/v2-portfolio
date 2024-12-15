@@ -153,7 +153,6 @@
       &::before {
         content: counter(list-item, decimal) '.';
 
-        /* @apply absolute text-tertiary-txt left-0 -ml-1; */
         @apply absolute left-0 -ml-1;
       }
 
@@ -194,7 +193,6 @@
     padding-right: 0.75em;
 
     &::after {
-      /* @apply no-underline text-tertiary-txt text-end; */
       @apply no-underline text-end;
 
       content: '#';

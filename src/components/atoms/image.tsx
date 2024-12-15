@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+
 import NextImage, { type ImageProps, type StaticImageData } from 'next/image'
 
 import { cx } from '@/utils/cx'

@@ -1,0 +1,406 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+  ignoreheadfoot, % set margins without considering header and footer
+  top=2 cm, % seperation between body and page edge from the top
+  bottom=2 cm, % seperation between body and page edge from the bottom
+  left=2 cm, % seperation between body and page edge from the left
+  right=2 cm, % seperation between body and page edge from the right
+  footskip=1.0 cm, % seperation between body and footer
+  % showframe % for debugging
+]{geometry} % for adjusting page geometry
+\usepackage[explicit]{titlesec} % for customizing section titles
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage{array} % tabularx requires this
+\usepackage[dvipsnames]{xcolor} % for coloring text
+
+\definecolor{primaryColor}{RGB}{0, 79, 144} % define primary color
+
+\usepackage{enumitem} % for customizing lists
+\usepackage{fontawesome5} % for using icons
+\usepackage{amsmath} % for math
+\usepackage[
+  pdftitle={Curriculum Vitae Wilfried Kirin AGO},
+  pdfauthor={Wilfried Kirin AGO},
+  pdfsubject={Curriculum Vitae (CV)},
+  pdfkeywords={Wilfried Kirin AGO, Resume, CV, Curriculum Vitae, Développeur Web Full Stack, Full Stack Web Developer, Data Engineering, Ingénieur Logiciel, Software Engineer, Java, Kotlin, Typescript, Python, Spring Boot, React, Angular, NestJS, Django, Git, GitHub, Docker, Jira, Confluence, Figma, AWS, Amazon Web Services, Cotonou, Bénin, Paris, France, ESIGS Bénin, BFT Group, Agence Benco, Les Éditions du Flamboyant, TEC SARL, VueJs, AWS Practionner, Agile, Scrum, Kanban, DevOps, Data Engineering, Data Science, Data Analyst}
+  pdfproducer={LaTeX},
+  pdfcreator={pdflatex},
+  colorlinks=true,
+  urlcolor=primaryColor
+]{hyperref} % for links, metadata and bookmarks
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+\usepackage{bookmark} % for bookmarks
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage{changepage} % for one column entries (adjustwidth environment)
+\usepackage{paracol} % for two and three column entries
+\usepackage{ifthen} % for conditional statements
+\usepackage{needspace} % for avoiding page brake right after the section title
+\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+
+% Ensure that generate pdf is machine readable/ATS parsable:
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
+
+\usepackage[default, type1]{sourcesanspro}
+
+% Some settings:
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
+\pagestyle{empty} % no header or footer
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+\setlength{\columnsep}{0.15cm} % set column separation
+\makeatletter
+
+\let\ps@customFooterStyle\ps@plain % Copy the plain style to customFooterStyle
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+  \color{gray}\textit{\small Page \thepage{} sur \pageref*{LastPage}}
+}{}{} % replace number by desired string
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{
+  % avoid page braking right after the section title
+  \needspace{4\baselineskip}
+  % make the font size of the section title large and color it with the primary color
+  \Large\color{primaryColor}
+}{
+}{
+}{
+  % print bold title, give 0.15 cm space and draw a line of 0.8 pt thickness
+  % from the end of the title to the end of the body
+  \textbf{#1}\hspace{0.15cm}\titlerule[0.8pt]\hspace{-0.1cm}
+}[] % section title formatting
+
+% left space: % top space: % bottom space:
+\titlespacing{\section}{-1pt}{0.3 cm}{0.2 cm} % section title spacing
+
+% \renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$} % custom bullet points
+\newenvironment{highlights}{
+  \begin{itemize}[
+    topsep=0.10 cm,
+    parsep=0.10 cm,
+    partopsep=0pt,
+    itemsep=0pt,
+    leftmargin=0.4 cm + 10pt
+  ]
+}{
+  \end{itemize}
+} % new environment for highlights
+
+\newenvironment{highlightsforbulletentries}{
+  \begin{itemize}[
+    topsep=0.10 cm,
+    parsep=0.10 cm,
+    partopsep=0pt,
+    itemsep=0pt,
+    leftmargin=10pt
+  ]
+}{
+  \end{itemize}
+} % new environment for highlights for bullet entries
+
+
+\newenvironment{onecolentry}{
+  \begin{adjustwidth}{0.2 cm + 0.00001 cm}{0.2 cm + 0.00001 cm}
+}{
+  \end{adjustwidth}
+} % new environment for one column entries
+
+\newenvironment{twocolentry}[2][]{
+  \onecolentry
+  \def\secondColumn{#2}
+  \setcolumnwidth{\fill, 4.5 cm}
+  \begin{paracol}{2}
+}{
+  \switchcolumn \raggedleft \secondColumn
+  \end{paracol}
+  \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{threecolentry}[3][]{
+  \onecolentry
+  \def\thirdColumn{#3}
+  \setcolumnwidth{1 cm, \fill, 4.5 cm}
+  \begin{paracol}{3}
+  {\raggedright #2} \switchcolumn
+}{
+  \switchcolumn \raggedleft \thirdColumn
+  \end{paracol}
+  \endonecolentry
+} % new environment for three column entries
+
+\newenvironment{header}{
+  \setlength{\topsep}{0pt}\par\kern\topsep\centering\color{primaryColor}\linespread{1.5}
+}{
+  \par\kern\topsep
+} % new environment for the header
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+
+% new command for external links:
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+\newcommand{\AND}{\unskip
+  \cleaders\copy\ANDbox\hskip\wd\ANDbox
+  \ignorespaces
+}
+\newsavebox\ANDbox
+\sbox\ANDbox{}
+
+\begin{header}
+  \fontsize{28 pt}{28 pt}
+  \textbf{Wilfried Kirin AGO}
+
+  \vspace{0.3 cm}
+
+  \fontsize{14pt}{14pt}\selectfont % Adjust font size for the job title
+  \textmd{Développeur Web Full Stack}
+
+  \vspace{0.3 cm}
+
+  \normalsize
+
+  \mbox{\hrefWithoutArrow{tel:+22962000975}{{\footnotesize\faPhone*}\hspace*{0.13cm}+229 62 00 09 75}}
+  \hspace*{0.4 cm}
+  \mbox{\hrefWithoutArrow{mailto:me@wilfriedago.dev}{{\small\faEnvelope[regular]}\hspace*{0.13cm}me@wilfriedago.dev}}
+  \hspace*{0.4 cm}
+  \mbox{\hrefWithoutArrow{https://wilfriedago.dev/}{{\small\faLink}\hspace*{0.13cm}wilfriedago.dev}}
+  \hspace*{0.4 cm}
+  \mbox{\hrefWithoutArrow{https://linkedin.com/in/wilfriedago}{{\small\faLinkedinIn}\hspace*{0.13cm}wilfriedago}}
+  \hspace*{0.4 cm}
+  \mbox{\hrefWithoutArrow{https://github.com/wilfriedago}{{\small\faGithub}\hspace*{0.13cm}wilfriedago}}
+  \hspace*{0.4 cm}
+  \mbox{{\small\faMapMarker*}\hspace*{0.13cm}Cotonou, Bénin}
+\end{header}
+
+\vspace{0.3 cm - 0.3 cm}
+
+% --------------------------------------------------------------- SUMMARY ---------------------------------------------------------------- %
+\section{Sommaire}
+
+\begin{onecolentry}
+  {
+    Développeur passionné, je conçois des applications performantes centrées utilisateur. Ma solide expertise technique me permet de gérer des projets complexes avec agilité. Curieux et créatif, j'aime relever des défis techniques. Mon objectif : des solutions innovantes qui font la différence.
+  }
+\end{onecolentry}
+
+% --------------------------------------------------------------- EXPERIENCES ------------------------------------------------------------ %
+\section{Expériences}
+
+\begin{twocolentry}
+  {
+    \text{Août 2024 - Présent}
+    \text{Cotonou, Bénin}
+  }
+  {
+    \hrefWithoutArrow{https://www.bftgroup.co/}{\textbf{\textcolor{black}{BFT Group}}}, Développeur Web Backend
+    \begin{highlights}
+      \item Pris en charge une codebase existante basée sur un projet open source en Java, en comprenant et adaptant une architecture complexe reposant sur les principes de CQRS et d'Event Sourcing.
+      \item Développé des fonctionnalités spécifiques pour un projet de core banking, assurant sa personnalisation et son intégration réussie pour répondre aux besoins des Systèmes Financiers Décentralisés (SFD) locaux.
+    \end{highlights}
+  }
+\end{twocolentry}
+
+\vspace{0.3 cm}
+
+\begin{twocolentry}
+  {
+    \text{Nov. 2023 - Jul. 2024}
+    \text{Cotonou, Bénin}
+  }
+  {
+    \hrefWithoutArrow{https://www.agencebenco.com/}{\textbf{\textcolor{black}{Agence Benco}}}, Développeur Web Full Stack \textbf{(Stage Professionnel)}
+    \begin{highlights}
+      \item Rôle clé en tant que principal contributeur au développement de \hrefWithoutArrow{https://www.passmi.africa/}{PassMi}, un système complet de billetterie conçu pour rationaliser la création et la gestion des billets d'événements. Cette solution comprenait des fonctionnalités telles que le suivi des
+      statistiques en temps réel et la numérisation des billets.
+      \item Coordination de divers projets, notamment un site portfolio pour un client, un site web vitrine d'une entreprise de vente de produits pétroliers, etc.
+    \end{highlights}
+  }
+\end{twocolentry}
+
+\vspace{0.3 cm}
+
+\begin{twocolentry}
+  {
+    \text{Déc. 2022 - Mars 2023}
+    \text{Cotonou, Bénin}
+  }
+  {
+    \hrefWithoutArrow{https://www.tecsarl.com/}{\textbf{\textcolor{black}{TEC SARL}}}, Développeur Web Full Stack \textbf{(Stage Académique)}
+    \begin{highlights}
+      \item Contribution active aux projets internes, notamment Monetic et Tec-ticket, en collaboration avec des équipes pluridisciplinaires.
+      \item Développement d'un application de gestion pour les centres de collecte et de don de sang, permettant de suivre les stocks de sang, les donneurs, les bénéficiaires.
+    \end{highlights}
+  }
+\end{twocolentry}
+
+% --------------------------------------------------------------- EDUCATION -------------------------------------------------------------- %
+\section{Education}
+
+\begin{twocolentry}
+  {
+    \text{Sep. 2024 - Aujourd'hui}
+    \text{Cotonou, Bénin}
+  }
+  {
+    \hrefWithoutArrow{https://www.esgis.bj/}{\textbf{\textcolor{black}{ESGIS Bénin}}}, Master en Informatique - \textbf{Option Architecture des logiciels}
+    \begin{highlights}
+      \item En Master Informatique à l'ESGIS Bénin, je me spécialise en Architecture des Logiciels. Ma formation me permettra de maîtriser le génie logiciel et les paradigmes de programmation modernes, tel que l'architecture microservices, le TDD, etc.
+    \end{highlights}
+  }
+\end{twocolentry}
+
+\vspace{0.3 cm}
+
+\begin{twocolentry}
+  {
+    \text{Sep. 2019 - Jul. 2023}
+    \text{Cotonou, Bénin}
+  }
+  {
+    \hrefWithoutArrow{https://www.esgis.bj/}{\textbf{\textcolor{black}{ESGIS Bénin}}}, Licence en Informatique - \textbf{Option Architecture des logiciels}
+    \begin{highlights}
+      \item Diplômé avec succès du programme de licence en informatique à l'ESGIS Bénin,
+      acquérant des bases solides en principes de génie logiciel et fondamentaux de
+      l'informatique.
+      \item Activement impliqué dans des activités parascolaires, notamment en dirigeant le Club
+      des Développeurs Web et Mobile, où j'ai favorisé la collaboration entre pairs et organisé
+      des ateliers et des événements pour améliorer les compétences.
+    \end{highlights}
+  }
+\end{twocolentry}
+
+% --------------------------------------------------------------- CERTIFICATIONS --------------------------------------------------------- %
+\section{Certifications}
+
+\begin{samepage}
+  \begin{twocolentry}
+    {
+      \text{Oct. 2024}
+    }
+    {
+      \hrefWithoutArrow{https://www.linkedin.com/learning/certificates/3641196a6d114fc22ee9ee4694f40736c055b190dc9902d28be4a59da62a29de}{\textbf{\textcolor{black}{Agile Project Management Professional}}}, \hrefWithoutArrow{https://atlassian.com}{\textcolor{black}{Atlassian}}
+
+      \begin{highlights}
+      \item Formation approfondie aux méthodologies Agile Scrum, couvrant la gestion de projet, les meilleures pratiques et les outils Atlassian (Jira, Confluence).
+      \item Maîtrise des techniques de planification sprint, gestion des backlog et optimisation de la productivité d'équipe.
+      \end{highlights}
+    }
+  \end{twocolentry}
+
+  \vspace{0.3 cm}
+
+  \begin{twocolentry}
+    {
+      \text{Nov. 2023}
+    }
+    {
+      \textbf{\textcolor{black}{Back-End Software Engineer}}, \hrefWithoutArrow{https://sourcemind.com}{\textcolor{black}{Sourcemind}}
+
+      \begin{highlights}
+        \item Programme intensif de 24 semaines, axé sur l'ingénierie back-end avec Java et les compétences liées à l'industrie informatique. Organisé par \hrefWithoutArrow{https://sourcemind.com/benin}{SourceMind} en collaboration avec \hrefWithoutArrow{https://webbfontaine.com}{Webb Fontaine}.
+        \item \href{https://drive.google.com/file/d/1p2F7vVcioV4jVB-sIhdQ14Cp2n9rPnu-/view}{Certificat}
+      \end{highlights}
+    }
+  \end{twocolentry}
+\end{samepage}
+
+% --------------------------------------------------------------- PROJECTS --------------------------------------------------------------- %
+\section{Projets}
+
+\begin{twocolentry}
+  {
+    \href{https://www.passmi.africa/}{passmi.africa}
+  }
+  {
+    \textbf{Passmi}
+    \begin{highlights}
+      \item Developed an electronic classroom where multiple users can simultaneously view and draw on a "chalkboard" with each person's edits synchronized
+      \item Tools Used: C++, MFC
+    \end{highlights}
+  }
+\end{twocolentry}
+
+\vspace{0.2 cm}
+
+\begin{twocolentry}
+  {
+    \href{https://oomioo.vercel.app/}{ooomioo.com}
+  }
+  {
+    \textbf{Oomioo}
+    \begin{highlights}
+      \item Developed a desktop calendar with globally shared and synchronized calendars, allowing users to schedule meetings with other users
+      \item Tools Used: C\#, .NET, SQL, XML
+    \end{highlights}
+  }
+\end{twocolentry}
+
+\vspace{0.2 cm}
+
+\begin{twocolentry}
+  {
+    \text{Jan 2002}
+  }
+  {
+    \textbf{Custom Operating System}
+    \begin{highlights}
+      \item Built a UNIX-style OS with a scheduler, file system, text editor, and calculator
+      \item Tools Used: C
+    \end{highlights}
+  }
+\end{twocolentry}
+
+% ----------------------------------------------------------- HARD SKILLS ---------------------------------------------------------------- %
+\section{Compétences techniques}
+
+\begin{onecolentry}
+  {
+    \textbf{Langages de programmation:} Java (Kotlin), JavaScript (Typescript), Python, Php, C
+  }
+\end{onecolentry}
+
+\vspace{0.2 cm}
+
+\begin{onecolentry}
+  {
+    \textbf{Frameworks \& librairies:} Spring Boot, React (Next.js), Angular, NestJS, Django
+  }
+\end{onecolentry}
+
+\vspace{0.2 cm}
+
+\begin{onecolentry}
+  {
+    \textbf{Plateformes \& utilitaires:} Git \& GitHub, Docker, Jira, Confluence, Figma, Amazon Web Services (AWS)
+  }
+\end{onecolentry}
+
+% ----------------------------------------------------------- SOFT SKILLS ---------------------------------------------------------------- %
+\section{Compétences molles}
+
+\begin{onecolentry}
+  Pensée critique et résolution de problèmes, communication effective, leadership collaboratif.
+
+  Esprit d'équipe, agilité et ouverture d'esprit, capacité d'adaptation aux défis technologiques et organisationnels.
+\end{onecolentry}
+
+% ----------------------------------------------------------- INTERESTS ----------------------------------------------------------------- %
+\section{Centres d'intérêt}
+
+\begin{onecolentry}
+  DevSecOps, Conception de systèmes Résilients, IA, Développement mobile, Certifications AWS, Data Engineering, Data Science, Musique.
+\end{onecolentry}
+
+\end{document}

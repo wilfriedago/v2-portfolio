@@ -1,18 +1,18 @@
-export type PaginateOptions = {
+export interface PaginateOptions {
   page: number
   itemsPerPage: number
 }
 
-export type PaginateMetadata = {
+export interface PaginateMetadata extends PaginateOptions {
   totalPages: number
   totalItems: number
   hasNextPage: boolean
   hasPreviousPage: boolean
-} & PaginateOptions
+}
 
-export type PaginateResult<T> = {
+export interface PaginateResult<T> extends PaginateMetadata {
   items: T[]
-} & PaginateMetadata
+}
 
 export function paginate<T>({ items, itemsPerPage, page }: { items: T[] } & PaginateOptions): PaginateResult<T> {
   const totalItems = items.length

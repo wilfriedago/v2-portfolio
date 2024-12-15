@@ -1,7 +1,3 @@
-export * from './activities'
 export * from './banner'
-export * from './experiences'
 export * from './footer'
 export * from './header'
-export * from './skills'
-export * from './socials'

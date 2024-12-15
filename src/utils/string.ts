@@ -1,7 +1,7 @@
 import { pbkdf2Sync, randomBytes } from 'node:crypto'
 
 /** Represents an author of an article. */
-type Author = {
+interface Author {
   /** The full name of the author. */
   name: string
   /** The author's email address (optional). */

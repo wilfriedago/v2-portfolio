@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl'
+
 import { Newsletter } from '@/components/molecules'
 import { PAGES } from '@/constants'
 import { ArticleList } from '@/features/articles/components'
@@ -14,22 +16,32 @@ export const metadata = getMetadata({
 })
 
 export default function BlogPage() {
+  const t = useTranslations('page.blog')
+
   return (
     <>
       <header className="max-w-4xl space-y-8">
-        <h1>Writing on software design, company building, and the aerospace industry.</h1>
-        <p>All of my long-form thoughts on programming, leadership, product design, and more, collected in chronological order.</p>
+        <h1>{t('title')}</h1>
+        <p>{t('description')}</p>
       </header>
       <div className="mx-auto flex max-w-xl justify-between gap-20 lg:max-w-none">
-        <section className="space-y-10 lg:w-3/5">
+        <div className="flex flex-col justify-between lg:w-3/5">
           <ArticleList />
-        </section>
+        </div>
 
-        <section className="space-y-10 lg:w-2/5">
-          <CategoryList />
-          <TagList />
+        <div className="space-y-10 lg:w-2/5">
+          <div className="flex flex-col gap-4">
+            <h3 className="mx-4">{t('categories.title')}</h3>
+            <p className="mx-4 text-base text-zinc-600 dark:text-zinc-400">{t('categories.description')}</p>
+            <CategoryList />
+          </div>
+          <div className="flex flex-col gap-4">
+            <h3 className="mx-4">{t('tags.title')}</h3>
+            <p className="mx-4 text-base text-zinc-600 dark:text-zinc-400">{t('tags.description')}</p>
+            <TagList />
+          </div>
           <Newsletter />
-        </section>
+        </div>
       </div>
     </>
   )
