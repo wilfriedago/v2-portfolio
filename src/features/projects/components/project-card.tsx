@@ -2,6 +2,7 @@
 
 import type { Project } from 'contents'
 import { AnimatePresence, motion } from 'motion/react'
+import { useTranslations } from 'next-intl'
 
 import { Image, Link } from '@/components/atoms'
 import { SharpArrowOutwardIcon } from '@/components/atoms/icons'
@@ -12,6 +13,8 @@ type ProjectCardProps = React.ComponentProps<typeof motion.div> & {
 }
 
 export const ProjectCard = ({ project, className, ...props }: ProjectCardProps) => {
+  const t = useTranslations('component.features.projects')
+
   const { title, description, icon, preview, tags, slug } = project
 
   const variants = {
@@ -51,7 +54,7 @@ export const ProjectCard = ({ project, className, ...props }: ProjectCardProps) 
   }
 
   return (
-    <motion.div className={cx('md:h-80 h-60 min-h-60 bg-transparent rounded-lg overflow-hidden relative group/card', className)} {...props}>
+    <motion.div className={cx('group/card relative h-60 min-h-60 overflow-hidden rounded-lg bg-transparent md:h-80', className)} {...props}>
       <AnimatePresence mode="wait">
         <motion.div className="relative size-full" initial="initial" exit="exit" whileHover="expand">
           <motion.div className="absolute inset-0 z-10 block size-full bg-zinc-950/40 transition duration-500 group-hover/card:bg-zinc-950/30" />
@@ -65,9 +68,11 @@ export const ProjectCard = ({ project, className, ...props }: ProjectCardProps) 
               className="aspect-square size-full object-cover object-center"
             />
           </motion.div>
-          <motion.button variants={buttonVariants} title="View project" className="absolute right-5 top-5 z-10 size-10 rounded-md bg-emerald-700/50">
+          <motion.button variants={buttonVariants} title={t('view-project')} className="absolute right-5 top-5 z-10 size-10 rounded-md bg-emerald-700/50">
             <Link href={`/projects/${slug}`} className="center size-full">
-              <span className="sr-only">View project</span>
+              <span className="sr-only">
+                {t('view-project')}
+              </span>
               <SharpArrowOutwardIcon className="size-6 text-zinc-50" />
             </Link>
           </motion.button>
