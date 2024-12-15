@@ -17,19 +17,31 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = 'de
   const content = (
     <>
       {variant === 'large' && (
-        <CardEyebrow as="time" dateTime={article.publishedAt} className="mt-1 hidden md:block">
+        <CardEyebrow
+          as="time"
+          dateTime={article.publishedAt}
+          className="mt-1 hidden md:block"
+        >
           {format(article.publishedAt)}
         </CardEyebrow>
       )}
 
       <Card key={article.slug} as={variant === 'large' ? 'div' : 'article'} className={cx(variant === 'large' && 'md:col-span-3')}>
         {variant === 'default' && (
-          <CardEyebrow as="time" dateTime={article.publishedAt} decorate>
+          <CardEyebrow
+            as="time"
+            decorate
+            dateTime={article.publishedAt}
+          >
             {format(article.publishedAt)}
           </CardEyebrow>
         )}
 
-        <CardTitle title={`Read ${article.title} by ${article.authors.map((author) => author.name).join(', ')}`} href={article.permalink} style={{ viewTransitionName: `article-${article.slug}-title` }}>
+        <CardTitle
+          href={article.permalink}
+          title={`Read ${article.title} by ${article.authors.map((author) => author.name).join(', ')}`}
+          style={{ viewTransitionName: `article-${article.slug}-title` }}
+        >
           {article.title}
         </CardTitle>
 
