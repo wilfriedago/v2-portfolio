@@ -79,7 +79,7 @@ export const MusicActivity = () => {
   return (
     <div className="group/track relative h-28 w-full overflow-hidden rounded-md border border-zinc-300/50 hocus:shadow-sm dark:border-zinc-700/50">
       <Image
-        src={track?.album.cover?.url}
+        src={track?.album.cover?.url ?? '/path/to/default/image.jpg'} // TODO: Replace with a real image URL
         alt={t('album-cover', { albumName: track?.album.name })}
         style={{ animationDuration: '15s' }}
         width={78}
@@ -88,7 +88,7 @@ export const MusicActivity = () => {
       />
       <div className="flex size-full max-w-full flex-row items-center gap-3.5 truncate bg-white/50 p-3 dark:bg-zinc-800/15 md:max-h-28">
         <Image
-          src={track?.album.cover.url}
+          src={track?.album.cover.url ?? '/path/to/default/image.jpg'} // TODO: Replace with a real image URL
           alt={t('album-cover', { albumName: track?.album.name })}
           width={78}
           height={78}
@@ -101,7 +101,7 @@ export const MusicActivity = () => {
           </h5>
 
           <Link
-            href={track?.url}
+            href={track?.url ?? '#'} // TODO: Replace with a real URL
             title={t('listen-on-spotify', { trackName: track?.name })}
             className="group/track-name flex min-h-6 w-fit items-center gap-x-2 truncate text-xs font-medium transition-colors hocus:text-emerald-950"
           >
