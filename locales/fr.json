@@ -6,8 +6,7 @@
     "article-card": {
       "read-article": "Lire l'article"
     },
-    "atoms": {
-    },
+    "atoms": {},
     "features": {
       "articles": {
         "article-card": {
@@ -23,7 +22,8 @@
         "read-article": "Lire l'article"
       },
       "coding-activity": {
-        "no-data": ""
+        "loading": "Chargement...",
+        "no-data": "Aucune donnée à afficher."
       },
       "music-activity": {
         "album-cover": "Couverture de l'album pour {albumName}",

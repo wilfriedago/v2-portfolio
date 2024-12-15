@@ -4,5 +4,6 @@ export const ROUTES = {
   JSON_FEED: '/feed/feed.json',
   SITEMAP: '/sitemap.xml',
   OG: '/og',
-  TRACK: '/track'
+  TRACK: '/track',
+  STATS: '/stats'
 } as const

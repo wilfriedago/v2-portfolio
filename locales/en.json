@@ -6,8 +6,7 @@
     "article-card": {
       "read-article": ""
     },
-    "atoms": {
-    },
+    "atoms": {},
     "features": {
       "articles": {
         "article-card": {
@@ -23,6 +22,7 @@
         "read-article": "Read article"
       },
       "coding-activity": {
+        "loading": "Loading",
         "no-data": "No data"
       },
       "music-activity": {
