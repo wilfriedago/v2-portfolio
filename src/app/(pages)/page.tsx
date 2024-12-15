@@ -16,7 +16,7 @@ export const metadata = getMetadata({
 })
 
 export default function HomePage() {
-  const t = useTranslations('pages.home')
+  const t = useTranslations('page.home')
   const { items: articles } = getAllArticles()
 
   return (
