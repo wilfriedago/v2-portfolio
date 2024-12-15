@@ -1,3 +1,4 @@
+/* eslint-disable tailwindcss/no-custom-classname, tailwindcss/no-contradicting-classname */
 import { describe, expect, it } from 'vitest'
 
 import { cx } from './cx'
