@@ -1,6 +1,3 @@
-import fs from 'node:fs/promises'
-import path from 'node:path'
-
 import { cookies as getCookies, headers as getHeaders } from 'next/headers'
 
 import { getRequestConfig } from 'next-intl/server'
@@ -10,21 +7,13 @@ const defaultLocale = 'en'
 const COOKIE_NAME = 'NEXT_LOCALE'
 
 /**
- * Get a list of available locales.
- */
-export const getLocales = async () => {
-  const files = await fs.readdir(path.resolve(process.cwd(), 'locales'))
-  return files.filter((file) => file.endsWith('.json')).map((file) => file.replace('.json', ''))
-}
-
-/**
  * Utility function to validate a locale.
  */
-export async function validateLocale(locale?: string) {
+export function validateLocale(locale?: string) {
   if (!locale) {
     return
   }
-  const locales = await getLocales()
+  const locales = ['en', 'fr']
   return locales.includes(locale) ? locale : undefined
 }
 
