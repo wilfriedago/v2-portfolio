@@ -157,9 +157,39 @@
       "title": "Écrits sur la conception de logiciels, la construction d'entreprise et l'industrie aérospatiale."
     },
     "colophon": {
+      "description": "Informations sur ce site Web",
+      "sections": {
+        "hosting": {
+          "description": "Où se trouve ce site",
+          "title": "Hébergement"
+        },
+        "tech": {
+          "description": "Construit avec des technologies Web de pointe",
+          "title": "Technologie"
+        },
+        "typography": {
+          "description": "Polices et paramètres de type",
+          "title": "Typographie"
+        }
+      },
       "title": "Colophon"
     },
     "contact": {
+      "description": "Contactez-moi",
+      "error": {
+        "description": "Quelque chose s'est mal passé. \nVeuillez réessayer plus tard.",
+        "title": "Erreur"
+      },
+      "form": {
+        "email": "E-mail",
+        "message": "Message",
+        "name": "Nom",
+        "submit": "Envoyer un message"
+      },
+      "success": {
+        "description": "Merci pour votre message. \nJe vous répondrai dans les plus brefs délais.",
+        "title": "Message envoyé"
+      },
       "title": "Contact"
     },
     "global-error": {
@@ -178,8 +208,7 @@
     },
     "not-found": {
       "button": {
-        "back": "",
-        "contact": "Me contacter",
+        "back": "Retourner",
         "home": "Retour à la page d'accueil"
       },
       "description": "La page que vous recherchez n'existe pas. Vous pouvez retourner à la page d'accueil ou me contacter si vous avez besoin d'aide.",
@@ -189,12 +218,27 @@
       "description": "J'ai travaillé sur de nombreux petits projets au fil des années, mais ce sont ceux dont je suis le plus fier. Beaucoup sont open-source, donc si quelque chose vous intéresse, n'hésitez pas à consulter le code et à contribuer si vous avez des idées pour l'améliorer.",
       "not-found": {
         "description": "Description",
-        "suggestions": "",
+        "suggestions": "Désolé, le projet que vous recherchez n'existe pas.",
         "title": "le projet introuvable"
       },
       "title": "Ce que j'ai créé en essayant de laisser ma marque dans l'univers."
     },
     "uses": {
+      "description": "Une liste du matériel et des logiciels que j'utilise pour faire avancer les choses",
+      "sections": {
+        "development": {
+          "description": "Ma configuration préférée pour le codage",
+          "title": "Outils de développement"
+        },
+        "hardware": {
+          "description": "Les outils que j'utilise pour créer",
+          "title": "Matériel"
+        },
+        "productivity": {
+          "description": "Logiciel que j'utilise pour rester organisé",
+          "title": "Productivité"
+        }
+      },
       "title": "Utilisations"
     }
   }
