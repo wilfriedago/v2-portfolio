@@ -1,8 +1,8 @@
 import { format } from 'date-fns'
-import { BriefcaseBusinessIcon, GraduationCapIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import { Image, Link } from '@/components/atoms'
+import { BriefcaseIcon, GraduationCapIcon } from '@/components/atoms/icons'
 import { CodingActivity, FlipWords, MusicActivity } from '@/components/molecules'
 import { EXPERIENCES, METADATA, PAGES, SKILLS, SOCIAL_LINKS } from '@/constants'
 import { getMetadata } from '@/utils/metadata'
@@ -88,7 +88,7 @@ export default function AboutPage() {
                     <div className="flex flex-col justify-between md:flex-row">
                       <h3 className="relative text-sm">
                         <div className="absolute left-[-72px] hidden size-12 items-center justify-center rounded-full border-2 border-emerald-600 bg-zinc-50 dark:bg-zinc-800 md:flex">
-                          {experience.type === 'education' ? (<GraduationCapIcon className="size-6" />) : (<BriefcaseBusinessIcon className="size-6" />)}
+                          {experience.type === 'education' ? (<GraduationCapIcon className="size-6" />) : (<BriefcaseIcon className="size-6" />)}
                         </div>
                         {experience.title}
                       </h3>
