@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { PaginateOptions } from './paginate'
-import { paginate } from './paginate'
+import { paginate, type PaginateOptions } from './paginate'
 
 describe('paginate', () => {
   const items = Array.from({ length: 100 }, (_, i) => i + 1) // [1, 2, ..., 100]
