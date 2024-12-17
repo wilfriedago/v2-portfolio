@@ -19,7 +19,7 @@ const securityHeaders = {
   'X-DNS-Prefetch-Control': 'on',
 
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
-  'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
 
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
