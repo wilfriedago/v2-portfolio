@@ -1,20 +1,16 @@
-'use client'
-
-import * as React from 'react'
-
-import * as TooltipPrimitive from '@radix-ui/react-tooltip'
+import { Content, Portal, Provider, Root, Trigger } from '@radix-ui/react-tooltip'
 
 import { cx } from '@/utils/cx'
 
-export const TooltipProvider = TooltipPrimitive.Provider
+export const TooltipProvider = Provider
 
-export const Tooltip = TooltipPrimitive.Root
+export const Tooltip = Root
 
-export const TooltipTrigger = TooltipPrimitive.Trigger
+export const TooltipTrigger = Trigger
 
-export const TooltipContent = ({ ref, className, sideOffset = 4, ...props }: React.ComponentProps<typeof TooltipPrimitive.Content>) => (
-  <TooltipPrimitive.Portal>
-    <TooltipPrimitive.Content
+export const TooltipContent = ({ ref, className, sideOffset = 4, ...props }: React.ComponentProps<typeof Content>) => (
+  <Portal>
+    <Content
       ref={ref}
       sideOffset={sideOffset}
       className={cx(
@@ -23,5 +19,5 @@ export const TooltipContent = ({ ref, className, sideOffset = 4, ...props }: Rea
       )}
       {...props}
     />
-  </TooltipPrimitive.Portal>
+  </Portal>
 )
