@@ -3,10 +3,6 @@
     "skip-to-content": "Skip to main content"
   },
   "component": {
-    "article-card": {
-      "read-article": ""
-    },
-    "atoms": {},
     "features": {
       "articles": {
         "article-card": {
