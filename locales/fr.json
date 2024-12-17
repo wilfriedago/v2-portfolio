@@ -25,6 +25,29 @@
         "loading": "Chargement...",
         "no-data": "Aucune donnée à afficher."
       },
+      "github-activity": {
+        "error": {
+          "message": "Une erreur s'est produite lors de la récupération des données. \n{message}",
+          "title": "Erreur"
+        },
+        "loading": "Chargement...",
+        "no-activity": "Aucune activité"
+      },
+      "github-event": {
+        "create-event": "Création d'un {refType} sur {repoName}",
+        "delete-event": "Supprimé un {refType} sur {repoName}",
+        "fork-event": "{repoName} fourchu",
+        "issue-comment-event": "A commenté sur {title} (",
+        "issue-event": "{actor} {event} {title} sur {repoName}.",
+        "public-event": "{repoName} open source sur GitHub",
+        "pull-request-event": "Fusion du {title} de {user} dans {repoName}.",
+        "pull-request-review-comment-event": "A commenté la pull request {title} (",
+        "pull-request-review-event": "Demande d'extraction examinée {title} (",
+        "pull-request-review-thread-event": "Marqué un fil de discussion de demande d'extraction comme {action} sur {repoName}",
+        "push-event": "Les commits poussés de {commitCount} vers {repoName}.",
+        "recently": "Récemment",
+        "watch-event": "{repoName} favori"
+      },
       "music-activity": {
         "album-cover": "Couverture de l'album pour {albumName}",
         "currently-playing": "Je joue actuellement",
@@ -79,6 +102,10 @@
           }
         },
         "description": "J'aime apprendre de nouvelles choses et travailler sur des projets. Voici quelques-unes de mes activités récentes.",
+        "github": {
+          "description": "Je suis un grand fan de GitHub. Voici quelques-uns de mes événements récents.",
+          "title": "Activités"
+        },
         "music": {
           "description": "J'aime écouter de la musique pendant que je travaille. Voici ce que j'écoute récemment.",
           "title": "Musique"

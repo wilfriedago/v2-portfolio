@@ -5,5 +5,6 @@ export const ROUTES = {
   SITEMAP: '/sitemap.xml',
   OG: '/og',
   TRACK: '/track',
-  STATS: '/stats'
+  STATS: '/stats',
+  GITHUB: '/github'
 } as const

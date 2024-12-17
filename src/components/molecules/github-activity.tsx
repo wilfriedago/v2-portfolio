@@ -1,0 +1,69 @@
+'use client'
+
+import type { RestEndpointMethodTypes } from '@octokit/rest'
+import { useTranslations } from 'next-intl'
+import useSWR from 'swr'
+
+import { ROUTES } from '@/constants'
+
+import { Link } from '../atoms'
+import { GitHubEvent } from './github-event'
+
+type GithubEvents = RestEndpointMethodTypes['activity']['listPublicEventsForUser']['response']['data']
+
+export const GithubActivity = () => {
+  const t = useTranslations('component.molecules.github-activity')
+  const { isLoading, data: events, error } = useSWR<GithubEvents, { message: string }>(ROUTES.GITHUB)
+
+  const isEmpty = !events?.length
+  const isError = !!error
+
+  if (isLoading) {
+    return (
+      <div className="flex max-w-2xl flex-col gap-4 text-start text-xs" aria-busy="true">
+        {[...Array.from({ length: 5 })].map((_, i) => (
+          <div
+            // eslint-disable-next-line react/no-array-index-key
+            key={i}
+            role="status"
+            className="h-6 animate-pulse rounded bg-gray-200 dark:bg-gray-700"
+            aria-label={t('loading')}
+          />
+        ))}
+      </div>
+    )
+  }
+
+  if (isError) {
+    return (
+      <div
+        role="alert"
+        className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-600 dark:border-red-800 dark:bg-red-900/50 dark:text-red-400"
+      >
+        <h3 className="mb-2 font-semibold">{t('error.title')}</h3>
+        <p>{t('error.message', { message: error.message })}</p>
+      </div>
+    )
+  }
+
+  if (isEmpty) {
+    return (
+      <div
+        role="status"
+        className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-gray-600 dark:border-gray-800 dark:bg-gray-900/50 dark:text-gray-400"
+      >
+        {t('no-activity')}
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex max-w-2xl flex-col gap-4 text-start text-xs">
+      {events.map((event) => (
+        <Link key={event.id} id={`${event.type}-${event.id}`} href={event.repo.url.replace('https://api.github.com/repos/', 'https://github.com/')}>
+          <GitHubEvent event={event} />
+        </Link>
+      ))}
+    </div>
+  )
+}
