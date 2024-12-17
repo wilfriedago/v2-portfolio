@@ -1,3 +1,3 @@
-export * from './banner'
-export * from './footer'
-export * from './header'
+export { Banner } from './banner'
+export { Footer } from './footer'
+export { Header } from './header'
