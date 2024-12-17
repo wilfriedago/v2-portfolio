@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl'
 
 import { Image, Link } from '@/components/atoms'
 import { BriefcaseIcon, GraduationCapIcon } from '@/components/atoms/icons'
-import { CodingActivity, FlipWords, MusicActivity } from '@/components/molecules'
+import { CodingActivity, FlipWords, GithubActivity, MusicActivity } from '@/components/molecules'
 import { EXPERIENCES, METADATA, PAGES, SKILLS, SOCIAL_LINKS } from '@/constants'
 import { getMetadata } from '@/utils/metadata'
 
@@ -174,6 +174,13 @@ export default function AboutPage() {
                 <p className="text-xs">{t('activities.music.description')}</p>
               </header>
               <MusicActivity />
+            </div>
+            <div className="flex flex-col justify-end gap-y-5">
+              <header className="flex flex-col">
+                <strong>{t('activities.github.title')}</strong>
+                <p className="text-xs">{t('activities.github.description')}</p>
+              </header>
+              <GithubActivity />
             </div>
           </div>
         </section>
