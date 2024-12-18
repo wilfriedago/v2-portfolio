@@ -49,11 +49,3 @@ if [ "$push_targets_protected_branch" = "1" ]; then
   echo "" >&2
   exit 1
 fi
-
-if [ "$push_targets_protected_branch" = "1" ]; then
-  echo ">> Running build verification for protected branch..." >&2
-  if ! pnpm build; then
-    echo ">> Build failed. Please fix the build issues before pushing to a protected branch." >&2
-    exit 1
-  fi
-fi
