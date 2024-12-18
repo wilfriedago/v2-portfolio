@@ -4,7 +4,6 @@ export { Card, CardContent, CardCta, CardDescription, CardEyebrow, CardFooter, C
 export { FlipWords } from './flip-word'
 export { GitHubEvent } from './github-event'
 export { GridPattern, type GridPatternProps } from './grid-pattern'
-export { LanguageSwitch } from './language-switch'
 export { Logo } from './logo'
 export { Navbar } from './navbar'
 export { Newsletter } from './newsletter'
