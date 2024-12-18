@@ -189,14 +189,14 @@ export default antfu(
       ...sonarjs.configs.recommended.rules,
       'sonarjs/fixme-tag': 'warn',
       'sonarjs/todo-tag': 'warn',
-      'sonarjs/cognitive-complexity': 'error',
-      'sonarjs/no-identical-expressions': 'error',
-      'sonarjs/unused-import': 'off', // Avoid conflicts with `no-unused-vars`
+      'sonarjs/cognitive-complexity': 'warn',
       'sonarjs/prefer-object-literal': 'warn', // Prefer using object literals
-      'sonarjs/no-array-index-key': 'off', // Avoid conflicts with `react/no-array-index-key`
+      'sonarjs/no-wildcard-import': 'warn', // Avoid using wildcard imports'
+      'sonarjs/unused-import': 'off', // Avoid conflicts with `no-unused-vars`
       'sonarjs/no-dead-store': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
-      'sonarjs/no-nested-conditional': 'off', // Avoid conflicts with `unicorn/no-nested-ternary`
-      'sonarjs/no-unused-vars': 'off' // Avoid conflicts with `@typescript-eslint/no-unused-vars`
+      'sonarjs/no-unused-vars': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
+      'sonarjs/no-array-index-key': 'off', // Avoid conflicts with `react/no-array-index-key`
+      'sonarjs/no-nested-conditional': 'off' // Avoid conflicts with `unicorn/no-nested-ternary`
     }
   },
 
@@ -253,6 +253,10 @@ export default antfu(
   {
     files: ['src/**/*.{ts,tsx}'],
     plugins: { i18next },
-    ...i18next.configs['flat/recommended']
+    ...i18next.configs['flat/recommended'],
+    rules: {
+      ...i18next.configs['flat/recommended'].rules,
+      'i18next/no-literal-string': 'warn'
+    }
   }
 )

@@ -1,2 +1,2 @@
-export * from './project-card'
-export * from './project-grid'
+export { ProjectCard } from './project-card'
+export { ProjectGrid } from './project-grid'

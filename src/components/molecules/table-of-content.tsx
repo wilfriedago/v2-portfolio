@@ -1,6 +1,6 @@
 import type { Article } from 'contents'
 
-import { Link } from '@/components/atoms'
+import { Link } from '../atoms'
 
 type TableOfContentProps = React.HTMLAttributes<HTMLElement> & {
   title?: string

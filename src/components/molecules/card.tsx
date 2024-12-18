@@ -1,6 +1,7 @@
-import { Link } from '@/components/atoms'
-import { ChevronRightIcon } from '@/components/atoms/icons'
 import { cx } from '@/utils/cx'
+
+import { Link } from '../atoms'
+import { ChevronRightIcon } from '../atoms/icons'
 
 type CardProps<C extends React.ElementType = 'div'> = React.ComponentPropsWithoutRef<C> & {
   as?: C

@@ -21,9 +21,7 @@ interface GetFeedContext {
 export const dynamic = 'force-dynamic'
 export const revalidate = 86_400 // 1 day
 
-export async function GET(_: NextRequest, { params }: GetFeedContext) {
-  const ReactDOM = (await import('react-dom/server')).default
-
+export async function GET(_request: NextRequest, { params }: GetFeedContext) {
   const { format } = await params
 
   if (!feedFormats.has(format)) {
@@ -70,6 +68,8 @@ export async function GET(_: NextRequest, { params }: GetFeedContext) {
     docs: 'https://www.rssboard.org/rss-specification'
   })
 
+  const ReactDOM = (await import('react-dom/server')).default
+
   for (const article of articles) {
     const authors: Author[] = article.authors.map((author) => ({
       name: author.name,
@@ -102,13 +102,13 @@ export async function GET(_: NextRequest, { params }: GetFeedContext) {
     date: new Date('2024-11-25T10:30:00Z')
   })
 
-  const responseMap: Record<string, { content: string, contentType: string }> = {
+  const responses = {
     'rss.xml': { content: feed.rss2(), contentType: 'application/xml' },
     'atom.xml': { content: feed.atom1(), contentType: 'application/xml' },
     'feed.json': { content: feed.json1(), contentType: 'application/json' }
   }
 
-  const response = responseMap[format] as { content: string, contentType: string }
+  const response = responses[format]
 
   return new NextResponse(response.content, {
     headers: {

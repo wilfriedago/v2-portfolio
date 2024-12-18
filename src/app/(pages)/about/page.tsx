@@ -1,9 +1,10 @@
 import { format } from 'date-fns'
-import { BriefcaseBusinessIcon, GraduationCapIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import { Image, Link } from '@/components/atoms'
-import { CodingActivity, FlipWords, MusicActivity } from '@/components/molecules'
+import { BriefcaseIcon, GraduationCapIcon } from '@/components/atoms/icons'
+import { FlipWords } from '@/components/molecules'
+import { CodingActivity, GithubActivity, MusicActivity } from '@/components/organisms'
 import { EXPERIENCES, METADATA, PAGES, SKILLS, SOCIAL_LINKS } from '@/constants'
 import { getMetadata } from '@/utils/metadata'
 
@@ -88,7 +89,7 @@ export default function AboutPage() {
                     <div className="flex flex-col justify-between md:flex-row">
                       <h3 className="relative text-sm">
                         <div className="absolute left-[-72px] hidden size-12 items-center justify-center rounded-full border-2 border-emerald-600 bg-zinc-50 dark:bg-zinc-800 md:flex">
-                          {experience.type === 'education' ? (<GraduationCapIcon className="size-6" />) : (<BriefcaseBusinessIcon className="size-6" />)}
+                          {experience.type === 'education' ? (<GraduationCapIcon className="size-6" />) : (<BriefcaseIcon className="size-6" />)}
                         </div>
                         {experience.title}
                       </h3>
@@ -153,6 +154,13 @@ export default function AboutPage() {
           </header>
 
           <div className="flex flex-col gap-y-10">
+            <div className="flex flex-col justify-end gap-y-5">
+              <header className="flex flex-col">
+                <strong>{t('activities.music.title')}</strong>
+                <p className="text-xs">{t('activities.music.description')}</p>
+              </header>
+              <MusicActivity />
+            </div>
             <div className="flex w-full flex-col gap-y-4">
               <header className="flex justify-between">
                 <div className="flex flex-col gap-y-2">
@@ -170,10 +178,10 @@ export default function AboutPage() {
             </div>
             <div className="flex flex-col justify-end gap-y-5">
               <header className="flex flex-col">
-                <strong>{t('activities.music.title')}</strong>
-                <p className="text-xs">{t('activities.music.description')}</p>
+                <strong>{t('activities.github.title')}</strong>
+                <p className="text-xs">{t('activities.github.description')}</p>
               </header>
-              <MusicActivity />
+              <GithubActivity />
             </div>
           </div>
         </section>

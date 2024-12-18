@@ -3,10 +3,6 @@
     "skip-to-content": "Aller au contenu principal"
   },
   "component": {
-    "article-card": {
-      "read-article": "Lire l'article"
-    },
-    "atoms": {},
     "features": {
       "articles": {
         "article-card": {
@@ -24,6 +20,29 @@
       "coding-activity": {
         "loading": "Chargement...",
         "no-data": "Aucune donnée à afficher."
+      },
+      "github-activity": {
+        "error": {
+          "message": "Une erreur s'est produite lors de la récupération des données. \n{message}",
+          "title": "Erreur"
+        },
+        "loading": "Chargement...",
+        "no-activity": "Aucune activité"
+      },
+      "github-event": {
+        "create-event": "Création d'un {refType} sur {repoName}",
+        "delete-event": "Supprimé un {refType} sur {repoName}",
+        "fork-event": "{repoName} fourchu",
+        "issue-comment-event": "A commenté sur {title} (",
+        "issue-event": "{actor} {event} {title} sur {repoName}.",
+        "public-event": "{repoName} open source sur GitHub",
+        "pull-request-event": "Fusion du {title} de {user} dans {repoName}.",
+        "pull-request-review-comment-event": "A commenté la pull request {title} (",
+        "pull-request-review-event": "Demande d'extraction examinée {title} (",
+        "pull-request-review-thread-event": "Marqué un fil de discussion de demande d'extraction comme {action} sur {repoName}",
+        "push-event": "Les commits poussés de {commitCount} vers {repoName}.",
+        "recently": "Récemment",
+        "watch-event": "{repoName} favori"
       },
       "music-activity": {
         "album-cover": "Couverture de l'album pour {albumName}",
@@ -79,6 +98,10 @@
           }
         },
         "description": "J'aime apprendre de nouvelles choses et travailler sur des projets. Voici quelques-unes de mes activités récentes.",
+        "github": {
+          "description": "Je suis un grand fan de GitHub. Voici quelques-uns de mes événements récents.",
+          "title": "Activités"
+        },
         "music": {
           "description": "J'aime écouter de la musique pendant que je travaille. Voici ce que j'écoute récemment.",
           "title": "Musique"
@@ -134,9 +157,39 @@
       "title": "Écrits sur la conception de logiciels, la construction d'entreprise et l'industrie aérospatiale."
     },
     "colophon": {
+      "description": "Informations sur ce site Web",
+      "sections": {
+        "hosting": {
+          "description": "Où se trouve ce site",
+          "title": "Hébergement"
+        },
+        "tech": {
+          "description": "Construit avec des technologies Web de pointe",
+          "title": "Technologie"
+        },
+        "typography": {
+          "description": "Polices et paramètres de type",
+          "title": "Typographie"
+        }
+      },
       "title": "Colophon"
     },
     "contact": {
+      "description": "Contactez-moi",
+      "error": {
+        "description": "Quelque chose s'est mal passé. \nVeuillez réessayer plus tard.",
+        "title": "Erreur"
+      },
+      "form": {
+        "email": "E-mail",
+        "message": "Message",
+        "name": "Nom",
+        "submit": "Envoyer un message"
+      },
+      "success": {
+        "description": "Merci pour votre message. \nJe vous répondrai dans les plus brefs délais.",
+        "title": "Message envoyé"
+      },
       "title": "Contact"
     },
     "global-error": {
@@ -155,8 +208,7 @@
     },
     "not-found": {
       "button": {
-        "back": "",
-        "contact": "Me contacter",
+        "back": "Retourner",
         "home": "Retour à la page d'accueil"
       },
       "description": "La page que vous recherchez n'existe pas. Vous pouvez retourner à la page d'accueil ou me contacter si vous avez besoin d'aide.",
@@ -166,12 +218,27 @@
       "description": "J'ai travaillé sur de nombreux petits projets au fil des années, mais ce sont ceux dont je suis le plus fier. Beaucoup sont open-source, donc si quelque chose vous intéresse, n'hésitez pas à consulter le code et à contribuer si vous avez des idées pour l'améliorer.",
       "not-found": {
         "description": "Description",
-        "suggestions": "",
+        "suggestions": "Désolé, le projet que vous recherchez n'existe pas.",
         "title": "le projet introuvable"
       },
       "title": "Ce que j'ai créé en essayant de laisser ma marque dans l'univers."
     },
     "uses": {
+      "description": "Une liste du matériel et des logiciels que j'utilise pour faire avancer les choses",
+      "sections": {
+        "development": {
+          "description": "Ma configuration préférée pour le codage",
+          "title": "Outils de développement"
+        },
+        "hardware": {
+          "description": "Les outils que j'utilise pour créer",
+          "title": "Matériel"
+        },
+        "productivity": {
+          "description": "Logiciel que j'utilise pour rester organisé",
+          "title": "Productivité"
+        }
+      },
       "title": "Utilisations"
     }
   }

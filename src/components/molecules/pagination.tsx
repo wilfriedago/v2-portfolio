@@ -1,9 +1,10 @@
 import { useTranslations } from 'next-intl'
 
-import { Button } from '@/components/atoms'
-import { ArrowLeftIcon, ArrowRightIcon } from '@/components/atoms/icons'
 import { cx } from '@/utils/cx'
 import type { PaginateMetadata } from '@/utils/paginate'
+
+import { Button } from '../atoms'
+import { ArrowLeftIcon, ArrowRightIcon } from '../atoms/icons'
 
 type PaginationProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> &
   PaginateMetadata & {

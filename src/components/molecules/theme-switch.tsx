@@ -3,8 +3,9 @@
 import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 
-import { MoonToSunLoopIcon, SunToMoonLoopIcon } from '@/components/atoms/icons'
 import { useHasMounted } from '@/hooks'
+
+import { MoonToSunLoopIcon, SunToMoonLoopIcon } from '../atoms/icons'
 
 type ThemeSwitchProps = React.HTMLAttributes<HTMLButtonElement>
 

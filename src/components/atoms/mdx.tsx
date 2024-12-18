@@ -1,4 +1,4 @@
-import * as runtime from 'react/jsx-runtime'
+import { Fragment, jsx, jsxs } from 'react/jsx-runtime'
 
 const sharedComponents = {
   // Add your global components here
@@ -7,7 +7,7 @@ const sharedComponents = {
 function getMDXComponent(code: string) {
   // eslint-disable-next-line sonarjs/code-eval, no-new-func
   const fn = new Function(code)
-  return fn({ ...runtime }).default
+  return fn({ Fragment, jsx, jsxs }).default
 }
 
 interface MDXProps {

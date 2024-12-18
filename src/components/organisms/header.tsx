@@ -1,6 +1,7 @@
-import { Logo, Navbar, ThemeSwitch } from '@/components/molecules'
 import { HEADER_LINKS } from '@/constants'
 import { cx } from '@/utils/cx'
+
+import { Logo, Navbar, ThemeSwitch } from '../molecules'
 
 type HeaderProps = React.HTMLAttributes<HTMLDivElement>
 

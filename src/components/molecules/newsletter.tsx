@@ -1,6 +1,7 @@
-import { Button, Input } from '@/components/atoms'
-import { EnvelopeIcon } from '@/components/atoms/icons'
 import { cx } from '@/utils/cx'
+
+import { Button, Input } from '../atoms'
+import { EnvelopeIcon } from '../atoms/icons'
 
 type NewsletterProps = React.HTMLAttributes<HTMLFormElement> & {
   title?: string

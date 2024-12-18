@@ -3,10 +3,6 @@
     "skip-to-content": "Skip to main content"
   },
   "component": {
-    "article-card": {
-      "read-article": ""
-    },
-    "atoms": {},
     "features": {
       "articles": {
         "article-card": {
@@ -24,6 +20,29 @@
       "coding-activity": {
         "loading": "Loading",
         "no-data": "No data"
+      },
+      "github-activity": {
+        "error": {
+          "message": "An error occurred while fetching the data. {message}",
+          "title": "Error"
+        },
+        "loading": "Loading...",
+        "no-activity": "No activity"
+      },
+      "github-event": {
+        "create-event": "Created a {refType} on {repoName}",
+        "delete-event": "Deleted a {refType} on {repoName}",
+        "fork-event": "Forked {repoName}",
+        "issue-comment-event": "Commented on {title} (#{number})",
+        "issue-event": "{actor} {event} {title} on {repoName}.",
+        "public-event": "Open-sourced {repoName} on GitHub",
+        "pull-request-event": "Merged {user}'s {title} into {repoName}.",
+        "pull-request-review-comment-event": "Commented on pull request {title} (#{number})",
+        "pull-request-review-event": "Reviewed pull request {title} (#{number})",
+        "pull-request-review-thread-event": "Marked a pull request thread as {action} on {repoName}",
+        "push-event": "Pushed {commitCount} commits to {repoName}.",
+        "recently": "Recently",
+        "watch-event": "Starred {repoName}"
       },
       "music-activity": {
         "album-cover": "Album cover for {albumName}",
@@ -79,6 +98,10 @@
           }
         },
         "description": "I enjoy learning new things and working on projects. Here are some of the things I've been up to lately.",
+        "github": {
+          "description": "Things i've been doing on GitHub lately...",
+          "title": "Github"
+        },
         "music": {
           "description": "I enjoy listening to music while I work. Here's what I've been listening to lately.",
           "title": "Music"
@@ -134,9 +157,39 @@
       "title": "Writing on software design, company building, and the aerospace industry."
     },
     "colophon": {
+      "description": "Information about this website",
+      "sections": {
+        "hosting": {
+          "description": "Where this site lives",
+          "title": "Hosting"
+        },
+        "tech": {
+          "description": "Built with cutting-edge web technologies",
+          "title": "Technology"
+        },
+        "typography": {
+          "description": "Fonts and type settings",
+          "title": "Typography"
+        }
+      },
       "title": "Colophon"
     },
     "contact": {
+      "description": "Get in touch with me",
+      "error": {
+        "description": "Something went wrong. Please try again later.",
+        "title": "Error"
+      },
+      "form": {
+        "email": "Email",
+        "message": "Message",
+        "name": "Name",
+        "submit": "Send message"
+      },
+      "success": {
+        "description": "Thank you for your message. I'll get back to you as soon as possible.",
+        "title": "Message sent"
+      },
       "title": "Contact"
     },
     "global-error": {
@@ -156,7 +209,6 @@
     "not-found": {
       "button": {
         "back": "Go back",
-        "contact": "",
         "home": "Go to the homepage"
       },
       "description": "The page you're looking for doesn't exist. You can go back to the homepage or contact me if you need help.",
@@ -172,6 +224,21 @@
       "title": "Things I've made trying to put my dent in the universe."
     },
     "uses": {
+      "description": "A list of hardware and software I use to get things done",
+      "sections": {
+        "development": {
+          "description": "My preferred setup for coding",
+          "title": "Development Tools"
+        },
+        "hardware": {
+          "description": "The tools I use to create",
+          "title": "Hardware"
+        },
+        "productivity": {
+          "description": "Software I use to stay organized",
+          "title": "Productivity"
+        }
+      },
       "title": "Uses"
     }
   }

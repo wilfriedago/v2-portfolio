@@ -1,8 +1,9 @@
 import { format } from 'date-fns'
 
-import { Image, Link } from '@/components/atoms'
-import { BusinessCaseIcon, GraduationCapIcon } from '@/components/atoms/icons'
 import type { Experience } from '@/constants'
+
+import { Image, Link } from '../atoms'
+import { BusinessCaseIcon, GraduationCapIcon } from '../atoms/icons'
 
 export interface TimelineProps {
   experiences: Experience[]
