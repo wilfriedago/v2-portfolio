@@ -2,8 +2,9 @@
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
-import { Link } from '@/components/atoms'
 import { cx } from '@/utils/cx'
+
+import { Link } from '../atoms'
 
 type BackLinkProps = React.ComponentProps<typeof Link>
 

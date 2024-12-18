@@ -4,10 +4,11 @@ import { usePathname } from 'next/navigation'
 
 import { useTranslations } from 'next-intl'
 
-import { Link } from '@/components/atoms'
 import { FOOTER_LINKS, METADATA } from '@/constants'
 import { cx } from '@/utils/cx'
 import { getYear } from '@/utils/date'
+
+import { Link } from '../atoms'
 
 type FooterProps = React.HTMLAttributes<HTMLDivElement>
 

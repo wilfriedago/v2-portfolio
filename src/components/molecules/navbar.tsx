@@ -4,8 +4,9 @@ import { usePathname } from 'next/navigation'
 
 import { motion } from 'motion/react'
 
-import { Link } from '@/components/atoms'
 import { cx } from '@/utils/cx'
+
+import { Link } from '../atoms'
 
 type NavbarProps = React.HTMLAttributes<HTMLUListElement> & {
   items: {

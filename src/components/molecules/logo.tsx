@@ -2,9 +2,10 @@
 
 import { usePathname } from 'next/navigation'
 
-import { Image, Link } from '@/components/atoms'
 import { METADATA, PAGES } from '@/constants'
 import { cx } from '@/utils/cx'
+
+import { Image, Link } from '../atoms'
 
 type LogoProps = React.AnchorHTMLAttributes<HTMLAnchorElement>
 
