@@ -153,6 +153,13 @@ export default function AboutPage() {
           </header>
 
           <div className="flex flex-col gap-y-10">
+            <div className="flex flex-col justify-end gap-y-5">
+              <header className="flex flex-col">
+                <strong>{t('activities.music.title')}</strong>
+                <p className="text-xs">{t('activities.music.description')}</p>
+              </header>
+              <MusicActivity />
+            </div>
             <div className="flex w-full flex-col gap-y-4">
               <header className="flex justify-between">
                 <div className="flex flex-col gap-y-2">
@@ -167,13 +174,6 @@ export default function AboutPage() {
                 </div>
               </header>
               <CodingActivity />
-            </div>
-            <div className="flex flex-col justify-end gap-y-5">
-              <header className="flex flex-col">
-                <strong>{t('activities.music.title')}</strong>
-                <p className="text-xs">{t('activities.music.description')}</p>
-              </header>
-              <MusicActivity />
             </div>
             <div className="flex flex-col justify-end gap-y-5">
               <header className="flex flex-col">
