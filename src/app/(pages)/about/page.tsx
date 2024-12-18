@@ -3,7 +3,8 @@ import { useTranslations } from 'next-intl'
 
 import { Image, Link } from '@/components/atoms'
 import { BriefcaseIcon, GraduationCapIcon } from '@/components/atoms/icons'
-import { CodingActivity, FlipWords, GithubActivity, MusicActivity } from '@/components/molecules'
+import { FlipWords } from '@/components/molecules'
+import { CodingActivity, GithubActivity, MusicActivity } from '@/components/organisms'
 import { EXPERIENCES, METADATA, PAGES, SKILLS, SOCIAL_LINKS } from '@/constants'
 import { getMetadata } from '@/utils/metadata'
 

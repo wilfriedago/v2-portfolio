@@ -3,8 +3,9 @@
 import { useTranslations } from 'next-intl'
 import useSWR from 'swr'
 
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/atoms'
 import { ROUTES } from '@/constants'
+
+import { Tooltip, TooltipContent, TooltipTrigger } from '../atoms'
 
 export function CodingActivity() {
   const t = useTranslations('component.molecules.coding-activity')

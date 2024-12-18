@@ -1,3 +1,6 @@
 export { Banner } from './banner'
+export { CodingActivity } from './coding-activity'
 export { Footer } from './footer'
+export { GithubActivity } from './github-activity'
 export { Header } from './header'
+export { MusicActivity } from './music-activity'

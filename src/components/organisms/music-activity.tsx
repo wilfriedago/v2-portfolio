@@ -5,10 +5,11 @@ import { Fragment } from 'react'
 import { useTranslations } from 'next-intl'
 import useSWR from 'swr'
 
-import { Image, Link } from '@/components/atoms'
-import { BarsLoading, BarsPlaying } from '@/components/atoms/icons'
 import { ROUTES } from '@/constants'
 import { cx } from '@/utils/cx'
+
+import { Image, Link } from '../atoms'
+import { BarsLoading, BarsPlaying } from '../atoms/icons'
 
 export const MusicActivity = () => {
   const t = useTranslations('component.molecules.music-activity')

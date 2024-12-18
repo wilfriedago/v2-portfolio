@@ -7,7 +7,7 @@ import useSWR from 'swr'
 import { ROUTES } from '@/constants'
 
 import { Link } from '../atoms'
-import { GitHubEvent } from './github-event'
+import { GitHubEvent } from '../molecules'
 
 type GithubEvents = RestEndpointMethodTypes['activity']['listPublicEventsForUser']['response']['data']
 
@@ -60,7 +60,12 @@ export const GithubActivity = () => {
   return (
     <div className="flex max-w-2xl flex-col gap-4 text-start text-xs">
       {events.map((event) => (
-        <Link key={event.id} id={`${event.type}-${event.id}`} href={event.repo.url.replace('https://api.github.com/repos/', 'https://github.com/')}>
+        <Link
+          key={event.id}
+          id={`${event.type}-${event.id}`}
+          href={event.repo.url.replace('https://api.github.com/repos/', 'https://github.com/')}
+          className="duration-0 hocus:text-emerald-600 dark:hocus:text-emerald-400"
+        >
           <GitHubEvent event={event} />
         </Link>
       ))}
