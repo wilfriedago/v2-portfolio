@@ -5,7 +5,7 @@ import { getArticle } from '@/features/articles/services'
 
 export const runtime = 'edge'
 
-export const revalidate = 86_400
+export const revalidate = 86400
 
 function toHex(arrayBuffer: ArrayBuffer) {
   return Array.prototype.map.call(new Uint8Array(arrayBuffer), (n: number) => n.toString(16).padStart(2, '0')).join('')

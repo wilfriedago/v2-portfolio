@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 
 import { getStats } from '@/libs/wakatime'
 
-export const revalidate = 86_400
+export const revalidate = 86400
 
 export async function GET() {
   try {

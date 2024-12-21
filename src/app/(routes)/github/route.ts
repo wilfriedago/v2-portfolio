@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 import { octokit } from '@/configs/github'
 import { METADATA } from '@/constants'
 
-export const revalidate = 31_536_000
+export const revalidate = 31536000
 
 export async function GET() {
   try {

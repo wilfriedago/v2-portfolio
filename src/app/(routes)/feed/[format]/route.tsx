@@ -19,7 +19,7 @@ interface GetFeedContext {
 }
 
 export const dynamic = 'force-dynamic'
-export const revalidate = 86_400 // 1 day
+export const revalidate = 86400 // 1 day
 
 export async function GET(_request: NextRequest, { params }: GetFeedContext) {
   const { format } = await params
@@ -62,7 +62,7 @@ export async function GET(_request: NextRequest, { params }: GetFeedContext) {
       email: author.email,
       link: getURL(PAGES.ABOUT)
     },
-    ttl: 86_400,
+    ttl: 86400,
     updated: new Date(),
     copyright: `Copyright ${getYear()}, ${METADATA.author.name}`,
     docs: 'https://www.rssboard.org/rss-specification'

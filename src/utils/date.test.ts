@@ -7,7 +7,7 @@ describe('date utils', () => {
     it('should return the current date in UTC', () => {
       const todayUTC = getTodayUTC()
       const now = new Date()
-      const expectedUTC = new Date(now.getTime() + now.getTimezoneOffset() * 60_000)
+      const expectedUTC = new Date(now.getTime() + now.getTimezoneOffset() * 60000)
 
       // Strip seconds by setting them to zero
       todayUTC.setSeconds(0)
