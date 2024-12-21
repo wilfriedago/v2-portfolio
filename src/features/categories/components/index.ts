@@ -1,1 +1,1 @@
-export { CategoryList } from './category-list'
+export * from './category-list'
