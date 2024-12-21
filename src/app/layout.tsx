@@ -84,7 +84,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                   </svg>
                 </div>
               </div>
-              <div className="relative flex min-h-screen w-full flex-col overflow-hidden">
+              <div className="relative flex min-h-screen w-full flex-col">
                 <Header />
                 <main id="main" className="flex-auto">
                   <div className="mt-16 sm:mt-32 sm:px-8">
