@@ -191,7 +191,6 @@ export default antfu(
       'sonarjs/todo-tag': 'warn',
       'sonarjs/cognitive-complexity': 'warn',
       'sonarjs/prefer-object-literal': 'warn', // Prefer using object literals
-      'sonarjs/no-wildcard-import': 'warn', // Avoid using wildcard imports'
       'sonarjs/unused-import': 'off', // Avoid conflicts with `no-unused-vars`
       'sonarjs/no-dead-store': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
       'sonarjs/no-unused-vars': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
