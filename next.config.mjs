@@ -84,6 +84,7 @@ const nextConfig = {
       { source: '/rss', destination: '/feed/rss.xml' },
       { source: '/atom', destination: '/feed/atom.xml' },
       { source: '/json', destination: '/feed/feed.json' },
+      { source: '/feed.rss', destination: '/feed/rss.xml' },
       { source: '/blog.rss', destination: '/feed/rss.xml' },
       { source: '/blog.atom', destination: '/feed/atom.xml' },
       { source: '/blog.json', destination: '/feed/feed.json' },
