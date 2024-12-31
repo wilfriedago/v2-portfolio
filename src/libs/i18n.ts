@@ -13,7 +13,7 @@ export function validateLocale(locale?: string) {
   if (!locale) {
     return
   }
-  const locales = ['en', 'fr']
+  const locales = ['en', 'fr', 'de']
   return locales.includes(locale) ? locale : undefined
 }
 

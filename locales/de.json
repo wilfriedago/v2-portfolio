@@ -1,0 +1,255 @@
+{
+  "common": {
+    "skip-to-content": "Zum Hauptinhalt springen"
+  },
+  "component": {
+    "features": {
+      "articles": {
+        "article-card": {
+          "read-article": "Artikel lesen"
+        }
+      },
+      "projects": {
+        "view-project": "Projekt ansehen"
+      }
+    },
+    "molecules": {
+      "article-card": {
+        "read-article": "Artikel lesen"
+      },
+      "coding-activity": {
+        "loading": "Laden",
+        "no-data": "Keine Daten"
+      },
+      "github-activity": {
+        "error": {
+          "message": "Beim Abrufen der Daten ist ein Fehler aufgetreten. \n{Nachricht}",
+          "title": "Fehler"
+        },
+        "loading": "Laden...",
+        "no-activity": "Keine Aktivität"
+      },
+      "github-event": {
+        "create-event": "Erstellt einen {refType} auf {repoName}",
+        "delete-event": "Einen {refType} auf {repoName} gelöscht",
+        "fork-event": "Gegabelter {repoName}",
+        "issue-comment-event": "Kommentiert zu {title} (",
+        "issue-event": "{actor} {event} {title} auf {repoName}.",
+        "public-event": "Open-Source-Version von {repoName} auf GitHub",
+        "pull-request-event": "{title} von {user} in {repoName} zusammengeführt.",
+        "pull-request-review-comment-event": "Hat den Pull-Request {title} kommentiert (",
+        "pull-request-review-event": "Überprüfte Pull-Anfrage {title} (",
+        "pull-request-review-thread-event": "Einen Pull-Request-Thread als {action} auf {repoName} markiert",
+        "push-event": "{commitCount}-Commits wurden an {repoName} gesendet.",
+        "recently": "Kürzlich",
+        "watch-event": "Markiert {repoName}"
+      },
+      "music-activity": {
+        "album-cover": "Albumcover für {albumName}",
+        "currently-playing": "Spielt gerade",
+        "discover-artist": "Entdecken Sie {artistName} auf Spotify",
+        "error": "Fehler",
+        "error-occurred": "Beim Abrufen der Daten ist ein Fehler aufgetreten.",
+        "explicit": "Explizit",
+        "listen-on-spotify": "Hören Sie sich {trackName} auf Spotify an",
+        "loading": "Laden...",
+        "please-wait": "Bitte warten...",
+        "recently-played": "Kürzlich gespielt",
+        "unknown-error": "Wir wissen nicht, was passiert ist, aber wir arbeiten daran."
+      },
+      "pagination": {
+        "details": "Angezeigt werden {firstItemPerPage} bis {lastItemPerPage} von {totalItems} {collections}.",
+        "navigate-to-page": "Navigieren Sie zur Seite {page}",
+        "next": "Nächste",
+        "next-title": "Navigieren Sie zur nächsten Seite",
+        "previous": "Vorherige",
+        "previous-title": "Navigieren Sie zur vorherigen Seite",
+        "title": "Pagination"
+      },
+      "theme-switch": {
+        "toggle-dark": "Dunkles Thema umschalten",
+        "toggle-light": "Lichtthema umschalten",
+        "toggle-theme": "Thema umschalten"
+      }
+    },
+    "organisms": {
+      "footer": {
+        "copyright": "© 2022 - {currentYear} {authorName}. \nAlle Rechte vorbehalten."
+      },
+      "header": {
+        "about": "Um",
+        "contact": "Kontakt",
+        "home": "Heim",
+        "projects": "Projekte"
+      }
+    }
+  },
+  "page": {
+    "about": {
+      "activities": {
+        "coding": {
+          "editors": {
+            "description": "Die Editoren, die ich in letzter Zeit verwendet habe.",
+            "title": "Herausgeber"
+          },
+          "languages": {
+            "description": "Die Sprachen, die ich in letzter Zeit verwendet habe.",
+            "title": "Sprachen"
+          }
+        },
+        "description": "Es macht mir Spaß, neue Dinge zu lernen und an Projekten zu arbeiten. \nHier sind einige der Dinge, die ich in letzter Zeit gemacht habe.",
+        "github": {
+          "description": "Dinge, die ich in letzter Zeit auf GitHub gemacht habe ...",
+          "title": "Github"
+        },
+        "music": {
+          "description": "Während ich arbeite, höre ich gerne Musik. \nHier ist, was ich in letzter Zeit gehört habe.",
+          "title": "Musik"
+        },
+        "title": "Aktivitäten"
+      },
+      "avatar-caption": "Was für ein hübscher Teufel ich bin - und noch dazu so bescheiden!",
+      "description[0]": "Computer halten mich schon seit ich denken kann wach. \nAlles begann mit einem Windows XP 32 (x86), P55C, 512 MB RAM und 32 GB Festplatte. \nIch war 13 Jahre alt und ich war süchtig. \nIch habe meine Tage und Nächte damit verbracht, zu lernen, wie ich den Computer dazu bringen kann, das zu tun, was ich von ihm wollte. \nIch war ein Gamer, ein Beatmaker, ein Grafikdesigner, ein Hacker, ein Programmierer und ein Träumer.",
+      "description[1]": "Heutzutage verbringe ich die meiste Zeit mit der Architektur und Entwicklung von APIs. \nVon Beruf bin ich Softwareentwickler, aber im Grunde bin ich immer noch ein neugieriger Junge, der es liebt, Probleme zu lösen, Grenzen zu überschreiten und etwas aus dem Nichts zu erschaffen. \nGanz gleich, ob es darum geht, eleganten Code zu erstellen, intuitive Benutzeroberflächen zu erstellen oder die Leistung zu optimieren, ich liebe es, Ideen zum Leben zu erwecken und Technologie menschlicher zu machen.",
+      "description[2]": "Wenn ich nicht gerade programmiere, erkunde ich neue Produktivitätstools, lese über die neuesten Technologietrends oder höre mir Podcasts an. \nIch bin auch ein großer Fan von Musik. \nIch bin immer für ein gutes Gespräch zu haben, also zögern Sie nicht, mich zu kontaktieren, wenn Sie sich über Technik, Design oder irgendetwas dazwischen unterhalten möchten.",
+      "experiences": {
+        "description": "Ich hatte die Gelegenheit, mit einigen großartigen Unternehmen zusammenzuarbeiten und von einigen der Besten der Branche zu lernen. \nHier finden Sie eine Zusammenfassung meiner beruflichen Laufbahn und meiner Ausbildung.",
+        "title": "Erfahrungen"
+      },
+      "flipWords": [
+        "Liebe.",
+        "Vertrauen.",
+        "verwenden.",
+        "genießen.",
+        "erinnern."
+      ],
+      "skills": {
+        "description": "Ich arbeite in letzter Zeit mit diesen Technologien und Tools. \nHier ist eine Liste der Dinge, die ich verwendet habe.",
+        "title": "Fähigkeiten"
+      },
+      "title": "Hallo, ich bin Will und ich baue digitale Erlebnisse für Menschen"
+    },
+    "blog": {
+      "article": {
+        "published-on": "Veröffentlicht am",
+        "reading-time": "Lesezeit",
+        "word-count": "Wortanzahl"
+      },
+      "categories": {
+        "description": "Eine Beschreibung",
+        "title": "Kategorien"
+      },
+      "description": "Alle meine ausführlichen Gedanken zu Programmierung, Führung, Produktdesign und mehr, chronologisch geordnet.",
+      "not-found": {
+        "button": {
+          "contact": "Kontaktieren Sie mich",
+          "home": "Gehen Sie zurück zum Blog"
+        },
+        "description": "Es ist ein Fehler aufgetreten und der gesuchte Artikel konnte nicht gefunden werden. \nSie können zum Blog zurückkehren oder mich kontaktieren, wenn Sie Hilfe benötigen.",
+        "title": "Es war einmal, ein Artikel ging verloren"
+      },
+      "tags": {
+        "description": "Eine Beschreibung",
+        "title": "Schlagworte"
+      },
+      "title": "Schreiben über Softwaredesign, Firmenaufbau und die Luft- und Raumfahrtindustrie."
+    },
+    "colophon": {
+      "credits": {
+        "title": "Credits"
+      },
+      "description": "Informationen zu dieser Website",
+      "opensource": {
+        "description": "Diese Website ist Open Source und steht jedem zur Nutzung als Inspiration oder Lernmaterial zur Verfügung.",
+        "github": "Den Quellcode finden Sie auf",
+        "title": "Open Source"
+      },
+      "sections": {
+        "hosting": {
+          "description": "",
+          "title": ""
+        },
+        "tech": {
+          "description": "",
+          "title": ""
+        },
+        "typography": {
+          "description": "",
+          "title": ""
+        }
+      },
+      "stack": {
+        "description": "Diese Website wurde mit modernen Webtechnologien erstellt und konzentriert sich auf Leistung, Zugänglichkeit und Entwicklererfahrung.",
+        "title": "Technologie-Stack"
+      },
+      "title": "Kolophon"
+    },
+    "contact": {
+      "description": "Nehmen Sie Kontakt mit mir auf",
+      "error": {
+        "description": "Etwas ist schief gelaufen. \nBitte versuchen Sie es später noch einmal.",
+        "title": "Fehler"
+      },
+      "form": {
+        "email": "E-Mail",
+        "message": "Nachricht",
+        "name": "Name",
+        "submit": "Nachricht senden"
+      },
+      "success": {
+        "description": "Vielen Dank für Ihre Nachricht. \nIch werde mich so schnell wie möglich bei Ihnen melden.",
+        "title": "Nachricht gesendet"
+      },
+      "title": "Kontakt"
+    },
+    "global-error": {
+      "reset": "Versuchen Sie es erneut",
+      "title": "Etwas ist schief gelaufen!"
+    },
+    "home": {
+      "articles": {
+        "title": "Neueste Artikel",
+        "view-more": "Alle Artikel ansehen"
+      },
+      "hero": {
+        "description": "Ich bin Spencer, ein Softwaredesigner und Unternehmer mit Sitz in New York City. \nIch bin der Gründer und CEO von Planetary, wo wir Technologien entwickeln, die es normalen Menschen ermöglichen, den Weltraum nach ihren eigenen Vorstellungen zu erkunden.",
+        "title": "Full-Stack-Softwareentwickler, OSS-Mitarbeiter und gelegentlicher Blogger."
+      }
+    },
+    "not-found": {
+      "button": {
+        "back": "Geh zurück",
+        "home": "Gehen Sie zur Homepage"
+      },
+      "description": "Die gesuchte Seite existiert nicht. \nSie können zur Homepage zurückkehren oder mich kontaktieren, wenn Sie Hilfe benötigen.",
+      "title": "Leider konnten wir diese Seite nicht finden."
+    },
+    "projects": {
+      "description": "Ich habe im Laufe der Jahre an unzähligen kleinen Projekten gearbeitet, aber auf diese bin ich am meisten stolz. \nViele davon sind Open Source. Wenn Sie also etwas sehen, das Ihr Interesse weckt, schauen Sie sich den Code an und tragen Sie bei, wenn Sie Ideen für Verbesserungen haben.",
+      "not-found": {
+        "description": "Beschreibung",
+        "suggestions": "Leider existiert das gesuchte Projekt nicht.",
+        "title": "das nicht gefundene Projekt"
+      },
+      "title": "Dinge, die ich gemacht habe, um dem Universum meinen Stempel aufzudrücken."
+    },
+    "uses": {
+      "description": "Eine Liste der Hardware und Software, die ich verwende, um Dinge zu erledigen",
+      "sections": {
+        "development": {
+          "description": "Mein bevorzugtes Setup zum Codieren",
+          "title": "Entwicklungstools"
+        },
+        "hardware": {
+          "description": "Die Werkzeuge, mit denen ich erstelle",
+          "title": "Hardware"
+        },
+        "productivity": {
+          "description": "Software, die ich verwende, um organisiert zu bleiben",
+          "title": "Produktivität"
+        }
+      },
+      "title": "Verwendungsmöglichkeiten"
+    }
+  }
+}
