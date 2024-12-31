@@ -53,7 +53,7 @@ export function CodingActivity() {
   return (
     <div className="flex md:flex-row">
       <ul className="relative flex w-full flex-col">
-        {stats?.editors.slice(0, 4).map((editor) => (
+        {stats?.editors.slice(0, 5).map((editor) => (
           <Tooltip key={editor.name}>
             <li className="relative flex flex-col gap-y-1">
               <span className="font-mono" style={{ fontSize: '0.4rem' }}>{`${editor.name}`}</span>
@@ -66,7 +66,7 @@ export function CodingActivity() {
         ))}
       </ul>
       <ul className="relative flex w-full flex-col">
-        {stats?.languages.slice(0, 4).map((language) => (
+        {stats?.languages.slice(0, 5).map((language) => (
           <Tooltip key={language.name}>
             <li className="relative flex flex-col items-end gap-y-1">
               <span className="font-mono" style={{ fontSize: '0.4rem' }}>{`${language.name}`}</span>
