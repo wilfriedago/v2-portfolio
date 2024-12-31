@@ -63,6 +63,7 @@
     "eslint.config.mjs",
     "postcss.config.mjs",
     "tailwind.config.mjs",
+    "playwright.config.ts",
     ".velite/**/*.ts",
     ".next/types/**/*.ts"
   ],

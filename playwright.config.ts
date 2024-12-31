@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
+process.loadEnvFile()
+
 const __IS_CI__ = !!process.env['CI']
 
 /**
