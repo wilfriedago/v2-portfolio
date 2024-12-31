@@ -10,7 +10,7 @@ function getMDXComponent(code: string) {
   return fn({ ...runtime }).default
 }
 
-interface MDXProps {
+type MDXProps = {
   code: string
   components?: Record<string, React.ComponentType>
 }

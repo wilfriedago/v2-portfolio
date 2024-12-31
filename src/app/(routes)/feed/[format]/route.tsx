@@ -14,7 +14,7 @@ export async function generateStaticParams() {
   return [...feedFormats].map((format) => ({ format }))
 }
 
-interface GetFeedContext {
+type GetFeedContext = {
   params: Promise<{ format: 'rss.xml' | 'atom.xml' | 'feed.json' }>
 }
 

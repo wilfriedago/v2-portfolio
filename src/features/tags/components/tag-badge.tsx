@@ -1,7 +1,7 @@
 import { CrossIcon } from '@/components/atoms/icons'
 import { cx } from '@/utils/cx'
 
-interface TagBadgeProps extends React.DetailedHTMLProps<React.HTMLAttributes<HTMLSpanElement>, HTMLSpanElement> {
+type TagBadgeProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLSpanElement>, HTMLSpanElement> & {
   selected?: boolean
 }
 

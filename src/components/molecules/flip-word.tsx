@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from 'motion/react'
 
 import { cx } from '@/utils/cx'
 
-interface FlipWordsProps {
+type FlipWordsProps = {
   words: string[]
   duration?: number
   className?: string

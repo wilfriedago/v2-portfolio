@@ -5,7 +5,7 @@ import type { Experience } from '@/constants'
 import { Image, Link } from '../atoms'
 import { BusinessCaseIcon, GraduationCapIcon } from '../atoms/icons'
 
-export interface TimelineProps {
+type TimelineProps = {
   experiences: Experience[]
 }
 

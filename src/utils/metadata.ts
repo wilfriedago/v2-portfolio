@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { METADATA, PAGES, ROUTES } from '@/constants'
 import { getURL } from '@/utils/url'
 
-export interface BaseMetadata {
+export type BaseMetadata = {
   path: string
   title: Exclude<Metadata['title'], null | undefined>
   description?: string
@@ -11,11 +11,11 @@ export interface BaseMetadata {
   keywords?: string[]
 }
 
-export interface WebsiteMetadata extends BaseMetadata {
+export type WebsiteMetadata = BaseMetadata & {
   type: 'website'
 }
 
-export interface ProfileMetadata extends BaseMetadata {
+export type ProfileMetadata = BaseMetadata & {
   type: 'profile'
   firstName?: string
   lastName?: string
@@ -23,7 +23,7 @@ export interface ProfileMetadata extends BaseMetadata {
   gender?: string
 }
 
-export interface ArticleMetadata extends BaseMetadata {
+export type ArticleMetadata = BaseMetadata & {
   type: 'article'
   publishedTime?: string
   modifiedTime?: string

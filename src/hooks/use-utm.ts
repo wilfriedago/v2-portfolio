@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 /**
  * Represents the marketing parameters that can be used for tracking purposes.
  */
-interface MarketingParams {
+type MarketingParams = {
   /**
    * The source of the traffic (e.g., google, newsletter).
    * @default undefined

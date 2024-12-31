@@ -4,7 +4,7 @@ import { createContext } from 'react'
 
 import type { ArticlesAction, ArticlesState } from './reducer'
 
-interface ArticlesContextType {
+type ArticlesContextType = {
   state: ArticlesState
   dispatch: React.Dispatch<ArticlesAction>
 }
