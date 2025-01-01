@@ -3,16 +3,16 @@ export type PaginateOptions = {
   itemsPerPage: number
 }
 
-export type PaginateMetadata = {
+export type PaginateMetadata = PaginateOptions & {
   totalPages: number
   totalItems: number
   hasNextPage: boolean
   hasPreviousPage: boolean
-} & PaginateOptions
+}
 
-export type PaginateResult<T> = {
+export type PaginateResult<T> = PaginateMetadata & {
   items: T[]
-} & PaginateMetadata
+}
 
 export function paginate<T>({ items, itemsPerPage, page }: { items: T[] } & PaginateOptions): PaginateResult<T> {
   const totalItems = items.length
