@@ -131,10 +131,10 @@
   },
   "lint-staged": {
     "*": [
-      "eslint --fix"
+      "eslint"
     ],
-    "*.scss": [
-      "stylelint --fix"
+    "src/**/*.scss": [
+      "stylelint"
     ]
   }
 }
