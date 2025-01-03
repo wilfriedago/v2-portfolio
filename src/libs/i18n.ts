@@ -2,23 +2,35 @@ import { cookies as getCookies, headers as getHeaders } from 'next/headers'
 
 import { getRequestConfig } from 'next-intl/server'
 
-const defaultLocale = 'en'
+const DEFAULT_LOCALE = 'en'
+
+const SUPPORTED_LOCALES = ['en', 'fr', 'de']
 
 const COOKIE_NAME = 'NEXT_LOCALE'
 
 /**
- * Utility function to validate a locale.
+ * Validates and normalizes the provided locale string.
+ *
+ * @param locale - The locale string to validate (e.g., 'en-US').
+ * @returns The normalized locale string if it's supported; otherwise, undefined.
  */
 export function validateLocale(locale?: string) {
   if (!locale) {
     return
   }
-  const locales = ['en', 'fr', 'de']
-  return locales.includes(locale) ? locale : undefined
+
+  const l = locale.toLowerCase().trim()
+
+  return SUPPORTED_LOCALES.includes(l) ? l : undefined
 }
 
 /**
- * Extract locale from headers.
+ * Retrieves and validates the user's locale from the request headers.
+ *
+ * This function fetches the request headers, extracts the primary locale
+ * from the 'accept-language' header, and validates it.
+ *
+ * @returns A promise that resolves to the validated locale string.
  */
 export async function getLocaleFromHeaders() {
   const headers = await getHeaders()
@@ -27,7 +39,9 @@ export async function getLocaleFromHeaders() {
 }
 
 /**
- * Extract locale from cookies.
+ * Retrieves the locale value from cookies and validates it.
+ *
+ * @returns The validated locale string or undefined if not found.
  */
 export async function getLocaleFromCookies() {
   const cookies = await getCookies()
@@ -36,7 +50,9 @@ export async function getLocaleFromCookies() {
 }
 
 /**
- * Set a locale in cookies.
+ * Sets the locale cookie with the specified locale value.
+ *
+ * @param locale - The locale identifier to set in the cookie.
  */
 export async function setLocaleCookie(locale: string) {
   const cookies = await getCookies()
@@ -44,15 +60,17 @@ export async function setLocaleCookie(locale: string) {
 }
 
 /**
- * Resolve the effective locale based on precedence:
- * requestLocale > cookies > headers > defaultLocale.
+ * Resolves the locale based on the provided request locale, cookies, and headers.
+ *
+ * @param requestLocale - A promise that resolves to the desired locale or undefined.
+ * @returns The resolved locale as a string.
  */
 export async function resolveLocale(requestLocale: Promise<string | undefined>) {
   return (
     (await requestLocale)
     ?? (await getLocaleFromCookies())
     ?? (await getLocaleFromHeaders())
-    ?? defaultLocale
+    ?? DEFAULT_LOCALE
   )
 }
 
