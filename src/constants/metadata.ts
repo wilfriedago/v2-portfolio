@@ -37,7 +37,6 @@ export const METADATA = {
 /** Experiences */
 export const EXPERIENCES = [
   {
-    type: 'work',
     title: 'Back-End Software Engineer',
     highlights: [
       'I work as a Backend Software Engineer at BFT Group, where I develop backend services for web and mobile applications.',
@@ -53,9 +52,7 @@ export const EXPERIENCES = [
     }
   },
   {
-    type: 'work',
     title: 'Full-Stack Software Engineer',
-    highlights: [],
     start: new Date(2023, 11, 5),
     end: new Date(2024, 8, 5),
     location: 'Cotonou, Bénin',
@@ -66,41 +63,7 @@ export const EXPERIENCES = [
     }
   },
   {
-    type: 'education',
-    title: 'Back-End Software Engineering',
-    highlights: [
-      'I worked as a Backend Software Engineer at BFT Group, where I developed backend services for web and mobile applications.',
-      'I used technologies like Node.js, Express, MongoDB, and PostgreSQL to build scalable and reliable backend systems.'
-    ],
-    start: new Date(2023, 5, 5),
-    end: new Date(2023, 10, 5),
-    location: 'Cotonou, Bénin',
-    company: {
-      name: 'Sourcemind',
-      logo: '/images/logos/sourcemind.svg',
-      url: 'https://sourcemind.com/benin'
-    }
-  },
-  {
-    type: 'education',
-    title: 'Bachelor of Science in Computer Science',
-    highlights: [
-      'I studied Computer Science at ESGIS Bénin, where I learned the fundamentals of computer science and software engineering.',
-      'I graduated with honors and received my Bachelor of Science degree in Computer Science.'
-    ],
-    start: new Date(2019, 9, 30),
-    end: new Date(2023, 6, 30),
-    location: 'Cotonou, Bénin',
-    company: {
-      name: 'ESGIS Bénin',
-      logo: '/images/logos/esgis.png',
-      url: 'https://www.esgis.bj'
-    }
-  },
-  {
-    type: 'work',
-    title: 'Full-Stack Web Developer (Intern)',
-    highlights: [],
+    title: 'Full-Stack Web Developer (Internship)',
     start: new Date(2022, 12, 1),
     end: new Date(2023, 5, 1),
     location: 'Cotonou, Bénin',
@@ -111,9 +74,7 @@ export const EXPERIENCES = [
     }
   },
   {
-    type: 'work',
-    title: 'Full-Stack Web Developer',
-    highlights: [],
+    title: 'Full-Stack Web Developer (Freelance)',
     start: new Date(2022, 2, 5),
     end: new Date(2024, 8, 1),
     location: 'Cotonou, Bénin',
