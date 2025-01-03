@@ -1,167 +1,258 @@
-import * as headersModule from 'next/headers'
+import { cookies, headers } from 'next/headers'
 
-import { fs, vol } from 'memfs'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { getLocaleFromCookies, getLocaleFromHeaders, getLocales, resolveLocale, setLocaleCookie, validateLocale } from './i18n'
+import { getLocaleFromCookies, getLocaleFromHeaders, resolveLocale, setLocaleCookie, validateLocale } from './i18n'
 
-// Mock implementations
-vi.mock('node:fs/promises')
-vi.mock('next/headers')
+vi.mock('next/headers', () => ({
+  headers: vi.fn(),
+  cookies: vi.fn()
+}))
 
-describe('locale-utils', () => {
+describe('locale Management', () => {
   beforeEach(() => {
     vi.resetAllMocks()
-    // reset the state of in-memory fs
-    vol.reset()
   })
 
-  describe('getLocales', () => {
-    it('should return a list of locales available in the "locales" directory', async () => {
-      vi.mocked(fs.readdir).mockResolvedValue(['en.json', 'fr.json', 'es.json', 'README.md'])
+  describe('validateLocale', () => {
+    it('returns undefined for undefined input', () => {
+      expect(validateLocale()).toBeUndefined()
+    })
 
-      const locales = await getLocales()
+    it('returns undefined for unsupported locale', () => {
+      expect(validateLocale('it')).toBeUndefined()
+    })
 
-      expect(locales).toEqual(['en', 'fr', 'es']) // Filters out README.md
-      expect(fs.readdir).toHaveBeenCalledWith(path.resolve(process.cwd(), 'locales'))
+    it('returns locale for supported locales', () => {
+      expect(validateLocale('en')).toBe('en')
+      expect(validateLocale('fr')).toBe('fr')
+      expect(validateLocale('de')).toBe('de')
+    })
+
+    it('is case-insensitive for supported locales', () => {
+      expect(validateLocale('EN')).toBe('en')
+      expect(validateLocale('Fr')).toBe('fr')
     })
   })
 
   describe('getLocaleFromHeaders', () => {
-    it('should extract the locale from accept-language header and validate it', async () => {
-      const headersMock = { get: vi.fn().mockReturnValue('fr-FR,en;q=0.8') }
-      vi.mocked(headersModule.headers).mockReturnValue(headersMock)
+    it('returns undefined for empty headers', async () => {
+      const mockHeaders = new Map<string, string | null>([
+        ['accept-language', null]
+      ])
 
-      vi.mocked(fs.readdir).mockResolvedValue(['en.json', 'fr.json'])
+      vi.mocked(headers).mockResolvedValue({
+        // @ts-expect-error - ts(2322) - Type 'undefined' is not assignable to type 'string | null'.
+        get: (name: string) => mockHeaders.get(name)
+      })
 
       const locale = await getLocaleFromHeaders()
-
-      expect(locale).toBe('fr')
-      expect(headersMock.get).toHaveBeenCalledWith('accept-language')
+      expect(locale).toBeUndefined()
     })
 
-    it('should return undefined if the header locale is invalid', async () => {
-      const headersMock = { get: vi.fn().mockReturnValue('de-DE,en;q=0.8') }
-      vi.mocked(headersModule.headers).mockReturnValue(headersMock)
+    it('handles malformed accept-language header gracefully', async () => {
+      const mockHeaders = new Map<string, string | null>([
+        ['accept-language', '123, xyz']
+      ])
 
-      vi.mocked(fs.readdir).mockResolvedValue(['en.json', 'fr.json'])
+      vi.mocked(headers).mockResolvedValue({
+        // @ts-expect-error - ts(2322) - Type 'undefined' is not assignable to type 'string | null'.
+        get: (name: string) => mockHeaders.get(name)
+      })
 
       const locale = await getLocaleFromHeaders()
-
       expect(locale).toBeUndefined()
+    })
+
+    it('extracts locale from accept-language header', async () => {
+      const mockHeaders = new Map<string, string | null>([
+        ['accept-language', 'fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7']
+      ])
+
+      vi.mocked(headers).mockResolvedValue({
+        // @ts-expect-error - ts(2322) - Type 'undefined' is not assignable to type 'string | null'.
+        get: (name: string) => mockHeaders.get(name)
+      })
+
+      const locale = await getLocaleFromHeaders()
+      expect(locale).toBe('fr')
+    })
+
+    it('returns undefined for unsupported locale from headers', async () => {
+      const mockHeaders = new Map<string, string | null>([
+        ['accept-language', 'it-IT,it;q=0.9']
+      ])
+
+      vi.mocked(headers).mockResolvedValue({
+        // @ts-expect-error - ts(2322) - Type 'undefined' is not assignable to type 'string | null'.
+        get: (name: string) => mockHeaders.get(name)
+      })
+
+      const locale = await getLocaleFromHeaders()
+      expect(locale).toBeUndefined()
+    })
+
+    it('returns locale from headers when supported', async () => {
+      const mockHeaders = new Map<string, string | null>([
+        ['accept-language', 'de-DE,de;q=0.9']
+      ])
+
+      vi.mocked(headers).mockResolvedValue({
+        // @ts-expect-error - ts(2322) - Type 'undefined' is not assignable to type 'string | null'.
+        get: (name: string) => mockHeaders.get(name)
+      })
+
+      const locale = await getLocaleFromHeaders()
+      expect(locale).toBe('de') // Updated expectation
     })
   })
 
   describe('getLocaleFromCookies', () => {
-    it('should extract the locale from the cookies and validate it', async () => {
-      const cookiesMock = { get: vi.fn().mockReturnValue({ value: 'fr' }) }
-      vi.mocked(headersModule.cookies).mockReturnValue(cookiesMock)
+    it('extracts locale from cookies', async () => {
+      const mockCookies = {
+        get: vi.fn().mockReturnValue({ value: 'en' })
+      } as unknown as Awaited<ReturnType<typeof cookies>>
 
-      vi.mocked(fs.readdir).mockResolvedValue(['en.json', 'fr.json'])
+      vi.mocked(cookies).mockResolvedValue(mockCookies)
 
       const locale = await getLocaleFromCookies()
-
-      expect(locale).toBe('fr')
-      expect(cookiesMock.get).toHaveBeenCalledWith('NEXT_LOCALE')
+      expect(locale).toBe('en')
+      expect(mockCookies.get).toHaveBeenCalledWith('NEXT_LOCALE')
     })
 
-    it('should return undefined if the cookie locale is invalid', async () => {
-      const cookiesMock = { get: vi.fn().mockReturnValue({ value: 'de' }) }
-      vi.mocked(headersModule.cookies).mockReturnValue(cookiesMock)
+    it('returns undefined for unsupported locale in cookies', async () => {
+      const mockCookies = {
+        get: vi.fn().mockReturnValue({ value: 'it' })
+      } as unknown as Awaited<ReturnType<typeof cookies>>
 
-      vi.mocked(fs.readdir).mockResolvedValue(['en.json', 'fr.json'])
+      vi.mocked(cookies).mockResolvedValue(mockCookies)
 
-      const locale = getLocaleFromCookies()
-
-      expect(locale).toBeUndefined()
-    })
-  })
-
-  describe('validateLocale', () => {
-    it('should return the locale if it exists in the available locales', async () => {
-      vi.mocked(fs.readdir).mockResolvedValue(['en.json', 'fr.json'])
-
-      const locale = await validateLocale('fr')
-
-      expect(locale).toBe('fr')
-    })
-
-    it('should return undefined for invalid locales', async () => {
-      vi.mocked(fs.readdir).mockResolvedValue(['en.json', 'fr.json'])
-
-      const locale = await validateLocale('de')
-
+      const locale = await getLocaleFromCookies()
       expect(locale).toBeUndefined()
     })
 
-    it('should return undefined if no locale is provided', async () => {
-      const locale = await validateLocale()
+    it('returns undefined when no cookie is set', async () => {
+      const mockCookies = {
+        get: vi.fn().mockReturnValue(undefined)
+      } as unknown as Awaited<ReturnType<typeof cookies>>
 
+      vi.mocked(cookies).mockResolvedValue(mockCookies)
+
+      const locale = await getLocaleFromCookies()
       expect(locale).toBeUndefined()
+    })
+
+    it('returns locale from cookies when supported', async () => {
+      const mockCookies = {
+        get: vi.fn().mockReturnValue({ value: 'de' })
+      } as unknown as Awaited<ReturnType<typeof cookies>>
+
+      vi.mocked(cookies).mockResolvedValue(mockCookies)
+
+      const locale = await getLocaleFromCookies()
+      expect(locale).toBe('de') // Updated expectation
+      expect(mockCookies.get).toHaveBeenCalledWith('NEXT_LOCALE')
     })
   })
 
   describe('setLocaleCookie', () => {
-    it('should set the locale cookie', async () => {
-      const cookiesMock = { set: vi.fn() }
-      vi.mocked(headersModule.cookies).mockReturnValue(cookiesMock)
+    it('sets locale cookie', async () => {
+      const mockCookies = {
+        set: vi.fn()
+      } as unknown as Awaited<ReturnType<typeof cookies>>
+
+      vi.mocked(cookies).mockResolvedValue(mockCookies)
 
       await setLocaleCookie('fr')
-
-      expect(cookiesMock.set).toHaveBeenCalledWith('NEXT_LOCALE', 'fr')
+      expect(mockCookies.set).toHaveBeenCalledWith('NEXT_LOCALE', 'fr')
     })
   })
 
   describe('resolveLocale', () => {
-    it('should resolve the locale based on requestLocale > cookies > headers > defaultLocale', async () => {
-      vi.mocked(fs.readdir).mockResolvedValue(['en.json', 'fr.json'])
-
-      // Mock request locale
+    it('uses requestLocale when provided', async () => {
       const requestLocale = Promise.resolve('fr')
 
-      // Mock cookies
-      const cookiesMock = { get: vi.fn().mockReturnValue({ value: 'en' }) }
-      vi.mocked(headersModule.cookies).mockReturnValue(cookiesMock)
-
-      // Mock headers
-      const headersMock = { get: vi.fn().mockReturnValue('de-DE,en;q=0.8') }
-      vi.mocked(headersModule.headers).mockReturnValue(headersMock)
-
-      const resolvedLocale = await resolveLocale(requestLocale)
-
-      expect(resolvedLocale).toBe('fr') // Precedence: requestLocale > cookies > headers > default
+      const locale = await resolveLocale(requestLocale)
+      expect(locale).toBe('fr')
     })
 
-    it('should fall back to cookies, then headers, then defaultLocale', async () => {
-      vi.mocked(fs.readdir).mockResolvedValue(['en.json', 'fr.json'])
+    it('falls back to cookie locale', async () => {
+      const requestLocale = Promise.resolve(undefined)
 
-      const requestLocale = Promise.resolve()
+      const mockCookies = {
+        get: vi.fn().mockReturnValue({ value: 'en' })
+      } as unknown as Awaited<ReturnType<typeof cookies>>
 
-      const cookiesMock = { get: vi.fn().mockReturnValue({ value: 'fr' }) }
-      vi.mocked(headersModule.cookies).mockReturnValue(cookiesMock)
+      vi.mocked(cookies).mockResolvedValue(mockCookies)
 
-      const headersMock = { get: vi.fn().mockReturnValue('en-US,en;q=0.8') }
-      vi.mocked(headersModule.headers).mockReturnValue(headersMock)
-
-      const resolvedLocale = await resolveLocale(requestLocale)
-
-      expect(resolvedLocale).toBe('fr') // Precedence: cookies > headers > default
+      const locale = await resolveLocale(requestLocale)
+      expect(locale).toBe('en')
     })
 
-    it('should fall back to the default locale if no other locale is available', async () => {
-      vi.mocked(fs.readdir).mockResolvedValue(['en.json', 'fr.json'])
+    it('falls back to headers locale', async () => {
+      const requestLocale = Promise.resolve(undefined)
 
-      const requestLocale = Promise.resolve()
+      const mockCookies = {
+        get: vi.fn().mockReturnValue(undefined)
+      } as unknown as Awaited<ReturnType<typeof cookies>>
 
-      const cookiesMock = { get: vi.fn().mockReturnValue() }
-      vi.mocked(headersModule.cookies).mockReturnValue(cookiesMock)
+      vi.mocked(cookies).mockResolvedValue(mockCookies)
 
-      const headersMock = { get: vi.fn().mockReturnValue() }
-      vi.mocked(headersModule.headers).mockReturnValue(headersMock)
+      const mockHeaders = new Map<string, string | null>([
+        ['accept-language', 'fr-FR,fr;q=0.9']
+      ])
 
-      const resolvedLocale = await resolveLocale(requestLocale)
+      vi.mocked(headers).mockResolvedValue({
+        // @ts-expect-error - ts(2322) - Type 'undefined' is not assignable to type 'string | null'.
+        get: (key: string) => mockHeaders.get(key)
+      })
 
-      expect(resolvedLocale).toBe('en') // Falls back to defaultLocale
+      const locale = await resolveLocale(requestLocale)
+      expect(locale).toBe('fr')
+    })
+
+    it('falls back to default locale', async () => {
+      const requestLocale = Promise.resolve(undefined)
+
+      const mockCookies = {
+        get: vi.fn().mockReturnValue(undefined)
+      } as unknown as Awaited<ReturnType<typeof cookies>>
+
+      vi.mocked(cookies).mockResolvedValue(mockCookies)
+
+      const mockHeaders = new Map<string, string | null>([
+        ['accept-language', 'it-IT,it;q=0.9']
+      ])
+
+      vi.mocked(headers).mockResolvedValue({
+        // @ts-expect-error - ts(2322) - Type 'undefined' is not assignable to type 'string | null'.
+        get: (key: string) => mockHeaders.get(key)
+      }) as unknown as Awaited<ReturnType<typeof headers>>
+
+      const locale = await resolveLocale(requestLocale)
+      expect(locale).toBe('en')
+    })
+
+    it('falls back to headers locale when supported', async () => {
+      const requestLocale = Promise.resolve(undefined)
+
+      const mockCookies = {
+        get: vi.fn().mockReturnValue(undefined)
+      } as unknown as Awaited<ReturnType<typeof cookies>>
+
+      vi.mocked(cookies).mockResolvedValue(mockCookies)
+
+      const mockHeaders = new Map<string, string | null>([
+        ['accept-language', 'de-DE,de;q=0.9']
+      ])
+
+      vi.mocked(headers).mockResolvedValue({
+        // @ts-expect-error - ts(2322) - Type 'undefined' is not assignable to type 'string | null'.
+        get: (key: string) => mockHeaders.get(key)
+      })
+
+      const locale = await resolveLocale(requestLocale)
+      expect(locale).toBe('de') // Updated expectation
     })
   })
 })
