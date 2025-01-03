@@ -40,7 +40,9 @@ export async function GET({ nextUrl: { searchParams } }: NextRequest) {
 
   const verifyToken = toHex(await crypto.subtle.sign('HMAC', await key, new TextEncoder().encode(JSON.stringify({ id }))))
 
-  if (token !== verifyToken) {
+  const isValidToken = token === verifyToken
+
+  if (!isValidToken) {
     return new Response(
       JSON.stringify({
         type: 'https://httpstatuses.com/401',
