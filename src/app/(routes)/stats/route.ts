@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server'
 
 import { getStats } from '@/libs/wakatime'
 
-export const revalidate = 86400
+export const dynamic = 'force-dynamic'
+export const revalidate = 24 * 60 * 60 // 24h * 60m * 60s = 86400s = 1d
 
 export async function GET() {
   try {
@@ -10,7 +11,7 @@ export async function GET() {
     return NextResponse.json({ editors, categories, languages, operating_systems }, {
       headers: {
         'Content-Type': 'application/json',
-        'Cache-Control': 'max-age=60, s-maxage=86400',
+        'Cache-Control': 'max-age=86400, s-maxage=86400',
         'CDN-Cache-Control': 'max-age=86400',
         'Cloudflare-CDN-Cache-Control': 'max-age=86400',
         'Vercel-CDN-Cache-Control': 'max-age=86400'

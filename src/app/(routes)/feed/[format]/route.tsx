@@ -10,18 +10,13 @@ import { getURL } from '@/utils/url'
 
 const feedFormats = new Set(['rss.xml', 'atom.xml', 'feed.json'])
 
+export const dynamic = 'force-dynamic'
+export const revalidate = 24 * 60 * 60 // 24h * 60m * 60s = 86400s = 1d
 export async function generateStaticParams() {
   return [...feedFormats].map((format) => ({ format }))
 }
 
-type GetFeedContext = {
-  params: Promise<{ format: 'rss.xml' | 'atom.xml' | 'feed.json' }>
-}
-
-export const dynamic = 'force-dynamic'
-export const revalidate = 86400 // 1 day
-
-export async function GET(_request: NextRequest, { params }: GetFeedContext) {
+export async function GET(_request: NextRequest, { params }: { params: Promise<{ format: 'rss.xml' | 'atom.xml' | 'feed.json' }> }) {
   const { format } = await params
 
   if (!feedFormats.has(format)) {
