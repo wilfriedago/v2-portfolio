@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react(), tsconfigPaths()],
   logLevel: process.env['CI'] ? 'info' : 'warn',
   test: {
-    include: ['src/**/*.{test,spec}.?(c|m)[jt]s?(x)'],
+    include: ['src/**/*.test.?(c|m)[jt]s?(x)'],
     environment: 'jsdom',
     reporters: process.env['CI'] ? ['github-actions'] : ['verbose'],
     coverage: {
