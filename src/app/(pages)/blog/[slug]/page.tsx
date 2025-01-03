@@ -101,8 +101,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <article className="mdx w-8/12">
           <Mdx code={article.code} />
         </article>
-        <aside className="sticky top-40 hidden h-fit w-4/12 lg:block">
-          <TableOfContent headings={article.toc} className="ml-8 max-w-64 border-l-2 border-zinc-200 dark:border-zinc-700" />
+        <aside className="hidden lg:block lg:w-4/12">
+          <div className="sticky top-24 max-h-[calc(100vh-6rem)] overflow-y-auto">
+            <TableOfContent headings={article.toc} className="ml-8 max-w-64 border-l-2 border-zinc-200 dark:border-zinc-700" />
+          </div>
         </aside>
       </div>
 
