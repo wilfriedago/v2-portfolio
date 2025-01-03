@@ -48,8 +48,6 @@ const nextConfig = {
       { source: '/blog.atom', destination: '/feed/atom.xml' },
       { source: '/blog.json', destination: '/feed/feed.json' },
       { source: '/blog.feed', destination: '/feed/rss.xml' },
-      { source: '/blog.rss.xml', destination: '/feed/rss.xml' },
-      { source: '/blog.atom.xml', destination: '/feed/atom.xml' },
       { source: '/blog/feed', destination: '/feed/rss.xml' },
       { source: '/blog/rss', destination: '/feed/rss.xml' },
       { source: '/blog/atom', destination: '/feed/atom.xml' },
@@ -57,7 +55,6 @@ const nextConfig = {
       { source: '/blog/feed.xml', destination: '/feed/rss.xml' },
       { source: '/blog/rss.xml', destination: '/feed/rss.xml' },
       { source: '/blog/atom.xml', destination: '/feed/atom.xml' },
-      { source: '/blog/json.json', destination: '/feed/feed.json' },
       // Misc
       { source: '/resume', destination: '/pdfs/RESUME_WILFRIED_AGO.pdf' },
       { source: '/resume.pdf', destination: '/pdfs/RESUME_WILFRIED_AGO.pdf' },
