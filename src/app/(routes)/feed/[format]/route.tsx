@@ -90,13 +90,6 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
     })
   }
 
-  feed.addItem({
-    link: 'https://follow.is',
-    title: 'Next Follow Feed Verification',
-    description: 'This message is used to verify that this feed (feedId:83802370872873984) belongs to me (userId:67900033190561792). Join me in enjoying the next generation information browser https://follow.is.',
-    date: new Date('2024-11-25T10:30:00Z')
-  })
-
   const responses = {
     'rss.xml': { content: feed.rss2(), contentType: 'application/xml' },
     'atom.xml': { content: feed.atom1(), contentType: 'application/xml' },
