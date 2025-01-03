@@ -20,8 +20,7 @@ import {
 export const METADATA = {
   title: 'Wilfried AGO – Full-stack Software Engineer',
   description: 'My personal portfolio website',
-  locale: 'en_US',
-  url: process.env['NEXT_PUBLIC_SITE_URL'] ?? 'https://localhost:3000',
+  url: process.env['NEXT_PUBLIC_SITE_URL'] ?? 'http://localhost:3000',
   author: {
     handle: '@wilfriedago',
     name: 'Wilfried AGO',
@@ -31,6 +30,10 @@ export const METADATA = {
     avatarUrl: '/images/me.jpg',
     country: 'Benin',
     resume: '/resume.pdf'
+  },
+  blog: {
+    title: 'Wilfried AGO Blog',
+    description: 'My personal blog where I write about software engineering, web development, and more.'
   }
 }
 
