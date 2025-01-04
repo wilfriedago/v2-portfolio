@@ -15,7 +15,7 @@ export const ProjectCard = ({ project, className, ...props }: ProjectCardProps) 
   const { title, description, icon, preview, tags, slug } = project
 
   return (
-    <div className={cx('group/card relative h-60 min-h-60 overflow-hidden rounded-lg bg-transparent md:h-80', className)} {...props}>
+    <div className={cx('group/card relative h-60 min-h-60 overflow-hidden rounded-md bg-transparent md:h-80', className)} {...props}>
       <div className="relative size-full">
         <Image
           src={preview.src}
@@ -50,7 +50,7 @@ export const ProjectCard = ({ project, className, ...props }: ProjectCardProps) 
           <p className="text-sm text-zinc-200">{description}</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {tags.map((tag) => (
-              <li key={tag} style={{ fontSize: '0.7rem' }} className="pointer-events-none rounded-full border border-emerald-600/50 bg-emerald-800/50 px-2 py-1 text-emerald-200">
+              <li key={tag} className="pointer-events-none rounded-xl border border-emerald-600/50 bg-emerald-800/50 px-1 py-0.5 text-xs text-emerald-200">
                 {tag}
               </li>
             ))}
