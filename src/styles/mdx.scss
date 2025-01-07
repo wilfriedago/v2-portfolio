@@ -9,9 +9,13 @@
   h6 {
     @apply relative self-start;
 
-    &:hover > a[class*='anchor'],
-    &:focus > a[class*='anchor'] {
-      @apply visible opacity-100 -ml-10;
+    [class*='anchor'] {
+      @apply -ml-5 opacity-0 transition-opacity text-xl text-emerald-500;
+    }
+
+    &:hover > [class*='anchor'],
+    &:focus > [class*='anchor'] {
+      @apply visible opacity-100;
     }
   }
 
