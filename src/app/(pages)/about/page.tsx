@@ -164,8 +164,8 @@ export default function AboutPage() {
             <div className="flex w-full flex-col gap-y-4">
               <header className="flex justify-between">
                 <div className="flex flex-col gap-y-2">
-                  <strong>{t('activities.coding.editors.title')}</strong>
-                  <p className="text-xs">{t('activities.coding.editors.description')}</p>
+                  <strong>{t('activities.coding.apps.title')}</strong>
+                  <p className="text-xs">{t('activities.coding.apps.description')}</p>
                 </div>
                 <div className="flex flex-col items-end gap-y-2">
                   <strong>

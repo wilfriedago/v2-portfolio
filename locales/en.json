@@ -88,9 +88,9 @@
     "about": {
       "activities": {
         "coding": {
-          "editors": {
-            "description": "The editors I've been using lately.",
-            "title": "Editors"
+          "apps": {
+            "description": "Apps I've been working on lately.",
+            "title": "Apps"
           },
           "languages": {
             "description": "The languages I've been using lately.",
