@@ -59,7 +59,11 @@ const nextConfig = {
       { source: '/resume', destination: '/pdfs/RESUME_WILFRIED_AGO.pdf' },
       { source: '/resume.pdf', destination: '/pdfs/RESUME_WILFRIED_AGO.pdf' },
       { source: '/cv', destination: '/pdfs/CV_WILFRIED_AGO.pdf' },
-      { source: '/cv.pdf', destination: '/pdfs/CV_WILFRIED_AGO.pdf' }
+      { source: '/cv.pdf', destination: '/pdfs/CV_WILFRIED_AGO.pdf' },
+      // i18n
+      { source: '/en', destination: '/?lang=en' },
+      { source: '/fr', destination: '/?lang=fr' },
+      { source: '/.well-known/security.txt', destination: '/security.txt' }
     ]
   }
 }
