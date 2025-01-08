@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import Script from 'next/script'
 
 import { getTranslations } from 'next-intl/server'
 
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: ArticlePageProps) {
     return getMetadata({
       type: 'website',
       path: '/blog/404',
-      title: { absolute: `Article Not Found - ${METADATA.author.name} Blog` },
+      title: { absolute: `Article Not Found - ${METADATA.blog.title}` },
       description: 'Something went wrong and the article you\'re looking for couldn\'t be found.',
       keywords: ['404', 'not found']
     })
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: ArticlePageProps) {
     type: 'article',
     path: article.permalink,
     imageUrl: article.ogImageUrl,
-    title: { absolute: `${article.title} - ${METADATA.author.name} Blog` },
+    title: { absolute: `${article.title} - ${METADATA.blog.title}` },
     description: article.description,
     section: article.category,
     category: article.category,
@@ -61,11 +62,16 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const { wordCount, readingTime } = article.metadata
 
   return (
-    <section className="flex flex-col items-start space-y-8">
+    <div className="space-y-8">
       <BackLink href={PAGES.BLOG} title="Back to blog" />
+
       <header className="max-w-4xl space-y-4">
-        <h1 style={{ viewTransitionName: `article-${slug}-title` }}>{article.title}</h1>
+        <h1 style={{ viewTransitionName: `article-${slug}-title` }}>
+          {article.title}
+        </h1>
+
         <p>{article.description}</p>
+
         <p className="flex gap-2 font-mono text-xs">
           <span title={`This article was published on ${publishedDate}.`}>
             <span className="sr-only">{t('published-on')}</span>
@@ -86,6 +92,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <span>{`${wordCount} words`}</span>
           </span>
         </p>
+
         <ul className="flex flex-wrap gap-2">
           {article.tags.map((tag) => (
             <li key={tag}>
@@ -101,6 +108,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <article className="mdx w-8/12">
           <Mdx code={article.code} />
         </article>
+
         <aside className="hidden lg:block lg:w-4/12">
           <div className="sticky top-24 max-h-[calc(100vh-6rem)] overflow-y-auto">
             <TableOfContent headings={article.toc} className="ml-8 max-w-64 border-l-2 border-zinc-200 dark:border-zinc-700" />
@@ -108,19 +116,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </aside>
       </div>
 
-      {/*
-      <footer>
-        test
-      </footer>
-      */}
+      <footer>test</footer>
 
-      {/* eslint-disable-next-line react-dom/no-dangerously-set-innerhtml */}
-      <script
+      <Script
         type="application/ld+json"
         id={`ld+json-${article.slug}`}
         nonce="ce40eb49"
+        // eslint-disable-next-line react-dom/no-dangerously-set-innerhtml
         dangerouslySetInnerHTML={{ __html: JSON.stringify(article.jsonLd) }}
       />
-    </section>
+    </div>
   )
 }

@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <>
       <BackLink href={PAGES.PROJECTS} title="Back to projects" className="mb-10" />
-      <div className="flex flex-col items-center border-b border-zinc-200/10 pb-10">
+      <div className="flex flex-col items-center gap-y-5 border-b border-zinc-200/10 pb-10">
         <Image
           src={project.preview.src}
           alt={project.title}
@@ -56,11 +56,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           height={350}
           blurDataURL={project.preview.blurDataURL}
           style={{ viewTransitionName: `project-${slug}-image` }}
-          className="mb-10 aspect-video w-4/5 rounded-lg object-cover object-center"
+          className="aspect-video w-4/5 rounded-lg object-cover object-center"
         />
-        <span className="mb-5 font-mono text-xs">{format(project.createdAt)}</span>
-        <h1 className="mb-5 text-4xl font-bold" style={{ viewTransitionName: `project-${slug}-title` }}>{project.title}</h1>
-        <p className="mb-5 text-sm">{project.description}</p>
+        <span className="font-mono text-xs">{format(project.createdAt)}</span>
+        <h1 className="text-3xl font-bold sm:text-4xl" style={{ viewTransitionName: `project-${slug}-title` }}>{project.title}</h1>
+        <p className="text-center text-sm">{project.description}</p>
         <ul className="flex gap-x-5">
           {project.contributors.map((contributor) => (
             <li key={contributor.name} className="flex items-center gap-2" title={`${contributor.name} worked on this project as a ${contributor.role}`}>

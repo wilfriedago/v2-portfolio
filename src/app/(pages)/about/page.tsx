@@ -2,7 +2,7 @@ import { format } from 'date-fns'
 import { useTranslations } from 'next-intl'
 
 import { Image, Link } from '@/components/atoms'
-import { BriefcaseIcon, GraduationCapIcon } from '@/components/atoms/icons'
+import { BriefcaseIcon } from '@/components/atoms/icons'
 import { FlipWords } from '@/components/molecules'
 import { CodingActivity, GithubActivity, MusicActivity } from '@/components/organisms'
 import { EXPERIENCES, METADATA, PAGES, SKILLS, SOCIAL_LINKS } from '@/constants'
@@ -12,7 +12,7 @@ export const metadata = getMetadata({
   type: 'profile',
   path: PAGES.ABOUT,
   title: 'About',
-  description: 'I\'m Spencer Sharp. I live in New York City, where I design the future.',
+  description: 'Learn more about the author, their skills, experiences, and activities.',
   keywords: ['bio', 'biography', 'information', 'about', 'career']
 })
 
@@ -37,7 +37,7 @@ export default function AboutPage() {
         </figcaption>
       </figure>
 
-      <div className="flex flex-col gap-y-14 lg:order-first lg:row-span-2">
+      <div className="flex flex-col gap-y-16 lg:order-first lg:row-span-2">
         <section id="about" className="space-y-5">
           <header>
             <h1 className="mb-10 mt-0 lg:mt-20">
@@ -68,7 +68,7 @@ export default function AboutPage() {
               <li key={skill.name} className="block">
                 <span className="flex min-h-9 cursor-default items-center gap-1.5 rounded-md border border-zinc-400/50 py-1.5 pl-3 pr-3.5 font-medium transition-colors hover:bg-emerald-500/10">
                   <skill.icon className="size-4" />
-                  <span className="text-sm">{skill.name}</span>
+                  <span className="text-sm dark:text-zinc-200">{skill.name}</span>
                 </span>
               </li>
             ))}
@@ -81,15 +81,15 @@ export default function AboutPage() {
             <p>{t('experiences.description')}</p>
           </header>
           <div className="relative mx-auto flex max-w-3xl items-center divide-zinc-800">
-            <div className="absolute left-4 hidden h-full w-0.5 bg-gradient-to-b from-emerald-600 to-transparent md:block" />
+            <div className="absolute left-4 hidden h-full w-1 bg-gradient-to-b from-emerald-600 to-transparent md:block" />
             <ul className="ml-0 divide-y pb-0 dark:divide-zinc-800 md:ml-16 md:pb-20">
               {EXPERIENCES.map((experience) => (
-                <li key={experience.title} className="py-8 first:pt-0">
+                <li key={experience.title} className="py-6 first:pt-0 sm:py-8">
                   <div>
                     <div className="flex flex-col justify-between md:flex-row">
                       <h3 className="relative text-sm">
                         <div className="absolute left-[-72px] hidden size-12 items-center justify-center rounded-full border-2 border-emerald-600 bg-zinc-50 dark:bg-zinc-800 md:flex">
-                          {experience.type === 'education' ? (<GraduationCapIcon className="size-6" />) : (<BriefcaseIcon className="size-6" />)}
+                          <BriefcaseIcon className="size-6" />
                         </div>
                         {experience.title}
                       </h3>
@@ -99,11 +99,9 @@ export default function AboutPage() {
                     </div>
                     <div className="relative flex w-full justify-between">
                       <p>
-                        {experience.type === 'work' && (
-                          <time className="text-sm" dateTime={experience.start.toISOString()}>
-                            {`${format(experience.start, 'MMM yyyy')} - `}
-                          </time>
-                        )}
+                        <time className="text-sm" dateTime={experience.start.toISOString()}>
+                          {`${format(experience.start, 'MMM yyyy')} - `}
+                        </time>
                         <time className="text-sm" dateTime={experience.end.toISOString()}>
                           {format(experience.end, 'MMM yyyy')}
                         </time>
@@ -111,7 +109,7 @@ export default function AboutPage() {
                     </div>
                     <p className="text-sm">{experience.location}</p>
                   </div>
-                  {experience.highlights.length > 0 && (
+                  {experience.highlights && (
                     <ul className="mt-4 list-disc">
                       {experience.highlights.map((highlight) => (
                         <li key={highlight} className="ml-4">
@@ -129,7 +127,7 @@ export default function AboutPage() {
         </section>
       </div>
 
-      <div className="flex flex-col gap-y-14 p-0 lg:pl-20">
+      <div className="flex flex-col gap-y-16 p-0 lg:pl-20">
         <section id="socials" className="relative space-y-5 lg:order-last lg:self-end lg:pr-10">
           <ul className="flex flex-col gap-y-5">
             {SOCIAL_LINKS.map((link) => (
