@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl'
 
 import { Link } from '@/components/atoms'
+import { ArrowLongRightIcon } from '@/components/atoms/icons'
 import { Newsletter } from '@/components/molecules'
 import { PAGES, SOCIAL_LINKS } from '@/constants'
 import { ArticleCard } from '@/features/articles/components'
@@ -12,7 +13,7 @@ export const metadata = getMetadata({
   path: PAGES.HOME,
   title: { absolute: 'Wilfried AGO - Full-stack Software Engineer' },
   description: 'I\'m a full-stack software engineer from Benin 🇧🇯. Visit my website to learn more about me and my projects',
-  keywords: ['open-source', 'full-stack', 'software engineer', 'benin', 'bio', 'developer', 'portfolio', 'development', 'android', 'web']
+  keywords: ['open-source', 'full-stack', 'software engineer', 'Benin', 'bio', 'developer', 'portfolio', 'development', 'android', 'web']
 })
 
 export default function HomePage() {
@@ -20,8 +21,8 @@ export default function HomePage() {
   const { items: articles } = getAllArticles()
 
   return (
-    <>
-      <section aria-label="Hero section" className="max-w-4xl space-y-6">
+    <div className="space-y-10 sm:space-y-20">
+      <section id="hero" aria-label="Hero section" className="max-w-4xl space-y-6">
         <h1>{t('hero.title')}</h1>
         <p>{t('hero.description')}</p>
         <ul className="flex">
@@ -39,7 +40,7 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
-      <section aria-label="Main section" className="mx-auto grid max-w-xl grid-cols-1 gap-20 px-0 lg:max-w-none lg:grid-cols-2 lg:px-5">
+      <section aria-label="Main section" className="mx-auto grid max-w-xl grid-cols-1 gap-20 lg:max-w-none lg:grid-cols-2">
         <div className="flex flex-col gap-10">
           <h2>{t('articles.title')}</h2>
 
@@ -49,14 +50,15 @@ export default function HomePage() {
             ))}
           </div>
 
-          <Link href={PAGES.BLOG} title="View more articles" className="mt-5 w-fit text-sm underline">
+          <Link href={PAGES.BLOG} title="View more articles" className="group/link flex w-fit items-center text-sm hocus:underline">
             {t('articles.view-more')}
+            <ArrowLongRightIcon className="size-4 translate-x-1 transition-transform duration-200 ease-in-out group-hocus/link:translate-x-2" />
           </Link>
         </div>
         <div className="flex flex-col gap-10 justify-self-end">
           <Newsletter />
         </div>
       </section>
-    </>
+    </div>
   )
 }
