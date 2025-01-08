@@ -4,7 +4,7 @@ import { octokit } from '@/configs/github'
 import { METADATA } from '@/constants'
 
 export const dynamic = 'force-dynamic'
-export const revalidate = 24 * 60 * 60 // 24h * 60m * 60s = 86400s = 1d
+export const revalidate = 86400 // 24h * 60m * 60s = 86400s = 1d
 
 export async function GET() {
   try {

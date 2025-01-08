@@ -4,8 +4,7 @@ import type { NextRequest } from 'next/server'
 import { getArticle } from '@/features/articles/services'
 
 export const runtime = 'edge'
-
-export const revalidate = 86400
+export const revalidate = 86400 // 24h * 60m * 60s = 86400s = 1d
 
 function toHex(arrayBuffer: ArrayBuffer) {
   return Array.prototype.map.call(new Uint8Array(arrayBuffer), (n: number) => n.toString(16).padStart(2, '0')).join('')

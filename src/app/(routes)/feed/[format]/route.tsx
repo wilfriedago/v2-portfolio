@@ -11,7 +11,8 @@ import { getURL } from '@/utils/url'
 const feedFormats = new Set(['rss.xml', 'atom.xml', 'feed.json'])
 
 export const dynamic = 'force-dynamic'
-export const revalidate = 24 * 60 * 60 // 24h * 60m * 60s = 86400s = 1d
+export const revalidate = 86400 // 24h * 60m * 60s = 86400s = 1d
+
 export async function generateStaticParams() {
   return [...feedFormats].map((format) => ({ format }))
 }
