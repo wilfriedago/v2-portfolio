@@ -54,7 +54,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <ViewTransitions>
       <html lang={locale} dir="ltr" className={cx(inter.variable, IBMPlexMono.variable)} suppressHydrationWarning>
-        <body className="mx-auto h-full max-w-screen-2xl scroll-smooth font-sans text-base font-normal leading-normal">
+        <body className="mx-auto h-full scroll-smooth font-sans text-base font-normal leading-normal">
           <Providers>
             <Button variant="secondary" size="lg" className="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50" asChild>
               <Link href="#main">{t('skip-to-content')}</Link>
@@ -82,13 +82,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                   </svg>
                 </div>
               </div>
-              <div className="relative flex min-h-screen w-full flex-col">
+              <div className="relative flex min-h-screen w-full flex-col gap-y-20">
                 <Header />
                 <main id="main" className="flex-auto">
-                  <div className="mt-16 sm:mt-32 sm:px-8">
+                  <div className="mt-5 sm:mt-10 sm:px-8">
                     <div className="mx-auto w-full max-w-7xl lg:px-8">
                       <div className="relative px-4 sm:px-8">
-                        <div className="mx-auto max-w-2xl space-y-14 md:space-y-20 lg:max-w-6xl">{children}</div>
+                        <div className="mx-auto max-w-2xl lg:max-w-6xl">{children}</div>
                       </div>
                     </div>
                   </div>
