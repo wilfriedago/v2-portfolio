@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-interface Activity {
+type Activity = {
   name: string
   total_seconds: number
   percent: number
@@ -10,7 +10,7 @@ interface Activity {
   minutes: number
 }
 
-interface Stats { // TODO: Find a way to disable this rule for types and interfaces
+type Stats = { // TODO: Find a way to disable this rule for types and interfaces
   editors: Activity[]
   categories: Activity[]
   languages: Activity[]

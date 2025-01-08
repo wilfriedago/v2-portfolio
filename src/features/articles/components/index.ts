@@ -1,2 +1,2 @@
-export { ArticleCard } from './article-card'
-export { ArticleList } from './article-list'
+export * from './article-card'
+export * from './article-list'

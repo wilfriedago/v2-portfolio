@@ -1,7 +1,7 @@
 import { pbkdf2Sync, randomBytes } from 'node:crypto'
 
 /** Represents an author of an article. */
-interface Author {
+type Author = {
   /** The full name of the author. */
   name: string
   /** The author's email address (optional). */
@@ -93,7 +93,7 @@ export const capitalizeSlug = (slug: string) => {
  */
 export async function generateOgToken(id: string): Promise<string> {
   const salt = randomBytes(16).toString('hex') // Generate a random salt
-  const iterations = 10_000 // Number of iterations for the hash function
+  const iterations = 10000 // Number of iterations for the hash function
   const keyLength = 64 // Length of the generated hash
   const digest = 'sha512' // Hashing algorithm
 

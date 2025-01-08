@@ -1,6 +1,6 @@
 import type { Article, Category, Tag } from 'contents'
 
-export interface FilterArticlesOptions {
+export type FilterArticlesOptions = {
   categories?: Category['slug'][]
   tags?: Tag['slug'][]
 }
@@ -28,7 +28,7 @@ export const filterArticles = (articles: Article[], { categories, tags }: Filter
   return filteredArticles
 }
 
-export interface SortArticlesOptions {
+export type SortArticlesOptions = {
   by: 'date' | 'title'
   order: 'asc' | 'desc'
 }
@@ -55,7 +55,7 @@ export const sortArticles = (articles: Article[], { by, order }: SortArticlesOpt
   })
 }
 
-export interface SearchArticlesOptions {
+export type SearchArticlesOptions = {
   query: string
 }
 

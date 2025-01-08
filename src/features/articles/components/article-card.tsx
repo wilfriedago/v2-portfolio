@@ -6,7 +6,7 @@ import { TagBadge } from '@/features/tags/components'
 import { cx } from '@/utils/cx'
 import { format } from '@/utils/date'
 
-interface ArticleCardProps {
+type ArticleCardProps = {
   article: Article
   variant?: 'default' | 'large'
 }

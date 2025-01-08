@@ -10,18 +10,14 @@ import { getURL } from '@/utils/url'
 
 const feedFormats = new Set(['rss.xml', 'atom.xml', 'feed.json'])
 
+export const dynamic = 'force-dynamic'
+export const revalidate = 86400 // 24h * 60m * 60s = 86400s = 1d
+
 export async function generateStaticParams() {
   return [...feedFormats].map((format) => ({ format }))
 }
 
-interface GetFeedContext {
-  params: Promise<{ format: 'rss.xml' | 'atom.xml' | 'feed.json' }>
-}
-
-export const dynamic = 'force-dynamic'
-export const revalidate = 86_400 // 1 day
-
-export async function GET(_request: NextRequest, { params }: GetFeedContext) {
+export async function GET(_request: NextRequest, { params }: { params: Promise<{ format: 'rss.xml' | 'atom.xml' | 'feed.json' }> }) {
   const { format } = await params
 
   if (!feedFormats.has(format)) {
@@ -62,7 +58,7 @@ export async function GET(_request: NextRequest, { params }: GetFeedContext) {
       email: author.email,
       link: getURL(PAGES.ABOUT)
     },
-    ttl: 86_400,
+    ttl: 86400,
     updated: new Date(),
     copyright: `Copyright ${getYear()}, ${METADATA.author.name}`,
     docs: 'https://www.rssboard.org/rss-specification'
@@ -94,13 +90,6 @@ export async function GET(_request: NextRequest, { params }: GetFeedContext) {
       published: new Date(article.publishedAt)
     })
   }
-
-  feed.addItem({
-    link: 'https://follow.is',
-    title: 'Next Follow Feed Verification',
-    description: 'This message is used to verify that this feed (feedId:83802370872873984) belongs to me (userId:67900033190561792). Join me in enjoying the next generation information browser https://follow.is.',
-    date: new Date('2024-11-25T10:30:00Z')
-  })
 
   const responses = {
     'rss.xml': { content: feed.rss2(), contentType: 'application/xml' },

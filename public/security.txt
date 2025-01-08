@@ -1,0 +1,6 @@
+Contact: https://wilfriedago.dev/contact
+Expires: 2026-01-01T00:00:00.000Z
+Acknowledgments: https://wilfriedago.dev/colophon
+Preferred-Languages: en, fr, de
+Canonical: https://wilfriedago.dev/.well-known/security.txt
+Policy: https://wilfriedago.dev/privacy-policy

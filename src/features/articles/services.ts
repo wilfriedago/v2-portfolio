@@ -58,7 +58,7 @@ export const getAllArticles = ({ filters, sort, search, itemsPerPage = MIN_ARTIC
 /**
  * Parameters for retrieving a single article by slug.
  */
-export interface GetArticleOptions {
+export type GetArticleOptions = {
   slug?: Article['slug']
 }
 

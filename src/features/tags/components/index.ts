@@ -1,2 +1,2 @@
-export { TagBadge } from './tag-badge'
-export { TagList } from './tag-list'
+export * from './tag-badge'
+export * from './tag-list'

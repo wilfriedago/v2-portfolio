@@ -10,7 +10,7 @@ declare global {
    * @property reset - Function to reset the error state.
    * @property error - Error object with an optional digest property.
    */
-  export interface NextErrorProps {
+  export type NextErrorProps = {
     reset: () => void
     error: Error & { digest?: string }
   }
@@ -32,7 +32,7 @@ declare global {
    * @property params - Promise resolving to the parameters object.
    * @property searchParams - Promise resolving to the search parameters object.
    */
-  export interface NextPageProps<P extends object> {
+  export type NextPageProps<P extends object> = {
     params: NextParams<P>
     searchParams: NextSearchParams
   }
@@ -41,7 +41,7 @@ declare global {
    * Type definition for Next.js layout properties.
    * @property children - ReactNode representing the children components.
    */
-  export interface NextLayoutProps {
+  export type NextLayoutProps = {
     children: ReactNode
   }
 

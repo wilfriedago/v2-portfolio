@@ -43,6 +43,8 @@ export default antfu(
         reportUsedIgnorePattern: true
       }],
 
+      'ts/consistent-type-definitions': ['error', 'type'], // Use interface for type definitions
+
       // ESLint comments rules
       'eslint-comments/disable-enable-pair': ['error', { allowWholeFile: true }],
       'eslint-comments/no-unused-disable': 'error',

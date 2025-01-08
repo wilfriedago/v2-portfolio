@@ -11,7 +11,7 @@ import { MAX_TAGS_PER_PAGE } from '../constants'
 import { getAllTags, type GetAllTagsOptions } from '../services'
 import { TagBadge } from './tag-badge'
 
-interface TagListProps extends React.DetailedHTMLProps<React.HTMLAttributes<HTMLUListElement>, HTMLUListElement> {}
+type TagListProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLUListElement>, HTMLUListElement>
 
 export const TagList = ({ className, ...props }: TagListProps) => {
   const [options, setOptions] = useState<GetAllTagsOptions | undefined>()

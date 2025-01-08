@@ -2,7 +2,7 @@
 
 A modern, blazing-fast portfolio website built with Next.js 15 and TypeScript. Featuring server-side rendering, dynamic content management, and a responsive design that looks great on all devices.
 
-![Portfolio Preview](public/preview.png)
+![Portfolio Preview](.github/preview.png)
 
 ## ✨ Overview
 

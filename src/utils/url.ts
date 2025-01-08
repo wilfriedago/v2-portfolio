@@ -1,14 +1,9 @@
 import { METADATA } from '@/constants'
 
-export const getURL = (path: string, searchParams?: Record<string, string>, baseUrl: string = METADATA.url) => {
-  const url = new URL(baseUrl)
+export const getURL = (pathname: string, searchParams?: Record<string, string>, baseUrl: string = METADATA.url) => {
+  const url = new URL(pathname, baseUrl)
 
-  url.pathname = path
+  url.search = new URLSearchParams(searchParams).toString()
 
-  if (searchParams) {
-    const params = new URLSearchParams(searchParams)
-    url.search = params.toString()
-  }
-
-  return url.href
+  return url.toString()
 }

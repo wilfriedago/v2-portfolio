@@ -29,8 +29,7 @@ export function Pagination({
   const firstItemPerPage = itemsPerPage * (currentPage - 1) + 1
   const lastItemPerPage = Math.min(itemsPerPage * currentPage, totalItems)
 
-  // eslint-disable-next-line sonarjs/cognitive-complexity
-  const renderPageLinks = () => { // FIXME: This function has a Cognitive Complexity of 17 (exceeds 15 allowed). Consider refactoring.
+  const renderPageLinks = () => {
     const pageLinks = []
     const displayedPages = []
 

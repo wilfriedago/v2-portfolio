@@ -24,21 +24,6 @@ describe('parseAuthor', () => {
       'Invalid author string format. Expected format: "Full Name <Email> | Website URL | Avatar URL | \'Contribution\'". Received: "John Doe | johndoe.com | /avatar.png | \'No email or valid format.\'"'
     )
   })
-
-  it('should handle missing optional fields (email, website, avatarUrl)', ({ skip }) => {
-    skip()
-    const input = 'Jane Smith <> | | | \'Provided research and final edits.\''
-
-    const result = parseAuthor(input)
-
-    expect(result).toEqual({
-      name: 'Jane Smith',
-      email: '',
-      website: '',
-      avatarUrl: '',
-      contribution: 'Provided research and final edits.'
-    })
-  })
 })
 
 describe('capitalizeSlug', () => {

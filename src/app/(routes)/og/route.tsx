@@ -4,8 +4,7 @@ import type { NextRequest } from 'next/server'
 import { getArticle } from '@/features/articles/services'
 
 export const runtime = 'edge'
-
-export const revalidate = 86_400
+export const revalidate = 86400 // 24h * 60m * 60s = 86400s = 1d
 
 function toHex(arrayBuffer: ArrayBuffer) {
   return Array.prototype.map.call(new Uint8Array(arrayBuffer), (n: number) => n.toString(16).padStart(2, '0')).join('')
@@ -40,7 +39,9 @@ export async function GET({ nextUrl: { searchParams } }: NextRequest) {
 
   const verifyToken = toHex(await crypto.subtle.sign('HMAC', await key, new TextEncoder().encode(JSON.stringify({ id }))))
 
-  if (token !== verifyToken) {
+  const isValidToken = token === verifyToken
+
+  if (!isValidToken) {
     return new Response(
       JSON.stringify({
         type: 'https://httpstatuses.com/401',

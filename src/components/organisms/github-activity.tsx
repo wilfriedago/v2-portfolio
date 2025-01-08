@@ -13,6 +13,7 @@ type GithubEvents = RestEndpointMethodTypes['activity']['listPublicEventsForUser
 
 export const GithubActivity = () => {
   const t = useTranslations('component.molecules.github-activity')
+
   const { isLoading, data: events, error } = useSWR<GithubEvents, { message: string }>(ROUTES.GITHUB)
 
   const isEmpty = !events?.length
@@ -21,13 +22,13 @@ export const GithubActivity = () => {
   if (isLoading) {
     return (
       <div className="flex max-w-2xl flex-col gap-4 text-start text-xs" aria-busy="true">
-        {[...Array.from({ length: 5 })].map((_, i) => (
+        {[...Array.from({ length: 10 })].map((_, i) => (
           <div
             // eslint-disable-next-line react/no-array-index-key
             key={i}
             role="status"
-            className="h-6 animate-pulse rounded bg-gray-200 dark:bg-gray-700"
             aria-label={t('loading')}
+            className="h-3 animate-pulse rounded bg-zinc-200 dark:bg-zinc-700"
           />
         ))}
       </div>

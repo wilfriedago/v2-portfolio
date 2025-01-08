@@ -5,7 +5,7 @@ import { cx } from '@/utils/cx'
 
 import { getAllCategories } from '../services'
 
-export interface CategoryListProps extends React.DetailedHTMLProps<React.HTMLAttributes<HTMLUListElement>, HTMLUListElement> {}
+export type CategoryListProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLUListElement>, HTMLUListElement>
 
 // TODO: Implement a store to manage the selected categories
 export const CategoryList = ({ className, ...props }: CategoryListProps) => {

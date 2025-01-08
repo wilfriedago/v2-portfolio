@@ -88,9 +88,9 @@
     "about": {
       "activities": {
         "coding": {
-          "editors": {
-            "description": "The editors I've been using lately.",
-            "title": "Editors"
+          "apps": {
+            "description": "Apps I've been working with lately.",
+            "title": "Apps"
           },
           "languages": {
             "description": "The languages I've been using lately.",
@@ -115,7 +115,7 @@
         "When I'm not coding, you can find me exploring new productivity tools, reading about the latest tech trends, or listening to podcasts. I'm also a big fan of music. I'm always up for a good conversation, so feel free to reach out if you want to chat about tech, design, or anything in between."
       ],
       "experiences": {
-        "description": "I've had the opportunity to work with some amazing companies and learn from some of the best in the industry. Here's a summary of my work and education history.",
+        "description": "My professional journey, from internships to leading tech projects.",
         "title": "Experiences"
       },
       "flipWords": [
@@ -138,26 +138,37 @@
         "word-count": "Word count"
       },
       "categories": {
-        "description": "Some description",
+        "description": "Browse articles by topic.",
         "title": "Categories"
       },
       "description": "All of my long-form thoughts on programming, leadership, product design, and more, collected in chronological order.",
       "not-found": {
         "button": {
           "contact": "Contact me",
-          "home": "Go back to the blog"
+          "home": "Back to Blog"
         },
         "description": "Something went wrong and the article you're looking for couldn't be found. You can go back to the blog or contact me if you need help.",
-        "title": "Once upon a time, an article went missing"
+        "published-on": "Published on",
+        "reading-time": "Reading time",
+        "title": "Once upon a time, an article went missing",
+        "word-count": "Word count"
       },
       "tags": {
-        "description": "Some description",
+        "description": "Find articles with similar tags.",
         "title": "Tags"
       },
       "title": "Writing on software design, company building, and the aerospace industry."
     },
     "colophon": {
+      "credits": {
+        "title": "Credits & Acknowledgments"
+      },
       "description": "Information about this website",
+      "opensource": {
+        "description": "This website is open source and available for anyone to use as inspiration or learning material.",
+        "github": "You can find the source code on",
+        "title": "Open Source"
+      },
       "sections": {
         "hosting": {
           "description": "Where this site lives",
@@ -171,6 +182,10 @@
           "description": "Fonts and type settings",
           "title": "Typography"
         }
+      },
+      "stack": {
+        "description": "This website is built with modern web technologies, focusing on performance, accessibility, and developer experience.",
+        "title": "Technology Stack"
       },
       "title": "Colophon"
     },
@@ -203,7 +218,7 @@
       },
       "hero": {
         "description": "I'm Spencer, a software designer and entrepreneur based in New York City. I'm the founder and CEO of Planetary, where we develop technologies that empower regular people to explore space on their own terms.",
-        "title": "Full-stack software engineer, OSS contributor, and occasional blogger."
+        "title": "Software engineer, Data Engineering Enthusiast and occasional Blogger."
       }
     },
     "not-found": {
@@ -217,29 +232,29 @@
     "projects": {
       "description": "I've worked on tons of little projects over the years but these are the ones that I'm most proud of. Many of them are open-source, so if you see something that piques your interest, check out the code and contribute if you have ideas for how it can be improved.",
       "not-found": {
-        "description": "Description",
+        "description": "No projects found.",
         "suggestions": "Sorry, the project you are looking for does not exist.",
         "title": "the not found project"
       },
       "title": "Things I've made trying to put my dent in the universe."
     },
     "uses": {
-      "description": "A list of hardware and software I use to get things done",
+      "description": "Here's the gear and software that help me get things done.",
       "sections": {
         "development": {
-          "description": "My preferred setup for coding",
-          "title": "Development Tools"
+          "description": "My go-to tools for coding and debugging.",
+          "title": "Development Setup"
         },
         "hardware": {
-          "description": "The tools I use to create",
-          "title": "Hardware"
+          "description": "The equipment I use daily to create and innovate.",
+          "title": "Hardware Tools"
         },
         "productivity": {
-          "description": "Software I use to stay organized",
-          "title": "Productivity"
+          "description": "Applications and workflows that keep me organized and productive.",
+          "title": "Productivity Apps"
         }
       },
-      "title": "Uses"
+      "title": "Tools i use"
     }
   }
 }

@@ -3,7 +3,8 @@ import { NextResponse } from 'next/server'
 import { octokit } from '@/configs/github'
 import { METADATA } from '@/constants'
 
-export const revalidate = 31_536_000
+export const dynamic = 'force-dynamic'
+export const revalidate = 86400 // 24h * 60m * 60s = 86400s = 1d
 
 export async function GET() {
   try {
@@ -15,10 +16,10 @@ export async function GET() {
     return NextResponse.json(data, {
       headers: {
         'Content-Type': 'application/json',
-        'Cache-Control': 'max-age=31536000, s-maxage=31536000',
-        'CDN-Cache-Control': 'max-age=31536000',
-        'Cloudflare-CDN-Cache-Control': 'max-age=31536000',
-        'Vercel-CDN-Cache-Control': 'max-age=31536000'
+        'Cache-Control': 'max-age=86400, s-maxage=86400',
+        'CDN-Cache-Control': 'max-age=86400',
+        'Cloudflare-CDN-Cache-Control': 'max-age=86400',
+        'Vercel-CDN-Cache-Control': 'max-age=86400'
       }
     })
   } catch {

@@ -1,6 +1,18 @@
 .mdx {
   @apply flex flex-col gap-3 w-full -mt-4;
 
+  h2 {
+    @apply text-xl font-bold leading-9 sm:text-3xl;
+  }
+
+  h3 {
+    @apply text-base font-semibold leading-8 sm:text-xl;
+  }
+
+  h4 {
+    @apply text-base font-medium leading-7 sm:text-lg;
+  }
+
   h1,
   h2,
   h3,
@@ -9,9 +21,13 @@
   h6 {
     @apply relative self-start;
 
-    &:hover > a[class*='anchor'],
-    &:focus > a[class*='anchor'] {
-      @apply visible opacity-100 -ml-10;
+    [class*='anchor'] {
+      @apply -ml-5 opacity-0 transition-opacity text-xl text-emerald-500;
+    }
+
+    &:hover > [class*='anchor'],
+    &:focus > [class*='anchor'] {
+      @apply visible opacity-100;
     }
   }
 

@@ -1,6 +1,6 @@
 export const getTodayUTC = () => {
   const date = new Date()
-  return new Date(date.getTime() + date.getTimezoneOffset() * 60_000)
+  return new Date(date.getTime() + date.getTimezoneOffset() * 60000)
 }
 
 export const getTodayZoned = (timeZone: string) => {

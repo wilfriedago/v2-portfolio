@@ -1,16 +1,16 @@
-export interface PaginateOptions {
+export type PaginateOptions = {
   page: number
   itemsPerPage: number
 }
 
-export interface PaginateMetadata extends PaginateOptions {
+export type PaginateMetadata = PaginateOptions & {
   totalPages: number
   totalItems: number
   hasNextPage: boolean
   hasPreviousPage: boolean
 }
 
-export interface PaginateResult<T> extends PaginateMetadata {
+export type PaginateResult<T> = PaginateMetadata & {
   items: T[]
 }
 
