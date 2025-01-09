@@ -17,10 +17,10 @@ export const Footer = ({ className, ...props }: FooterProps) => {
   const pathname = usePathname()
 
   return (
-    <footer id="footer" className={cx('mt-16 flex-none sm:mt-32', className)} {...props}>
+    <footer id="footer" className={cx('flex-none', className)} {...props}>
       <div className="sm:px-8">
         <div className="mx-auto w-full max-w-7xl lg:px-8">
-          <div className="border-t border-zinc-100 dark:border-zinc-700/40">
+          <div className="border-t border-zinc-300 dark:border-zinc-700/50">
             <div className="relative px-4 sm:px-8 lg:px-12">
               <div className="mx-auto max-w-2xl py-10 lg:max-w-5xl">
                 <div className="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row md:items-end">
