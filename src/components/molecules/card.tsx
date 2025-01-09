@@ -58,7 +58,7 @@ export const CardDescription = ({ ref, className, children }: React.DetailedHTML
 
 export const CardCta = ({ children }: React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>) => {
   return (
-    <div aria-hidden="true" className="relative z-10 mt-4 flex items-center text-sm font-medium text-emerald-500">
+    <div aria-hidden="true" className="relative z-10 mt-4 flex items-center text-sm font-medium text-emerald-700 dark:text-emerald-500">
       {children}
       <ChevronRightIcon className="ml-1 size-4 stroke-current" />
     </div>

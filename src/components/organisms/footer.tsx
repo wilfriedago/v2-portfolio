@@ -61,9 +61,9 @@ export const Footer = ({ className, ...props }: FooterProps) => {
                   </div>
                 </div>
               </div>
-              <span className="flex w-full flex-1 justify-center border-t border-zinc-200 py-6 text-xs text-zinc-400 dark:border-zinc-700/40">
+              <p className="flex w-full flex-1 justify-center border-t border-zinc-300 py-6 text-xs dark:border-zinc-700/50">
                 {t('copyright', { currentYear: getYear(), authorName: METADATA.author.name })}
-              </span>
+              </p>
             </div>
           </div>
         </div>
