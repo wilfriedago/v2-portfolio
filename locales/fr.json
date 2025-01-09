@@ -156,24 +156,6 @@
       },
       "title": "Écrits sur la conception de logiciels, la construction d'entreprise et l'industrie aérospatiale."
     },
-    "colophon": {
-      "description": "Informations sur ce site Web",
-      "sections": {
-        "hosting": {
-          "description": "Où se trouve ce site",
-          "title": "Hébergement"
-        },
-        "tech": {
-          "description": "Construit avec des technologies Web de pointe",
-          "title": "Technologie"
-        },
-        "typography": {
-          "description": "Polices et paramètres de type",
-          "title": "Typographie"
-        }
-      },
-      "title": "Colophon"
-    },
     "contact": {
       "description": "Contactez-moi",
       "error": {

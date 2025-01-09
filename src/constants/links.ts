@@ -83,11 +83,6 @@ export const FOOTER_LINKS = [
         name: 'Sitemap',
         href: ROUTES.SITEMAP,
         title: 'View the sitemap of this website'
-      },
-      {
-        name: 'Colophon',
-        href: PAGES.COLOPHON,
-        title: 'Learn more about this website'
       }
     ]
   }

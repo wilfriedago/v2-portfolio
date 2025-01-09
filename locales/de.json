@@ -156,36 +156,6 @@
       },
       "title": "Schreiben über Softwaredesign, Firmenaufbau und die Luft- und Raumfahrtindustrie."
     },
-    "colophon": {
-      "credits": {
-        "title": "Credits"
-      },
-      "description": "Informationen zu dieser Website",
-      "opensource": {
-        "description": "Diese Website ist Open Source und steht jedem zur Nutzung als Inspiration oder Lernmaterial zur Verfügung.",
-        "github": "Den Quellcode finden Sie auf",
-        "title": "Open Source"
-      },
-      "sections": {
-        "hosting": {
-          "description": "",
-          "title": ""
-        },
-        "tech": {
-          "description": "",
-          "title": ""
-        },
-        "typography": {
-          "description": "",
-          "title": ""
-        }
-      },
-      "stack": {
-        "description": "Diese Website wurde mit modernen Webtechnologien erstellt und konzentriert sich auf Leistung, Zugänglichkeit und Entwicklererfahrung.",
-        "title": "Technologie-Stack"
-      },
-      "title": "Kolophon"
-    },
     "contact": {
       "description": "Nehmen Sie Kontakt mit mir auf",
       "error": {
