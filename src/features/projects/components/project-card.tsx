@@ -3,9 +3,10 @@ import { useTranslations } from 'next-intl'
 
 import { Image, Link } from '@/components/atoms'
 import { SharpArrowOutwardIcon } from '@/components/atoms/icons'
+import { TagBadge } from '@/features/tags/components'
 import { cx } from '@/utils/cx'
 
-type ProjectCardProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement> & {
+type ProjectCardProps = React.DetailedHTMLProps<React.LiHTMLAttributes<HTMLLIElement>, HTMLLIElement> & {
   project: Project
 }
 
@@ -15,7 +16,7 @@ export const ProjectCard = ({ project, className, ...props }: ProjectCardProps) 
   const { title, description, icon, preview, tags, slug } = project
 
   return (
-    <div className={cx('group/card relative h-60 min-h-60 overflow-hidden rounded-md bg-transparent md:h-80', className)} {...props}>
+    <li className={cx('group/card relative h-60 min-h-60 overflow-hidden rounded-md bg-transparent md:h-80', className)} {...props}>
       <div className="relative size-full">
         <Image
           src={preview.src}
@@ -43,20 +44,20 @@ export const ProjectCard = ({ project, className, ...props }: ProjectCardProps) 
             className="mb-2 rounded-full"
           />
           <Link href={`/projects/${slug}`}>
-            <h3 className="text-lg text-zinc-100" style={{ viewTransitionName: `project-${slug}-title` }}>
+            <h2 className="text-lg font-medium text-zinc-100" style={{ viewTransitionName: `project-${slug}-title` }}>
               {title}
-            </h3>
+            </h2>
           </Link>
           <p className="text-sm text-zinc-200">{description}</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {tags.map((tag) => (
-              <li key={tag} className="pointer-events-none rounded-xl border border-emerald-600/50 bg-emerald-800/50 px-1 py-0.5 text-xs text-emerald-200">
+              <TagBadge key={tag} className="bg-emerald-500/20 text-emerald-400 dark:bg-emerald-500/30 dark:text-emerald-500">
                 {tag}
-              </li>
+              </TagBadge>
             ))}
           </ul>
         </div>
       </div>
-    </div>
+    </li>
   )
 }
