@@ -62,7 +62,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <div className="flex w-full bg-white dark:bg-zinc-900/20">
               <div className="fixed inset-0 flex justify-center sm:px-8">
                 <div className="flex w-full max-w-7xl lg:px-8">
-                  <div className="w-full bg-white ring-1 ring-zinc-100 dark:bg-zinc-900/80 dark:ring-zinc-300/20" />
+                  <div className="w-full bg-white ring-1 ring-zinc-300 dark:bg-zinc-900/50 dark:ring-zinc-700/50" />
                 </div>
               </div>
               <div className="absolute inset-0 mx-0 max-w-none overflow-hidden">

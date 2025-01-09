@@ -39,11 +39,6 @@ export const FOOTER_LINKS = [
     alt: 'Navigation links',
     links: [
       {
-        name: 'Home',
-        href: PAGES.HOME,
-        title: 'Navigate to the Home page'
-      },
-      {
         name: 'About',
         href: PAGES.ABOUT,
         title: 'Learn more about me'
@@ -59,6 +54,11 @@ export const FOOTER_LINKS = [
         title: 'Explore my projects'
       },
       {
+        name: 'Contact',
+        href: PAGES.CONTACT,
+        title: 'Feel free to reach out'
+      },
+      {
         name: 'Uses',
         href: PAGES.USES,
         title: 'Discover the tools I use'
@@ -70,11 +70,6 @@ export const FOOTER_LINKS = [
     alt: 'Miscellaneous links',
     links: [
       {
-        name: 'Contact',
-        href: PAGES.CONTACT,
-        title: 'Feel free to reach out'
-      },
-      {
         name: 'RSS',
         href: ROUTES.RSS_FEED,
         title: 'Subscribe to my RSS feed'
@@ -83,11 +78,6 @@ export const FOOTER_LINKS = [
         name: 'Sitemap',
         href: ROUTES.SITEMAP,
         title: 'View the sitemap of this website'
-      },
-      {
-        name: 'Colophon',
-        href: PAGES.COLOPHON,
-        title: 'Learn more about this website'
       }
     ]
   }

@@ -46,9 +46,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <>
-      <BackLink href={PAGES.PROJECTS} title="Back to projects" className="mb-10" />
-      <div className="flex flex-col items-center gap-y-5 border-b border-zinc-200/10 pb-10">
+    <section className="flex flex-col gap-y-10 sm:gap-y-14">
+      <BackLink href={PAGES.PROJECTS} title="Back to projects" />
+      <header className="flex flex-col items-center gap-y-5 border-b border-zinc-300 pb-10 dark:border-zinc-700/50">
         <Image
           src={project.preview.src}
           alt={project.title}
@@ -56,7 +56,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           height={350}
           blurDataURL={project.preview.blurDataURL}
           style={{ viewTransitionName: `project-${slug}-image` }}
-          className="aspect-video w-4/5 rounded-lg object-cover object-center"
+          className="aspect-video w-8/12 rounded-lg object-cover object-center"
         />
         <span className="font-mono text-xs">{format(project.createdAt)}</span>
         <h1 className="text-3xl font-bold sm:text-4xl" style={{ viewTransitionName: `project-${slug}-title` }}>{project.title}</h1>
@@ -65,7 +65,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           {project.contributors.map((contributor) => (
             <li key={contributor.name} className="flex items-center gap-2" title={`${contributor.name} worked on this project as a ${contributor.role}`}>
               <Avatar className="size-8">
-                <AvatarImage src={contributor.avatarUrl} />
+                <AvatarImage src={contributor.avatarUrl} alt="" />
                 <AvatarFallback className="pointer-events-none select-none text-sm font-medium">
                   {contributor.name.split(' ').map((word) => word[0]?.toUpperCase()).join('')}
                 </AvatarFallback>
@@ -76,10 +76,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </li>
           ))}
         </ul>
-      </div>
-      <div className="mdx mx-auto max-w-4xl">
+      </header>
+      <main className="mdx mx-auto max-w-4xl">
         <Mdx code={project.code} />
-      </div>
-    </>
+      </main>
+    </section>
   )
 }

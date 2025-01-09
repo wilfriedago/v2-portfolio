@@ -21,7 +21,7 @@ const EventDate = ({ date }: { date: string | null }) => {
   const t = useTranslations('component.molecules.github-event')
 
   return (
-    <div className="shrink-0 text-zinc-300">
+    <div className="shrink-0">
       {!date
         ? t('recently')
         : new Date(date).toLocaleDateString('en-US', {

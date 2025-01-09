@@ -93,8 +93,8 @@ export default function AboutPage() {
                         </div>
                         {experience.title}
                       </h3>
-                      <Link href={experience.company.url} className="flex items-center gap-1">
-                        <span className="text-sm font-medium text-emerald-600 dark:text-emerald-500">{experience.company.name}</span>
+                      <Link href={experience.company.url} className="flex items-center gap-1 text-sm font-medium text-emerald-700 dark:text-emerald-500">
+                        {experience.company.name}
                       </Link>
                     </div>
                     <div className="relative flex w-full justify-between">

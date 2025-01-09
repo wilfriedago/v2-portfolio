@@ -159,36 +159,6 @@
       },
       "title": "Writing on software design, company building, and the aerospace industry."
     },
-    "colophon": {
-      "credits": {
-        "title": "Credits & Acknowledgments"
-      },
-      "description": "Information about this website",
-      "opensource": {
-        "description": "This website is open source and available for anyone to use as inspiration or learning material.",
-        "github": "You can find the source code on",
-        "title": "Open Source"
-      },
-      "sections": {
-        "hosting": {
-          "description": "Where this site lives",
-          "title": "Hosting"
-        },
-        "tech": {
-          "description": "Built with cutting-edge web technologies",
-          "title": "Technology"
-        },
-        "typography": {
-          "description": "Fonts and type settings",
-          "title": "Typography"
-        }
-      },
-      "stack": {
-        "description": "This website is built with modern web technologies, focusing on performance, accessibility, and developer experience.",
-        "title": "Technology Stack"
-      },
-      "title": "Colophon"
-    },
     "contact": {
       "description": "Get in touch with me",
       "error": {
