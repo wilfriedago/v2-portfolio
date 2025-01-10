@@ -111,10 +111,10 @@ export const MusicActivity = () => {
                 <span aria-label={t('explicit')} title={t('explicit')} style={{ fontSize: '0.4rem' }} className="">E</span>
               </span>
             )}
-            <span className="group-hocus/track-name:underline group-hocus/track-name:decoration-emerald-950 group-hocus/track-name:outline-none dark:group-hocus/track-name:text-emerald-400 dark:group-hocus/track-name:decoration-emerald-500">{track?.name}</span>
+            <span className="w-80 truncate group-hocus/track-name:underline group-hocus/track-name:decoration-emerald-950 group-hocus/track-name:outline-none dark:group-hocus/track-name:text-emerald-400 dark:group-hocus/track-name:decoration-emerald-500">{track?.name}</span>
           </Link>
 
-          <span className="-mt-2 min-h-5 w-full truncate text-xs" style={{ maxWidth: 'calc(100% - 1.25rem)' }}>
+          <span className="-mt-2 min-h-5 w-96 truncate text-xs" style={{ maxWidth: 'calc(100% - 1.25rem)' }}>
             {track?.artists.map((artist, index, array) => (
               <Fragment key={artist.url}>
                 <Link
