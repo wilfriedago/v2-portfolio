@@ -1,25 +1,25 @@
 # TODO List for Portfolio Project
 
 ## Core Features
-- [ ] **Implement Home Page**
+- [x] **Implement Home Page**
   - Design and develop the main landing page with an introduction, featured projects, and a call-to-action section.
   - Ensure the page is responsive and visually appealing on all devices.
 
-- [ ] **Develop About Page**
+- [x] **Develop About Page**
   - Create a detailed about page with personal information, skills, and experience.
   - Include a section for hobbies and interests to add a personal touch.
 
-- [ ] **Create Blog System**
+- [x] **Create Blog System**
   - Implement a blog system using MDX for content management.
   - Add support for categories, tags, and search functionality.
   - Ensure the blog is SEO-friendly and supports social sharing.
 
-- [ ] **Project Showcase**
+- [x] **Project Showcase**
   - Develop a projects page to showcase completed projects with descriptions, images, and links.
   - Include filters and sorting options for better user experience.
 
 ## Enhancements
-- [ ] **Dark/Light Mode Toggle**
+- [x] **Dark/Light Mode Toggle**
   - Implement a dark/light mode toggle for better accessibility and user preference.
   - Ensure the theme is consistent across all pages and components.
 

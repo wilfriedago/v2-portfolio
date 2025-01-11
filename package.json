@@ -129,6 +129,7 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "@vercel/speed-insights",
+      "rehype-pretty-code",
       "esbuild",
       "sharp"
     ],
