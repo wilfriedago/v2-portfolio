@@ -7,6 +7,7 @@ export default defineConfig({
   logLevel: process.env['CI'] ? 'info' : 'warn',
   test: {
     include: ['src/**/*.test.?(c|m)[jt]s?(x)'],
+    watch: false,
     environment: 'jsdom',
     reporters: process.env['CI'] ? ['github-actions'] : ['verbose'],
     coverage: {
