@@ -14,6 +14,7 @@ type FooterProps = React.HTMLAttributes<HTMLDivElement>
 
 export const Footer = ({ className, ...props }: FooterProps) => {
   const t = useTranslations('component.organisms.footer')
+
   const pathname = usePathname()
 
   return (
@@ -25,7 +26,7 @@ export const Footer = ({ className, ...props }: FooterProps) => {
               <div className="mx-auto max-w-2xl py-10 lg:max-w-5xl">
                 <div className="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row md:items-end">
                   <div className="max-w-lg">
-                    {/* <p className="text-sm">
+                    <p className="text-sm">
                       Loosely designed in&nbsp;
                       <Link href="https://www.figma.com/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Figma</Link>
                       &nbsp;and coded in&nbsp;
@@ -39,7 +40,7 @@ export const Footer = ({ className, ...props }: FooterProps) => {
                       &nbsp;. All text is set in the&nbsp;
                       <Link href="https://rsms.me/inter/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Inter</Link>
                       &nbsp;typeface.
-                    </p> */}
+                    </p>
                   </div>
                   <div className="flex justify-end gap-x-40 md:flex-1">
                     {FOOTER_LINKS.map((group) => (

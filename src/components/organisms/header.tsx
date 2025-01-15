@@ -8,6 +8,9 @@ type HeaderProps = React.HTMLAttributes<HTMLDivElement>
 export const Header = ({ className, ...props }: HeaderProps) => {
   return (
     <header id="header" className={cx('pointer-events-none relative z-50 flex flex-none flex-col', className)} {...props}>
+      <div className="mb-0 flex w-full items-center justify-center bg-zinc-500/50 py-2 text-center font-mono text-xs dark:bg-zinc-950/50">
+        🚧 Please excuse the mess. This site is currently under construction. 🚧
+      </div>
       <div className="top-0 z-10 h-16 pt-6">
         <div className="top-6 w-full sm:px-8">
           <div className="mx-auto w-full max-w-screen-xl lg:px-8">
