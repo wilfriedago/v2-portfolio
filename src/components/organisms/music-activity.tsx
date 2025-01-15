@@ -108,7 +108,7 @@ export const MusicActivity = () => {
           >
             {track?.explicit && (
               <span className="pointer-events-none flex size-4 items-center justify-center rounded-sm bg-zinc-950 text-zinc-50 group-hocus/track-title:bg-emerald-950 dark:bg-zinc-50 dark:text-zinc-950 dark:group-hocus/track-title:bg-emerald-400">
-                <span aria-label={t('explicit')} title={t('explicit')} style={{ fontSize: '0.4rem' }} className="">E</span>
+                <span aria-label={t('explicit')} title={t('explicit')} className="text-xs font-medium">E</span>
               </span>
             )}
             <span className="w-80 truncate group-hocus/track-name:underline group-hocus/track-name:decoration-emerald-950 group-hocus/track-name:outline-none dark:group-hocus/track-name:text-emerald-400 dark:group-hocus/track-name:decoration-emerald-500">{track?.name}</span>
