@@ -13,7 +13,7 @@ type ProjectCardProps = React.DetailedHTMLProps<React.LiHTMLAttributes<HTMLLIEle
 export const ProjectCard = ({ project, className, ...props }: ProjectCardProps) => {
   const t = useTranslations('component.features.projects')
 
-  const { title, description, icon, preview, tags, slug } = project
+  const { title, description, iconUrl, preview, tags, slug } = project
 
   return (
     <li className={cx('group/card relative h-60 min-h-60 overflow-hidden rounded-md bg-transparent md:h-80', className)} {...props}>
@@ -37,7 +37,7 @@ export const ProjectCard = ({ project, className, ...props }: ProjectCardProps) 
         </button>
         <div className="absolute bottom-4 left-4 transition-transform duration-300 ease-out group-hocus/card:-translate-y-5">
           <Image
-            src={icon}
+            src={iconUrl}
             alt={title}
             width="40"
             height="40"
