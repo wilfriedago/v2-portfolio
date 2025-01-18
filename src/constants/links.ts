@@ -21,11 +21,6 @@ export const HEADER_LINKS = [
     title: 'Read my latest articles'
   },
   {
-    name: 'Contact',
-    href: PAGES.CONTACT,
-    title: 'Feel free to reach out'
-  },
-  {
     name: 'Uses',
     href: PAGES.USES,
     title: 'Discover the tools I use'
@@ -38,6 +33,11 @@ export const FOOTER_LINKS = [
     title: 'Navigate',
     alt: 'Navigation links',
     links: [
+      {
+        name: 'Home',
+        href: PAGES.HOME,
+        title: 'Go back to the homepage'
+      },
       {
         name: 'About',
         href: PAGES.ABOUT,
