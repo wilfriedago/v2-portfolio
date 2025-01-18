@@ -34,7 +34,7 @@
         "delete-event": "Deleted a {refType} on {repoName}",
         "fork-event": "Forked {repoName}",
         "issue-comment-event": "Commented on {title} (#{number})",
-        "issue-event": "{actor} {event} {title} on {repoName}.",
+        "issue-event": "{actor} {action} {title} on {repoName}.",
         "public-event": "Open-sourced {repoName} on GitHub",
         "pull-request-event": "Merged {user}'s {title} into {repoName}.",
         "pull-request-review-comment-event": "Commented on pull request {title} (#{number})",
