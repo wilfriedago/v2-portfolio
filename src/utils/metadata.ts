@@ -82,7 +82,6 @@ export const getMetadata = ({ path, title, description, keywords, imageUrl, ...r
       name: author.name,
       url: PAGES.ABOUT
     },
-    generator: 'Next.js',
     creator: author.name,
     publisher: author.name,
     formatDetection: { telephone: false },
