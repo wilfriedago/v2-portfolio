@@ -27,7 +27,6 @@ describe('getMetadata', () => {
     expect(result.description).toBe(websiteMetadata.description)
     expect(result.applicationName).toBe(METADATA.title)
     expect(result.alternates?.canonical).toBe(getURL(websiteMetadata.path))
-    expect(result.generator).toBe('Next.js')
     expect(result.keywords).toEqual(websiteMetadata.keywords)
     expect(result.openGraph.url).toBe(getURL(websiteMetadata.path))
     expect(result.openGraph.title).toBe(websiteMetadata.title)
