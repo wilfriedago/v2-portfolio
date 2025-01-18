@@ -36,7 +36,7 @@ export type ArticleMetadata = BaseMetadata & {
 
 const { author, blog } = METADATA
 
-export const getMetadata = ({ path, title, description, keywords, imageUrl, ...rest }: WebsiteMetadata | ArticleMetadata | ProfileMetadata) => {
+export const getMetadata = ({ path, title, description, keywords, imageUrl, ...rest }: WebsiteMetadata | ArticleMetadata | ProfileMetadata): Metadata => {
   const url = getURL(path)
 
   const images = imageUrl ? [{ url: imageUrl, alt: description, secureUrl: imageUrl, height: 630, width: 1200, type: 'image/png' }] : []
