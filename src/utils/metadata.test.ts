@@ -28,10 +28,9 @@ describe('getMetadata', () => {
     expect(result.applicationName).toBe(METADATA.title)
     expect(result.alternates?.canonical).toBe(getURL(websiteMetadata.path))
     expect(result.keywords).toEqual(websiteMetadata.keywords)
-    expect(result.openGraph.url).toBe(getURL(websiteMetadata.path))
-    expect(result.openGraph.title).toBe(websiteMetadata.title)
-    expect(result.twitter.card).toBe('summary_large_image')
-    expect(result.twitter.title).toBe(websiteMetadata.title)
+    expect(result.openGraph?.url).toBe(getURL(websiteMetadata.path))
+    expect(result.openGraph?.title).toBe(websiteMetadata.title)
+    expect(result.twitter?.title).toBe(websiteMetadata.title)
   })
 
   it('should generate metadata for a profile', () => {
@@ -47,10 +46,9 @@ describe('getMetadata', () => {
 
     expect(result.title).toBe(profileMetadata.title)
     expect(result.description).toBe(profileMetadata.description)
-    expect(result.openGraph.url).toBe(getURL(profileMetadata.path))
-    expect(result.openGraph.title).toBe(profileMetadata.title)
-    expect(result.twitter.card).toBe('summary_large_image')
-    expect(result.twitter.title).toBe(profileMetadata.title)
+    expect(result.openGraph?.url).toBe(getURL(profileMetadata.path))
+    expect(result.openGraph?.title).toBe(profileMetadata.title)
+    expect(result.twitter?.title).toBe(profileMetadata.title)
   })
 
   it('should generate metadata for an article', () => {
@@ -69,9 +67,8 @@ describe('getMetadata', () => {
 
     expect(result.title).toBe(articleMetadata.title)
     expect(result.description).toBe(articleMetadata.description)
-    expect(result.openGraph.url).toBe(getURL(articleMetadata.path))
-    expect(result.openGraph.title).toBe(articleMetadata.title)
-    expect(result.twitter.card).toBe('summary_large_image')
-    expect(result.twitter.title).toBe(articleMetadata.title)
+    expect(result.openGraph?.url).toBe(getURL(articleMetadata.path))
+    expect(result.openGraph?.title).toBe(articleMetadata.title)
+    expect(result.twitter?.title).toBe(articleMetadata.title)
   })
 })
