@@ -5,21 +5,12 @@ import type { FilterArticlesOptions, SearchArticlesOptions, SortArticlesOptions 
 
 export type ArticlesState = ReturnType<typeof getAllArticles>
 
-export type ArticlesAction = {
-  type: 'PAGINATE'
-  payload: Partial<PaginateOptions>
-} | {
-  type: 'FILTER'
-  payload: FilterArticlesOptions
-} | {
-  type: 'SORT'
-  payload: SortArticlesOptions
-} | {
-  type: 'SEARCH'
-  payload: SearchArticlesOptions
-} | {
-  type: 'RESET'
-}
+export type ArticlesAction =
+  { type: 'PAGINATE', payload: Partial<PaginateOptions> } |
+  { type: 'FILTER', payload: FilterArticlesOptions } |
+  { type: 'SORT', payload: SortArticlesOptions } |
+  { type: 'SEARCH', payload: SearchArticlesOptions } |
+  { type: 'RESET' }
 
 export const articlesReducer = (state: ArticlesState, action: ArticlesAction) => {
   switch (action.type) {
