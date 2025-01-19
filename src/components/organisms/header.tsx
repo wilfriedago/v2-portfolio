@@ -23,7 +23,7 @@ export const Header = ({ className, ...props }: HeaderProps) => {
                     </div>
                   </div>
 
-                  <div className="flex flex-1">
+                  <div className="flex flex-1 justify-center">
                     <div className="pointer-events-auto hidden justify-end md:flex md:justify-center">
                       <Navbar items={HEADER_LINKS} />
                     </div>

@@ -13,7 +13,7 @@ type ProjectCardProps = React.DetailedHTMLProps<React.LiHTMLAttributes<HTMLLIEle
 export const ProjectCard = ({ project, className, ...props }: ProjectCardProps) => {
   const t = useTranslations('component.features.projects')
 
-  const { title, description, icon, preview, tags, slug } = project
+  const { title, description, iconUrl, preview, tags, slug } = project
 
   return (
     <li className={cx('group/card relative h-60 min-h-60 overflow-hidden rounded-md bg-transparent md:h-80', className)} {...props}>
@@ -21,10 +21,13 @@ export const ProjectCard = ({ project, className, ...props }: ProjectCardProps) 
         <Image
           src={preview.src}
           alt={title}
-          width="600"
-          height="600"
+          placeholder="blur"
+          blurDataURL={preview.blurDataURL}
+          width={preview.width}
+          height={preview.height}
           style={{ viewTransitionName: `project-${slug}-image` }}
-          className="size-full object-cover object-left transition-transform duration-300 ease-out group-hocus/card:scale-105 group-hocus/card:blur-sm"
+          className="size-full object-cover transition-transform duration-300 ease-out group-hocus/card:scale-105 group-hocus/card:blur-sm"
+          priority
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black opacity-80 transition-opacity duration-300" />
         <button type="button" title={t('view-project')} className="absolute right-5 top-5 z-10 size-10 scale-0 rounded-md bg-emerald-700/50 text-emerald-200 transition-transform duration-300 ease-out group-hocus/card:scale-110">
@@ -37,7 +40,7 @@ export const ProjectCard = ({ project, className, ...props }: ProjectCardProps) 
         </button>
         <div className="absolute bottom-4 left-4 transition-transform duration-300 ease-out group-hocus/card:-translate-y-5">
           <Image
-            src={icon}
+            src={iconUrl}
             alt={title}
             width="40"
             height="40"

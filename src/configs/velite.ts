@@ -127,7 +127,7 @@ export const projects = defineCollection({
     // The current status of the project
     status: s.enum(['completed', 'in-progress', 'paused']).default('completed'),
     // A small icon representing the project, e.g., a logo
-    icon: s.string(),
+    iconUrl: s.string(),
     // A preview image or screenshot of the project, useful for visual representation
     preview: s.image({ absoluteRoot }),
     // The owner of the project (useful for collaborative or team projects)
