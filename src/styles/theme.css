@@ -1,0 +1,55 @@
+@layer base {
+  :root {
+    --tw-body: var(--color-zinc-600);
+    --tw-body-bg: var(--color-zinc-200);
+    --tw-headings: var(--color-zinc-900);
+    --tw-links-hover: var(--color-emerald-700);
+    --tw-underline: calc(var(--color-zinc-700) / 0.3);
+    --tw-underline-hover: var(--color-emerald-500);
+    --tw-selection-bg: calc(var(--color-emerald-500) / 0.5);
+    --tw-bold: var(--color-zinc-900);
+    --tw-numbers: var(--color-zinc-900);
+    --tw-bullets: var(--color-zinc-900);
+    --tw-hr: var(--color-zinc-100);
+    --tw-quote-borders: var(--color-zinc-200);
+    --tw-captions: var(--color-zinc-400);
+    --tw-code: var(--color-zinc-700);
+    --tw-code-bg: calc(var(--color-zinc-300) / 0.2);
+    --tw-pre: var(--color-zinc-100);
+    --tw-pre-bg: var(--color-zinc-900);
+    --tw-pre-border: transparent;
+    --tw-th-borders: var(--color-zinc-200);
+    --tw-td-borders: var(--color-zinc-100);
+    --tw-scrollbar-thumb: var(--color-zinc-300);
+    --tw-scrollbar-thumb-hover: var(--color-emerald-400);
+    --tw-scrollbar-track: var(--color-zinc-100);
+    --tw-outline-offset-color: var(--color-zinc-800);
+  }
+
+  .dark {
+    --tw-body: var(--color-zinc-300);
+    --tw-body-bg: var(--color-zinc-950);
+    --tw-headings: var(--color-zinc-200);
+    --tw-links-hover: var(--color-emerald-400);
+    --tw-underline: calc(var(--color-zinc-200) / 0.3);
+    --tw-underline-hover: var(--color-emerald-400);
+    --tw-selection-bg: calc(var(--color-emerald-800) / 0.5);
+    --tw-bold: var(--color-zinc-200);
+    --tw-numbers: var(--color-zinc-200);
+    --tw-bullets: var(--color-zinc-200);
+    --tw-hr: calc(var(--color-zinc-700) / 0.5);
+    --tw-quote-borders: var(--color-zinc-500);
+    --tw-captions: var(--color-zinc-500);
+    --tw-code: var(--color-zinc-300);
+    --tw-code-bg: calc(var(--color-zinc-200) / 0.05);
+    --tw-pre: var(--color-zinc-100);
+    --tw-pre-bg: calc(var(--color-black) / 0.4);
+    --tw-pre-border: calc(var(--color-zinc-200) / 0.1);
+    --tw-th-borders: var(--color-zinc-700);
+    --tw-td-borders: var(--color-zinc-800);
+    --tw-scrollbar-thumb: var(--color-zinc-700);
+    --tw-scrollbar-thumb-hover: var(--color-emerald-600);
+    --tw-scrollbar-track: var(--color-zinc-800);
+    --tw-outline-offset-color: var(--color-zinc-200);
+  }
+}

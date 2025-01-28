@@ -6,7 +6,7 @@
 }
 
 *:focus {
-  @apply outline-dashed outline-2 outline-offset-4;
+  @apply outline-2 outline-offset-4 outline-dashed;
 
   outline-color: var(--tw-outline-offset-color);
 }
@@ -16,12 +16,12 @@
 }
 
 body {
-  @apply antialiased size-full;
+  @apply size-full antialiased;
 }
 
 /* Tables */
 table {
-  @apply w-full table-auto text-sm text-left;
+  @apply w-full table-auto text-left text-sm;
 }
 
 thead {
@@ -31,7 +31,7 @@ thead {
 }
 
 thead th {
-  @apply font-semibold align-bottom pb-2;
+  @apply pb-2 align-bottom font-semibold;
 
   color: var(--tw-headings);
 }

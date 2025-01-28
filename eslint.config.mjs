@@ -10,7 +10,6 @@ import jsxA11y from 'eslint-plugin-jsx-a11y'
 import noSecrets from 'eslint-plugin-no-secrets'
 import security from 'eslint-plugin-security'
 import sonarjs from 'eslint-plugin-sonarjs'
-import tailwindcss from 'eslint-plugin-tailwindcss'
 import vitest from 'eslint-plugin-vitest'
 
 export default antfu(
@@ -22,7 +21,8 @@ export default antfu(
       css: true,
       markdown: true,
       prettierOptions: {
-        printWidth: 140
+        printWidth: 150,
+        trailingComma: 'none'
       }
     },
     linterOptions: {
@@ -152,21 +152,21 @@ export default antfu(
   },
 
   // Tailwind CSS
-  {
-    plugins: { tailwindcss },
-    settings: {
-      tailwindcss: {
-        callees: ['classnames', 'cx', 'clsx', 'tw', 'css'],
-        classRegex: '^class(Name)?$|^tw?$' // can be modified to support custom attributes. E.g. "^tw$" for `twin.macro`
-      }
-    },
-    rules: {
-      ...tailwindcss.configs['flat/recommended'][1]?.rules,
-      'tailwindcss/no-custom-classname': ['warn', {
-        cssFiles: ['**/*.css', '**/*.scss', '!**/node_modules', '!**/.*', '!**/dist', '!**/build']
-      }]
-    }
-  },
+  // {
+  //   plugins: { tailwindcss },
+  //   settings: {
+  //     tailwindcss: {
+  //       callees: ['classnames', 'cx', 'clsx', 'tw', 'css'],
+  //       classRegex: '^class(Name)?$|^tw?$' // can be modified to support custom attributes. E.g. "^tw$" for `twin.macro`
+  //     }
+  //   },
+  //   rules: {
+  //     ...tailwindcss.configs['flat/recommended'][1]?.rules,
+  //     'tailwindcss/no-custom-classname': ['warn', {
+  //       cssFiles: ['**/*.css', '**/*.scss', '!**/node_modules', '!**/.*', '!**/dist', '!**/build']
+  //     }]
+  //   }
+  // },
 
   // Security
   {

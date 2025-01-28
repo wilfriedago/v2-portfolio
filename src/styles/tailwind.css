@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+@import './reset.css';
+@import './typography.css';
+
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+@plugin 'tailwindcss-animate';
+@plugin 'tailwindcss-hocus';
+
+@theme {
+  /* Fonts */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-serif: var(--font-ibm-plex-serif), ui-serif, 'Georgia', 'Cambria', 'Times New Roman', 'Times', serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
+
+  /* Aspect ratio */
+  --aspect-square: 1 / 1;
+}
+
+@layer utilities {
+  .center {
+    @apply flex items-center justify-center;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  @supports (view-transition-name: none) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 300ms;
+    }
+  }
+
+  @supports not (view-transition-name: none) {
+    .animate-page-transition {
+      opacity: 0;
+      animation: fade-in 300ms ease-out forwards;
+    }
+  }
+}

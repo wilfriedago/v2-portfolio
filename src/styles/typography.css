@@ -1,0 +1,442 @@
+@layer base {
+  /* Headings */
+  h1 {
+    @apply text-3xl leading-10 font-extrabold sm:text-5xl;
+  }
+
+  h2 {
+    @apply text-2xl leading-9 font-bold sm:text-4xl;
+  }
+
+  h3 {
+    @apply text-xl leading-8 font-semibold sm:text-3xl;
+  }
+
+  h4 {
+    @apply text-lg leading-7 font-medium sm:text-2xl;
+  }
+
+  h5 {
+    @apply text-base leading-6 sm:text-xl;
+  }
+
+  h6,
+  small {
+    @apply text-sm leading-5 sm:text-lg;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply inline-block tracking-tight;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--tw-headings);
+  }
+
+  :is(h2, h3) + * {
+    @apply mt-0;
+  }
+
+  :is(h2, h3) code {
+    @apply font-bold;
+  }
+
+  /* Paragraphs */
+  p,
+  small {
+    @apply w-fit;
+  }
+
+  p {
+    @apply text-base leading-7 text-pretty break-words;
+
+    color: var(--tw-body);
+  }
+
+  /* Inline elements */
+  a,
+  a * {
+    @apply transition-colors;
+
+    color: var(--tw-links);
+    text-decoration-color: var(--tw-underline);
+    text-decoration-thickness: 0.125rem;
+    text-underline-offset: 0.125rem;
+  }
+
+  a:hover,
+  a:focus {
+    text-decoration-color: var(--tw-underline-hover);
+  }
+
+  b,
+  strong {
+    color: var(--tw-bold);
+  }
+
+  em,
+  i {
+    @apply italic;
+  }
+
+  /* Quotes */
+  blockquote {
+    @apply border-l-2 pl-6 italic;
+
+    border-left-color: var(--tw-quote-borders);
+  }
+
+  /* Figures */
+  figcaption {
+    @apply mt-3 text-sm;
+
+    color: var(--tw-captions);
+  }
+
+  figcaption > p {
+    @apply m-0;
+  }
+
+  /* Lists */
+  li::marker {
+    @apply text-sm font-semibold;
+  }
+
+  ul > li::marker {
+    color: var(--tw-bullets);
+  }
+
+  ol > li::marker {
+    color: var(--tw-numbers);
+  }
+
+  /* Code blocks */
+  pre {
+    @apply overflow-x-auto rounded-3xl border border-solid p-8 font-medium;
+
+    border-color: var(--tw-pre-border);
+    color: var(--tw-pre);
+    background-color: var(--tw-pre-bg);
+  }
+
+  code {
+    @apply inline-block rounded-lg px-1;
+
+    color: var(--tw-code);
+    background-color: var(--tw-code-bg);
+  }
+
+  a code {
+    color: inherit;
+  }
+
+  pre code {
+    @apply inline rounded-none bg-transparent p-0 text-inherit;
+
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  /* Horizontal rules */
+  hr {
+    @apply my-20 border-t lg:mx-auto;
+
+    border-color: var(--tw-hr);
+  }
+}
+
+.mdx {
+  @apply -mt-4 flex w-full flex-col gap-4;
+
+  h2 {
+    @apply text-xl leading-9 font-bold sm:text-3xl mt-6 mb-1;
+  }
+
+  h3 {
+    @apply text-base leading-8 font-semibold sm:text-xl;
+  }
+
+  h4 {
+    @apply text-base leading-7 font-medium sm:text-lg;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply relative self-start;
+
+    [class*='anchor'] {
+      @apply -ml-5 text-xl text-emerald-500 opacity-0 transition-opacity;
+    }
+
+    &:hover > [class*='anchor'],
+    &:focus > [class*='anchor'] {
+      @apply visible opacity-100;
+    }
+  }
+
+  /* Headings and paragraphs margin */
+  h1 {
+    @apply mt-8 mb-1.5;
+  }
+
+  h3,
+  h4 {
+    @apply mt-4 mb-0.5;
+  }
+
+  h5,
+  h6 {
+    @apply mt-2;
+  }
+
+  > p {
+    @apply w-full;
+  }
+
+  > a,
+  > button {
+    @apply self-start;
+  }
+
+  /* Default styles for links */
+  [data-theme*=' '],
+  [data-theme*=' '] span {
+    font-weight: var(--shiki-light-font-weight, inherit);
+    font-style: var(--shiki-light-font-style, inherit);
+    color: var(--shiki-light, inherit);
+    text-decoration: var(--shiki-light-text-decoration, inherit);
+  }
+
+  [class*='dark'] {
+    [data-theme*=' '],
+    [data-theme*=' '] span {
+      font-weight: var(--shiki-dark-font-weight, inherit);
+      font-style: var(--shiki-dark-font-style, inherit);
+      color: var(--shiki-dark, inherit);
+      text-decoration: var(--shiki-dark-text-decoration, inherit);
+    }
+  }
+
+  code {
+    @apply rounded-md p-0.5 text-sm font-normal text-inherit;
+
+    box-decoration-break: clone;
+  }
+
+  :not(pre) code:not([data-language]) {
+    &::before,
+    &::after {
+      @apply select-none;
+    }
+  }
+
+  pre {
+    @apply rounded-md border border-zinc-500/10 opacity-100 dark:border-zinc-100/5;
+    @apply bg-zinc-500/5 dark:bg-zinc-500/5;
+    @apply overflow-x-auto px-0 py-2.5 text-inherit;
+
+    scrollbar-width: none; /* Firefox */
+
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+    &::-webkit-scrollbar {
+      display: none; /* Safari and Chrome */
+    }
+  }
+
+  [data-rehype-pretty-code-figure] pre code {
+    @apply grid min-w-full rounded-none border-0 bg-transparent break-words;
+    @apply p-0 leading-loose;
+
+    counter-reset: line;
+  }
+
+  [data-rehype-pretty-code-title] {
+    @apply rounded-t-md border border-zinc-500/15 dark:border-zinc-100/5;
+    @apply bg-zinc-500/5 dark:bg-zinc-100/5;
+    @apply mt-0 mb-0 px-3 py-1 text-start font-mono text-xs;
+  }
+
+  [data-rehype-pretty-code-title] + pre {
+    @apply mt-0 rounded-tl-none rounded-tr-none border-t-0;
+  }
+
+  blockquote {
+    @apply bg-zinc-500/5 dark:bg-zinc-100/5;
+    @apply border-separate border border-dashed;
+    @apply my-3 rounded-md p-4 font-normal;
+
+    img {
+      @apply mt-4 mb-2;
+    }
+
+    p:not(:last-child, :first-child) {
+      @apply my-1.5;
+    }
+  }
+
+  [role='img'][aria-label] {
+    @apply mx-0.5;
+  }
+
+  > video,
+  > img,
+  > [class*='grid'] img,
+  > figure > p > img {
+    @apply my-1.5 rounded-md;
+  }
+
+  figure {
+    figcaption {
+      p {
+        @apply mx-auto;
+      }
+    }
+  }
+
+  * figure {
+    @apply mt-1.5 mb-0;
+  }
+
+  ul,
+  ol {
+    @apply relative mx-1.5 my-0 -mt-0.5 flex list-none flex-col gap-1.5 pl-5;
+
+    counter-reset: start 1;
+
+    > li {
+      @apply m-0 pl-0;
+
+      &::before {
+        content: counter(list-item, decimal) '.';
+
+        @apply absolute left-0 -ml-1;
+      }
+
+      > ol {
+        @apply m-0;
+      }
+
+      > p:not(:first-child) {
+        @apply mt-1.5;
+      }
+
+      > p:last-child:not(:first-child) {
+        @apply mb-2;
+      }
+    }
+  }
+
+  ul > li::before {
+    content: counter(list-item, disc);
+  }
+
+  .mdx ul > li > ol > li::before,
+  .mdx ul > li > ul > li::before {
+    content: counter(list-item, disc);
+
+    @apply m-0;
+  }
+
+  [class*='anchor'] {
+    @apply invisible absolute block;
+    @apply h-full cursor-pointer no-underline;
+    @apply opacity-0 transition-colors;
+
+    --margin: 1.25em;
+
+    width: calc(100% + var(--margin));
+    margin-left: calc(var(--margin) * -1);
+    padding-right: 0.75em;
+
+    &::after {
+      @apply text-end no-underline;
+
+      content: '#';
+    }
+  }
+
+  a:has(code) {
+    @apply no-underline;
+  }
+
+  > pre > code,
+  [data-rehype-pretty-code-figure] pre [data-line] {
+    @apply border-l-2 border-transparent px-2;
+  }
+
+  [data-rehype-pretty-code-figure] [data-highlighted-line],
+  [data-rehype-pretty-code-figure] [data-highlighted-chars] {
+    @apply bg-emerald-500/10 dark:bg-emerald-300/10;
+  }
+
+  [data-rehype-pretty-code-figure] [data-highlighted-line] {
+    border-color: var(--colors-emerald-700) !important;
+
+    span {
+      @apply relative;
+    }
+
+    @apply dark:border-emerald-500;
+  }
+
+  [data-rehype-pretty-code-figure] [data-highlighted-chars] {
+    @apply rounded-sm px-1 py-0.5;
+  }
+
+  [data-rehype-pretty-code-figure] [data-line-numbers] > [data-line] {
+    &::before {
+      content: counter(line);
+      counter-increment: line;
+
+      display: inline-block;
+
+      width: 1rem;
+      margin-right: 1rem;
+
+      color: var(--colors-zinc-500);
+      text-align: right;
+
+      opacity: 0.85;
+    }
+  }
+
+  [data-rehype-pretty-code-figure] [data-line-numbers-max-digits='2'] > [data-line] {
+    @apply pl-1.5;
+
+    &::before {
+      width: 1.5rem;
+    }
+  }
+
+  [data-rehype-pretty-code-figure] [data-line-numbers-max-digits='3'] > [data-line] {
+    @apply pl-2;
+
+    &::before {
+      width: 2rem;
+    }
+  }
+
+  [data-rehype-pretty-code-figure] {
+    @apply inline-block max-w-full break-words;
+
+    code {
+      @apply inline-block w-auto max-w-full;
+
+      &::before,
+      &::after {
+        @apply select-none;
+      }
+    }
+  }
+}

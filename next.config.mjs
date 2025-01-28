@@ -30,9 +30,6 @@ const nextConfig = {
       { hostname: 'avatars.githubusercontent.com' }
     ]
   },
-  sassOptions: {
-    silenceDeprecations: ['legacy-js-api']
-  },
   async rewrites() {
     return [
       // Feed

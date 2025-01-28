@@ -1,4 +1,4 @@
-import '@/styles/main.scss'
+import '@/styles/tailwind.css'
 
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
@@ -12,7 +12,7 @@ import { Footer, Header } from '@/components/organisms'
 import { METADATA } from '@/constants'
 import { cx } from '@/utils/cx'
 
-import { IBMPlexMono, inter } from './fonts'
+import { IBMPlexMono, IBMPlexSerif, Inter } from './fonts'
 import Providers from './providers'
 
 export const metadata: Metadata = {
@@ -53,7 +53,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   return (
     <ViewTransitions>
-      <html lang={locale} dir="ltr" className={cx(inter.variable, IBMPlexMono.variable)} suppressHydrationWarning>
+      <html lang={locale} dir="ltr" className={cx(IBMPlexMono.variable, IBMPlexSerif.variable, Inter.variable)} suppressHydrationWarning>
         <body className="mx-auto h-full scroll-smooth font-sans text-base font-normal leading-normal">
           <Providers>
             <Button variant="secondary" size="lg" className="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50" asChild>
