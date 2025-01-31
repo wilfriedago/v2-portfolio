@@ -25,10 +25,14 @@ export const FlipWords = ({ words, duration = 5000, className }: FlipWordsProps)
 
   useEffect(() => {
     if (!isAnimating) {
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         startAnimation()
       }, duration)
+
+      return () => clearTimeout(timer)
     }
+
+    return undefined
   }, [isAnimating, duration, startAnimation])
 
   return (
