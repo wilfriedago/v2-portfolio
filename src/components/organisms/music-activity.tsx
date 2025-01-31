@@ -85,7 +85,7 @@ export const MusicActivity = () => {
         style={{ animationDuration: '15s' }}
         width={78}
         height={78}
-        className={cx('absolute -top-full left-[-5%] -z-1 w-[110%] max-w-[unset] select-none object-cover object-center opacity-35 blur-md saturate-200 md:top-[-125%]', track?.isPlaying && 'motion-safe:animate-spin')}
+        className={cx('absolute -top-full left-[-5%] z-[-1] w-[110%] max-w-[unset] select-none object-cover object-center opacity-35 blur-md saturate-200 md:top-[-125%]', track?.isPlaying && 'motion-safe:animate-spin')}
       />
       <div className="flex size-full max-w-full flex-row items-center gap-3.5 truncate bg-white/50 p-3 dark:bg-zinc-800/15 md:max-h-28">
         <Image
