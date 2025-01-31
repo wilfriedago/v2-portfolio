@@ -48,29 +48,14 @@ export const getMetadata = ({ path, title, description, keywords, imageUrl, ...r
     alternates: {
       canonical: url,
       languages: {
-        en: [{
-          title: 'In English',
-          url: getURL(path, { lang: 'en' })
-        }],
-        fr: [{
-          title: 'In French',
-          url: getURL(path, { lang: 'fr' })
-        }],
-        de: [{
-          title: 'In German',
-          url: getURL(path, { lang: 'de' })
-        }]
+        en: [{ title: 'In English', url: getURL(path, { lang: 'en' }) }],
+        fr: [{ title: 'In French', url: getURL(path, { lang: 'fr' }) }],
+        de: [{ title: 'In German', url: getURL(path, { lang: 'de' }) }]
       },
       types: {
-        'application/rss+xml': [
-          { title: blog.title, url: ROUTES.RSS_FEED }
-        ],
-        'application/atom+xml': [
-          { title: blog.title, url: ROUTES.ATOM_FEED }
-        ],
-        'application/json': [
-          { title: blog.title, url: ROUTES.JSON_FEED }
-        ]
+        'application/rss+xml': [{ title: blog.title, url: ROUTES.RSS_FEED }],
+        'application/atom+xml': [{ title: blog.title, url: ROUTES.ATOM_FEED }],
+        'application/json': [{ title: blog.title, url: ROUTES.JSON_FEED }]
       }
     },
     appleWebApp: {
@@ -86,13 +71,13 @@ export const getMetadata = ({ path, title, description, keywords, imageUrl, ...r
     publisher: author.name,
     formatDetection: { telephone: false },
     keywords,
+    referrer: 'strict-origin-when-cross-origin',
+    manifest: '/manifest.webmanifest',
+    robots: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
     other: {
       'google': 'notranslate',
       'apple-mobile-web-app-capable': 'yes'
-    },
-    referrer: 'strict-origin-when-cross-origin',
-    manifest: '/manifest.webmanifest',
-    robots: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+    }
   }
 
   const openGraphMetadata: Metadata['openGraph'] = {
