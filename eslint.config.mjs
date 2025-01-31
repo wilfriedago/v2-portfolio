@@ -93,6 +93,7 @@ export default antfu(
 
       // Import rules
       'import/newline-after-import': 'error',
+      'import/consistent-type-specifier-style': 'off',
       'import/no-restricted-paths': [
         'error',
         {
