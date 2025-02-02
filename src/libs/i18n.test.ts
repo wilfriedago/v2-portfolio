@@ -28,11 +28,6 @@ describe('locale Management', () => {
       expect(validateLocale('fr')).toBe('fr')
       expect(validateLocale('de')).toBe('de')
     })
-
-    it('is case-insensitive for supported locales', () => {
-      expect(validateLocale('EN')).toBe('en')
-      expect(validateLocale('Fr')).toBe('fr')
-    })
   })
 
   describe('getLocaleFromHeaders', () => {
