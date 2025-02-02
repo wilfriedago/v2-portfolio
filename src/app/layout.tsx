@@ -73,7 +73,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                       x={-12}
                       y={4}
                       squares={[[4, 3], [2, 1], [7, 3], [10, 6]]}
-                      className="absolute -inset-y-1/2 inset-x-0 h-[200%] w-full skew-y-[-18deg] fill-black/40 stroke-black/50 mix-blend-overlay dark:fill-white/2.5 dark:stroke-white/5"
+                      className="inset-x-0 -inset-y-1/2 h-[200%] w-full skew-y-[-18deg] fill-black/40 stroke-black/50 mix-blend-overlay dark:fill-white/2.5 dark:stroke-white/5 absolute"
                     />
                   </div>
                   <svg viewBox="0 0 1113 440" aria-hidden="true" className="absolute left-1/2 top-0 ml-[-19rem] w-[69.5625rem] fill-white blur-[26px] dark:hidden">

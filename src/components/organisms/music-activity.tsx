@@ -95,7 +95,7 @@ export const MusicActivity = () => {
           height={78}
           className="aspect-square h-full w-auto max-w-full border border-zinc-300 object-cover object-center transition group-hover/track:scale-105 sm:max-h-20 sm:max-w-20"
         />
-        <div className="flex w-full flex-col items-start justify-center space-y-0">
+        <div className="flex flex-col items-start justify-center space-y-0">
           <span className="flex w-full items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-950 dark:text-zinc-50">
             {track?.isPlaying ? t('currently-playing') : t('recently-played')}
             {track?.isPlaying && <BarsPlaying />}
@@ -116,7 +116,7 @@ export const MusicActivity = () => {
             </p>
           </Link>
 
-          <span className="-mt-2 min-h-5 w-96 truncate text-xs" style={{ maxWidth: 'calc(100% - 1.25rem)' }}>
+          <p className="-mt-2 min-h-5 w-96 truncate text-xs" style={{ maxWidth: 'calc(100% - 1.25rem)' }}>
             {track?.artists.map((artist, index, array) => (
               <Fragment key={artist.url}>
                 <Link
@@ -129,7 +129,7 @@ export const MusicActivity = () => {
                 {index < array.length - 1 && ', '}
               </Fragment>
             ))}
-          </span>
+          </p>
         </div>
       </div>
     </div>
