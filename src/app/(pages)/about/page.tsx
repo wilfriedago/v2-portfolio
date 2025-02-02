@@ -16,8 +16,6 @@ export const metadata = getMetadata({
   keywords: ['bio', 'biography', 'information', 'about', 'career']
 })
 
-const { author } = METADATA
-
 export default function AboutPage() {
   const t = useTranslations('page.about')
 
@@ -26,8 +24,8 @@ export default function AboutPage() {
       <figure className="flex flex-col items-center pl-0 lg:pl-28">
         <Image
           className="block aspect-square rotate-0 rounded-2xl bg-zinc-100 object-cover grayscale transition-all duration-500 hover:grayscale-0 dark:bg-zinc-800 sm:mb-5 lg:rotate-3 lg:hover:rotate-0"
-          src={author.avatarUrl}
-          alt={author.name}
+          src={METADATA.author.avatarUrl}
+          alt={METADATA.author.name}
           height={400}
           width={400}
           priority
