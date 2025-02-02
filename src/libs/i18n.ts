@@ -19,9 +19,7 @@ export function validateLocale(locale?: string) {
     return
   }
 
-  const l = locale.toLowerCase().trim()
-
-  return SUPPORTED_LOCALES.includes(l) ? l : undefined
+  return SUPPORTED_LOCALES.includes(locale) ? locale : undefined
 }
 
 /**
@@ -66,16 +64,14 @@ export async function setLocaleCookie(locale: string) {
  * @returns The resolved locale as a string.
  */
 export async function resolveLocale(requestLocale: Promise<string | undefined>) {
-  return (
-    (await requestLocale)
-    ?? (await getLocaleFromCookies())
-    ?? (await getLocaleFromHeaders())
-    ?? DEFAULT_LOCALE
-  )
+  return await requestLocale ?? await getLocaleFromCookies() ?? await getLocaleFromHeaders() ?? DEFAULT_LOCALE
 }
 
-export default getRequestConfig(async ({ requestLocale }) => {
-  const locale = await resolveLocale(requestLocale)
-  const { default: messages } = await import(`../../locales/${locale}.json`)
-  return { locale, messages }
+export default getRequestConfig(async (params) => {
+  const locale = await resolveLocale(params.requestLocale)
+
+  return {
+    locale,
+    messages: (await import(`../../locales/${locale}.json`)).default
+  }
 })
