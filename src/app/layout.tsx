@@ -1,12 +1,11 @@
 import '@/styles/tailwind.css'
 
 import type { Metadata, Viewport } from 'next'
-import Link from 'next/link'
 
 import { getLocale, getTranslations } from 'next-intl/server'
 import { ViewTransitions } from 'next-view-transitions'
 
-import { Button } from '@/components/atoms'
+import { Button, Link } from '@/components/atoms'
 import { GridPattern } from '@/components/molecules'
 import { Footer, Header } from '@/components/organisms'
 import { METADATA } from '@/constants'
