@@ -65,7 +65,7 @@ export const GithubActivity = () => {
           key={event.id}
           id={`${event.type}-${event.id}`}
           href={event.repo.url.replace('https://api.github.com/repos/', 'https://github.com/')}
-          className="duration-0 hocus:text-emerald-600 dark:hocus:text-emerald-400"
+          className="duration-0 hover:text-emerald-600 dark:hover:text-emerald-400"
         >
           <GitHubEvent event={event} />
         </Link>

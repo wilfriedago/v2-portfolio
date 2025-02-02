@@ -26,11 +26,11 @@ export const ProjectCard = ({ project, className, ...props }: ProjectCardProps) 
           width={preview.width}
           height={preview.height}
           style={{ viewTransitionName: `project-${slug}-image` }}
-          className="size-full object-cover transition-transform duration-300 ease-out group-hocus/card:scale-105 group-hocus/card:blur-sm"
+          className="size-full object-cover transition-transform duration-300 ease-out group-hover/card:scale-105 group-hover/card:blur-sm"
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black opacity-80 transition-opacity duration-300" />
-        <button type="button" title={t('view-project')} className="absolute right-5 top-5 z-10 size-10 scale-0 rounded-md bg-emerald-700/50 text-emerald-200 transition-transform duration-300 ease-out group-hocus/card:scale-110">
+        <button type="button" title={t('view-project')} className="absolute right-5 top-5 z-10 size-10 scale-0 rounded-md bg-emerald-700/50 text-emerald-200 transition-transform duration-300 ease-out group-hover/card:scale-110">
           <Link href={`/projects/${slug}`} className="center size-full">
             <span className="sr-only">
               {t('view-project')}
@@ -38,7 +38,7 @@ export const ProjectCard = ({ project, className, ...props }: ProjectCardProps) 
             <SharpArrowOutwardIcon className="size-6 text-zinc-50" />
           </Link>
         </button>
-        <div className="absolute bottom-4 left-4 transition-transform duration-300 ease-out group-hocus/card:-translate-y-5">
+        <div className="absolute bottom-4 left-4 transition-transform duration-300 ease-out group-hover/card:-translate-y-5">
           <Image
             src={iconUrl}
             alt={title}

@@ -18,7 +18,7 @@ export const Header = ({ className, ...props }: HeaderProps) => {
               <div className="mx-auto max-w-2xl lg:max-w-6xl">
                 <nav className="relative flex gap-4">
                   <div className="flex flex-1">
-                    <div className="pointer-events-auto flex size-10 items-center justify-center rounded-full p-0.5 transition-all duration-300 hocus:ring-emerald-500/20 dark:ring-2 dark:ring-white/10 dark:hocus:ring-emerald-500/20">
+                    <div className="pointer-events-auto flex size-10 items-center justify-center rounded-full p-0.5 transition-all duration-300 hover:ring-emerald-500/20 dark:ring-2 dark:ring-white/10 dark:hover:ring-emerald-500/20">
                       <Logo />
                     </div>
                   </div>
@@ -30,7 +30,7 @@ export const Header = ({ className, ...props }: HeaderProps) => {
                   </div>
 
                   <div className="flex justify-end gap-x-4 md:flex-1">
-                    <div className="pointer-events-auto flex size-10 items-center justify-center rounded-full p-0.5 ring-2 ring-zinc-950/10 transition-all duration-300 hocus:ring-emerald-500/20 dark:ring-white/10 dark:hocus:ring-emerald-500/20">
+                    <div className="pointer-events-auto flex size-10 items-center justify-center rounded-full p-0.5 ring-2 ring-zinc-950/10 transition-all duration-300 hover:ring-emerald-500/20 dark:ring-white/10 dark:hover:ring-emerald-500/20">
                       <ThemeSwitch className="rounded-full" />
                     </div>
                   </div>

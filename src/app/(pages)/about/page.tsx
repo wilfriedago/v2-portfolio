@@ -133,9 +133,9 @@ export default function AboutPage() {
                 <Link
                   title={link.name}
                   href={link.href}
-                  className="group flex w-fit gap-x-4 text-sm text-zinc-800 transition-colors hocus:text-emerald-500 dark:text-zinc-200 dark:hocus:text-emerald-500"
+                  className="group flex w-fit gap-x-4 text-sm text-zinc-800 transition-colors hover:text-emerald-500 dark:text-zinc-200 dark:hover:text-emerald-500"
                 >
-                  <link.icon className="size-6 fill-zinc-500 group-hocus:fill-emerald-500 dark:group-hocus:fill-emerald-500" />
+                  <link.icon className="size-6 fill-zinc-500 group-hover:fill-emerald-500 dark:group-hover:fill-emerald-500" />
                   {link.title}
                 </Link>
               </li>

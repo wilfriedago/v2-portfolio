@@ -34,7 +34,7 @@ export const Navbar = ({ items, ...props }: NavbarProps) => {
               title={link.title}
               className={cx(
                 'relative block px-3 py-2 ',
-                isActive ? 'text-emerald-600 dark:text-emerald-400' : 'hocus:text-emerald-600 dark:hocus:text-emerald-400'
+                isActive ? 'text-emerald-600 dark:text-emerald-400' : 'hover:text-emerald-600 dark:hover:text-emerald-400'
               )}
             >
               {link.name}
