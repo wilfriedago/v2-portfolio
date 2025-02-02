@@ -12,7 +12,7 @@ export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }))
 }
 
-type ProjectPageProps = Readonly<NextPageProps<{ slug: string }>>
+type ProjectPageProps = NextPageProps<{ slug: string }>
 
 export async function generateMetadata({ params }: ProjectPageProps) {
   const { slug } = await params
