@@ -23,14 +23,14 @@ export default function AboutPage() {
     <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:gap-y-20 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
       <figure className="flex flex-col items-center pl-0 lg:pl-28">
         <Image
-          className="block aspect-square rotate-0 rounded-2xl bg-zinc-100 object-cover grayscale transition-all duration-500 hover:grayscale-0 dark:bg-zinc-800 sm:mb-5 lg:rotate-3 lg:hover:rotate-0"
+          className="block aspect-square rotate-0 rounded-2xl object-cover grayscale transition-all duration-500 hover:grayscale-0 sm:mb-5 lg:rotate-3 lg:hover:rotate-0"
           src={METADATA.author.avatarUrl}
           alt={METADATA.author.name}
           height={400}
           width={400}
           priority
         />
-        <figcaption className="pr-0 text-xs italic text-zinc-500 dark:text-zinc-400 lg:self-end lg:pr-20">
+        <figcaption className="pr-0 text-xs italic lg:self-end lg:pr-20">
           {t('avatar-caption')}
         </figcaption>
       </figure>
@@ -91,7 +91,7 @@ export default function AboutPage() {
                         </div>
                         {experience.title}
                       </h3>
-                      <Link href={experience.company.url} className="flex items-center gap-1 text-sm font-medium text-emerald-700 dark:text-emerald-500">
+                      <Link href={experience.company.url} className="flex items-center gap-1 text-sm font-medium">
                         {experience.company.name}
                       </Link>
                     </div>
@@ -153,7 +153,7 @@ export default function AboutPage() {
             <div className="flex flex-col justify-end gap-y-5">
               <header className="flex flex-col">
                 <strong>{t('activities.music.title')}</strong>
-                <p className="text-xs">{t('activities.music.description')}</p>
+                <p className="text-sm">{t('activities.music.description')}</p>
               </header>
               <MusicActivity />
             </div>
@@ -161,13 +161,13 @@ export default function AboutPage() {
               <header className="flex justify-between">
                 <div className="flex flex-col gap-y-2">
                   <strong>{t('activities.coding.apps.title')}</strong>
-                  <p className="text-xs">{t('activities.coding.apps.description')}</p>
+                  <p className="text-sm">{t('activities.coding.apps.description')}</p>
                 </div>
                 <div className="flex flex-col items-end gap-y-2">
                   <strong>
                     {t('activities.coding.languages.title')}
                   </strong>
-                  <p className="text-end text-xs">{t('activities.coding.languages.description')}</p>
+                  <p className="text-end text-sm">{t('activities.coding.languages.description')}</p>
                 </div>
               </header>
               <CodingActivity />
@@ -175,7 +175,7 @@ export default function AboutPage() {
             <div className="flex flex-col justify-end gap-y-5">
               <header className="flex flex-col">
                 <strong>{t('activities.github.title')}</strong>
-                <p className="text-xs">{t('activities.github.description')}</p>
+                <p className="text-sm">{t('activities.github.description')}</p>
               </header>
               <GithubActivity />
             </div>
