@@ -19,7 +19,7 @@
     "wilfriedago"
   ],
   "scripts": {
-    "dev": "next dev --turbo",
+    "dev": "next dev --turbo --experimental-https",
     "start": "next start",
     "build": "next build",
     "velite:dev": "velite dev",
