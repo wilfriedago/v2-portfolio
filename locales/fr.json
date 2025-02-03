@@ -23,7 +23,7 @@
       },
       "github-activity": {
         "error": {
-          "message": "Une erreur s'est produite lors de la récupération des données. \n{message}",
+          "message": "Une erreur s'est produite lors de la récupération des données. {message}",
           "title": "Erreur"
         },
         "loading": "Chargement...",
@@ -74,7 +74,7 @@
     },
     "organisms": {
       "footer": {
-        "copyright": "© 2022 - {currentYear} {authorName}. \nTous droits réservés."
+        "copyright": "© 2022 - {currentYear} {authorName}. Tous droits réservés."
       },
       "header": {
         "about": "À propos",
@@ -159,7 +159,7 @@
     "contact": {
       "description": "Contactez-moi",
       "error": {
-        "description": "Quelque chose s'est mal passé. \nVeuillez réessayer plus tard.",
+        "description": "Quelque chose s'est mal passé. Veuillez réessayer plus tard.",
         "title": "Erreur"
       },
       "form": {
@@ -169,7 +169,7 @@
         "submit": "Envoyer un message"
       },
       "success": {
-        "description": "Merci pour votre message. \nJe vous répondrai dans les plus brefs délais.",
+        "description": "Merci pour votre message. Je vous répondrai dans les plus brefs délais.",
         "title": "Message envoyé"
       },
       "title": "Contact"

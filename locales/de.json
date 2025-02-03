@@ -23,7 +23,7 @@
       },
       "github-activity": {
         "error": {
-          "message": "Beim Abrufen der Daten ist ein Fehler aufgetreten. \n{Nachricht}",
+          "message": "Beim Abrufen der Daten ist ein Fehler aufgetreten. {Nachricht}",
           "title": "Fehler"
         },
         "loading": "Laden...",
@@ -74,7 +74,7 @@
     },
     "organisms": {
       "footer": {
-        "copyright": "© 2022 - {currentYear} {authorName}. \nAlle Rechte vorbehalten."
+        "copyright": "© 2022 - {currentYear} {authorName}. Alle Rechte vorbehalten."
       },
       "header": {
         "about": "Um",
@@ -97,25 +97,25 @@
             "title": "Sprachen"
           }
         },
-        "description": "Es macht mir Spaß, neue Dinge zu lernen und an Projekten zu arbeiten. \nHier sind einige der Dinge, die ich in letzter Zeit gemacht habe.",
+        "description": "Es macht mir Spaß, neue Dinge zu lernen und an Projekten zu arbeiten. Hier sind einige der Dinge, die ich in letzter Zeit gemacht habe.",
         "github": {
           "description": "Dinge, die ich in letzter Zeit auf GitHub gemacht habe ...",
           "title": "Github"
         },
         "music": {
-          "description": "Während ich arbeite, höre ich gerne Musik. \nHier ist, was ich in letzter Zeit gehört habe.",
+          "description": "Während ich arbeite, höre ich gerne Musik. Hier ist, was ich in letzter Zeit gehört habe.",
           "title": "Musik"
         },
         "title": "Aktivitäten"
       },
       "avatar-caption": "Was für ein hübscher Teufel ich bin - und noch dazu so bescheiden!",
       "description": [
-        "Computer halten mich schon seit ich denken kann wach. \nAlles begann mit einem Windows XP 32 (x86), P55C, 512 MB RAM und 32 GB Festplatte. \nIch war 13 Jahre alt und ich war süchtig. \nIch habe meine Tage und Nächte damit verbracht, zu lernen, wie ich den Computer dazu bringen kann, das zu tun, was ich von ihm wollte. \nIch war ein Gamer, ein Beatmaker, ein Grafikdesigner, ein Hacker, ein Programmierer und ein Träumer.",
-        "Heutzutage verbringe ich die meiste Zeit mit der Architektur und Entwicklung von APIs. \nVon Beruf bin ich Softwareentwickler, aber im Grunde bin ich immer noch ein neugieriger Junge, der es liebt, Probleme zu lösen, Grenzen zu überschreiten und etwas aus dem Nichts zu erschaffen. \nGanz gleich, ob es darum geht, eleganten Code zu erstellen, intuitive Benutzeroberflächen zu erstellen oder die Leistung zu optimieren, ich liebe es, Ideen zum Leben zu erwecken und Technologie menschlicher zu machen.",
-        "Wenn ich nicht gerade programmiere, erkunde ich neue Produktivitätstools, lese über die neuesten Technologietrends oder höre mir Podcasts an. \nIch bin auch ein großer Fan von Musik. \nIch bin immer für ein gutes Gespräch zu haben, also zögern Sie nicht, mich zu kontaktieren, wenn Sie sich über Technik, Design oder irgendetwas dazwischen unterhalten möchten."
+        "Computer halten mich schon seit ich denken kann wach. Alles begann mit einem Windows XP 32 (x86), P55C, 512 MB RAM und 32 GB Festplatte. Ich war 13 Jahre alt und ich war süchtig. Ich habe meine Tage und Nächte damit verbracht, zu lernen, wie ich den Computer dazu bringen kann, das zu tun, was ich von ihm wollte. Ich war ein Gamer, ein Beatmaker, ein Grafikdesigner, ein Hacker, ein Programmierer und ein Träumer.",
+        "Heutzutage verbringe ich die meiste Zeit mit der Architektur und Entwicklung von APIs. Von Beruf bin ich Softwareentwickler, aber im Grunde bin ich immer noch ein neugieriger Junge, der es liebt, Probleme zu lösen, Grenzen zu überschreiten und etwas aus dem Nichts zu erschaffen. Ganz gleich, ob es darum geht, eleganten Code zu erstellen, intuitive Benutzeroberflächen zu erstellen oder die Leistung zu optimieren, ich liebe es, Ideen zum Leben zu erwecken und Technologie menschlicher zu machen.",
+        "Wenn ich nicht gerade programmiere, erkunde ich neue Produktivitätstools, lese über die neuesten Technologietrends oder höre mir Podcasts an. Ich bin auch ein großer Fan von Musik. Ich bin immer für ein gutes Gespräch zu haben, also zögern Sie nicht, mich zu kontaktieren, wenn Sie sich über Technik, Design oder irgendetwas dazwischen unterhalten möchten."
       ],
       "experiences": {
-        "description": "Ich hatte die Gelegenheit, mit einigen großartigen Unternehmen zusammenzuarbeiten und von einigen der Besten der Branche zu lernen. \nHier finden Sie eine Zusammenfassung meiner beruflichen Laufbahn und meiner Ausbildung.",
+        "description": "Ich hatte die Gelegenheit, mit einigen großartigen Unternehmen zusammenzuarbeiten und von einigen der Besten der Branche zu lernen. Hier finden Sie eine Zusammenfassung meiner beruflichen Laufbahn und meiner Ausbildung.",
         "title": "Erfahrungen"
       },
       "flipWords": [
@@ -126,7 +126,7 @@
         "erinnern."
       ],
       "skills": {
-        "description": "Ich arbeite in letzter Zeit mit diesen Technologien und Tools. \nHier ist eine Liste der Dinge, die ich verwendet habe.",
+        "description": "Ich arbeite in letzter Zeit mit diesen Technologien und Tools. Hier ist eine Liste der Dinge, die ich verwendet habe.",
         "title": "Fähigkeiten"
       },
       "title": "Hallo, ich bin Will und ich baue digitale Erlebnisse für Menschen"
@@ -147,8 +147,11 @@
           "contact": "Kontaktieren Sie mich",
           "home": "Gehen Sie zurück zum Blog"
         },
-        "description": "Es ist ein Fehler aufgetreten und der gesuchte Artikel konnte nicht gefunden werden. \nSie können zum Blog zurückkehren oder mich kontaktieren, wenn Sie Hilfe benötigen.",
-        "title": "Es war einmal, ein Artikel ging verloren"
+        "description": "Es ist ein Fehler aufgetreten und der gesuchte Artikel konnte nicht gefunden werden. Sie können zum Blog zurückkehren oder mich kontaktieren, wenn Sie Hilfe benötigen.",
+        "published-on": "Veröffentlicht auf",
+        "reading-time": "Lesezeit",
+        "title": "Es war einmal, ein Artikel ging verloren",
+        "word-count": "Wortanzahl"
       },
       "tags": {
         "description": "Eine Beschreibung",
@@ -159,7 +162,7 @@
     "contact": {
       "description": "Nehmen Sie Kontakt mit mir auf",
       "error": {
-        "description": "Etwas ist schief gelaufen. \nBitte versuchen Sie es später noch einmal.",
+        "description": "Etwas ist schief gelaufen. Bitte versuchen Sie es später noch einmal.",
         "title": "Fehler"
       },
       "form": {
@@ -169,7 +172,7 @@
         "submit": "Nachricht senden"
       },
       "success": {
-        "description": "Vielen Dank für Ihre Nachricht. \nIch werde mich so schnell wie möglich bei Ihnen melden.",
+        "description": "Vielen Dank für Ihre Nachricht. Ich werde mich so schnell wie möglich bei Ihnen melden.",
         "title": "Nachricht gesendet"
       },
       "title": "Kontakt"
@@ -184,7 +187,7 @@
         "view-more": "Alle Artikel ansehen"
       },
       "hero": {
-        "description": "Ich bin Spencer, ein Softwaredesigner und Unternehmer mit Sitz in New York City. \nIch bin der Gründer und CEO von Planetary, wo wir Technologien entwickeln, die es normalen Menschen ermöglichen, den Weltraum nach ihren eigenen Vorstellungen zu erkunden.",
+        "description": "Ich bin Spencer, ein Softwaredesigner und Unternehmer mit Sitz in New York City. Ich bin der Gründer und CEO von Planetary, wo wir Technologien entwickeln, die es normalen Menschen ermöglichen, den Weltraum nach ihren eigenen Vorstellungen zu erkunden.",
         "title": "Full-Stack-Softwareentwickler, OSS-Mitarbeiter und gelegentlicher Blogger."
       }
     },
@@ -193,11 +196,11 @@
         "back": "Geh zurück",
         "home": "Gehen Sie zur Homepage"
       },
-      "description": "Die gesuchte Seite existiert nicht. \nSie können zur Homepage zurückkehren oder mich kontaktieren, wenn Sie Hilfe benötigen.",
+      "description": "Die gesuchte Seite existiert nicht. Sie können zur Homepage zurückkehren oder mich kontaktieren, wenn Sie Hilfe benötigen.",
       "title": "Leider konnten wir diese Seite nicht finden."
     },
     "projects": {
-      "description": "Ich habe im Laufe der Jahre an unzähligen kleinen Projekten gearbeitet, aber auf diese bin ich am meisten stolz. \nViele davon sind Open Source. Wenn Sie also etwas sehen, das Ihr Interesse weckt, schauen Sie sich den Code an und tragen Sie bei, wenn Sie Ideen für Verbesserungen haben.",
+      "description": "Ich habe im Laufe der Jahre an unzähligen kleinen Projekten gearbeitet, aber auf diese bin ich am meisten stolz. Viele davon sind Open Source. Wenn Sie also etwas sehen, das Ihr Interesse weckt, schauen Sie sich den Code an und tragen Sie bei, wenn Sie Ideen für Verbesserungen haben.",
       "not-found": {
         "description": "Beschreibung",
         "suggestions": "Leider existiert das gesuchte Projekt nicht.",
