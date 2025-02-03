@@ -16,7 +16,7 @@ export const metadata = getMetadata({
 })
 
 export default function BlogPage() {
-  const t = useTranslations('page.blog')
+  const t = useTranslations('pages.blog')
 
   return (
     <div className="space-y-20 sm:space-y-28">

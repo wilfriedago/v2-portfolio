@@ -2,7 +2,7 @@
   "common": {
     "skip-to-content": "Aller au contenu principal"
   },
-  "component": {
+  "components": {
     "features": {
       "articles": {
         "article-card": {
@@ -78,13 +78,14 @@
       },
       "header": {
         "about": "À propos",
+        "banner": "🚧 Veuillez excuser le désordre. Ce site est actuellement en construction. 🚧",
         "contact": "Contact",
         "home": "Accueil",
         "projects": "Projets"
       }
     }
   },
-  "page": {
+  "pages": {
     "about": {
       "activities": {
         "coding": {
@@ -174,7 +175,7 @@
       },
       "title": "Contact"
     },
-    "global-error": {
+    "error": {
       "reset": "Essayer à nouveau",
       "title": "Quelque chose s'est mal passé !"
     },

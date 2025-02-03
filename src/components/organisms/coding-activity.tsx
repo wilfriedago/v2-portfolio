@@ -8,7 +8,7 @@ import { ROUTES } from '@/constants'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../atoms'
 
 export function CodingActivity() {
-  const t = useTranslations('component.molecules.coding-activity')
+  const t = useTranslations('components.molecules.coding-activity')
 
   const { isLoading, data: stats, error } = useSWR<Stats, { message: string }>(ROUTES.STATS)
 

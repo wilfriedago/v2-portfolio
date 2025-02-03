@@ -14,7 +14,7 @@ export const metadata = getMetadata({
 })
 
 export default function ProjectsPage() {
-  const t = useTranslations('page.projects')
+  const t = useTranslations('pages.projects')
 
   const projects = getAllProjects()
 

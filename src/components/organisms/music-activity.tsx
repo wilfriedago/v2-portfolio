@@ -12,7 +12,7 @@ import { Image, Link } from '../atoms'
 import { BarsLoading, BarsPlaying } from '../atoms/icons'
 
 export const MusicActivity = () => {
-  const t = useTranslations('component.molecules.music-activity')
+  const t = useTranslations('components.molecules.music-activity')
 
   const { data: track, error, isLoading } = useSWR<PlayedTrack, { message: string }>(ROUTES.TRACK)
 

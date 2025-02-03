@@ -6,7 +6,7 @@ import { PAGES } from '@/constants'
 import { format } from '@/utils/date'
 
 export default function ProjectNotFoundPage() {
-  const t = useTranslations('page.projects.not-found')
+  const t = useTranslations('pages.projects.not-found')
 
   const contributors = [
     {

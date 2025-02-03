@@ -12,7 +12,7 @@ export const metadata = getMetadata({
 })
 
 export default function ContactPage() {
-  const t = useTranslations('page.contact')
+  const t = useTranslations('pages.contact')
 
   return (
     <div>

@@ -56,7 +56,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     notFound()
   }
 
-  const t = await getTranslations('page.blog.article')
+  const t = await getTranslations('pages.blog.article')
 
   const publishedDate = format(article.publishedAt)
   const { wordCount, readingTime } = article.metadata

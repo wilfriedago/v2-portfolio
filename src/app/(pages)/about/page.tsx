@@ -17,7 +17,7 @@ export const metadata = getMetadata({
 })
 
 export default function AboutPage() {
-  const t = useTranslations('page.about')
+  const t = useTranslations('pages.about')
 
   return (
     <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:gap-y-20 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">

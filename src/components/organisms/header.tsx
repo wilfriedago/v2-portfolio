@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl'
+
 import { HEADER_LINKS } from '@/constants'
 import { cx } from '@/utils/cx'
 
@@ -6,10 +8,12 @@ import { Logo, Navbar, ThemeSwitch } from '../molecules'
 type HeaderProps = React.HTMLAttributes<HTMLDivElement>
 
 export const Header = ({ className, ...props }: HeaderProps) => {
+  const t = useTranslations('components.organisms.header')
+
   return (
     <header id="header" className={cx('pointer-events-none relative z-50 flex flex-none flex-col', className)} {...props}>
-      <div className="mb-0 flex w-full items-center justify-center bg-zinc-500/50 py-2 text-center font-mono text-xs dark:bg-zinc-950/50">
-        🚧 Please excuse the mess. This site is currently under construction. 🚧
+      <div className="dark:bg-zinc-950/50 dark:text-zinc-200 py-2 text-center font-mono text-xs text-zinc-950 bg-zinc-50">
+        {t('banner')}
       </div>
       <div className="top-0 z-10 h-16 pt-6">
         <div className="top-6 w-full sm:px-8">

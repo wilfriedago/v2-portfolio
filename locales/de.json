@@ -2,7 +2,7 @@
   "common": {
     "skip-to-content": "Zum Hauptinhalt springen"
   },
-  "component": {
+  "components": {
     "features": {
       "articles": {
         "article-card": {
@@ -78,13 +78,14 @@
       },
       "header": {
         "about": "Um",
+        "banner": "🚧 Bitte entschuldigen Sie das Chaos. Diese Website befindet sich derzeit im Bau. 🚧",
         "contact": "Kontakt",
         "home": "Heim",
         "projects": "Projekte"
       }
     }
   },
-  "page": {
+  "pages": {
     "about": {
       "activities": {
         "coding": {
@@ -177,7 +178,7 @@
       },
       "title": "Kontakt"
     },
-    "global-error": {
+    "error": {
       "reset": "Versuchen Sie es erneut",
       "title": "Etwas ist schief gelaufen!"
     },

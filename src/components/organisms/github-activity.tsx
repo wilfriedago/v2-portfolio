@@ -12,7 +12,7 @@ import { GitHubEvent } from '../molecules'
 type GithubEvents = RestEndpointMethodTypes['activity']['listPublicEventsForUser']['response']['data']
 
 export const GithubActivity = () => {
-  const t = useTranslations('component.molecules.github-activity')
+  const t = useTranslations('components.molecules.github-activity')
 
   const { isLoading, data: events, error } = useSWR<GithubEvents, { message: string }>(ROUTES.GITHUB)
 

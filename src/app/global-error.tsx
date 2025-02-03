@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl'
 import { Button } from '@/components/atoms'
 
 export default function GlobalErrorPage({ error, reset }: NextErrorProps) {
-  const t = useTranslations('page.global-error')
+  const t = useTranslations('pages.error')
 
   useEffect(() => {
     console.error(error)

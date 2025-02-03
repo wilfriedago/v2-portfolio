@@ -12,7 +12,7 @@ export const metadata = getMetadata({
 })
 
 export default function UsesPage() {
-  const t = useTranslations('page.uses')
+  const t = useTranslations('pages.uses')
 
   return (
     <div>

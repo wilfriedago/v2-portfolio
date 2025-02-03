@@ -13,7 +13,7 @@ import { Link } from '../atoms'
 type FooterProps = React.HTMLAttributes<HTMLDivElement>
 
 export const Footer = ({ className, ...props }: FooterProps) => {
-  const t = useTranslations('component.organisms.footer')
+  const t = useTranslations('components.organisms.footer')
 
   const pathname = usePathname()
 

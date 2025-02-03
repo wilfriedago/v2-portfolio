@@ -2,7 +2,7 @@
   "common": {
     "skip-to-content": "Skip to main content"
   },
-  "component": {
+  "components": {
     "features": {
       "articles": {
         "article-card": {
@@ -78,13 +78,14 @@
       },
       "header": {
         "about": "About",
+        "banner": "🚧 Please excuse the mess. This site is currently under construction. 🚧",
         "contact": "Contact",
         "home": "Home",
         "projects": "Projects"
       }
     }
   },
-  "page": {
+  "pages": {
     "about": {
       "activities": {
         "coding": {
@@ -177,7 +178,7 @@
       },
       "title": "Contact"
     },
-    "global-error": {
+    "error": {
       "reset": "Try again",
       "title": "Something went wrong!"
     },

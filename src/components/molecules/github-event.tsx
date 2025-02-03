@@ -18,7 +18,7 @@ import {
 import { useTranslations } from 'next-intl'
 
 const EventDate = ({ date }: { date: string | null }) => {
-  const t = useTranslations('component.molecules.github-event')
+  const t = useTranslations('components.molecules.github-event')
 
   return (
     <div className="shrink-0">
@@ -57,7 +57,7 @@ type GitHubEventProps = {
 }
 
 export const GitHubEvent = ({ event }: GitHubEventProps) => {
-  const t = useTranslations('component.molecules.github-event')
+  const t = useTranslations('components.molecules.github-event')
 
   switch (event.type as EventType) {
     // ? PushEvent - Triggered when a commit is pushed to a repository.

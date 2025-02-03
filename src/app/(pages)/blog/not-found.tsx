@@ -7,7 +7,7 @@ import { TagBadge } from '@/features/tags/components'
 import { format } from '@/utils/date'
 
 export default function ArticleNotFoundPage() {
-  const t = useTranslations('page.blog.not-found')
+  const t = useTranslations('pages.blog.not-found')
 
   const notFoundArticle = {
     title: t('title'),
