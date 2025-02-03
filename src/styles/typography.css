@@ -1,170 +1,172 @@
-@layer base {
-  /* Headings */
-  h1 {
-    @apply text-3xl font-extrabold sm:text-5xl;
-  }
+/* Headings */
+h1 {
+  @apply text-3xl font-extrabold sm:text-5xl;
+}
 
-  h2 {
-    @apply text-2xl font-bold sm:text-4xl;
-  }
+h2 {
+  @apply text-2xl font-bold sm:text-4xl;
+}
 
-  h3 {
-    @apply text-xl font-semibold sm:text-3xl;
-  }
+h3 {
+  @apply text-xl font-semibold sm:text-3xl;
+}
 
-  h4 {
-    @apply text-lg font-medium sm:text-2xl;
-  }
+h4 {
+  @apply text-lg font-medium sm:text-2xl;
+}
 
-  h5 {
-    @apply text-base sm:text-xl;
-  }
+h5 {
+  @apply text-base sm:text-xl;
+}
 
-  h6,
-  small {
-    @apply text-sm sm:text-lg;
-  }
+h6,
+small {
+  @apply text-sm sm:text-lg;
+}
 
-  h1,
-  h2,
-  h3 {
-    @apply inline-block tracking-tight;
-  }
+h1,
+h2,
+h3 {
+  @apply inline-block tracking-tight;
+}
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    color: var(--tw-headings);
-  }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--tw-headings);
+}
 
-  :is(h2, h3) + * {
-    @apply mt-0;
-  }
+:is(h2, h3) + * {
+  @apply mt-0;
+}
 
-  :is(h2, h3) code {
-    @apply font-bold;
-  }
+:is(h2, h3) code {
+  @apply font-bold;
+}
 
-  /* Paragraphs */
-  p,
-  small {
-    @apply w-fit;
-  }
+/* Paragraphs */
+p,
+small {
+  @apply w-fit;
+}
 
-  p {
-    @apply text-base leading-7 text-pretty break-words;
+p {
+  @apply text-base text-pretty break-words;
 
-    color: var(--tw-body);
-  }
+  color: var(--tw-body);
+}
 
-  /* Inline elements */
-  a,
-  a * {
-    @apply transition-colors;
+/* Inline elements */
+a,
+a *:not(.no-underline) {
+  @apply transition-colors;
 
-    color: var(--tw-links);
-    text-decoration-color: var(--tw-underline);
-    text-decoration-thickness: 0.125rem;
-    text-underline-offset: 0.125rem;
-  }
+  color: var(--tw-links);
+  text-decoration-color: var(--tw-underline);
+  text-decoration-thickness: 0;
+  text-underline-offset: 0.125rem;
 
-  a:hover,
-  a:focus {
+  transition: text-decoration-thickness 0.3s ease;
+
+  &:hover,
+  &:focus {
+    text-decoration: underline;
     text-decoration-color: var(--tw-underline-hover);
+    text-decoration-thickness: 0.125rem;
   }
+}
 
-  b,
-  strong {
-    color: var(--tw-bold);
-  }
+b,
+strong {
+  color: var(--tw-bold);
+}
 
-  em,
-  i {
-    @apply italic;
-  }
+em,
+i {
+  @apply italic;
+}
 
-  /* Quotes */
-  blockquote {
-    @apply border-l-2 pl-6 italic;
+/* Quotes */
+blockquote {
+  @apply border-l-2 pl-6 italic;
 
-    border-left-color: var(--tw-quote-borders);
-  }
+  border-left-color: var(--tw-quote-borders);
+}
 
-  /* Figures */
-  figcaption {
-    @apply mt-3 text-sm;
+/* Figures */
+figcaption {
+  @apply mt-3 text-sm;
 
-    color: var(--tw-captions);
-  }
+  color: var(--tw-captions);
+}
 
-  figcaption > p {
-    @apply m-0;
-  }
+figcaption > p {
+  @apply m-0;
+}
 
-  /* Lists */
-  li::marker {
-    @apply text-sm font-semibold;
-  }
+/* Lists */
+li::marker {
+  @apply text-sm font-semibold;
+}
 
-  ul > li::marker {
-    color: var(--tw-bullets);
-  }
+ul > li::marker {
+  color: var(--tw-bullets);
+}
 
-  ol > li::marker {
-    color: var(--tw-numbers);
-  }
+ol > li::marker {
+  color: var(--tw-numbers);
+}
 
-  /* Code blocks */
-  pre {
-    @apply overflow-x-auto rounded-3xl border border-solid p-8 font-medium;
+/* Code blocks */
+pre {
+  @apply overflow-x-auto rounded-3xl border border-solid p-8 font-medium;
 
-    border-color: var(--tw-pre-border);
-    color: var(--tw-pre);
-    background-color: var(--tw-pre-bg);
-  }
+  border-color: var(--tw-pre-border);
+  color: var(--tw-pre);
+  background-color: var(--tw-pre-bg);
+}
 
-  code {
-    @apply inline-block rounded-lg px-1;
+code {
+  @apply inline-block rounded-lg px-1;
 
-    color: var(--tw-code);
-    background-color: var(--tw-code-bg);
-  }
+  color: var(--tw-code);
+  background-color: var(--tw-code-bg);
+}
 
-  a code {
-    color: inherit;
-  }
+a code {
+  color: inherit;
+}
 
-  pre code {
-    @apply inline rounded-none bg-transparent p-0 text-inherit;
+pre code {
+  @apply inline rounded-none bg-transparent p-0 text-inherit;
 
-    font-size: inherit;
-    font-weight: inherit;
-  }
+  font-size: inherit;
+  font-weight: inherit;
+}
 
-  /* Horizontal rules */
-  hr {
-    @apply my-20 border-t lg:mx-auto;
+/* Horizontal rules */
+hr {
+  @apply my-20 border-t lg:mx-auto;
 
-    border-color: var(--tw-hr);
-  }
+  border-color: var(--tw-hr);
 }
 
 .mdx {
   @apply -mt-4 flex w-full flex-col gap-4;
 
   h2 {
-    @apply mt-6 mb-1 text-xl leading-9 font-bold sm:text-3xl;
+    @apply mt-6 mb-1 text-xl font-bold sm:text-3xl;
   }
 
   h3 {
-    @apply text-base leading-8 font-semibold sm:text-xl;
+    @apply text-base font-semibold sm:text-xl;
   }
 
   h4 {
-    @apply text-base leading-7 font-medium sm:text-lg;
+    @apply text-base font-medium sm:text-lg;
   }
 
   h1,
@@ -255,8 +257,7 @@
   }
 
   [data-rehype-pretty-code-figure] pre code {
-    @apply grid min-w-full rounded-none border-0 bg-transparent break-words;
-    @apply p-0 leading-loose;
+    @apply grid min-w-full rounded-none border-0 bg-transparent break-words p-0;
 
     counter-reset: line;
   }

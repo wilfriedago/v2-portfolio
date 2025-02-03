@@ -1,0 +1,27 @@
+.center {
+  @apply flex items-center justify-center;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@supports (view-transition-name: none) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 300ms;
+  }
+}
+
+@supports not (view-transition-name: none) {
+  .animate-page-transition {
+    opacity: 0;
+    animation: fade-in 300ms ease-out forwards;
+  }
+}

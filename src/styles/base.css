@@ -5,6 +5,14 @@
   scrollbar-width: thin;
 }
 
+*,
+::after,
+::before,
+::backdrop,
+::file-selector-button {
+  border-color: var(--color-zinc-200, currentColor);
+}
+
 *:focus {
   @apply outline-2 outline-offset-4 outline-dashed;
 

@@ -1,7 +1,10 @@
+/* stylelint-disable value-keyword-case */
 @import 'tailwindcss';
 
-@import './reset.css';
-@import './typography.css';
+@import './base.css' layer(base);
+@import './theme.css' layer(theme);
+@import './utilities.css' layer(utilities);
+@import './typography.css' layer(components);
 
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
@@ -10,56 +13,6 @@
 @theme {
   /* Fonts */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-serif: var(--font-ibm-plex-serif), ui-serif, 'Georgia', 'Cambria', 'Times New Roman', 'Times', serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
-
-  /* Aspect ratio */
-  --aspect-square: 1 / 1;
-}
-
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-zinc-200, currentColor);
-  }
-}
-
-@layer utilities {
-  .center {
-    @apply flex items-center justify-center;
-  }
-
-  .no-scrollbar {
-    scrollbar-width: none;
-
-    -ms-overflow-style: none;
-  }
-
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-
-  @supports (view-transition-name: none) {
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-      animation-duration: 300ms;
-    }
-  }
-
-  @supports not (view-transition-name: none) {
-    .animate-page-transition {
-      opacity: 0;
-      animation: fade-in 300ms ease-out forwards;
-    }
-  }
+  --font-serif: var(--font-ibm-plex-serif), ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 }
