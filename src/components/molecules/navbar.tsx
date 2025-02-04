@@ -25,7 +25,7 @@ export const Navbar = ({ items, ...props }: NavbarProps) => {
       {...props}
     >
       {items.map((link) => {
-        const isActive = pathname.startsWith(link.href)
+        const isActive = pathname?.startsWith(link.href)
 
         return (
           <li key={link.href}>
