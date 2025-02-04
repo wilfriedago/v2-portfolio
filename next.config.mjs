@@ -53,14 +53,20 @@ const nextConfig = {
       { source: '/blog/feed.xml', destination: '/feed/rss.xml' },
       { source: '/blog/rss.xml', destination: '/feed/rss.xml' },
       { source: '/blog/atom.xml', destination: '/feed/atom.xml' },
+
       // Misc
       { source: '/resume', destination: '/pdfs/RESUME_WILFRIED_AGO.pdf' },
       { source: '/resume.pdf', destination: '/pdfs/RESUME_WILFRIED_AGO.pdf' },
       { source: '/cv', destination: '/pdfs/CV_WILFRIED_AGO.pdf' },
       { source: '/cv.pdf', destination: '/pdfs/CV_WILFRIED_AGO.pdf' },
+
       // i18n
       { source: '/en', destination: '/?lang=en' },
       { source: '/fr', destination: '/?lang=fr' },
+      { source: '/en/*', destination: '/:lang?/:rest*' },
+      { source: '/fr/*', destination: '/:lang?/:rest*' },
+
+      // Security
       { source: '/.well-known/security.txt', destination: '/security.txt' }
     ]
   }
