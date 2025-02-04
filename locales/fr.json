@@ -149,7 +149,10 @@
           "home": "Retour au blog"
         },
         "description": "Un problème est survenu et l'article que vous recherchez n'a pas pu être trouvé. Vous pouvez retourner au blog ou me contacter si vous avez besoin d'aide.",
-        "title": "Il était une fois, un article qui a disparu"
+        "published-on": "Publié sur",
+        "reading-time": "Temps de lecture",
+        "title": "Il était une fois, un article qui a disparu",
+        "word-count": "Nombre de mots"
       },
       "tags": {
         "description": "Une description",
