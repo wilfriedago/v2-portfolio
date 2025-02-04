@@ -85,6 +85,7 @@ export const getMetadata = ({ path, title, description, keywords, imageUrl, ...r
     title,
     description,
     images,
+    alternateLocale: ['en_US', 'fr_FR', 'de_DE'],
     siteName: METADATA.title,
     emails: [author.email]
   }
