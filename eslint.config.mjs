@@ -22,7 +22,12 @@ export default antfu(
       markdown: true,
       prettierOptions: {
         printWidth: 150,
-        trailingComma: 'none'
+        trailingComma: 'none',
+        plugins: ['prettier-plugin-tailwindcss'],
+        // @ts-ignore
+        tailwindStylesheet: './src/styles/tailwind.css',
+        tailwindAttributes: ['tw', 'css'],
+        tailwindFunctions: ['classnames', 'cx', 'clsx', 'tw', 'css']
       }
     },
     linterOptions: {
@@ -151,23 +156,6 @@ export default antfu(
       ]
     }
   },
-
-  // Tailwind CSS
-  // {
-  //   plugins: { tailwindcss },
-  //   settings: {
-  //     tailwindcss: {
-  //       callees: ['classnames', 'cx', 'clsx', 'tw', 'css'],
-  //       classRegex: '^class(Name)?$|^tw?$' // can be modified to support custom attributes. E.g. "^tw$" for `twin.macro`
-  //     }
-  //   },
-  //   rules: {
-  //     ...tailwindcss.configs['flat/recommended'][1]?.rules,
-  //     'tailwindcss/no-custom-classname': ['warn', {
-  //       cssFiles: ['**/*.css', '**/*.scss', '!**/node_modules', '!**/.*', '!**/dist', '!**/build']
-  //     }]
-  //   }
-  // },
 
   // Security
   {

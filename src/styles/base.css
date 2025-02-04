@@ -14,7 +14,7 @@
 }
 
 *:focus {
-  @apply outline-2 outline-offset-4 outline-dashed;
+  @apply outline-dashed outline-2 outline-offset-4;
 
   outline-color: var(--tw-outline-offset-color);
 }

@@ -54,7 +54,7 @@ small {
 }
 
 p {
-  @apply text-base text-pretty break-words;
+  @apply text-pretty break-words text-base;
 
   color: var(--tw-body);
 }
@@ -158,7 +158,7 @@ hr {
   @apply -mt-4 flex w-full flex-col gap-4;
 
   h2 {
-    @apply mt-6 mb-1 text-xl font-bold sm:text-3xl;
+    @apply mb-1 mt-6 text-xl font-bold sm:text-3xl;
   }
 
   h3 {
@@ -189,12 +189,12 @@ hr {
 
   /* Headings and paragraphs margin */
   h1 {
-    @apply mt-8 mb-1.5;
+    @apply mb-1.5 mt-8;
   }
 
   h3,
   h4 {
-    @apply mt-4 mb-0.5;
+    @apply mb-0.5 mt-4;
   }
 
   h5,
@@ -257,7 +257,7 @@ hr {
   }
 
   [data-rehype-pretty-code-figure] pre code {
-    @apply grid min-w-full rounded-none border-0 bg-transparent break-words p-0;
+    @apply grid min-w-full break-words rounded-none border-0 bg-transparent p-0;
 
     counter-reset: line;
   }
@@ -265,7 +265,7 @@ hr {
   [data-rehype-pretty-code-title] {
     @apply rounded-t-md border border-zinc-500/15 dark:border-zinc-100/5;
     @apply bg-zinc-500/5 dark:bg-zinc-100/5;
-    @apply mt-0 mb-0 px-3 py-1 text-start font-mono text-xs;
+    @apply mb-0 mt-0 px-3 py-1 text-start font-mono text-xs;
   }
 
   [data-rehype-pretty-code-title] + pre {
@@ -278,7 +278,7 @@ hr {
     @apply my-3 rounded-md p-4 font-normal;
 
     img {
-      @apply mt-4 mb-2;
+      @apply mb-2 mt-4;
     }
 
     p:not(:last-child, :first-child) {
@@ -306,7 +306,7 @@ hr {
   }
 
   * figure {
-    @apply mt-1.5 mb-0;
+    @apply mb-0 mt-1.5;
   }
 
   ul,
