@@ -28,17 +28,17 @@ export const Footer = ({ className, ...props }: FooterProps) => {
                   <div className="max-w-lg">
                     <p className="text-sm">
                       Loosely designed in&nbsp;
-                      <Link href="https://www.figma.com/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Figma</Link>
+                      <Link href="https://www.figma.com/" className="font-medium underline">Figma</Link>
                       &nbsp;and coded in&nbsp;
-                      <Link href="https://code.visualstudio.com/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Visual Studio Code</Link>
+                      <Link href="https://code.visualstudio.com/" className="font-medium underline">Visual Studio Code</Link>
                       &nbsp;by yours truly. Built with&nbsp;
-                      <Link href="https://nextjs.org/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Next.js</Link>
+                      <Link href="https://nextjs.org/" className="font-medium underline">Next.js</Link>
                       &nbsp;and&nbsp;
-                      <Link href="https://tailwindcss.com/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Tailwind CSS</Link>
+                      <Link href="https://tailwindcss.com/" className="font-medium underline">Tailwind CSS</Link>
                       &nbsp;, deployed with&nbsp;
-                      <Link href="https://vercel.com/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Vercel</Link>
+                      <Link href="https://vercel.com/" className="font-medium underline">Vercel</Link>
                       &nbsp;. All text is set in the&nbsp;
-                      <Link href="https://rsms.me/inter/" className="font-medium text-zinc-800 underline dark:text-zinc-200">Inter</Link>
+                      <Link href="https://rsms.me/inter/" className="font-medium underline">Inter</Link>
                       &nbsp;typeface.
                     </p>
                   </div>
@@ -48,7 +48,7 @@ export const Footer = ({ className, ...props }: FooterProps) => {
                         <h3 title={group.alt} className="m-0 select-none text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                           {group.title}
                         </h3>
-                        <ul className="flex flex-col flex-wrap justify-center gap-2 gap-x-6 gap-y-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                        <ul className="flex flex-col flex-wrap justify-center gap-2 gap-x-6 gap-y-1 text-sm font-medium">
                           {group.links.map((link) => (
                             <li key={`footer-${link.href}`}>
                               <Link href={link.href} title={link.title} aria-current={pathname === link.href ? 'page' : undefined} className="underline">
