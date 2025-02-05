@@ -1,15 +1,17 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
+import { PAGES } from '@/constants'
+
 test('has title', async ({ page }) => {
-  await page.goto('https://playwright.dev/')
+  await page.goto(PAGES.HOME)
 
   // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Playwright/)
+  await expect(page).toHaveTitle('Wilfried AGO - Full-stack Software Engineer')
 })
 
 test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/')
+  await page.goto(PAGES.HOME)
 
   // Click the get started link.
   await page.getByRole('link', { name: 'Get started' }).click()
@@ -19,7 +21,7 @@ test('get started link', async ({ page }) => {
 })
 
 test('should not have any automatically detectable accessibility issues', async ({ page }) => {
-  await page.goto('https://wilfriedago.dev/')
+  await page.goto(PAGES.HOME)
 
   const results = await new AxeBuilder({ page }).analyze()
 
