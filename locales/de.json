@@ -74,14 +74,70 @@
     },
     "organisms": {
       "footer": {
-        "copyright": "© 2022 - {currentYear} {authorName}. Alle Rechte vorbehalten."
+        "copyright": "© 2022 - {currentYear} {authorName}. Alle Rechte vorbehalten.",
+        "links": {
+          "misc": {
+            "name": "Misc",
+            "rss": {
+              "name": "RSS",
+              "title": "Abonnieren Sie meinen RSS -Feed"
+            },
+            "sitemap": {
+              "name": "Sitemap",
+              "title": "Sehen Sie sich die Sitemap dieser Website an"
+            },
+            "title": "Verschiedene Links"
+          },
+          "navigation": {
+            "about": {
+              "name": "Um",
+              "title": "Erfahren Sie mehr über mich"
+            },
+            "blog": {
+              "name": "Blog",
+              "title": "Lesen Sie meine Artikel"
+            },
+            "contact": {
+              "name": "Kontakt",
+              "title": "Setze dich mit mir in Verbindung"
+            },
+            "home": {
+              "name": "Heim",
+              "title": "Zur Homepage gehen"
+            },
+            "name": "Navigation",
+            "projects": {
+              "name": "Projekte",
+              "title": "Erforsche meine Projekte"
+            },
+            "title": "Navigationsverbindungen",
+            "uses": {
+              "name": "Verwendung",
+              "title": "Entdecken Sie die Werkzeuge, die ich benutze"
+            }
+          }
+        }
       },
       "header": {
-        "about": "Um",
         "banner": "🚧 Bitte entschuldigen Sie das Chaos. Diese Website befindet sich derzeit im Bau. 🚧",
-        "contact": "Kontakt",
-        "home": "Heim",
-        "projects": "Projekte"
+        "links": {
+          "about": {
+            "name": "Um",
+            "title": "Erfahren Sie mehr über mich"
+          },
+          "blog": {
+            "name": "Blog",
+            "title": "Lesen Sie meine Artikel"
+          },
+          "projects": {
+            "name": "Projekte",
+            "title": "Erforsche meine Projekte"
+          },
+          "uses": {
+            "name": "Verwendung",
+            "title": "Entdecken Sie die Werkzeuge, die ich benutze"
+          }
+        }
       }
     }
   },
@@ -101,7 +157,7 @@
         "description": "Es macht mir Spaß, neue Dinge zu lernen und an Projekten zu arbeiten. Hier sind einige der Dinge, die ich in letzter Zeit gemacht habe.",
         "github": {
           "description": "Dinge, die ich in letzter Zeit auf GitHub gemacht habe ...",
-          "title": "Github"
+          "title": "GitHub"
         },
         "music": {
           "description": "Während ich arbeite, höre ich gerne Musik. Hier ist, was ich in letzter Zeit gehört habe.",

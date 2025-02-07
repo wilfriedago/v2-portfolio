@@ -74,14 +74,70 @@
     },
     "organisms": {
       "footer": {
-        "copyright": "© 2022 - {currentYear} {authorName}. Tous droits réservés."
+        "copyright": "© 2022 - {currentYear} {authorName}. Tous droits réservés.",
+        "links": {
+          "misc": {
+            "name": "Mission",
+            "rss": {
+              "name": "RSS",
+              "title": "Abonnez-vous à mon flux RSS"
+            },
+            "sitemap": {
+              "name": "Sitemap",
+              "title": "Consultez le plan du site de ce site Web"
+            },
+            "title": "Liens divers"
+          },
+          "navigation": {
+            "about": {
+              "name": "À propos",
+              "title": "En savoir plus sur moi"
+            },
+            "blog": {
+              "name": "Blog",
+              "title": "Lisez mes articles"
+            },
+            "contact": {
+              "name": "Contact",
+              "title": "Contactez-moi"
+            },
+            "home": {
+              "name": "Accueil",
+              "title": "Aller à la page d'accueil"
+            },
+            "name": "Navigation",
+            "projects": {
+              "name": "Projets",
+              "title": "Explorez mes projets"
+            },
+            "title": "Liens de navigation",
+            "uses": {
+              "name": "Usages",
+              "title": "Découvrez les outils que j'utilise"
+            }
+          }
+        }
       },
       "header": {
-        "about": "À propos",
         "banner": "🚧 Veuillez excuser le désordre. Ce site est actuellement en construction. 🚧",
-        "contact": "Contact",
-        "home": "Accueil",
-        "projects": "Projets"
+        "links": {
+          "about": {
+            "name": "À propos",
+            "title": "En savoir plus sur moi"
+          },
+          "blog": {
+            "name": "Blog",
+            "title": "Lisez mes articles"
+          },
+          "projects": {
+            "name": "Projets",
+            "title": "Explorez mes projets"
+          },
+          "uses": {
+            "name": "Usages",
+            "title": "Découvrez les outils que j'utilise"
+          }
+        }
       }
     }
   },

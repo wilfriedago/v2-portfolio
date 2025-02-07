@@ -4,16 +4,71 @@ import { usePathname } from 'next/navigation'
 
 import { useTranslations } from 'next-intl'
 
-import { FOOTER_LINKS, METADATA } from '@/constants'
+import { METADATA, PAGES, ROUTES } from '@/constants'
 import { cx } from '@/utils/cx'
 import { getYear } from '@/utils/date'
 
 import { Link } from '../atoms'
 
-type FooterProps = React.HTMLAttributes<HTMLDivElement>
+type FooterProps = React.HTMLAttributes<HTMLDivElement> & {}
 
 export const Footer = ({ className, ...props }: FooterProps) => {
   const t = useTranslations('components.organisms.footer')
+
+  const links = [
+    {
+      name: t('links.navigation.name'),
+      title: t('links.navigation.title'),
+      links: [
+        {
+          href: PAGES.HOME,
+          name: t('links.navigation.home.name'),
+          title: t('links.navigation.home.title')
+        },
+        {
+          href: PAGES.ABOUT,
+          name: t('links.navigation.about.name'),
+          title: t('links.navigation.about.title')
+        },
+        {
+          href: PAGES.BLOG,
+          name: t('links.navigation.blog.name'),
+          title: t('links.navigation.blog.title')
+        },
+        {
+          href: PAGES.PROJECTS,
+          name: t('links.navigation.projects.name'),
+          title: t('links.navigation.projects.title')
+        },
+        {
+          href: PAGES.CONTACT,
+          name: t('links.navigation.contact.name'),
+          title: t('links.navigation.contact.title')
+        },
+        {
+          href: PAGES.USES,
+          name: t('links.navigation.uses.name'),
+          title: t('links.navigation.uses.title')
+        }
+      ]
+    },
+    {
+      name: t('links.misc.name'),
+      title: t('links.misc.title'),
+      links: [
+        {
+          href: ROUTES.RSS_FEED,
+          name: t('links.misc.rss.name'),
+          title: t('links.misc.rss.title')
+        },
+        {
+          href: ROUTES.SITEMAP,
+          name: t('links.misc.sitemap.name'),
+          title: t('links.misc.sitemap.title')
+        }
+      ]
+    }
+  ]
 
   const pathname = usePathname()
 
@@ -43,10 +98,10 @@ export const Footer = ({ className, ...props }: FooterProps) => {
                     </p>
                   </div>
                   <div className="flex justify-end gap-x-40 md:flex-1">
-                    {FOOTER_LINKS.map((group) => (
-                      <div key={group.title} className="flex flex-col gap-3 sm:row-span-2">
-                        <h3 title={group.alt} className="m-0 select-none text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
-                          {group.title}
+                    {links.map((group) => (
+                      <div key={group.name} className="flex flex-col gap-3 sm:row-span-2">
+                        <h3 title={group.title} className="m-0 select-none text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+                          {group.name}
                         </h3>
                         <ul className="flex flex-col flex-wrap justify-center gap-2 gap-x-6 gap-y-1 text-sm font-medium">
                           {group.links.map((link) => (

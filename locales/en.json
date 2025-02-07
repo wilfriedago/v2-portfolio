@@ -74,14 +74,70 @@
     },
     "organisms": {
       "footer": {
-        "copyright": "© 2022 - {currentYear} {authorName}. All Rights Reserved."
+        "copyright": "© 2022 - {currentYear} {authorName}. All Rights Reserved.",
+        "links": {
+          "misc": {
+            "name": "Misc",
+            "rss": {
+              "name": "RSS",
+              "title": "Subscribe to my RSS feed"
+            },
+            "sitemap": {
+              "name": "Sitemap",
+              "title": "View the sitemap of this website"
+            },
+            "title": "Miscellaneous links"
+          },
+          "navigation": {
+            "about": {
+              "name": "About",
+              "title": "Learn more about me"
+            },
+            "blog": {
+              "name": "Blog",
+              "title": "Read my articles"
+            },
+            "contact": {
+              "name": "Contact",
+              "title": "Get in touch with me"
+            },
+            "home": {
+              "name": "Home",
+              "title": "Go to the homepage"
+            },
+            "name": "Navigation",
+            "projects": {
+              "name": "Projects",
+              "title": "Explore my projects"
+            },
+            "title": "Navigation links",
+            "uses": {
+              "name": "Uses",
+              "title": "Discover the tools I use"
+            }
+          }
+        }
       },
       "header": {
-        "about": "About",
         "banner": "🚧 Please excuse the mess. This site is currently under construction. 🚧",
-        "contact": "Contact",
-        "home": "Home",
-        "projects": "Projects"
+        "links": {
+          "about": {
+            "name": "About",
+            "title": "Learn more about me"
+          },
+          "blog": {
+            "name": "Blog",
+            "title": "Read my articles"
+          },
+          "projects": {
+            "name": "Projects",
+            "title": "Explore my projects"
+          },
+          "uses": {
+            "name": "Uses",
+            "title": "Discover the tools I use"
+          }
+        }
       }
     }
   },
