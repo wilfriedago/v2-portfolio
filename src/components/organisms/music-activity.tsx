@@ -18,9 +18,9 @@ export const MusicActivity = () => {
 
   if (error) {
     return (
-      <div className="group/track relative h-28 w-full self-start overflow-hidden rounded-md border border-zinc-300 hover:shadow-sm dark:border-zinc-700">
+      <div className="group/track relative h-28 w-full self-start overflow-hidden rounded-md border border-zinc-300 hocus:shadow-sm dark:border-zinc-700">
         <div className="flex size-full max-w-full flex-row items-center gap-3.5 truncate rounded-md p-3 dark:bg-white/5 md:max-h-32">
-          <span className="grid aspect-square size-20 place-items-center border transition group-hover/track:scale-105">
+          <span className="grid aspect-square size-20 place-items-center border transition group-hocus/track:scale-105">
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
               <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
                 <path strokeDasharray="64" strokeDashoffset="64" d="M12 3l9 17h-18l9 -17Z">
@@ -55,9 +55,9 @@ export const MusicActivity = () => {
 
   if (isLoading) {
     return (
-      <div className="group/track relative h-28 w-full self-start overflow-hidden rounded-md border border-zinc-300 hover:shadow-sm dark:border-zinc-700">
+      <div className="group/track relative h-28 w-full self-start overflow-hidden rounded-md border border-zinc-300 hocus:shadow-sm dark:border-zinc-700">
         <div className="flex size-full max-w-full flex-row items-center gap-3.5 truncate rounded-md p-3 dark:bg-white/5 md:max-h-32">
-          <span className="grid aspect-square size-20 place-items-center border transition group-hover/track:scale-105">
+          <span className="grid aspect-square size-20 place-items-center border transition group-hocus/track:scale-105">
             <svg role="img" aria-hidden="true" viewBox="0 0 24 24" className="size-10 motion-safe:animate-pulse dark:fill-white">
               <path d="M6 3h15v15.167a3.5 3.5 0 1 1-3.5-3.5H19V5H8v13.167a3.5 3.5 0 1 1-3.5-3.5H6V3zm0 13.667H4.5a1.5 1.5 0 1 0 1.5 1.5v-1.5zm13 0h-1.5a1.5 1.5 0 1 0 1.5 1.5v-1.5z"></path>
             </svg>
@@ -80,7 +80,7 @@ export const MusicActivity = () => {
   }
 
   return (
-    <div className="group/track relative h-28 w-full overflow-hidden rounded-md border border-zinc-300/50 hover:shadow-sm dark:border-zinc-700/50">
+    <div className="group/track relative h-28 w-full overflow-hidden rounded-md border border-zinc-300/50 hocus:shadow-sm dark:border-zinc-700/50">
       <Image
         src={track?.album.cover?.url ?? '#'}
         alt={t('album-cover', { albumName: track?.album.name })}
@@ -95,7 +95,7 @@ export const MusicActivity = () => {
           alt={t('album-cover', { albumName: track?.album.name })}
           width={78}
           height={78}
-          className="aspect-square h-full w-auto max-w-full border border-zinc-300 object-cover object-center transition group-hover/track:scale-105 sm:max-h-20 sm:max-w-20"
+          className="aspect-square h-full w-auto max-w-full border border-zinc-300 object-cover object-center transition group-hocus/track:scale-105 sm:max-h-20 sm:max-w-20"
         />
         <div className="flex flex-col w-full gap-y-1 text-sm">
           <span className="flex items-center gap-x-2 font-semibold uppercase tracking-wider">
@@ -108,7 +108,7 @@ export const MusicActivity = () => {
               <span aria-label={t('explicit')} title={t('explicit')} className="center size-4 flex-none rounded-xs ring-zinc-950 ring bg-zinc-950 dark:bg-zinc-50 text-xs font-bold text-zinc-600">E</span>
             )}
 
-            <Link href={track?.url ?? '#'} title={t('listen-on-spotify', { trackName: track?.name })}className="truncate">
+            <Link href={track?.url ?? '#'} title={t('listen-on-spotify', { trackName: track?.name })} className="truncate hocus:underline">
               {track?.name}
             </Link>
           </span>
@@ -116,7 +116,7 @@ export const MusicActivity = () => {
           <span className="w-[365px] truncate font-medium">
             {track?.artists.map((artist, index, array) => (
               <Fragment key={artist.url}>
-                <Link href={artist.url} title={t('discover-artist', { artistName: artist.name })}>
+                <Link href={artist.url} title={t('discover-artist', { artistName: artist.name })} className="hocus:underline">
                   {artist.name}
                 </Link>
                 {index < array.length - 1 && ', '}

@@ -32,9 +32,9 @@ export default function HomePage() {
                 href={link.href}
                 title={link.title}
                 aria-label={link.name}
-                className="group flex min-h-11 min-w-11 items-center justify-center rounded-md bg-transparent p-2 hover:bg-emerald-500/20 dark:hover:bg-emerald-500/10"
+                className="group flex min-h-11 min-w-11 items-center justify-center rounded-md bg-transparent p-2 hocus:bg-emerald-500/20 dark:hocus:bg-emerald-500/10"
               >
-                <link.icon className="size-6 fill-zinc-500 group-hover:fill-zinc-900 dark:group-hover:fill-zinc-300" />
+                <link.icon className="size-6 fill-zinc-500 group-hocus:fill-zinc-900 dark:group-hocus:fill-zinc-300" />
               </Link>
             </li>
           ))}
@@ -50,9 +50,9 @@ export default function HomePage() {
             ))}
           </div>
 
-          <Link href={PAGES.BLOG} title="View more articles" className="group/link flex w-fit items-center text-sm hover:underline">
+          <Link href={PAGES.BLOG} title="View more articles" className="group/link flex w-fit items-center text-sm hocus:underline">
             {t('articles.view-more')}
-            <ArrowLongRightIcon className="size-4 translate-x-1 transition-transform duration-200 ease-in-out group-hover/link:translate-x-2" />
+            <ArrowLongRightIcon className="size-4 translate-x-1 transition-transform duration-200 ease-in-out group-hocus/link:translate-x-2" />
           </Link>
         </div>
         <div className="flex flex-col gap-10 justify-self-end">

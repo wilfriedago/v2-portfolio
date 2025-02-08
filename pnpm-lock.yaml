@@ -243,6 +243,9 @@ importers:
       tailwindcss-animate:
         specifier: ^1.0.7
         version: 1.0.7(tailwindcss@4.0.4)
+      tailwindcss-hocus:
+        specifier: ^1.0.0
+        version: 1.0.0(tailwindcss@4.0.4)
       tsx:
         specifier: ^4.19.2
         version: 4.19.2
@@ -6274,6 +6277,11 @@ packages:
     resolution: {integrity: sha512-bl6mpH3T7I3UFxuvDEXLxy/VuFxBk5bbzplh7tXI68mwMokNYd1t9qPBHlnyTwfa4JGC4zP516I1hYYtQ/vspA==}
     peerDependencies:
       tailwindcss: '>=3.0.0 || insiders'
+
+  tailwindcss-hocus@1.0.0:
+    resolution: {integrity: sha512-PLgBHiCHZOCgY/VtRuatNwsqzqf1aYa7GI2+ZxwUbh/U8A9yn9baow3G3HUc+bPALLxC/yDcDZhznRY8efwVKQ==}
+    peerDependencies:
+      tailwindcss: ^4.0.0
 
   tailwindcss@4.0.4:
     resolution: {integrity: sha512-/ezDLEkOLf1lXkr9F2iI5BHJbexJpty5zkV2B8bGHCqAdbc9vk85Jgdkq+ZOvNkNPa3yAaqJ8DjRt584Bc84kw==}
@@ -13584,6 +13592,10 @@ snapshots:
       tailwindcss: 4.0.4
 
   tailwindcss-animate@1.0.7(tailwindcss@4.0.4):
+    dependencies:
+      tailwindcss: 4.0.4
+
+  tailwindcss-hocus@1.0.0(tailwindcss@4.0.4):
     dependencies:
       tailwindcss: 4.0.4
 

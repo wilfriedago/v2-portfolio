@@ -35,7 +35,7 @@ export const Newsletter = ({ className, description, submitText, title, ...props
           aria-label="Fill in your email address"
           placeholder="Your email address"
           required
-          className="min-w-0 flex-auto appearance-none rounded-md border border-zinc-900/10 bg-white px-3 py-[calc(theme(spacing.2)-1px)] shadow-md shadow-zinc-800/5 placeholder:text-zinc-400 hover:border-emerald-500 hover:outline-none hover:ring-4 hover:ring-emerald-500/10 dark:border-zinc-700 dark:bg-zinc-700/[0.15] dark:text-zinc-200 dark:placeholder:text-zinc-500 dark:hover:border-emerald-400 dark:hover:ring-emerald-400/10 sm:text-sm"
+          className="min-w-0 flex-auto appearance-none rounded-md border border-zinc-900/10 bg-white px-3 py-[calc(theme(spacing.2)-1px)] shadow-md shadow-zinc-800/5 placeholder:text-zinc-400 hocus:border-emerald-500 hocus:outline-none hocus:ring-4 hocus:ring-emerald-500/10 dark:border-zinc-700 dark:bg-zinc-700/[0.15] dark:text-zinc-200 dark:placeholder:text-zinc-500 dark:hocus:border-emerald-400 dark:hocus:ring-emerald-400/10 sm:text-sm"
         />
         <Button type="submit" className="ml-4 flex-none">
           {submitText ?? defaultProps.submitText}

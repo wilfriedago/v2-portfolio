@@ -23,7 +23,7 @@ export default function AboutPage() {
     <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:gap-y-20 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
       <figure className="flex flex-col items-center pl-0 lg:pl-28">
         <Image
-          className="block aspect-square rotate-0 rounded-2xl object-cover grayscale transition-all duration-500 hover:grayscale-0 sm:mb-5 lg:rotate-3 lg:hover:rotate-0"
+          className="block aspect-square rotate-0 rounded-2xl object-cover grayscale transition-all duration-500 hocus:grayscale-0 sm:mb-5 lg:rotate-3 lg:hocus:rotate-0"
           src={METADATA.author.avatarUrl}
           alt={METADATA.author.name}
           height={400}
@@ -64,7 +64,7 @@ export default function AboutPage() {
           <ul className="flex flex-wrap items-center gap-2.5">
             {SKILLS.map((skill) => (
               <li key={skill.name} className="block">
-                <span className="flex min-h-9 cursor-default items-center gap-1.5 rounded-md border border-zinc-400/50 py-1.5 pl-3 pr-3.5 font-medium transition-colors hover:bg-emerald-500/10">
+                <span className="flex min-h-9 cursor-default items-center gap-1.5 rounded-md border border-zinc-400/50 py-1.5 pl-3 pr-3.5 font-medium transition-colors hocus:bg-emerald-500/10">
                   <skill.icon className="size-4" />
                   <span className="text-sm dark:text-zinc-200">{skill.name}</span>
                 </span>
@@ -133,9 +133,9 @@ export default function AboutPage() {
                 <Link
                   title={link.name}
                   href={link.href}
-                  className="group flex w-fit gap-x-4 text-sm text-zinc-800 transition-colors hover:text-emerald-500 dark:text-zinc-200 dark:hover:text-emerald-500"
+                  className="group flex w-fit gap-x-4 text-sm text-zinc-800 transition-colors hocus:text-emerald-500 dark:text-zinc-200 dark:hocus:text-emerald-500"
                 >
-                  <link.icon className="size-6 fill-zinc-500 group-hover:fill-emerald-500 dark:group-hover:fill-emerald-500" />
+                  <link.icon className="size-6 fill-zinc-500 group-hocus:fill-emerald-500 dark:group-hocus:fill-emerald-500" />
                   {link.title}
                 </Link>
               </li>

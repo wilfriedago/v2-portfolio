@@ -18,13 +18,13 @@ export function CodingActivity() {
         <ul className="relative flex w-full flex-col">
           <li className="flex flex-col gap-y-1">
             <span className="font-mono text-sm">{t('loading')}</span>
-            <div className="mb-2 h-2 w-full animate-pulse bg-emerald-500 opacity-70 transition-opacity duration-300 hover:opacity-100" />
+            <div className="mb-2 h-2 w-full animate-pulse bg-emerald-500 opacity-70 transition-opacity duration-300 hocus:opacity-100" />
           </li>
         </ul>
         <ul className="relative flex w-full flex-col">
           <li className="flex flex-col items-start gap-y-1 md:items-end">
             <span className="font-mono text-sm">{t('loading')}</span>
-            <div className="mb-2 h-2 w-full animate-pulse bg-emerald-400 opacity-70 transition-opacity duration-300 hover:opacity-100" />
+            <div className="mb-2 h-2 w-full animate-pulse bg-emerald-400 opacity-70 transition-opacity duration-300 hocus:opacity-100" />
           </li>
         </ul>
       </div>
@@ -37,13 +37,13 @@ export function CodingActivity() {
         <ul className="relative flex w-full flex-col">
           <li className="flex flex-col gap-y-1">
             <span className="font-mono text-xs">{t('no-data')}</span>
-            <div className="mb-2 h-2 w-full bg-emerald-500 opacity-70 transition-opacity duration-300 hover:opacity-100" />
+            <div className="mb-2 h-2 w-full bg-emerald-500 opacity-70 transition-opacity duration-300 hocus:opacity-100" />
           </li>
         </ul>
         <ul className="relative flex w-full flex-col">
           <li className="flex flex-col items-start gap-y-1 md:items-end">
             <span className="font-mono text-xs">{t('no-data')}</span>
-            <div className="mb-2 h-2 w-full bg-emerald-400 opacity-70 transition-opacity duration-300 hover:opacity-100" />
+            <div className="mb-2 h-2 w-full bg-emerald-400 opacity-70 transition-opacity duration-300 hocus:opacity-100" />
           </li>
         </ul>
       </div>
@@ -57,7 +57,7 @@ export function CodingActivity() {
           <Tooltip key={editor.name}>
             <li className="relative flex flex-col gap-y-1">
               <span className="font-mono text-xs">{`${editor.name}`}</span>
-              <TooltipTrigger title={`I spent ${editor.text} in ${editor.name} this week.`} className="mb-2 h-2 bg-emerald-600 opacity-80 transition-opacity duration-300 hover:opacity-100 dark:bg-emerald-500" style={{ width: `${editor.percent}%` }} />
+              <TooltipTrigger title={`I spent ${editor.text} in ${editor.name} this week.`} className="mb-2 h-2 bg-emerald-600 opacity-80 transition-opacity duration-300 hocus:opacity-100 dark:bg-emerald-500" style={{ width: `${editor.percent}%` }} />
               <TooltipContent align="end" className="bg-emerald-900 py-0 font-mono text-xs text-zinc-200 dark:ring-0">
                 {`${editor.percent}% (${editor.text})`}
               </TooltipContent>
@@ -70,7 +70,7 @@ export function CodingActivity() {
           <Tooltip key={language.name}>
             <li className="relative flex flex-col items-end gap-y-1">
               <span className="font-mono text-xs">{`${language.name}`}</span>
-              <TooltipTrigger title={`I've been coding with ${language.name} for ${language.text} this week.`} className="mb-2 h-2 bg-emerald-600 opacity-80 transition-opacity duration-300 hover:opacity-100 dark:bg-emerald-500" style={{ width: `${language.percent}%` }} />
+              <TooltipTrigger title={`I've been coding with ${language.name} for ${language.text} this week.`} className="mb-2 h-2 bg-emerald-600 opacity-80 transition-opacity duration-300 hocus:opacity-100 dark:bg-emerald-500" style={{ width: `${language.percent}%` }} />
               <TooltipContent align="end" className="bg-emerald-900 py-0 font-mono text-xs text-zinc-200">
                 {language.text}
               </TooltipContent>
