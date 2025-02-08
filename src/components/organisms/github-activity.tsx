@@ -14,10 +14,16 @@ type GithubEvents = RestEndpointMethodTypes['activity']['listPublicEventsForUser
 export const GithubActivity = () => {
   const t = useTranslations('components.molecules.github-activity')
 
-  const { isLoading, data: events, error } = useSWR<GithubEvents, { message: string }>(ROUTES.GITHUB)
+  const { data: events, error, isLoading } = useSWR<GithubEvents, { message: string }>(ROUTES.GITHUB)
 
-  const isEmpty = !events?.length
-  const isError = !!error
+  if (error) {
+    return (
+      <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-600 dark:border-red-800 dark:bg-red-900/50 dark:text-red-400">
+        <h3 className="mb-2 font-semibold">{t('error.title')}</h3>
+        <p>{t('error.message', { message: error.message })}</p>
+      </div>
+    )
+  }
 
   if (isLoading) {
     return (
@@ -35,24 +41,9 @@ export const GithubActivity = () => {
     )
   }
 
-  if (isError) {
+  if (!events?.length) {
     return (
-      <div
-        role="alert"
-        className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-600 dark:border-red-800 dark:bg-red-900/50 dark:text-red-400"
-      >
-        <h3 className="mb-2 font-semibold">{t('error.title')}</h3>
-        <p>{t('error.message', { message: error.message })}</p>
-      </div>
-    )
-  }
-
-  if (isEmpty) {
-    return (
-      <div
-        role="status"
-        className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-gray-600 dark:border-gray-800 dark:bg-gray-900/50 dark:text-gray-400"
-      >
+      <div role="status" className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-gray-600 dark:border-gray-800 dark:bg-gray-900/50 dark:text-gray-400">
         {t('no-activity')}
       </div>
     )
@@ -61,12 +52,7 @@ export const GithubActivity = () => {
   return (
     <div className="flex max-w-2xl flex-col gap-4 text-start text-xs">
       {events.map((event) => (
-        <Link
-          key={event.id}
-          id={`${event.type}-${event.id}`}
-          href={event.repo.url.replace('https://api.github.com/repos/', 'https://github.com/')}
-          className="duration-0 hover:text-emerald-600 dark:hover:text-emerald-400"
-        >
+        <Link key={event.id} id={`${event.type}-${event.id}`} href={event.repo.url.replace('https://api.github.com/repos/', 'https://github.com/')}>
           <GitHubEvent event={event} />
         </Link>
       ))}
