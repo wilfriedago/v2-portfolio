@@ -17,23 +17,31 @@ import {
 } from '@primer/octicons-react'
 import { useTranslations } from 'next-intl'
 
-const EventDate = ({ date }: { date: string | null }) => {
+import { Link } from '../atoms'
+
+type GitHubEvent = RestEndpointMethodTypes['activity']['listPublicEventsForUser']['response']['data'][0]
+
+type GitHubEventLinkItemProps = {
+  event: GitHubEvent
+  icon: React.ElementType
+  text: string
+}
+
+const GitHubEventLinkItem = ({ icon: Icon, text, event }: GitHubEventLinkItemProps) => {
   const t = useTranslations('components.molecules.github-event')
 
   return (
-    <div className="shrink-0">
-      {!date
-        ? t('recently')
-        : new Date(date).toLocaleDateString('en-US', {
-            month: 'short',
-            day: 'numeric',
-            year: 'numeric'
-          })}
-    </div>
+    <Link href={event.repo.url.replace('https://api.github.com/repos/', 'https://github.com/')} aria-label={text} className="flex items-center gap-2 text-sm group">
+      <Icon className="size-4 shrink-0 group-hocus:fill-emerald-500 duration-0" />
+      <div className="flex-1 truncate group-hocus:text-emerald-500">{text}</div>
+      <div className="shrink-0 group-hocus:text-emerald-500">
+        {event.created_at ? new Date(event.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : t('recently')}
+      </div>
+    </Link>
   )
 }
 
-type EventType =
+type GitHubEventType =
   | 'CommitCommentEvent'
   | 'CreateEvent'
   | 'DeleteEvent'
@@ -52,14 +60,10 @@ type EventType =
   | 'SponsorshipEvent'
   | 'WatchEvent'
 
-type GitHubEventProps = {
-  event: RestEndpointMethodTypes['activity']['listPublicEventsForUser']['response']['data'][0]
-}
-
-export const GitHubEvent = ({ event }: GitHubEventProps) => {
+export const GitHubEventLink = ({ event }: { event: GitHubEvent }) => {
   const t = useTranslations('components.molecules.github-event')
 
-  switch (event.type as EventType) {
+  switch (event.type as GitHubEventType) {
     // ? PushEvent - Triggered when a commit is pushed to a repository.
     case 'PushEvent': {
       // https://github.com/octokit/rest.js/issues/128
@@ -67,10 +71,7 @@ export const GitHubEvent = ({ event }: GitHubEventProps) => {
         event.payload as {
           commits: {
             sha: string
-            author: {
-              email: string
-              name: string
-            }
+            author: { email: string, name: string }
             message: string
             distinct: boolean
           }[]
@@ -78,16 +79,14 @@ export const GitHubEvent = ({ event }: GitHubEventProps) => {
       ).commits
 
       return (
-        <div className="flex items-center gap-4">
-          <GitCommitIcon className="size-4 shrink-0" />
-          <div className="flex-1 truncate">
-            {t('push-event', {
-              commitCount: commits.length,
-              repoName: event.repo.name
-            })}
-          </div>
-          <EventDate date={event.created_at} />
-        </div>
+        <GitHubEventLinkItem
+          event={event}
+          icon={GitCommitIcon}
+          text={t('push-event', {
+            commitCount: commits.length,
+            repoName: event.repo.name
+          })}
+        />
       )
     }
 
@@ -105,47 +104,41 @@ export const GitHubEvent = ({ event }: GitHubEventProps) => {
       ).pull_request
 
       return (
-        <div className="flex items-center gap-4">
-          <GitPullRequestIcon className="size-4 shrink-0" />
-          <div className="flex-1 truncate">
-            {t('pull-request-event', {
-              user: pullRequest.user.login,
-              title: pullRequest.title,
-              repoName: event.repo.name
-            })}
-          </div>
-          <EventDate date={event.created_at} />
-        </div>
+        <GitHubEventLinkItem
+          event={event}
+          icon={GitPullRequestIcon}
+          text={t('pull-request-event', {
+            user: pullRequest.user.login,
+            title: pullRequest.title,
+            repoName: event.repo.name
+          })}
+        />
       )
     }
 
     // ? WatchEvent - Triggered when a user stars a repository.
     case 'WatchEvent': {
       return (
-        <div className="flex items-center gap-4">
-          <StarIcon className="size-4 shrink-0" />
-          <div className="flex-1 truncate">
-            {t('watch-event', {
-              repoName: event.repo.name
-            })}
-          </div>
-          <EventDate date={event.created_at} />
-        </div>
+        <GitHubEventLinkItem
+          event={event}
+          icon={StarIcon}
+          text={t('watch-event', {
+            repoName: event.repo.name
+          })}
+        />
       )
     }
 
     // ? ForkEvent - Triggered when a user forks a repository.
     case 'ForkEvent': {
       return (
-        <div className="flex items-center gap-4">
-          <RepoForkedIcon className="size-4 shrink-0" />
-          <div className="flex-1 truncate">
-            {t('fork-event', {
-              repoName: event.repo.name
-            })}
-          </div>
-          <EventDate date={event.created_at} />
-        </div>
+        <GitHubEventLinkItem
+          event={event}
+          icon={RepoForkedIcon}
+          text={t('fork-event', {
+            repoName: event.repo.name
+          })}
+        />
       )
     }
 
@@ -161,16 +154,14 @@ export const GitHubEvent = ({ event }: GitHubEventProps) => {
       ).pull_request
 
       return (
-        <div className="flex items-center gap-4">
-          <GitPullRequestIcon className="size-4 shrink-0" />
-          <div className="flex-1 truncate">
-            {t('pull-request-review-event', {
-              title: pullRequest.title,
-              number: pullRequest.number
-            })}
-          </div>
-          <EventDate date={event.created_at} />
-        </div>
+        <GitHubEventLinkItem
+          event={event}
+          icon={GitPullRequestIcon}
+          text={t('pull-request-review-event', {
+            title: pullRequest.title,
+            number: pullRequest.number
+          })}
+        />
       )
     }
 
@@ -186,63 +177,55 @@ export const GitHubEvent = ({ event }: GitHubEventProps) => {
       ).pull_request
 
       return (
-        <div className="flex items-center gap-4">
-          <GitPullRequestIcon className="size-4 shrink-0" />
-          <div className="flex-1 truncate">
-            {t('pull-request-review-comment-event', {
-              title: pullRequest.title,
-              number: pullRequest.number
-            })}
-          </div>
-          <EventDate date={event.created_at} />
-        </div>
+        <GitHubEventLinkItem
+          event={event}
+          icon={GitPullRequestIcon}
+          text={t('pull-request-review-comment-event', {
+            title: pullRequest.title,
+            number: pullRequest.number
+          })}
+        />
       )
     }
 
     // ? PullRequestReviewThreadEvent - Triggered when a comment on a pull request's unified diff is created, edited, or deleted (in the Conversation tab).
     case 'PullRequestReviewThreadEvent': {
       return (
-        <div className="group flex items-center gap-4">
-          <GitPullRequestIcon className="size-4 shrink-0" />
-          <div className="flex-1 truncate">
-            {t('pull-request-review-thread-event', {
-              action: event.payload.action,
-              repoName: event.repo.name
-            })}
-          </div>
-          <EventDate date={event.created_at} />
-        </div>
+        <GitHubEventLinkItem
+          event={event}
+          icon={GitPullRequestIcon}
+          text={t('pull-request-review-thread-event', {
+            action: event.payload.action,
+            repoName: event.repo.name
+          })}
+        />
       )
     }
 
     // ? PublicEvent - Triggered when a private repository is open sourced. Without a doubt: the best GitHub event.
     case 'PublicEvent': {
       return (
-        <div className="flex items-center gap-4">
-          <FeedPublicIcon className="size-4 shrink-0" />
-          <div className="flex-1 truncate">
-            {t('public-event', {
-              repoName: event.repo.name
-            })}
-          </div>
-          <EventDate date={event.created_at} />
-        </div>
+        <GitHubEventLinkItem
+          event={event}
+          icon={FeedPublicIcon}
+          text={t('public-event', {
+            repoName: event.repo.name
+          })}
+        />
       )
     }
 
     // ? IssueCommentEvent - Triggered when an issue comment is created, edited, or deleted.
     case 'IssueCommentEvent': {
       return (
-        <div className="flex items-center gap-4">
-          <CommentIcon className="size-4 shrink-0" />
-          <div className="flex-1 truncate">
-            {t('issue-comment-event', {
-              title: event.payload.issue?.title,
-              number: event.payload.issue?.number
-            })}
-          </div>
-          <EventDate date={event.created_at} />
-        </div>
+        <GitHubEventLinkItem
+          event={event}
+          icon={CommentIcon}
+          text={t('issue-comment-event', {
+            title: event.payload.issue?.title,
+            number: event.payload.issue?.number
+          })}
+        />
       )
     }
 
@@ -260,16 +243,14 @@ export const GitHubEvent = ({ event }: GitHubEventProps) => {
       }
 
       return (
-        <div className="flex items-center gap-4">
-          <Icon className="size-4 shrink-0" />
-          <div className="flex-1 truncate">
-            {t('create-event', {
-              refType,
-              repoName: event.repo.name
-            })}
-          </div>
-          <EventDate date={event.created_at} />
-        </div>
+        <GitHubEventLinkItem
+          event={event}
+          icon={Icon}
+          text={t('create-event', {
+            refType,
+            repoName: event.repo.name
+          })}
+        />
       )
     }
 
@@ -279,16 +260,14 @@ export const GitHubEvent = ({ event }: GitHubEventProps) => {
       const Icon = refType === 'branch' ? GitBranchIcon : TagIcon
 
       return (
-        <div className="flex items-center gap-4">
-          <Icon className="size-4 shrink-0" />
-          <div className="flex-1 truncate">
-            {t('delete-event', {
-              refType,
-              repoName: event.repo.name
-            })}
-          </div>
-          <EventDate date={event.created_at} />
-        </div>
+        <GitHubEventLinkItem
+          event={event}
+          icon={Icon}
+          text={t('delete-event', {
+            refType,
+            repoName: event.repo.name
+          })}
+        />
       )
     }
 
@@ -309,18 +288,15 @@ export const GitHubEvent = ({ event }: GitHubEventProps) => {
       }
 
       return (
-        <div className="flex items-center gap-4">
-          <Icon className="size-4 shrink-0" />
-          <div className="flex-1 truncate">
-            {t('issue-event', {
-              actor: event.actor.login,
-              action,
-              title: event.payload.issue?.title,
-              repoName: event.repo.name
-            })}
-          </div>
-          <EventDate date={event.created_at} />
-        </div>
+        <GitHubEventLinkItem
+          event={event}
+          icon={Icon}
+          text={t('issue-event', {
+            action,
+            title: event.payload.issue?.title,
+            repoName: event.repo.name
+          })}
+        />
       )
     }
 
