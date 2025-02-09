@@ -1,6 +1,6 @@
 /* Headings */
 h1 {
-  @apply text-3xl font-extrabold sm:text-5xl;
+  @apply text-3xl font-extrabold leading-tight sm:text-5xl;
 }
 
 h2 {
@@ -72,6 +72,7 @@ a * {
   &:hover,
   &:focus {
     text-decoration-color: var(--tw-underline-hover);
+    text-decoration-thickness: 0.15rem;
   }
 }
 

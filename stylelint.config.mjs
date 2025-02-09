@@ -8,7 +8,7 @@ export default {
   ],
   rules: {
     'import-notation': null,
-    'at-rule-no-unknown': [true, { ignoreAtRules: ['plugin', 'theme', 'utility'] }],
+    'at-rule-no-unknown': [true, { ignoreAtRules: ['plugin', 'theme', 'custom-variant'] }],
     'at-rule-no-deprecated': [true, { ignoreAtRules: ['apply'] }]
   }
 }
