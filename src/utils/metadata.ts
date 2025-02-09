@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 
 import { getLocale, getTranslations } from 'next-intl/server'
 
+import { SUPPORTED_LOCALES } from '@/configs/i18n'
 import { METADATA, PAGES, ROUTES } from '@/constants'
-import { SUPPORTED_LOCALES } from '@/i18n/request'
 
 import { getURL } from './url'
 

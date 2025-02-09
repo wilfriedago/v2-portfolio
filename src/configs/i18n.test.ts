@@ -2,7 +2,9 @@ import { cookies, headers } from 'next/headers'
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { getLocaleFromCookies, getLocaleFromHeaders, resolveLocale, setLocaleCookie, validateLocale } from './request'
+import { getLocaleFromCookies, getLocaleFromHeaders, resolveLocale, setLocaleCookie, validateLocale } from '@/utils/i18n'
+
+import type { Locale } from './i18n'
 
 vi.mock('next/headers', () => ({
   headers: vi.fn(),
@@ -20,13 +22,14 @@ describe('locale Management', () => {
     })
 
     it('returns undefined for unsupported locale', () => {
-      expect(validateLocale('it')).toBeUndefined()
+      expect(validateLocale('it' as Locale)).toBeUndefined()
     })
 
     it('returns locale for supported locales', () => {
       expect(validateLocale('en')).toBe('en')
       expect(validateLocale('fr')).toBe('fr')
       expect(validateLocale('de')).toBe('de')
+      expect(validateLocale('es' as Locale)).toBeUndefined()
     })
   })
 
@@ -167,7 +170,7 @@ describe('locale Management', () => {
     it('uses requestLocale when provided', async () => {
       const requestLocale = Promise.resolve('fr')
 
-      const locale = await resolveLocale(requestLocale)
+      const locale = await resolveLocale(requestLocale as Promise<Locale | undefined>)
       expect(locale).toBe('fr')
     })
 
