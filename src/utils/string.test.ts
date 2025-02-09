@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
-import { capitalizeSlug, generateOgToken, parseAuthor } from './string'
+import { capitalizeSlug, generateOgToken, parseAuthor, slugify } from './string'
 
 describe('parseAuthor', () => {
   it('should correctly parse a valid author string', () => {
@@ -77,5 +77,44 @@ describe('generateOgToken', () => {
     const token1 = await generateOgToken(id)
     const token2 = await generateOgToken(id)
     expect(token1).not.toEqual(token2)
+  })
+})
+
+describe('slugify', () => {
+  it('should throw an error when passed undefined', () => {
+    expect(() => slugify(undefined)).toThrowError(TypeError)
+  })
+
+  it('should return an empty string when passed an empty string', () => {
+    expect(slugify('')).toBe('')
+  })
+
+  it('should lowercase and replace spaces with dashes', () => {
+    const input = 'Hello World'
+    const expected = 'hello-world'
+    expect(slugify(input)).toBe(expected)
+  })
+
+  it('should remove dots and all non-alphanumeric characters except dashes', () => {
+    const input = 'My.Title! With$Special#Chars'
+    const expected = 'mytitle-withspecialchars'
+    expect(slugify(input)).toBe(expected)
+  })
+
+  it('should replace multiple spaces with a single dash', () => {
+    const input = 'Multiple   Spaces Here'
+    const expected = 'multiple-spaces-here'
+    expect(slugify(input)).toBe(expected)
+  })
+
+  it('should handle already slugified text', () => {
+    const input = 'already-slugified-text'
+    expect(slugify(input)).toBe(input)
+  })
+
+  it('should trim leading and trailing dashes', () => {
+    const input = '-starting and ending-'
+    const expected = 'starting-and-ending'
+    expect(slugify(input)).toBe(expected)
   })
 })

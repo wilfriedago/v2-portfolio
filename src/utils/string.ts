@@ -102,3 +102,19 @@ export async function generateOgToken(id: string): Promise<string> {
 
   return `${salt}:${hashedId}` // Return the salt and hashed ID
 }
+
+export function slugify(string?: string): string {
+  if (typeof string !== 'string') {
+    throw new TypeError('slugify: string argument expected')
+  }
+
+  return string
+    .trim() // Remove leading and trailing whitespace
+    .toLowerCase() // Convert the string to lowercase
+    .replace(/\./g, '') // Remove dots
+    .replace(/\s+/g, '-') // Replace spaces with dashes
+    .replace(/[^A-Z0-9\-]/gi, '') // Remove all non-alphanumeric characters except dashes
+    .replace(/-+/g, '-') // Replace consecutive dashes with a single dash
+    // eslint-disable-next-line sonarjs/anchor-precedence
+    .replace(/^-|-$/g, '') // Remove leading and trailing dashes
+}
