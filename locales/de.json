@@ -1,5 +1,8 @@
 {
   "common": {
+    "browse-in-english": "Durchsuchen Sie die Website in Englisch",
+    "browse-in-french": "Durchsuchen Sie die Website in Französisch",
+    "browse-in-german": "Durchsuchen Sie die Website in Deutsch",
     "skip-to-content": "Zum Hauptinhalt springen"
   },
   "components": {
@@ -18,12 +21,14 @@
         "read-article": "Artikel lesen"
       },
       "coding-activity": {
+        "last-week-activity": "Letzte Woche Aktivität ...",
         "loading": "Laden",
-        "no-data": "Keine Daten"
+        "no-data": "Keine Daten",
+        "wakatime": "Statistiken von <link>wakatime</link> bereitgestellt."
       },
       "github-activity": {
         "error": {
-          "message": "Beim Abrufen der Daten ist ein Fehler aufgetreten. {Nachricht}",
+          "message": "Beim Abrufen der Daten ist ein Fehler aufgetreten. {message}",
           "title": "Fehler"
         },
         "loading": "Laden...",
