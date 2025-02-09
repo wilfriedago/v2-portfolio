@@ -1,9 +1,13 @@
 import type { ReactNode } from 'react'
 
+import type en from './locales/en.json'
+
 declare global {
   /**
    * Global type definitions for the project.
    */
+
+  export type IntlMessages = typeof en
 
   /**
    * Type definition for error properties in Next.js.
@@ -24,7 +28,7 @@ declare global {
   /**
    * Type definition for Next.js search parameters.
    */
-  type NextSearchParams = Promise<{ [key: string]: string | string[] | undefined }>
+  type NextSearchParams = Promise<Record<string, string | string[] | undefined>>
 
   /**
    * Type definition for Next.js page properties.
@@ -32,7 +36,7 @@ declare global {
    * @property params - Promise resolving to the parameters object.
    * @property searchParams - Promise resolving to the search parameters object.
    */
-  export type NextPageProps<P extends object> = {
+  export type NextPageProps<P extends object = { [key: string]: string }> = {
     params: NextParams<P>
     searchParams: NextSearchParams
   }
