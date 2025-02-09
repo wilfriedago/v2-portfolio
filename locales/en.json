@@ -21,8 +21,10 @@
         "read-article": "Read article"
       },
       "coding-activity": {
+        "last-week-activity": "Last week activity...",
         "loading": "Loading",
-        "no-data": "No data"
+        "no-data": "No data",
+        "wakatime": "Stats provided by <link>Wakatime</link>."
       },
       "github-activity": {
         "error": {
