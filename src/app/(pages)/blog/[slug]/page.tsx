@@ -16,16 +16,15 @@ export const generateStaticParams = () => {
   return articles.map(({ slug }) => ({ slug }))
 }
 
-type ArticlePageProps = Readonly<NextPageProps<{ slug: string }>>
-
-export async function generateMetadata({ params }: ArticlePageProps) {
+export async function generateMetadata({ params, searchParams }: NextPageProps<{ slug: string }>) {
   const { slug } = await params
+
   const article = getArticle({ slug })
 
   if (!slug || !article) {
     return getMetadata({
       type: 'website',
-      path: '/blog/404',
+      pathname: '/blog/404',
       title: { absolute: `Article Not Found - ${METADATA.blog.title}` },
       description: 'Something went wrong and the article you\'re looking for couldn\'t be found.',
       keywords: ['404', 'not found']
@@ -34,7 +33,7 @@ export async function generateMetadata({ params }: ArticlePageProps) {
 
   return getMetadata({
     type: 'article',
-    path: article.permalink,
+    pathname: article.permalink,
     imageUrl: article.ogImageUrl,
     title: { absolute: `${article.title} - ${METADATA.blog.title}` },
     description: article.description,
@@ -44,11 +43,13 @@ export async function generateMetadata({ params }: ArticlePageProps) {
     keywords: [...article.tags, article.category],
     authors: article.authors.map((author) => author.name),
     publishedTime: article.publishedAt,
-    modifiedTime: article.modifiedAt
+    modifiedTime: article.modifiedAt,
+    params,
+    searchParams
   })
 }
 
-export default async function ArticlePage({ params }: ArticlePageProps) {
+export default async function ArticlePage({ params }: NextPageProps<{ slug: string }>) {
   const { slug } = await params
   const article = getArticle({ slug })
 

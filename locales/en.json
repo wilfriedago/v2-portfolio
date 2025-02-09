@@ -1,5 +1,8 @@
 {
   "common": {
+    "browse-in-english": "Browse the website in English",
+    "browse-in-french": "Browse the website in French",
+    "browse-in-german": "Browse the website in German",
     "skip-to-content": "Skip to main content"
   },
   "components": {

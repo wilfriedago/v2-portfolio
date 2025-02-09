@@ -1,14 +1,20 @@
 import type { Metadata } from 'next'
 
+import { getLocale, getTranslations } from 'next-intl/server'
+
 import { METADATA, PAGES, ROUTES } from '@/constants'
-import { getURL } from '@/utils/url'
+import { SUPPORTED_LOCALES } from '@/i18n/request'
+
+import { getURL } from './url'
 
 export type BaseMetadata = {
-  path: string
+  pathname: string
   title: Exclude<Metadata['title'], null | undefined>
   description?: string
   imageUrl?: string
   keywords?: string[]
+  params?: NextParams<{ [key: string]: string }>
+  searchParams?: NextSearchParams
 }
 
 export type WebsiteMetadata = BaseMetadata & {
@@ -34,23 +40,27 @@ export type ArticleMetadata = BaseMetadata & {
   tags?: string[]
 }
 
-const { author, blog } = METADATA
+const { author, blog, siteName, baseUrl } = METADATA
 
-export const getMetadata = ({ path, title, description, keywords, imageUrl, ...rest }: WebsiteMetadata | ArticleMetadata | ProfileMetadata): Metadata => {
-  const url = getURL(path)
+type GetMetadataProps = WebsiteMetadata | ArticleMetadata | ProfileMetadata
 
-  const images = imageUrl ? [{ url: imageUrl, alt: description, secureUrl: imageUrl, height: 630, width: 1200, type: 'image/png' }] : []
+// eslint-disable-next-line no-unused-vars
+export const getMetadata = async ({ pathname, title, description, keywords, imageUrl, params, searchParams, ...rest }: GetMetadataProps) => {
+  const locale = await getLocale()
+
+  const t = await getTranslations('common')
 
   const defaultMetadata: Omit<Metadata, 'openGraph' | 'twitter'> = {
     title,
     description,
-    applicationName: METADATA.title,
+    applicationName: siteName,
+    metadataBase: baseUrl,
     alternates: {
-      canonical: url,
+      canonical: locale === 'en' ? pathname : getURL(`en${pathname}`),
       languages: {
-        en: [{ title: 'In English', url: getURL(path, { lang: 'en' }) }],
-        fr: [{ title: 'In French', url: getURL(path, { lang: 'fr' }) }],
-        de: [{ title: 'In German', url: getURL(path, { lang: 'de' }) }]
+        en: [{ title: t('browse-in-english'), url: getURL(pathname) }],
+        fr: [{ title: t('browse-in-french'), url: getURL(`fr${pathname}`) }],
+        de: [{ title: t('browse-in-german'), url: getURL(`de${pathname}`) }]
       },
       types: {
         'application/rss+xml': [{ title: blog.title, url: ROUTES.RSS_FEED }],
@@ -60,12 +70,12 @@ export const getMetadata = ({ path, title, description, keywords, imageUrl, ...r
     },
     appleWebApp: {
       capable: true,
-      title: METADATA.title,
+      title: siteName,
       statusBarStyle: 'black-translucent'
     },
     authors: {
       name: author.name,
-      url: PAGES.ABOUT
+      url: getURL(PAGES.ABOUT)
     },
     creator: author.name,
     publisher: author.name,
@@ -80,14 +90,17 @@ export const getMetadata = ({ path, title, description, keywords, imageUrl, ...r
     }
   }
 
+  const images = imageUrl ? [{ url: imageUrl, alt: description, secureUrl: imageUrl, height: 630, width: 1200, type: 'image/png' }] : []
+
   const openGraphMetadata: Metadata['openGraph'] = {
-    url,
+    url: pathname,
     title,
-    description,
     images,
-    alternateLocale: ['en_US', 'fr_FR', 'de_DE'],
-    siteName: METADATA.title,
-    emails: [author.email]
+    locale,
+    siteName,
+    description,
+    emails: [author.email],
+    alternateLocale: SUPPORTED_LOCALES
   }
 
   const twitterMetadata: Metadata['twitter'] = {

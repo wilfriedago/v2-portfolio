@@ -15,7 +15,6 @@ import { IBMPlexMono, IBMPlexSerif, Inter } from './fonts'
 import Providers from './providers'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(METADATA.url),
   openGraph: {
     title: {
       default: METADATA.author.name,

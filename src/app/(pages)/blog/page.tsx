@@ -1,3 +1,5 @@
+import type { ResolvingMetadata } from 'next'
+
 import { useTranslations } from 'next-intl'
 
 import { Newsletter } from '@/components/molecules'
@@ -7,13 +9,17 @@ import { CategoryList } from '@/features/categories/components'
 import { TagList } from '@/features/tags/components'
 import { getMetadata } from '@/utils/metadata'
 
-export const metadata = getMetadata({
-  type: 'website',
-  path: PAGES.BLOG,
-  title: 'Blog',
-  description: 'Blog description',
-  keywords: ['blog']
-})
+export async function generateMetadata({ params, searchParams }: NextPageProps, _parent: ResolvingMetadata) {
+  return getMetadata({
+    type: 'website',
+    pathname: PAGES.BLOG,
+    title: 'Blog',
+    description: 'Blog description',
+    keywords: ['blog'],
+    params,
+    searchParams
+  })
+}
 
 export default function BlogPage() {
   const t = useTranslations('pages.blog')

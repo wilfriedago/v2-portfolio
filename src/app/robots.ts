@@ -5,7 +5,7 @@ import { getURL } from '@/utils/url'
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    host: METADATA.url,
+    host: METADATA.baseUrl.href,
     sitemap: getURL('sitemap.xml'),
     rules: {
       userAgent: '*',

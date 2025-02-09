@@ -3,13 +3,17 @@ import { useTranslations } from 'next-intl'
 import { PAGES } from '@/constants'
 import { getMetadata } from '@/utils/metadata'
 
-export const metadata = getMetadata({
-  type: 'website',
-  path: PAGES.BLOG,
-  title: 'Uses',
-  description: 'Software I use, gadgets I love, and other things I recommend.',
-  keywords: ['uses']
-})
+export async function generateMetadata({ params, searchParams }: NextPageProps) {
+  return getMetadata({
+    type: 'website',
+    title: 'Uses',
+    pathname: PAGES.USES,
+    description: 'Software I use, gadgets I love, and other things I recommend.',
+    keywords: ['uses'],
+    params,
+    searchParams
+  })
+}
 
 export default function UsesPage() {
   const t = useTranslations('pages.uses')

@@ -2,11 +2,13 @@ import { cookies as getCookies, headers as getHeaders } from 'next/headers'
 
 import { getRequestConfig } from 'next-intl/server'
 
-const DEFAULT_LOCALE = 'en'
+export const DEFAULT_LOCALE = 'en'
 
-const SUPPORTED_LOCALES = ['en', 'fr', 'de']
+export const LOCALE_SEARCH_PARAM = 'locale'
 
-const COOKIE_NAME = 'NEXT_LOCALE'
+export const SUPPORTED_LOCALES = ['en', 'fr', 'de']
+
+export const COOKIE_NAME = 'NEXT_LOCALE'
 
 /**
  * Validates and normalizes the provided locale string.
@@ -64,11 +66,16 @@ export async function setLocaleCookie(locale: string) {
  * @returns The resolved locale as a string.
  */
 export async function resolveLocale(requestLocale: Promise<string | undefined>) {
-  return await requestLocale ?? await getLocaleFromCookies() ?? await getLocaleFromHeaders() ?? DEFAULT_LOCALE
+  return (
+    (await requestLocale)
+    ?? await getLocaleFromCookies()
+    ?? await getLocaleFromHeaders()
+    ?? DEFAULT_LOCALE
+  )
 }
 
-export default getRequestConfig(async (params) => {
-  const locale = await resolveLocale(params.requestLocale)
+export default getRequestConfig(async ({ requestLocale }) => {
+  const locale = await resolveLocale(requestLocale)
 
   return {
     locale,

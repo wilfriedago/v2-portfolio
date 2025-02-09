@@ -2,7 +2,7 @@ import { cookies, headers } from 'next/headers'
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { getLocaleFromCookies, getLocaleFromHeaders, resolveLocale, setLocaleCookie, validateLocale } from './i18n'
+import { getLocaleFromCookies, getLocaleFromHeaders, resolveLocale, setLocaleCookie, validateLocale } from './request'
 
 vi.mock('next/headers', () => ({
   headers: vi.fn(),

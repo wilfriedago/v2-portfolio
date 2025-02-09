@@ -8,7 +8,7 @@ import { getMetadata } from './metadata'
 
 describe('getMetadata', () => {
   const commonMetadata = {
-    path: '/example',
+    pathname: '/example',
     title: 'Example Title',
     description: 'Example Description',
     keywords: ['example', 'test'],
@@ -25,7 +25,7 @@ describe('getMetadata', () => {
 
     expect(result.title).toBe(websiteMetadata.title)
     expect(result.description).toBe(websiteMetadata.description)
-    expect(result.applicationName).toBe(METADATA.title)
+    expect(result.applicationName).toBe(METADATA.siteName)
     expect(result.alternates?.canonical).toBe(getURL(websiteMetadata.path))
     expect(result.keywords).toEqual(websiteMetadata.keywords)
     expect(result.openGraph?.url).toBe(getURL(websiteMetadata.path))
