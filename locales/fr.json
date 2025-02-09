@@ -75,7 +75,30 @@
     "organisms": {
       "footer": {
         "copyright": "© 2022 - {currentYear} {authorName}. Tous droits réservés.",
+        "credits": "Conçu vaguement dans <a>Figma</a> et codé dans <a>Visual Studio Code</a> par le vôtre vraiment. Construit avec <a>Next.js</a> et hébergé sur <a>vercel</a>. Tout le texte est défini dans la belle police <a>inter</a>.",
         "links": {
+          "credits": {
+            "figma": {
+              "href": "https://www.figma.com/",
+              "title": "Conception à Figma"
+            },
+            "inter": {
+              "href": "https://rsms.me/inter/",
+              "title": "Police de caractères Inter"
+            },
+            "nextjs": {
+              "href": "https://nextjs.org/",
+              "title": "Construit avec Next.js"
+            },
+            "vercel": {
+              "href": "https://vercel.com/",
+              "title": "Hébergé sur Vercel"
+            },
+            "visual-studio-code": {
+              "href": "https://code.visualstudio.com/",
+              "title": "Codé dans Visual Studio Code"
+            }
+          },
           "misc": {
             "name": "Mission",
             "rss": {

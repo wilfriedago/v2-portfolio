@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl'
 import { METADATA, PAGES, ROUTES } from '@/constants'
 import { cx } from '@/utils/cx'
 import { getYear } from '@/utils/date'
+import { slugify } from '@/utils/string'
 
 import { Link } from '../atoms'
 
@@ -82,19 +83,23 @@ export const Footer = ({ className, ...props }: FooterProps) => {
                 <div className="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row md:items-end">
                   <div className="max-w-lg">
                     <p className="text-sm">
-                      Loosely designed in&nbsp;
-                      <Link href="https://www.figma.com/" className="font-medium underline">Figma</Link>
-                      &nbsp;and coded in&nbsp;
-                      <Link href="https://code.visualstudio.com/" className="font-medium underline">Visual Studio Code</Link>
-                      &nbsp;by yours truly. Built with&nbsp;
-                      <Link href="https://nextjs.org/" className="font-medium underline">Next.js</Link>
-                      &nbsp;and&nbsp;
-                      <Link href="https://tailwindcss.com/" className="font-medium underline">Tailwind CSS</Link>
-                      &nbsp;, deployed with&nbsp;
-                      <Link href="https://vercel.com/" className="font-medium underline">Vercel</Link>
-                      &nbsp;. All text is set in the&nbsp;
-                      <Link href="https://rsms.me/inter/" className="font-medium underline">Inter</Link>
-                      &nbsp;typeface.
+                      {t.rich('credits', {
+                        a: (children) => {
+                          const linkSlug = slugify(children?.toString())
+
+                          return (
+                            <Link
+                              // @ts-expect-error - this is fine, typescript shhh !
+                              title={t(`links.credits.${linkSlug}.title`)}
+                              // @ts-expect-error - this is fine, typescript shhh !
+                              href={t(`links.credits.${linkSlug}.href`)}
+                              className="underline"
+                            >
+                              {children}
+                            </Link>
+                          )
+                        }
+                      })}
                     </p>
                   </div>
                   <div className="flex justify-end gap-x-40 md:flex-1">

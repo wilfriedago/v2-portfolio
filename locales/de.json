@@ -75,7 +75,30 @@
     "organisms": {
       "footer": {
         "copyright": "© 2022 - {currentYear} {authorName}. Alle Rechte vorbehalten.",
+        "credits": "Lose in <a>Figma</a> entworfen und in <a>Visual Studio Code</a> codiert von Ihnen wirklich. Gebaut mit <a>Next.js</a> und veranstaltet auf <a>Vercel</a>. Der gesamte Text ist in der schönen Seite <a>inter</a> festgelegt.",
         "links": {
+          "credits": {
+            "figma": {
+              "href": "https://www.figma.com/",
+              "title": "Design in Figma"
+            },
+            "inter": {
+              "href": "https://rsms.me/inter/",
+              "title": "Inter -Schrift"
+            },
+            "nextjs": {
+              "href": "https://nextjs.org/",
+              "title": "Gebaut mit next.js"
+            },
+            "vercel": {
+              "href": "https://vercel.com/",
+              "title": "Auf Vercel gehostet"
+            },
+            "visual-studio-code": {
+              "href": "https://code.visualstudio.com/",
+              "title": "Codiert im Visual Studio -Code"
+            }
+          },
           "misc": {
             "name": "Misc",
             "rss": {

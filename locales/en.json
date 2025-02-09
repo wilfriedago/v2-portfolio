@@ -79,8 +79,31 @@
     },
     "organisms": {
       "footer": {
-        "copyright": "© 2022 - {currentYear} {authorName}. All Rights Reserved.",
+        "copyright": "© 2023 - {currentYear} {authorName}. All Rights Reserved.",
+        "credits": "Loosely designed in <a>Figma</a> and coded in <a>Visual Studio Code</a> by yours truly. Built with <a>Next.js</a> and hosted on <a>Vercel</a>. All text is set in the lovely <a>Inter</a> typeface.",
         "links": {
+          "credits": {
+            "figma": {
+              "href": "https://www.figma.com/",
+              "title": "Design in Figma"
+            },
+            "inter": {
+              "href": "https://rsms.me/inter/",
+              "title": "Inter typeface"
+            },
+            "nextjs": {
+              "href": "https://nextjs.org/",
+              "title": "Built with Next.js"
+            },
+            "vercel": {
+              "href": "https://vercel.com/",
+              "title": "Hosted on Vercel"
+            },
+            "visual-studio-code": {
+              "href": "https://code.visualstudio.com/",
+              "title": "Coded in Visual Studio Code"
+            }
+          },
           "misc": {
             "name": "Misc",
             "rss": {
