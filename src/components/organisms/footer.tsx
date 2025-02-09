@@ -108,7 +108,7 @@ export const Footer = ({ className, ...props }: FooterProps) => {
                         <h3 title={group.title} className="m-0 select-none text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                           {group.name}
                         </h3>
-                        <ul className="flex flex-col flex-wrap justify-center gap-2 gap-x-6 gap-y-1 text-sm font-medium">
+                        <ul className="flex flex-col flex-wrap justify-center gap-2 gap-x-6 text-sm font-medium">
                           {group.links.map((link) => (
                             <li key={`footer-${link.href}`}>
                               <Link href={link.href} title={link.title} aria-current={pathname === link.href ? 'page' : undefined} className="underline">

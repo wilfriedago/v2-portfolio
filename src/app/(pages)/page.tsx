@@ -44,7 +44,7 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
-      <section aria-label="Main section" className="mx-auto grid max-w-xl grid-cols-1 gap-20 lg:max-w-none lg:grid-cols-2">
+      <section aria-label="main" className="mx-auto grid max-w-xl grid-cols-1 gap-20 lg:max-w-none lg:grid-cols-2">
         <div className="flex flex-col gap-10">
           <h2>{t('articles.title')}</h2>
 
