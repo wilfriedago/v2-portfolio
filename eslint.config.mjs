@@ -17,9 +17,12 @@ export default antfu(
     name: 'eslint-config',
     react: true,
     lessOpinionated: true,
+    typescript: {
+      tsconfigPath: 'tsconfig.json'
+    },
     formatters: {
       css: true,
-      markdown: true,
+      markdown: 'prettier',
       prettierOptions: {
         printWidth: 150,
         trailingComma: 'none',
@@ -159,6 +162,7 @@ export default antfu(
 
   // Security
   {
+    name: 'security',
     plugins: { security },
     rules: {
       ...security.configs.recommended.rules
@@ -167,14 +171,17 @@ export default antfu(
 
   // A11y
   {
+    name: 'a11y',
     plugins: { 'jsx-a11y': jsxA11y },
     rules: {
-      ...jsxA11y.configs.strict.rules
+      ...jsxA11y.configs.strict.rules,
+      'jsx-a11y/control-has-associated-label': 'warn'
     }
   },
 
   // SonarJS
   {
+    name: 'sonarjs',
     plugins: { sonarjs },
     rules: {
       ...sonarjs.configs.recommended.rules,
@@ -192,6 +199,7 @@ export default antfu(
 
   // Next.js
   {
+    name: 'next',
     plugins: { '@next/next': next },
     rules: {
       ...next.configs.recommended.rules
@@ -200,6 +208,7 @@ export default antfu(
 
   // No secrets
   {
+    name: 'no-secrets',
     files: ['src/**/*.ts(x)'],
     plugins: { 'no-secrets': noSecrets },
     rules: {
@@ -210,6 +219,7 @@ export default antfu(
 
   // Check file
   {
+    name: 'check-file',
     files: ['src/**/*'],
     plugins: { 'check-file': checkFile },
     rules: {
@@ -242,6 +252,7 @@ export default antfu(
 
   // i18next
   {
+    name: 'i18next',
     files: ['src/**/*.{ts,tsx}'],
     plugins: { i18next },
     ...i18next.configs['flat/recommended'],
