@@ -3,6 +3,7 @@
 import antfu from '@antfu/eslint-config'
 // @ts-expect-error missing types
 import next from '@next/eslint-plugin-next'
+import vitest from '@vitest/eslint-plugin'
 // @ts-expect-error missing types
 import checkFile from 'eslint-plugin-check-file'
 import i18next from 'eslint-plugin-i18next'
@@ -10,7 +11,6 @@ import jsxA11y from 'eslint-plugin-jsx-a11y'
 import noSecrets from 'eslint-plugin-no-secrets'
 import security from 'eslint-plugin-security'
 import sonarjs from 'eslint-plugin-sonarjs'
-import vitest from 'eslint-plugin-vitest'
 
 export default antfu(
   {
@@ -220,6 +220,7 @@ export default antfu(
 
   // Vitest
   {
+    name: 'vitest',
     files: ['src/**/*.test.ts(x)'],
     plugins: { vitest },
     languageOptions: {
@@ -234,8 +235,8 @@ export default antfu(
     },
     rules: {
       ...vitest.configs.all.rules,
-      'vitest/max-nested-describe': ['error', { max: 3 }],
-      'vitest/no-unnecessary-text': 'error'
+      'test/max-nested-describe': ['error', { max: 3 }],
+      'test/no-done-callback': 'off' // Deprecated, https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/no-done-callback.md
     }
   },
 
