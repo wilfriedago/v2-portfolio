@@ -1,6 +1,8 @@
+'use server'
+
 import { cookies as getCookies, headers as getHeaders } from 'next/headers'
 
-import { COOKIE_NAME, DEFAULT_LOCALE, type Locale, SUPPORTED_LOCALES } from '@/configs/i18n'
+import { COOKIE_NAME, DEFAULT_LOCALE, SUPPORTED_LOCALES } from '@/configs/i18n'
 
 /**
  * Validates and normalizes the provided locale string.
@@ -8,9 +10,9 @@ import { COOKIE_NAME, DEFAULT_LOCALE, type Locale, SUPPORTED_LOCALES } from '@/c
  * @param locale - The locale string to validate (e.g., 'en-US').
  * @returns The normalized locale string if it's supported; otherwise, undefined.
  */
-export function validateLocale(locale?: Locale): Locale | undefined {
+export async function validateLocale(locale?: string) {
   if (!locale) {
-    return
+    return undefined
   }
 
   return SUPPORTED_LOCALES.includes(locale) ? locale : undefined
@@ -26,7 +28,7 @@ export function validateLocale(locale?: Locale): Locale | undefined {
  */
 export async function getLocaleFromHeaders() {
   const headers = await getHeaders()
-  const locale = headers.get('accept-language')?.split(',')[0]?.split('-')[0] as Locale
+  const locale = headers.get('accept-language')?.split(',')[0]?.split('-')[0]
   return validateLocale(locale)
 }
 
@@ -35,9 +37,9 @@ export async function getLocaleFromHeaders() {
  *
  * @returns The validated locale string or undefined if not found.
  */
-export async function getLocaleFromCookies(): Promise<Locale | undefined> {
+export async function getLocaleFromCookies() {
   const cookies = await getCookies()
-  const locale = cookies.get(COOKIE_NAME)?.value as Locale
+  const locale = cookies.get(COOKIE_NAME)?.value
   return validateLocale(locale)
 }
 
@@ -46,7 +48,7 @@ export async function getLocaleFromCookies(): Promise<Locale | undefined> {
  *
  * @param locale - The locale identifier to set in the cookie.
  */
-export async function setLocaleCookie(locale: Locale) {
+export async function setLocaleCookie(locale: string) {
   const cookies = await getCookies()
   cookies.set(COOKIE_NAME, locale)
 }
@@ -57,7 +59,7 @@ export async function setLocaleCookie(locale: Locale) {
  * @param requestLocale - A promise that resolves to the desired locale or undefined.
  * @returns The resolved locale as a string.
  */
-export async function resolveLocale(requestLocale: Promise<Locale | undefined>): Promise<Locale> {
+export async function resolveLocale(requestLocale: Promise<string | undefined>) {
   return (
     (await requestLocale)
     ?? await getLocaleFromCookies()
