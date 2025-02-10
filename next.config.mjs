@@ -61,10 +61,12 @@ const nextConfig = {
       { source: '/cv.pdf', destination: '/pdfs/CV_WILFRIED_AGO.pdf' },
 
       // i18n
-      { source: '/en', destination: '/?lang=en' },
-      { source: '/fr', destination: '/?lang=fr' },
-      { source: '/en/*', destination: '/:lang?/:rest*' },
-      { source: '/fr/*', destination: '/:lang?/:rest*' },
+      { source: '/en', destination: '/?locale=en' },
+      { source: '/fr', destination: '/?locale=fr' },
+      { source: '/de/', destination: '/?locale=de' },
+      { source: '/en/:path*', destination: '/:path*?locale=en' },
+      { source: '/fr/:path*', destination: '/:path*?locale=fr' },
+      { source: '/de/:path*', destination: '/:path*?locale=de' },
 
       // Security
       { source: '/.well-known/security.txt', destination: '/security.txt' }
