@@ -17,7 +17,7 @@ describe('locale Management', () => {
 
   describe('validateLocale', () => {
     it('returns undefined when no locale is provided', async () => {
-      const result = await validateLocale(undefined)
+      const result = await validateLocale()
       expect(result).toBeUndefined()
     })
 
@@ -37,7 +37,7 @@ describe('locale Management', () => {
     })
 
     it('returns undefined when locale is undefined', async () => {
-      const result = await validateLocale(undefined)
+      const result = await validateLocale()
       expect(result).toBeUndefined()
     })
 

@@ -82,7 +82,7 @@ describe('generateOgToken', () => {
 
 describe('slugify', () => {
   it('should throw an error when passed undefined', () => {
-    expect(() => slugify(undefined)).toThrowError(TypeError)
+    expect(() => slugify()).toThrowError(TypeError)
   })
 
   it('should return an empty string when passed an empty string', () => {
