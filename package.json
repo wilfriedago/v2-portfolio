@@ -87,7 +87,7 @@
     "autoprefixer": "^10.4.20",
     "cssnano": "^7.0.6",
     "esbuild": "^0.24.2",
-    "eslint": "^9.18.0",
+    "eslint": "^9.20.0",
     "eslint-config-next": "15.1.5",
     "eslint-plugin-check-file": "^2.8.0",
     "eslint-plugin-format": "^1.0.1",
