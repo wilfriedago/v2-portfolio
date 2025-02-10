@@ -1,4 +1,3 @@
-export * from './banner'
 export * from './coding-activity'
 export * from './footer'
 export * from './github-activity'
