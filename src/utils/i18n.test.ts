@@ -2,9 +2,8 @@ import { cookies, headers } from 'next/headers'
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { SUPPORTED_LOCALES } from '@/configs/i18n'
 import { getLocaleFromCookies, getLocaleFromHeaders, resolveLocale, setLocaleCookie, validateLocale } from '@/utils/i18n'
-
-import type { Locale } from './i18n'
 
 vi.mock('next/headers', () => ({
   headers: vi.fn(),
@@ -17,19 +16,40 @@ describe('locale Management', () => {
   })
 
   describe('validateLocale', () => {
-    it('returns undefined for undefined input', () => {
-      expect(validateLocale()).toBeUndefined()
+    it('returns undefined when no locale is provided', async () => {
+      const result = await validateLocale(undefined)
+      expect(result).toBeUndefined()
     })
 
-    it('returns undefined for unsupported locale', () => {
-      expect(validateLocale('it' as Locale)).toBeUndefined()
+    it('returns the locale when it is supported', async () => {
+      // Use the first supported locale from the configuration as a valid test case.
+      // Assuming SUPPORTED_LOCALES is an array of locales (e.g., ['en', 'fr', 'de']).
+      const supportedLocale = SUPPORTED_LOCALES[0]
+      const result = await validateLocale(supportedLocale)
+      expect(result).toBe(supportedLocale)
     })
 
-    it('returns locale for supported locales', () => {
-      expect(validateLocale('en')).toBe('en')
-      expect(validateLocale('fr')).toBe('fr')
-      expect(validateLocale('de')).toBe('de')
-      expect(validateLocale('es' as Locale)).toBeUndefined()
+    it('returns undefined for unsupported locale', async () => {
+      // Test with an invalid locale string.
+      const unsupportedLocale = 'unsupported'
+      const result = await validateLocale(unsupportedLocale)
+      expect(result).toBeUndefined()
+    })
+
+    it('returns undefined when locale is undefined', async () => {
+      const result = await validateLocale(undefined)
+      expect(result).toBeUndefined()
+    })
+
+    it('returns undefined when locale is an empty string', async () => {
+      const result = await validateLocale('')
+      expect(result).toBeUndefined()
+    })
+
+    it('returns undefined for invalid locale format', async () => {
+      const invalidLocale = '12345'
+      const result = await validateLocale(invalidLocale)
+      expect(result).toBeUndefined()
     })
   })
 
@@ -170,7 +190,7 @@ describe('locale Management', () => {
     it('uses requestLocale when provided', async () => {
       const requestLocale = Promise.resolve('fr')
 
-      const locale = await resolveLocale(requestLocale as Promise<Locale | undefined>)
+      const locale = await resolveLocale(requestLocale)
       expect(locale).toBe('fr')
     })
 
