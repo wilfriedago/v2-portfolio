@@ -5,6 +5,13 @@
   "private": true,
   "description": "My personal portfolio website",
   "author": "Wilfried AGO <me@wilfriedago.dev> (https://wilfriedago.dev)",
+  "browserslist": [
+    "chrome 64",
+    "edge 79",
+    "firefox 67",
+    "opera 51",
+    "safari 12"
+  ],
   "license": "MIT",
   "homepage": "https://wilfriedago.dev",
   "repository": {
@@ -130,12 +137,5 @@
     "*.css": [
       "stylelint"
     ]
-  },
-  "browserslist": [
-    "chrome 64",
-    "edge 79",
-    "firefox 67",
-    "opera 51",
-    "safari 12"
-  ]
+  }
 }
