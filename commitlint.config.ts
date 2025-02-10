@@ -17,6 +17,7 @@ export default {
       'scripts',
       'types',
       'deps',
+      'dev-deps',
       'i18n'
     ]],
     'type-enum': [RuleConfigSeverity.Error, 'always', [
