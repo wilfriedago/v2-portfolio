@@ -21,10 +21,22 @@ export default defineConfig({
   workers: __IS_CI__ ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: __IS_CI__ ? 'github' : 'html',
+  webServer: [
+    {
+      command: 'pnpm dev',
+      url: baseURL,
+      timeout: 60 * 2 * 1000, // 2 minutes
+      reuseExistingServer: !__IS_CI__
+    }
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
     baseURL,
+
+    locale: process.env['LOCALE'] || 'en-US',
+
+    timezoneId: process.env['TIMEZONE_ID'] || 'America/New_York',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry'
