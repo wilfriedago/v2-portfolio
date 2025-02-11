@@ -132,6 +132,14 @@
     "vitest": "^3.0.5",
     "webpack": "^5.97.1"
   },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@vercel/speed-insights"
+    ],
+    "patchedDependencies": {
+      "rehype-pretty-code": "patches/rehype-pretty-code.patch"
+    }
+  },
   "lint-staged": {
     "*": [
       "eslint"
