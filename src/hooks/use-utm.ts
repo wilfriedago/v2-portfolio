@@ -154,23 +154,23 @@ export const addUtm = (url: string, utmParams: MarketingParams): string => {
   const urlObject = new URL(url)
   const urlParams = new URLSearchParams(urlObject.search)
 
-  if (utmParams.source) {
+  if (utmParams.source != null) {
     urlParams.set('utm_source', utmParams.source)
   }
 
-  if (utmParams.medium) {
+  if (utmParams.medium != null) {
     urlParams.set('utm_medium', utmParams.medium)
   }
 
-  if (utmParams.campaign) {
+  if (utmParams.campaign != null) {
     urlParams.set('utm_campaign', utmParams.campaign)
   }
 
-  if (utmParams.term) {
+  if (utmParams.term != null) {
     urlParams.set('utm_term', utmParams.term)
   }
 
-  if (utmParams.content) {
+  if (utmParams.content != null) {
     urlParams.set('utm_content', utmParams.content)
   }
 
