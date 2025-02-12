@@ -1,6 +1,7 @@
 // @ts-check
 
-import createNextIntlPlugin from 'next-intl/plugin'
+import nextBundleAnalyzer from '@next/bundle-analyzer'
+import nextIntlPlugin from 'next-intl/plugin'
 
 const __IS_DEV__ = process.argv.includes('dev')
 const __IS_BUILD__ = process.argv.includes('build')
@@ -74,6 +75,12 @@ const nextConfig = {
   }
 }
 
-const withNextIntl = createNextIntlPlugin('./src/configs/i18n.ts')
+const withNextIntl = nextIntlPlugin('./src/configs/i18n.ts')
 
-export default withNextIntl(nextConfig)
+const withBundleAnalyzer = nextBundleAnalyzer({
+  enabled: __IS_BUILD__,
+  logLevel: 'info',
+  openAnalyzer: false
+})
+
+export default withBundleAnalyzer(withNextIntl(nextConfig))
