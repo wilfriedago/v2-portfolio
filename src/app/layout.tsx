@@ -45,7 +45,7 @@ export const viewport: Viewport = {
   width: 'device-width'
 }
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: NextLayoutProps) {
   const locale = await getLocale()
   const t = await getTranslations('common')
 
