@@ -45,13 +45,11 @@ export const parseAuthor = (input: string): Author => {
   const pattern = /^([^<]+)\s<([^>]*)>\s\|\s([^|]*)\s\|\s([^|]*)\s\|\s'([^']*)'$/
 
   // Attempt to match the input string against the pattern
-  const match = input.match(pattern)
+  const match = new RegExp(pattern).exec(input)
 
   if (!match) {
     // If no match is found, throw an error with context
-    throw new Error(
-      `Invalid author string format. Expected format: "Full Name <Email> | Website URL | Avatar URL | 'Contribution'". Received: "${input}"`
-    )
+    throw new Error(`Invalid author string format. Expected format: "Full Name <Email> | Website URL | Avatar URL | 'Contribution'". Received: "${input}"`)
   }
 
   // Destructure the matched groups into respective fields
