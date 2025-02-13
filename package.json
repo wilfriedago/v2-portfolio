@@ -127,7 +127,9 @@
   },
   "pnpm": {
     "onlyBuiltDependencies": [
-      "@vercel/speed-insights"
+      "@vercel/speed-insights",
+      "esbuild",
+      "sharp"
     ],
     "patchedDependencies": {
       "rehype-pretty-code": "patches/rehype-pretty-code.patch"
