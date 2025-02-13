@@ -9,7 +9,7 @@ export type LinkProps = React.ComponentProps<typeof NextViewTransitionLink> & {
 }
 
 export const Link = ({ ref, href, rel, prefetch, target, ...props }: LinkProps) => {
-  const linkHref = typeof href === 'object' && href !== null ? (href.pathname ?? '') : String(href)
+  const linkHref = typeof href === 'object' && href != null ? (href.pathname ?? '') : String(href)
 
   const { ignoreNextLink, openInNewTab = !isLocalLink(linkHref), ...rest } = props
 
