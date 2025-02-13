@@ -22,7 +22,7 @@ export default antfu(
     },
     formatters: {
       css: true,
-      markdown: 'prettier',
+      markdown: true,
       prettierOptions: {
         printWidth: 150,
         trailingComma: 'none',
@@ -43,7 +43,7 @@ export default antfu(
     },
     rules: {
       'dot-notation': ['error', { allowPattern: '^[A-Z]+(_[A-Z]+)*$' }], // Allow using dot notation for pascal case variables
-      'node/prefer-global/process': 'off', // Allow using `process` global object
+      'node/prefer-global/process': ['error', 'always'], // Allow using `process` global object
       'sort-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
       'no-unused-vars': ['error', {
         argsIgnorePattern: '^_',
@@ -51,7 +51,9 @@ export default antfu(
         reportUsedIgnorePattern: true
       }],
 
+      // TypeScript rules
       'ts/consistent-type-definitions': ['error', 'type'], // Use interface for type definitions
+      'ts/strict-boolean-expressions': 'off', // Use strict boolean expressions
 
       // ESLint comments rules
       'eslint-comments/disable-enable-pair': ['error', { allowWholeFile: true }],
