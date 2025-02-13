@@ -42,7 +42,7 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:report": "playwright show-report",
-    "clean": "git clean -xdf out .next .velite certificates coverage test-results playwright-report"
+    "clean": "git clean -xdf out .next .velite certificates coverage test-results playwright-report analyze"
   },
   "dependencies": {
     "@octokit/rest": "^21.1.0",
