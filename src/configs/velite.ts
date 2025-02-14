@@ -1,7 +1,6 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import type { BlogPosting } from 'schema-dts'
 import { defineCollection, s } from 'velite'
 
 import { METADATA, PAGES, ROUTES } from '@/constants'
@@ -61,7 +60,7 @@ export const articles = defineCollection({
 
       const { author } = METADATA
 
-      const jsonLd: BlogPosting = {
+      const jsonLd = {
         '@type': 'BlogPosting',
         '@id': url,
         'url': url,
