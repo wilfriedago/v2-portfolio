@@ -108,7 +108,7 @@ export const MusicActivity = () => {
               <span aria-label={t('explicit')} title={t('explicit')} className="center size-4 flex-none rounded-xs ring-zinc-950 ring bg-zinc-950 dark:bg-zinc-50 text-xs font-bold text-zinc-600">E</span>
             )}
 
-            <Link href={track?.url ?? '#'} title={t('listen-on-spotify', { trackName: track?.name })} className="truncate hocus:underline">
+            <Link href={track?.url ?? '#'} title={t('listen-on-spotify', { trackName: track?.name })} className="truncate hocus:underline outline-0">
               {track?.name}
             </Link>
           </span>
@@ -116,7 +116,7 @@ export const MusicActivity = () => {
           <span className="w-[365px] truncate font-medium">
             {track?.artists.map((artist, index, array) => (
               <Fragment key={artist.url}>
-                <Link href={artist.url} title={t('discover-artist', { artistName: artist.name })} className="hocus:underline">
+                <Link href={artist.url} title={t('discover-artist', { artistName: artist.name })} className="hocus:underline outline-0">
                   {artist.name}
                 </Link>
                 {index < array.length - 1 && ', '}
