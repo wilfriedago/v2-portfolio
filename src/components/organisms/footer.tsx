@@ -11,7 +11,7 @@ import { slugify } from '@/utils/string'
 
 import { Link } from '../atoms'
 
-type FooterProps = React.HTMLAttributes<HTMLDivElement> & {}
+type FooterProps = React.HTMLAttributes<HTMLDivElement>
 
 export const Footer = ({ className, ...props }: FooterProps) => {
   const t = useTranslations('components.organisms.footer')
