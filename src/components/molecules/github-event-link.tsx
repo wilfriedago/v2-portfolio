@@ -300,6 +300,26 @@ export const GitHubEventLink = ({ event }: { event: GitHubEvent }) => {
       )
     }
 
+    case 'CommitCommentEvent': {
+      throw new Error('Not implemented yet: "CommitCommentEvent" case')
+    }
+
+    case 'GollumEvent': {
+      throw new Error('Not implemented yet: "GollumEvent" case')
+    }
+
+    case 'MemberEvent': {
+      throw new Error('Not implemented yet: "MemberEvent" case')
+    }
+
+    case 'ReleaseEvent': {
+      throw new Error('Not implemented yet: "ReleaseEvent" case')
+    }
+
+    case 'SponsorshipEvent': {
+      throw new Error('Not implemented yet: "SponsorshipEvent" case')
+    }
+
     default:
       return null
   }
