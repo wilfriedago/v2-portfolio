@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 
-process.loadEnvFile()
+process.loadEnvFile(process.env['ENV_FILE'] ?? '.env.development')
 
 const __IS_CI__ = !!process.env['CI']
 
