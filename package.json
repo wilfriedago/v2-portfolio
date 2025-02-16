@@ -88,7 +88,7 @@
     "cssnano": "^7.0.6",
     "esbuild": "^0.25.0",
     "eslint": "^9.20.1",
-    "eslint-config-next": "15.1.5",
+    "eslint-config-next": "15.1.7",
     "eslint-plugin-check-file": "^2.8.0",
     "eslint-plugin-format": "^1.0.1",
     "eslint-plugin-i18next": "^6.1.1",
