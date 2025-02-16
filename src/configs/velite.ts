@@ -5,8 +5,9 @@ import { defineCollection, s } from 'velite'
 
 import { METADATA, PAGES, ROUTES } from '@/constants'
 import { getTodayUTC } from '@/utils/date'
+import { generateOgToken } from '@/utils/og'
 import { timestamp } from '@/utils/schema'
-import { generateOgToken, parseAuthor } from '@/utils/string'
+import { parseAuthor } from '@/utils/string'
 import { getURL } from '@/utils/url'
 
 // Get the current file's directory
