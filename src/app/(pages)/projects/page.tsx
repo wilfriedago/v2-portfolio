@@ -5,16 +5,20 @@ import { ProjectCard } from '@/features/projects/components'
 import { getAllProjects } from '@/features/projects/services'
 import { getMetadata } from '@/utils/metadata'
 
-export const metadata = getMetadata({
-  type: 'website',
-  path: PAGES.BLOG,
-  title: 'Projects',
-  description: 'Things I\'ve made trying to put my dent in the universe.',
-  keywords: ['projects']
-})
+export async function generateMetadata({ params, searchParams }: NextPageProps) {
+  return getMetadata({
+    type: 'website',
+    pathname: PAGES.PROJECTS,
+    title: 'Projects',
+    description: 'Things I\'ve made trying to put my dent in the universe.',
+    keywords: ['projects'],
+    params,
+    searchParams
+  })
+}
 
 export default function ProjectsPage() {
-  const t = useTranslations('page.projects')
+  const t = useTranslations('pages.projects')
 
   const projects = getAllProjects()
 

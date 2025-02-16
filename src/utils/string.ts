@@ -1,5 +1,3 @@
-import { pbkdf2Sync, randomBytes } from 'node:crypto'
-
 /** Represents an author of an article. */
 type Author = {
   /** The full name of the author. */
@@ -45,13 +43,11 @@ export const parseAuthor = (input: string): Author => {
   const pattern = /^([^<]+)\s<([^>]*)>\s\|\s([^|]*)\s\|\s([^|]*)\s\|\s'([^']*)'$/
 
   // Attempt to match the input string against the pattern
-  const match = input.match(pattern)
+  const match = new RegExp(pattern).exec(input)
 
   if (!match) {
     // If no match is found, throw an error with context
-    throw new Error(
-      `Invalid author string format. Expected format: "Full Name <Email> | Website URL | Avatar URL | 'Contribution'". Received: "${input}"`
-    )
+    throw new Error(`Invalid author string format. Expected format: "Full Name <Email> | Website URL | Avatar URL | 'Contribution'". Received: "${input}"`)
   }
 
   // Destructure the matched groups into respective fields
@@ -86,19 +82,18 @@ export const capitalizeSlug = (slug: string) => {
   return capitalizedWords.join(' ')
 }
 
-/**
- * Generates a secure token for the given ID.
- * @param {string} id - The ID to hash.
- * @returns {Promise<string>} - The hashed token.
- */
-export async function generateOgToken(id: string): Promise<string> {
-  const salt = randomBytes(16).toString('hex') // Generate a random salt
-  const iterations = 10000 // Number of iterations for the hash function
-  const keyLength = 64 // Length of the generated hash
-  const digest = 'sha512' // Hashing algorithm
+export function slugify(string?: string): string {
+  if (typeof string !== 'string') {
+    throw new TypeError('slugify: string argument expected')
+  }
 
-  // Generate the hash using pbkdf2Sync
-  const hashedId = pbkdf2Sync(id, salt, iterations, keyLength, digest).toString('hex')
-
-  return `${salt}:${hashedId}` // Return the salt and hashed ID
+  return string
+    .trim() // Remove leading and trailing whitespace
+    .toLowerCase() // Convert the string to lowercase
+    .replace(/\./g, '') // Remove dots
+    .replace(/\s+/g, '-') // Replace spaces with dashes
+    .replace(/[^A-Z0-9\-]/gi, '') // Remove all non-alphanumeric characters except dashes
+    .replace(/-+/g, '-') // Replace consecutive dashes with a single dash
+    // eslint-disable-next-line sonarjs/anchor-precedence
+    .replace(/^-|-$/g, '') // Remove leading and trailing dashes
 }

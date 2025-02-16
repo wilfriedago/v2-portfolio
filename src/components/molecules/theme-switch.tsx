@@ -10,7 +10,7 @@ import { MoonToSunLoopIcon, SunToMoonLoopIcon } from '../atoms/icons'
 type ThemeSwitchProps = React.HTMLAttributes<HTMLButtonElement>
 
 export const ThemeSwitch = (props: ThemeSwitchProps) => {
-  const t = useTranslations('component.molecules.theme-switch')
+  const t = useTranslations('components.molecules.theme-switch')
 
   const hasMounted = useHasMounted()
   const { setTheme, theme } = useTheme()

@@ -102,6 +102,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
   return new NextResponse(response.content, {
     headers: {
       'Content-Type': response.contentType,
+      'Content-Language': 'en-US',
       'Cache-Control': 'max-age=60, s-maxage=86400',
       'CDN-Cache-Control': 'max-age=86400',
       'Cloudflare-CDN-Cache-Control': 'max-age=86400',

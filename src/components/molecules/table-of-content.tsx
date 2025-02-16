@@ -57,7 +57,7 @@ export const TableOfContent = ({ headings, title, className, ...props }: TableOf
                 href={heading.url}
                 className={cx(
                   'block w-fit font-medium transition-colors duration-200',
-                  isActive ? 'text-emerald-500 dark:text-emerald-400' : 'hover:text-emerald-500 dark:hover:text-emerald-400'
+                  isActive ? 'text-emerald-500 dark:text-emerald-400' : 'hocus:text-emerald-500 dark:hocus:text-emerald-400'
                 )}
               >
                 {heading.title}
@@ -73,7 +73,7 @@ export const TableOfContent = ({ headings, title, className, ...props }: TableOf
                           href={subHeading.url}
                           className={cx(
                             'group flex w-fit items-start transition-colors duration-200',
-                            isSubActive ? 'text-emerald-500 dark:text-emerald-400' : 'hover:text-emerald-500 dark:hover:text-emerald-400'
+                            isSubActive ? 'text-emerald-500 dark:text-emerald-400' : 'hocus:text-emerald-500 dark:hocus:text-emerald-400'
                           )}
                         >
                           {subHeading.title}

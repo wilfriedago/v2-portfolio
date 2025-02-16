@@ -3,6 +3,7 @@
 import antfu from '@antfu/eslint-config'
 // @ts-expect-error missing types
 import next from '@next/eslint-plugin-next'
+import vitest from '@vitest/eslint-plugin'
 // @ts-expect-error missing types
 import checkFile from 'eslint-plugin-check-file'
 import i18next from 'eslint-plugin-i18next'
@@ -10,19 +11,26 @@ import jsxA11y from 'eslint-plugin-jsx-a11y'
 import noSecrets from 'eslint-plugin-no-secrets'
 import security from 'eslint-plugin-security'
 import sonarjs from 'eslint-plugin-sonarjs'
-import tailwindcss from 'eslint-plugin-tailwindcss'
-import vitest from 'eslint-plugin-vitest'
 
 export default antfu(
   {
     name: 'eslint-config',
     react: true,
     lessOpinionated: true,
+    typescript: {
+      tsconfigPath: 'tsconfig.json'
+    },
     formatters: {
       css: true,
       markdown: true,
       prettierOptions: {
-        printWidth: 140
+        printWidth: 150,
+        trailingComma: 'none',
+        plugins: ['prettier-plugin-tailwindcss'],
+        // @ts-ignore
+        tailwindStylesheet: './src/styles/tailwind.css',
+        tailwindAttributes: ['tw', 'css'],
+        tailwindFunctions: ['classnames', 'cx', 'clsx', 'tw', 'css']
       }
     },
     linterOptions: {
@@ -35,7 +43,7 @@ export default antfu(
     },
     rules: {
       'dot-notation': ['error', { allowPattern: '^[A-Z]+(_[A-Z]+)*$' }], // Allow using dot notation for pascal case variables
-      'node/prefer-global/process': 'off', // Allow using `process` global object
+      'node/prefer-global/process': ['error', 'always'], // Allow using `process` global object
       'sort-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
       'no-unused-vars': ['error', {
         argsIgnorePattern: '^_',
@@ -43,7 +51,9 @@ export default antfu(
         reportUsedIgnorePattern: true
       }],
 
+      // TypeScript rules
       'ts/consistent-type-definitions': ['error', 'type'], // Use interface for type definitions
+      'ts/strict-boolean-expressions': 'off', // Use strict boolean expressions
 
       // ESLint comments rules
       'eslint-comments/disable-enable-pair': ['error', { allowWholeFile: true }],
@@ -93,6 +103,7 @@ export default antfu(
 
       // Import rules
       'import/newline-after-import': 'error',
+      'import/consistent-type-specifier-style': 'off',
       'import/no-restricted-paths': [
         'error',
         {
@@ -151,25 +162,9 @@ export default antfu(
     }
   },
 
-  // Tailwind CSS
-  {
-    plugins: { tailwindcss },
-    settings: {
-      tailwindcss: {
-        callees: ['classnames', 'cx', 'clsx', 'tw', 'css'],
-        classRegex: '^class(Name)?$|^tw?$' // can be modified to support custom attributes. E.g. "^tw$" for `twin.macro`
-      }
-    },
-    rules: {
-      ...tailwindcss.configs['flat/recommended'][1]?.rules,
-      'tailwindcss/no-custom-classname': ['warn', {
-        cssFiles: ['**/*.css', '**/*.scss', '!**/node_modules', '!**/.*', '!**/dist', '!**/build']
-      }]
-    }
-  },
-
   // Security
   {
+    name: 'security',
     plugins: { security },
     rules: {
       ...security.configs.recommended.rules
@@ -178,14 +173,17 @@ export default antfu(
 
   // A11y
   {
+    name: 'a11y',
     plugins: { 'jsx-a11y': jsxA11y },
     rules: {
-      ...jsxA11y.configs.strict.rules
+      ...jsxA11y.configs.strict.rules,
+      'jsx-a11y/control-has-associated-label': 'warn'
     }
   },
 
   // SonarJS
   {
+    name: 'sonarjs',
     plugins: { sonarjs },
     rules: {
       ...sonarjs.configs.recommended.rules,
@@ -203,6 +201,7 @@ export default antfu(
 
   // Next.js
   {
+    name: 'next',
     plugins: { '@next/next': next },
     rules: {
       ...next.configs.recommended.rules
@@ -211,6 +210,7 @@ export default antfu(
 
   // No secrets
   {
+    name: 'no-secrets',
     files: ['src/**/*.ts(x)'],
     plugins: { 'no-secrets': noSecrets },
     rules: {
@@ -221,6 +221,7 @@ export default antfu(
 
   // Check file
   {
+    name: 'check-file',
     files: ['src/**/*'],
     plugins: { 'check-file': checkFile },
     rules: {
@@ -231,6 +232,7 @@ export default antfu(
 
   // Vitest
   {
+    name: 'vitest',
     files: ['src/**/*.test.ts(x)'],
     plugins: { vitest },
     languageOptions: {
@@ -245,13 +247,14 @@ export default antfu(
     },
     rules: {
       ...vitest.configs.all.rules,
-      'vitest/max-nested-describe': ['error', { max: 3 }],
-      'vitest/no-unnecessary-text': 'error'
+      'test/max-nested-describe': ['error', { max: 3 }],
+      'test/no-done-callback': 'off' // Deprecated, https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/no-done-callback.md
     }
   },
 
   // i18next
   {
+    name: 'i18next',
     files: ['src/**/*.{ts,tsx}'],
     plugins: { i18next },
     ...i18next.configs['flat/recommended'],

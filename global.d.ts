@@ -1,19 +1,23 @@
 import type { ReactNode } from 'react'
 
+import type en from './locales/en.json'
+
 declare global {
   /**
    * Global type definitions for the project.
    */
+
+  export type IntlMessages = typeof en
 
   /**
    * Type definition for error properties in Next.js.
    * @property reset - Function to reset the error state.
    * @property error - Error object with an optional digest property.
    */
-  export type NextErrorProps = {
+  export type NextErrorPageProps = Readonly<{
     reset: () => void
     error: Error & { digest?: string }
-  }
+  }>
 
   /**
    * Type definition for Next.js parameters.
@@ -24,7 +28,7 @@ declare global {
   /**
    * Type definition for Next.js search parameters.
    */
-  type NextSearchParams = Promise<{ [key: string]: string | string[] | undefined }>
+  type NextSearchParams = Promise<Record<string, string | string[] | undefined>>
 
   /**
    * Type definition for Next.js page properties.
@@ -32,18 +36,18 @@ declare global {
    * @property params - Promise resolving to the parameters object.
    * @property searchParams - Promise resolving to the search parameters object.
    */
-  export type NextPageProps<P extends object> = {
+  export type NextPageProps<P extends object = { [key: string]: string }> = Readonly<{
     params: NextParams<P>
     searchParams: NextSearchParams
-  }
+  }>
 
   /**
    * Type definition for Next.js layout properties.
    * @property children - ReactNode representing the children components.
    */
-  export type NextLayoutProps = {
+  export type NextLayoutProps = Readonly<{
     children: ReactNode
-  }
+  }>
 
   /**
    * Nullable<T> is a type that allows null and undefined values.

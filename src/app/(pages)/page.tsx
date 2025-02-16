@@ -8,16 +8,20 @@ import { ArticleCard } from '@/features/articles/components'
 import { getAllArticles } from '@/features/articles/services'
 import { getMetadata } from '@/utils/metadata'
 
-export const metadata = getMetadata({
-  type: 'website',
-  path: PAGES.HOME,
-  title: { absolute: 'Wilfried AGO - Full-stack Software Engineer' },
-  description: 'I\'m a full-stack software engineer from Benin 🇧🇯. Visit my website to learn more about me and my projects',
-  keywords: ['open-source', 'full-stack', 'software engineer', 'Benin', 'bio', 'developer', 'portfolio', 'development', 'android', 'web']
-})
+export async function generateMetadata({ params, searchParams }: NextPageProps) {
+  return getMetadata({
+    type: 'website',
+    pathname: PAGES.HOME,
+    title: { absolute: 'Wilfried AGO - Full-stack Software Engineer' },
+    description: 'I\'m a full-stack software engineer from Benin 🇧🇯. Visit my website to learn more about me and my projects',
+    keywords: ['open-source', 'full-stack', 'software engineer', 'Benin', 'bio', 'developer', 'portfolio', 'development', 'android', 'web'],
+    params,
+    searchParams
+  })
+}
 
 export default function HomePage() {
-  const t = useTranslations('page.home')
+  const t = useTranslations('pages.home')
   const { items: articles } = getAllArticles()
 
   return (
@@ -40,7 +44,7 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
-      <section aria-label="Main section" className="mx-auto grid max-w-xl grid-cols-1 gap-20 lg:max-w-none lg:grid-cols-2">
+      <section aria-label="main" className="mx-auto grid max-w-xl grid-cols-1 gap-20 lg:max-w-none lg:grid-cols-2">
         <div className="flex flex-col gap-10">
           <h2>{t('articles.title')}</h2>
 

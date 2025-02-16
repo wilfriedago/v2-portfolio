@@ -8,7 +8,7 @@ import { Button, Link } from '@/components/atoms'
 import { PAGES } from '@/constants'
 
 export default function NotFoundPage() {
-  const t = useTranslations('page.not-found')
+  const t = useTranslations('pages.not-found')
   const router = useRouter()
 
   return (

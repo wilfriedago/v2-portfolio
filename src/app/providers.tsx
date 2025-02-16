@@ -6,7 +6,7 @@ import { getMessages } from 'next-intl/server'
 import { ArticlesProvider } from '@/features/articles/provider'
 import { SWRProvider, ThemeProvider, TooltipProvider } from '@/providers'
 
-export default async function Providers({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function Providers({ children }: NextLayoutProps) {
   const messages = await getMessages()
 
   return (

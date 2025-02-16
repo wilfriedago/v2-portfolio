@@ -1,6 +1,7 @@
 // @ts-check
 
-import createNextIntlPlugin from 'next-intl/plugin'
+import nextBundleAnalyzer from '@next/bundle-analyzer'
+import nextIntlPlugin from 'next-intl/plugin'
 
 const __IS_DEV__ = process.argv.includes('dev')
 const __IS_BUILD__ = process.argv.includes('build')
@@ -30,9 +31,6 @@ const nextConfig = {
       { hostname: 'avatars.githubusercontent.com' }
     ]
   },
-  sassOptions: {
-    silenceDeprecations: ['legacy-js-api']
-  },
   async rewrites() {
     return [
       // Feed
@@ -56,19 +54,33 @@ const nextConfig = {
       { source: '/blog/feed.xml', destination: '/feed/rss.xml' },
       { source: '/blog/rss.xml', destination: '/feed/rss.xml' },
       { source: '/blog/atom.xml', destination: '/feed/atom.xml' },
+
       // Misc
       { source: '/resume', destination: '/pdfs/RESUME_WILFRIED_AGO.pdf' },
       { source: '/resume.pdf', destination: '/pdfs/RESUME_WILFRIED_AGO.pdf' },
       { source: '/cv', destination: '/pdfs/CV_WILFRIED_AGO.pdf' },
       { source: '/cv.pdf', destination: '/pdfs/CV_WILFRIED_AGO.pdf' },
+
       // i18n
-      { source: '/en', destination: '/?lang=en' },
-      { source: '/fr', destination: '/?lang=fr' },
+      { source: '/en', destination: '/?locale=en' },
+      { source: '/fr', destination: '/?locale=fr' },
+      { source: '/de/', destination: '/?locale=de' },
+      { source: '/en/:path*', destination: '/:path*?locale=en' },
+      { source: '/fr/:path*', destination: '/:path*?locale=fr' },
+      { source: '/de/:path*', destination: '/:path*?locale=de' },
+
+      // Security
       { source: '/.well-known/security.txt', destination: '/security.txt' }
     ]
   }
 }
 
-const withNextIntl = createNextIntlPlugin('./src/libs/i18n.ts')
+const withNextIntl = nextIntlPlugin('./src/configs/i18n.ts')
 
-export default withNextIntl(nextConfig)
+const withBundleAnalyzer = nextBundleAnalyzer({
+  enabled: __IS_BUILD__,
+  logLevel: 'info',
+  openAnalyzer: false
+})
+
+export default withBundleAnalyzer(withNextIntl(nextConfig))

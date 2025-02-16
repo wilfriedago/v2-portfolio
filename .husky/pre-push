@@ -1,5 +1,3 @@
-#!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
 
 protected_branches="main, master, develop, dev, staging, test, testing, release, production, prod"
 protected_branches_pattern="^(main|master|develop|dev|staging|test|testing|release|production|prod)$"

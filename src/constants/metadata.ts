@@ -18,9 +18,10 @@ import {
 
 /** Site metadata */
 export const METADATA = {
-  title: 'Wilfried AGO – Full-stack Software Engineer',
+  siteName: 'Wilfried AGO - Full-stack Software Engineer',
+  siteShortName: '',
   description: 'My personal portfolio website',
-  url: process.env['NEXT_PUBLIC_SITE_URL'] ?? 'http://localhost:3000',
+  baseUrl: new URL(process.env['NEXT_PUBLIC_SITE_URL'] ?? 'http://localhost:3000'),
   author: {
     handle: '@wilfriedago',
     name: 'Wilfried AGO',

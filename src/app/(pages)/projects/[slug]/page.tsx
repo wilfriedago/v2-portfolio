@@ -12,16 +12,17 @@ export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }))
 }
 
-type ProjectPageProps = Readonly<NextPageProps<{ slug: string }>>
+type ProjectPageProps = NextPageProps<{ slug: string }>
 
-export async function generateMetadata({ params }: ProjectPageProps) {
+export async function generateMetadata({ params, searchParams }: ProjectPageProps) {
   const { slug } = await params
+
   const project = getProject({ slug })
 
   if (!slug || !project) {
     return getMetadata({
       type: 'website',
-      path: '/404',
+      pathname: '/404',
       title: 'Project Not Found',
       description: 'Sorry, the project you are looking for does not exist.',
       keywords: ['404', 'not found']
@@ -30,15 +31,18 @@ export async function generateMetadata({ params }: ProjectPageProps) {
 
   return getMetadata({
     type: 'website',
-    path: project.slug,
+    pathname: project.slug,
     imageUrl: project.preview.src,
     title: project.title,
-    description: project.description
+    description: project.description,
+    params,
+    searchParams
   })
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params
+
   const project = getProject({ slug })
 
   if (!slug || !project) {
@@ -55,11 +59,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           width={500}
           height={350}
           blurDataURL={project.preview.blurDataURL}
-          style={{ viewTransitionName: `project-${slug}-image` }}
+          style={{ viewTransitionName: `project-${project.slug}-image` }}
           className="aspect-video w-8/12 rounded-lg object-cover object-center"
         />
         <span className="font-mono text-xs">{format(project.createdAt)}</span>
-        <h1 className="text-3xl font-bold sm:text-4xl" style={{ viewTransitionName: `project-${slug}-title` }}>{project.title}</h1>
+        <h1 className="text-3xl font-bold sm:text-4xl" style={{ viewTransitionName: `project-${project.slug}-title` }}>{project.title}</h1>
         <p className="text-center text-sm">{project.description}</p>
         <ul className="flex gap-x-5">
           {project.contributors.map((contributor) => (

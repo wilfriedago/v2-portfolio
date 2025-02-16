@@ -8,31 +8,33 @@ import { CodingActivity, GithubActivity, MusicActivity } from '@/components/orga
 import { EXPERIENCES, METADATA, PAGES, SKILLS, SOCIAL_LINKS } from '@/constants'
 import { getMetadata } from '@/utils/metadata'
 
-export const metadata = getMetadata({
-  type: 'profile',
-  path: PAGES.ABOUT,
-  title: 'About',
-  description: 'Learn more about the author, their skills, experiences, and activities.',
-  keywords: ['bio', 'biography', 'information', 'about', 'career']
-})
-
-const { author } = METADATA
+export async function generateMetadata({ params, searchParams }: NextPageProps) {
+  return getMetadata({
+    type: 'profile',
+    title: 'About',
+    pathname: PAGES.ABOUT,
+    description: 'Learn more about the author, their skills, experiences, and activities.',
+    keywords: ['bio', 'biography', 'information', 'about', 'career'],
+    params,
+    searchParams
+  })
+}
 
 export default function AboutPage() {
-  const t = useTranslations('page.about')
+  const t = useTranslations('pages.about')
 
   return (
     <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:gap-y-20 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
       <figure className="flex flex-col items-center pl-0 lg:pl-28">
         <Image
-          className="block aspect-square rotate-0 rounded-2xl bg-zinc-100 object-cover grayscale transition-all duration-500 hover:grayscale-0 dark:bg-zinc-800 sm:mb-5 lg:rotate-3 lg:hover:rotate-0"
-          src={author.avatarUrl}
-          alt={author.name}
+          className="block aspect-square rotate-0 rounded-2xl object-cover grayscale transition-all duration-500 hocus:grayscale-0 sm:mb-5 lg:rotate-3 lg:hocus:rotate-0"
+          src={METADATA.author.avatarUrl}
+          alt={METADATA.author.name}
           height={400}
           width={400}
           priority
         />
-        <figcaption className="pr-0 text-xs italic text-zinc-500 dark:text-zinc-400 lg:self-end lg:pr-20">
+        <figcaption className="pr-0 text-xs italic lg:self-end lg:pr-20">
           {t('avatar-caption')}
         </figcaption>
       </figure>
@@ -66,7 +68,7 @@ export default function AboutPage() {
           <ul className="flex flex-wrap items-center gap-2.5">
             {SKILLS.map((skill) => (
               <li key={skill.name} className="block">
-                <span className="flex min-h-9 cursor-default items-center gap-1.5 rounded-md border border-zinc-400/50 py-1.5 pl-3 pr-3.5 font-medium transition-colors hover:bg-emerald-500/10">
+                <span className="flex min-h-9 cursor-default items-center gap-1.5 rounded-md border border-zinc-400/50 py-1.5 pl-3 pr-3.5 font-medium transition-colors hocus:bg-emerald-500/10">
                   <skill.icon className="size-4" />
                   <span className="text-sm dark:text-zinc-200">{skill.name}</span>
                 </span>
@@ -80,6 +82,7 @@ export default function AboutPage() {
             <h2>{t('experiences.title')}</h2>
             <p>{t('experiences.description')}</p>
           </header>
+
           <div className="relative mx-auto flex max-w-3xl items-center divide-zinc-800">
             <div className="absolute left-4 hidden h-full w-1 bg-gradient-to-b from-emerald-600 to-transparent md:block" />
             <ul className="ml-0 divide-y pb-0 dark:divide-zinc-800 md:ml-16 md:pb-20">
@@ -93,7 +96,7 @@ export default function AboutPage() {
                         </div>
                         {experience.title}
                       </h3>
-                      <Link href={experience.company.url} className="flex items-center gap-1 text-sm font-medium text-emerald-700 dark:text-emerald-500">
+                      <Link href={experience.company.url} className="flex items-center gap-1 text-sm font-medium">
                         {experience.company.name}
                       </Link>
                     </div>
@@ -137,7 +140,7 @@ export default function AboutPage() {
                   href={link.href}
                   className="group flex w-fit gap-x-4 text-sm text-zinc-800 transition-colors hocus:text-emerald-500 dark:text-zinc-200 dark:hocus:text-emerald-500"
                 >
-                  <link.icon className="size-6 fill-zinc-500 group-hocus:fill-emerald-500 dark:group-hocus:fill-emerald-500" />
+                  <link.icon className="size-6 fill-zinc-500 group-hocus:fill-emerald-500 dark:group-hocus:fill-emerald-500 duration-0" />
                   {link.title}
                 </Link>
               </li>
@@ -153,32 +156,37 @@ export default function AboutPage() {
 
           <div className="flex flex-col gap-y-10">
             <div className="flex flex-col justify-end gap-y-5">
-              <header className="flex flex-col">
+              <header className="flex flex-col gap-y-1.5">
                 <strong>{t('activities.music.title')}</strong>
-                <p className="text-xs">{t('activities.music.description')}</p>
+                <p className="text-sm">{t('activities.music.description')}</p>
               </header>
+
               <MusicActivity />
             </div>
+
             <div className="flex w-full flex-col gap-y-4">
               <header className="flex justify-between">
-                <div className="flex flex-col gap-y-2">
+                <div className="flex flex-col gap-y-1.5">
                   <strong>{t('activities.coding.apps.title')}</strong>
-                  <p className="text-xs">{t('activities.coding.apps.description')}</p>
+                  <p className="text-sm">{t('activities.coding.apps.description')}</p>
                 </div>
-                <div className="flex flex-col items-end gap-y-2">
+                <div className="flex flex-col items-end gap-y-1.5">
                   <strong>
                     {t('activities.coding.languages.title')}
                   </strong>
-                  <p className="text-end text-xs">{t('activities.coding.languages.description')}</p>
+                  <p className="text-end text-sm">{t('activities.coding.languages.description')}</p>
                 </div>
               </header>
+
               <CodingActivity />
             </div>
+
             <div className="flex flex-col justify-end gap-y-5">
-              <header className="flex flex-col">
+              <header className="flex flex-col gap-y-1.5">
                 <strong>{t('activities.github.title')}</strong>
-                <p className="text-xs">{t('activities.github.description')}</p>
+                <p className="text-sm">{t('activities.github.description')}</p>
               </header>
+
               <GithubActivity />
             </div>
           </div>

@@ -133,6 +133,7 @@ Ensure you have the following installed:
    ```
 
 2. **Start production server**
+
    ```sh
    pnpm start
    ```
@@ -144,7 +145,7 @@ Ensure you have the following installed:
 
 Here's an overview of the project structure:
 
-```
+```sh
 portfolio/
 ├── public/                 # Static assets
 ├── src/
@@ -211,4 +212,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-Built with ❤️ by [Wilfried Ago](https://github.com/wilfriedago)
+Built with ❤️ by [Wilfried AGO](https://github.com/wilfriedago)

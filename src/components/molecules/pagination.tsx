@@ -24,7 +24,7 @@ export function Pagination({
   totalPages,
   ...props
 }: PaginationProps) {
-  const t = useTranslations('component.molecules.pagination')
+  const t = useTranslations('components.molecules.pagination')
 
   const firstItemPerPage = itemsPerPage * (currentPage - 1) + 1
   const lastItemPerPage = Math.min(itemsPerPage * currentPage, totalItems)

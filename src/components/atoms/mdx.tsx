@@ -5,8 +5,9 @@ const sharedComponents = {
 }
 
 function getMDXComponent(code: string) {
-  // eslint-disable-next-line sonarjs/code-eval, no-new-func
+  // eslint-disable-next-line ts/no-implied-eval, no-new-func, sonarjs/code-eval
   const fn = new Function(code)
+  // eslint-disable-next-line ts/no-unsafe-return, ts/no-unsafe-call, ts/no-unsafe-member-access
   return fn({ ...runtime }).default
 }
 
@@ -20,6 +21,7 @@ export const Mdx = ({ code, components }: MDXProps) => {
     return null
   }
 
+  // eslint-disable-next-line ts/no-unsafe-assignment
   const MdxComponent = getMDXComponent(code)
 
   return <MdxComponent components={{ ...sharedComponents, ...components }} />

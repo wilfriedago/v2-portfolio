@@ -3,9 +3,9 @@ import type { MetadataRoute } from 'next'
 import { METADATA, ROUTES } from '@/constants'
 import { getURL } from '@/utils/url'
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
   return {
-    host: METADATA.url,
+    host: METADATA.baseUrl.href,
     sitemap: getURL('sitemap.xml'),
     rules: {
       userAgent: '*',

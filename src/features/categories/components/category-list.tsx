@@ -25,7 +25,7 @@ export const CategoryList = ({ className, ...props }: CategoryListProps) => {
             type="button"
             title={`View all articles related to ${category.name}`}
             onClick={() => handleFilterArticles(category.slug)}
-            className="flex w-full justify-between hover:text-emerald-600 dark:hover:text-emerald-400"
+            className="flex w-full justify-between hocus:text-emerald-600 dark:hocus:text-emerald-400"
           >
             {category.name}
             <span>{`(${category.count})`}</span>

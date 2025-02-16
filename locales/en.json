@@ -1,8 +1,11 @@
 {
   "common": {
+    "browse-in-english": "Browse the website in English",
+    "browse-in-french": "Browse the website in French",
+    "browse-in-german": "Browse the website in German",
     "skip-to-content": "Skip to main content"
   },
-  "component": {
+  "components": {
     "features": {
       "articles": {
         "article-card": {
@@ -18,8 +21,10 @@
         "read-article": "Read article"
       },
       "coding-activity": {
+        "last-week-activity": "Last week activity...",
         "loading": "Loading",
-        "no-data": "No data"
+        "no-data": "No data",
+        "wakatime": "Stats provided by <link>Wakatime</link>."
       },
       "github-activity": {
         "error": {
@@ -74,17 +79,97 @@
     },
     "organisms": {
       "footer": {
-        "copyright": "© 2022 - {currentYear} {authorName}. All Rights Reserved."
+        "copyright": "© 2023 - {currentYear} {authorName}. All Rights Reserved.",
+        "credits": "Loosely designed in <a>Figma</a> and coded in <a>Visual Studio Code</a> by yours truly. Built with <a>Next.js</a> and hosted on <a>Vercel</a>. All text is set in the lovely <a>Inter</a> typeface.",
+        "links": {
+          "credits": {
+            "figma": {
+              "href": "https://www.figma.com/",
+              "title": "Design in Figma"
+            },
+            "inter": {
+              "href": "https://rsms.me/inter/",
+              "title": "Inter typeface"
+            },
+            "nextjs": {
+              "href": "https://nextjs.org/",
+              "title": "Built with Next.js"
+            },
+            "vercel": {
+              "href": "https://vercel.com/",
+              "title": "Hosted on Vercel"
+            },
+            "visual-studio-code": {
+              "href": "https://code.visualstudio.com/",
+              "title": "Coded in Visual Studio Code"
+            }
+          },
+          "misc": {
+            "name": "Misc",
+            "rss": {
+              "name": "RSS",
+              "title": "Subscribe to my RSS feed"
+            },
+            "sitemap": {
+              "name": "Sitemap",
+              "title": "View the sitemap of this website"
+            },
+            "title": "Miscellaneous links"
+          },
+          "navigation": {
+            "about": {
+              "name": "About",
+              "title": "Learn more about me"
+            },
+            "blog": {
+              "name": "Blog",
+              "title": "Read my articles"
+            },
+            "contact": {
+              "name": "Contact",
+              "title": "Get in touch with me"
+            },
+            "home": {
+              "name": "Home",
+              "title": "Go to the homepage"
+            },
+            "name": "Navigation",
+            "projects": {
+              "name": "Projects",
+              "title": "Explore my projects"
+            },
+            "title": "Navigation links",
+            "uses": {
+              "name": "Uses",
+              "title": "Discover the tools I use"
+            }
+          }
+        }
       },
       "header": {
-        "about": "About",
-        "contact": "Contact",
-        "home": "Home",
-        "projects": "Projects"
+        "banner": "🚧 Please excuse the mess. This site is currently under construction. 🚧",
+        "links": {
+          "about": {
+            "name": "About",
+            "title": "Learn more about me"
+          },
+          "blog": {
+            "name": "Blog",
+            "title": "Read my articles"
+          },
+          "projects": {
+            "name": "Projects",
+            "title": "Explore my projects"
+          },
+          "uses": {
+            "name": "Uses",
+            "title": "Discover the tools I use"
+          }
+        }
       }
     }
   },
-  "page": {
+  "pages": {
     "about": {
       "activities": {
         "coding": {
@@ -177,7 +262,7 @@
       },
       "title": "Contact"
     },
-    "global-error": {
+    "error": {
       "reset": "Try again",
       "title": "Something went wrong!"
     },

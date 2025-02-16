@@ -4,7 +4,7 @@ import { PAGES } from '@/constants'
 import { getAllArticles } from '@/features/articles/services'
 import { getURL } from '@/utils/url'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { items: articles } = getAllArticles({ itemsPerPage: 100 })
 
   const routes: MetadataRoute.Sitemap = Object.values(PAGES).map((route) => ({

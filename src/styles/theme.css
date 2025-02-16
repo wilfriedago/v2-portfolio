@@ -1,0 +1,53 @@
+:root {
+  --tw-body: var(--color-zinc-800);
+  --tw-body-bg: var(--color-zinc-200);
+  --tw-headings: var(--color-zinc-900);
+  --tw-links: var(--color-zinc-900);
+  --tw-underline: --alpha(var(--color-zinc-700) / 30%);
+  --tw-underline-hover: var(--color-emerald-600);
+  --tw-selection-bg: --alpha(var(--color-emerald-500) / 50%);
+  --tw-bold: var(--color-zinc-900);
+  --tw-numbers: var(--color-zinc-900);
+  --tw-bullets: var(--color-zinc-900);
+  --tw-hr: var(--color-zinc-100);
+  --tw-quote-borders: var(--color-zinc-200);
+  --tw-captions: var(--color-zinc-800);
+  --tw-code: var(--color-zinc-700);
+  --tw-code-bg: --alpha(var(--color-zinc-300) / 20%);
+  --tw-pre: var(--color-zinc-100);
+  --tw-pre-bg: var(--color-zinc-900);
+  --tw-pre-border: --alpha(var(--color-zinc-200) / 10%);
+  --tw-th-borders: var(--color-zinc-200);
+  --tw-td-borders: var(--color-zinc-100);
+  --tw-scrollbar-thumb: var(--color-zinc-300);
+  --tw-scrollbar-thumb-hover: var(--color-emerald-400);
+  --tw-scrollbar-track: var(--color-zinc-100);
+  --tw-outline-offset-color: var(--color-zinc-800);
+}
+
+.dark {
+  --tw-body: var(--color-zinc-400);
+  --tw-body-bg: var(--color-zinc-950);
+  --tw-headings: var(--color-zinc-200);
+  --tw-links: var(--color-zinc-300);
+  --tw-underline: --alpha(var(--color-zinc-200) / 30%);
+  --tw-underline-hover: var(--color-emerald-400);
+  --tw-selection-bg: --alpha(var(--color-emerald-800) / 50%);
+  --tw-bold: var(--color-zinc-200);
+  --tw-numbers: var(--color-zinc-200);
+  --tw-bullets: var(--color-zinc-200);
+  --tw-hr: --alpha(var(--color-zinc-700) / 50%);
+  --tw-quote-borders: var(--color-zinc-500);
+  --tw-captions: var(--color-zinc-500);
+  --tw-code: var(--color-zinc-300);
+  --tw-code-bg: --alpha(var(--color-zinc-200) / 5%);
+  --tw-pre: var(--color-zinc-100);
+  --tw-pre-bg: --alpha(var(--color-black) / 40%);
+  --tw-pre-border: --alpha(var(--color-zinc-200) / 10%);
+  --tw-th-borders: var(--color-zinc-700);
+  --tw-td-borders: var(--color-zinc-800);
+  --tw-scrollbar-thumb: var(--color-zinc-700);
+  --tw-scrollbar-thumb-hover: var(--color-emerald-600);
+  --tw-scrollbar-track: var(--color-zinc-800);
+  --tw-outline-offset-color: var(--color-zinc-200);
+}

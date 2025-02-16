@@ -30,13 +30,13 @@ export const CardLink = ({ children, ...props }: Readonly<CardLinkProps>) => {
   )
 }
 
-type CardTitleProps<C extends React.ElementType = 'h2'> = React.ComponentProps<C> & {
+type CardTitleProps<C extends React.ElementType = 'h2' | 'h3' | 'h4'> = React.ComponentProps<C> & {
   as?: C
   href?: string
   title?: string
 }
 
-export const CardTitle = ({ ref, as: Component = 'h3', href, title, children, style, ...props }: CardTitleProps<React.ElementType>) => {
+export const CardTitle = ({ ref, as: Component = 'h3', href, title, children, style, ...props }: CardTitleProps) => {
   return (
     <Component ref={ref} className="text-lg tracking-tight text-zinc-800 transition-none dark:text-zinc-100" {...props}>
       {href

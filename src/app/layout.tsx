@@ -1,22 +1,20 @@
-import '@/styles/main.scss'
+import '@/styles/tailwind.css'
 
 import type { Metadata, Viewport } from 'next'
-import Link from 'next/link'
 
 import { getLocale, getTranslations } from 'next-intl/server'
 import { ViewTransitions } from 'next-view-transitions'
 
-import { Button } from '@/components/atoms'
+import { Button, Link } from '@/components/atoms'
 import { GridPattern } from '@/components/molecules'
 import { Footer, Header } from '@/components/organisms'
 import { METADATA } from '@/constants'
 import { cx } from '@/utils/cx'
 
-import { IBMPlexMono, inter } from './fonts'
+import { IBMPlexMono, IBMPlexSerif, Inter } from './fonts'
 import Providers from './providers'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(METADATA.url),
   openGraph: {
     title: {
       default: METADATA.author.name,
@@ -47,13 +45,13 @@ export const viewport: Viewport = {
   width: 'device-width'
 }
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: NextLayoutProps) {
   const locale = await getLocale()
   const t = await getTranslations('common')
 
   return (
     <ViewTransitions>
-      <html lang={locale} dir="ltr" className={cx(inter.variable, IBMPlexMono.variable)} suppressHydrationWarning>
+      <html lang={locale} dir="ltr" className={cx(IBMPlexMono.variable, IBMPlexSerif.variable, Inter.variable)} suppressHydrationWarning>
         <body className="mx-auto h-full scroll-smooth font-sans text-base font-normal leading-normal">
           <Providers>
             <Button variant="secondary" size="lg" className="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50" asChild>
@@ -74,7 +72,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                       x={-12}
                       y={4}
                       squares={[[4, 3], [2, 1], [7, 3], [10, 6]]}
-                      className="absolute -inset-y-1/2 inset-x-0 h-[200%] w-full skew-y-[-18deg] fill-black/40 stroke-black/50 mix-blend-overlay dark:fill-white/2.5 dark:stroke-white/5"
+                      className="inset-x-0 -inset-y-1/2 h-[200%] w-full skew-y-[-18deg] fill-black/40 stroke-black/50 mix-blend-overlay dark:fill-white/2.5 dark:stroke-white/5 absolute"
                     />
                   </div>
                   <svg viewBox="0 0 1113 440" aria-hidden="true" className="absolute left-1/2 top-0 ml-[-19rem] w-[69.5625rem] fill-white blur-[26px] dark:hidden">

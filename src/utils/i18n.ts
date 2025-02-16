@@ -1,12 +1,8 @@
+'use server'
+
 import { cookies as getCookies, headers as getHeaders } from 'next/headers'
 
-import { getRequestConfig } from 'next-intl/server'
-
-const DEFAULT_LOCALE = 'en'
-
-const SUPPORTED_LOCALES = ['en', 'fr', 'de']
-
-const COOKIE_NAME = 'NEXT_LOCALE'
+import { COOKIE_NAME, DEFAULT_LOCALE, SUPPORTED_LOCALES } from '@/configs/i18n'
 
 /**
  * Validates and normalizes the provided locale string.
@@ -14,14 +10,12 @@ const COOKIE_NAME = 'NEXT_LOCALE'
  * @param locale - The locale string to validate (e.g., 'en-US').
  * @returns The normalized locale string if it's supported; otherwise, undefined.
  */
-export function validateLocale(locale?: string) {
+export async function validateLocale(locale?: string) {
   if (!locale) {
-    return
+    return undefined
   }
 
-  const l = locale.toLowerCase().trim()
-
-  return SUPPORTED_LOCALES.includes(l) ? l : undefined
+  return SUPPORTED_LOCALES.includes(locale) ? locale : undefined
 }
 
 /**
@@ -68,14 +62,8 @@ export async function setLocaleCookie(locale: string) {
 export async function resolveLocale(requestLocale: Promise<string | undefined>) {
   return (
     (await requestLocale)
-    ?? (await getLocaleFromCookies())
-    ?? (await getLocaleFromHeaders())
+    ?? await getLocaleFromCookies()
+    ?? await getLocaleFromHeaders()
     ?? DEFAULT_LOCALE
   )
 }
-
-export default getRequestConfig(async ({ requestLocale }) => {
-  const locale = await resolveLocale(requestLocale)
-  const { default: messages } = await import(`../../locales/${locale}.json`)
-  return { locale, messages }
-})

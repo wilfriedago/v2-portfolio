@@ -25,7 +25,7 @@ export const Navbar = ({ items, ...props }: NavbarProps) => {
       {...props}
     >
       {items.map((link) => {
-        const isActive = pathname.startsWith(link.href)
+        const isActive = pathname?.startsWith(link.href)
 
         return (
           <li key={link.href}>
@@ -33,7 +33,7 @@ export const Navbar = ({ items, ...props }: NavbarProps) => {
               href={link.href}
               title={link.title}
               className={cx(
-                'relative block px-3 py-2 ',
+                'relative block px-3 py-2',
                 isActive ? 'text-emerald-600 dark:text-emerald-400' : 'hocus:text-emerald-600 dark:hocus:text-emerald-400'
               )}
             >

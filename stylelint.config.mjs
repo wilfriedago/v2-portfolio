@@ -3,12 +3,12 @@
 /** @type {import('stylelint').Config} */
 export default {
   extends: [
-    'stylelint-config-standard-scss',
-    'stylelint-config-sass-guidelines'
+    'stylelint-config-standard',
+    'stylelint-config-clean-order'
   ],
   rules: {
-    'at-rule-no-unknown': null,
-    'max-nesting-depth': [3],
-    'scss/at-rule-no-unknown': [true, { ignoreAtRules: ['tailwind'] }]
+    'import-notation': null,
+    'at-rule-no-unknown': [true, { ignoreAtRules: ['plugin', 'theme', 'custom-variant'] }],
+    'at-rule-no-deprecated': [true, { ignoreAtRules: ['apply'] }]
   }
 }

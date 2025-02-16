@@ -12,7 +12,7 @@ type ArticleCardProps = {
 }
 
 export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = 'default' }) => {
-  const t = useTranslations('component.features.articles.article-card')
+  const t = useTranslations('components.features.articles.article-card')
 
   const content = (
     <>

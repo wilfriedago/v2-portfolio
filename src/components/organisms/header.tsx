@@ -1,4 +1,6 @@
-import { HEADER_LINKS } from '@/constants'
+import { useTranslations } from 'next-intl'
+
+import { PAGES } from '@/constants'
 import { cx } from '@/utils/cx'
 
 import { Logo, Navbar, ThemeSwitch } from '../molecules'
@@ -6,11 +8,41 @@ import { Logo, Navbar, ThemeSwitch } from '../molecules'
 type HeaderProps = React.HTMLAttributes<HTMLDivElement>
 
 export const Header = ({ className, ...props }: HeaderProps) => {
+  const t = useTranslations('components.organisms.header')
+
+  const links = [
+    {
+      href: PAGES.ABOUT,
+      name: t('links.about.name'),
+      title: t('links.about.title')
+    },
+    {
+      href: PAGES.PROJECTS,
+      name: t('links.projects.name'),
+      title: t('links.projects.title')
+    },
+    {
+      href: PAGES.BLOG,
+      name: t('links.blog.name'),
+      title: t('links.blog.title')
+    },
+    {
+      href: PAGES.USES,
+      name: t('links.uses.name'),
+      title: t('links.uses.title')
+    }
+  ]
+
   return (
     <header id="header" className={cx('pointer-events-none relative z-50 flex flex-none flex-col', className)} {...props}>
-      <div className="mb-0 flex w-full items-center justify-center bg-zinc-500/50 py-2 text-center font-mono text-xs dark:bg-zinc-950/50">
-        🚧 Please excuse the mess. This site is currently under construction. 🚧
+      <div className="relative isolate center gap-x-6 overflow-hidden bg-zinc-900/50 px-6 py-2.5 sm:px-3.5">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p className="text-sm/6">
+            {t('banner')}
+          </p>
+        </div>
       </div>
+
       <div className="top-0 z-10 h-16 pt-6">
         <div className="top-6 w-full sm:px-8">
           <div className="mx-auto w-full max-w-screen-xl lg:px-8">
@@ -25,7 +57,7 @@ export const Header = ({ className, ...props }: HeaderProps) => {
 
                   <div className="flex flex-1 justify-center">
                     <div className="pointer-events-auto hidden justify-end md:flex md:justify-center">
-                      <Navbar items={HEADER_LINKS} />
+                      <Navbar items={links} />
                     </div>
                   </div>
 
