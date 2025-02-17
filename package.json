@@ -113,7 +113,7 @@
     "rehype-unwrap-images": "^1.0.0",
     "remark-smartypants": "^3.0.2",
     "remark-squeeze-paragraphs": "^6.0.0",
-    "shiki": "^2.4.1",
+    "shiki": "^2.4.2",
     "stylelint": "^16.14.1",
     "stylelint-config-clean-order": "^7.0.0",
     "stylelint-config-standard": "^37.0.0",
