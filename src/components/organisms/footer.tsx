@@ -14,6 +14,8 @@ import { Link } from '../atoms'
 type FooterProps = React.HTMLAttributes<HTMLDivElement>
 
 export const Footer = ({ className, ...props }: FooterProps) => {
+  const pathname = usePathname()
+
   const t = useTranslations('components.organisms.footer')
 
   const links = [
@@ -71,8 +73,6 @@ export const Footer = ({ className, ...props }: FooterProps) => {
     }
   ]
 
-  const pathname = usePathname()
-
   return (
     <footer id="footer" className={cx('flex-none', className)} {...props}>
       <div className="sm:px-8">
@@ -86,15 +86,12 @@ export const Footer = ({ className, ...props }: FooterProps) => {
                       {t.rich('credits', {
                         a: (children) => {
                           const linkSlug = slugify(children?.toString())
-
+                          // @ts-expect-error: HACK: this is a hack to get the title and href from the translation
+                          const title = t(`links.credits.${linkSlug}.title`)
+                          // @ts-expect-error: HACK: this is a hack to get the title and href from the translation
+                          const href = t(`links.credits.${linkSlug}.href`)
                           return (
-                            <Link
-                              // @ts-expect-error - this is fine, typescript shhh !
-                              title={t(`links.credits.${linkSlug}.title`)}
-                              // @ts-expect-error - this is fine, typescript shhh !
-                              href={t(`links.credits.${linkSlug}.href`)}
-                              className="underline"
-                            >
+                            <Link title={title} href={href} className="underline">
                               {children}
                             </Link>
                           )

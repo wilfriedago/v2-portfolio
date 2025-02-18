@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 /** Represents an author of an article. */
 type Author = {
   /** The full name of the author. */
@@ -82,7 +84,7 @@ export const capitalizeSlug = (slug: string) => {
   return capitalizedWords.join(' ')
 }
 
-export function slugify(string?: string): string {
+export function slugify(string?: string | ReactNode): string {
   if (typeof string !== 'string') {
     throw new TypeError('slugify: string argument expected')
   }
