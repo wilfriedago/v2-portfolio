@@ -14,6 +14,8 @@ import { Link } from '../atoms'
 type FooterProps = React.HTMLAttributes<HTMLDivElement>
 
 export const Footer = ({ className, ...props }: FooterProps) => {
+  const pathname = usePathname()
+
   const t = useTranslations('components.organisms.footer')
 
   const links = [
@@ -70,8 +72,6 @@ export const Footer = ({ className, ...props }: FooterProps) => {
       ]
     }
   ]
-
-  const pathname = usePathname()
 
   return (
     <footer id="footer" className={cx('flex-none', className)} {...props}>
