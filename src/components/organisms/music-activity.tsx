@@ -103,9 +103,9 @@ export const MusicActivity = () => {
             {track?.isPlaying && <BarsPlaying />}
           </span>
 
-          <span className="flex items-center gap-x-1.5 w-[365px] font-medium">
+          <span className="flex items-center gap-x-1.5 w-[365px] font-semibold">
             {track?.explicit && (
-              <span aria-label={t('explicit')} title={t('explicit')} className="center size-4 flex-none rounded-xs ring-zinc-950 ring bg-zinc-950 dark:bg-zinc-50 text-xs font-bold text-zinc-600">E</span>
+              <span aria-label={t('explicit')} title={t('explicit')} className="center size-4 rounded-xs bg-zinc-950 dark:bg-zinc-50 text-xs dark:text-zinc-950 text-zinc-50">E</span>
             )}
 
             <Link href={track?.url ?? '#'} title={t('listen-on-spotify', { trackName: track?.name })} className="truncate hocus:underline outline-0">
