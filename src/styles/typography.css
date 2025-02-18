@@ -62,12 +62,11 @@ p {
 /* Inline elements */
 a,
 a * {
-  @apply transition-colors;
+  @apply font-medium underline-offset-2 transition-colors;
 
   color: var(--tw-links);
   text-decoration-color: var(--tw-underline);
   text-decoration-thickness: 0.125rem;
-  text-underline-offset: 0.125rem;
 
   &:hover,
   &:focus {
