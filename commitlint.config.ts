@@ -22,7 +22,7 @@ export default {
       'scripts',
       'types',
       'deps',
-      'dev-deps',
+      'deps-dev',
       'i18n'
     ]],
     'type-enum': [2, 'always', [
