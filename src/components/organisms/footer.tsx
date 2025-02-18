@@ -85,7 +85,7 @@ export const Footer = ({ className, ...props }: FooterProps) => {
                     <p className="text-sm">
                       {t.rich('credits', {
                         a: (children) => {
-                          const linkSlug = slugify(children)
+                          const linkSlug = slugify(children?.toString())
                           // @ts-expect-error: HACK: this is a hack to get the title and href from the translation
                           const title = t(`links.credits.${linkSlug}.title`)
                           // @ts-expect-error: HACK: this is a hack to get the title and href from the translation
