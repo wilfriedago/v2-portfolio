@@ -16,6 +16,9 @@ if (!process.env['VELITE_STARTED'] && (__IS_DEV__ || __IS_BUILD__)) {
 const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  experimental: {
+    reactCompiler: true
+  },
   logging: {
     fetches: {
       hmrRefreshes: __IS_DEV__,

@@ -9,6 +9,9 @@ import checkFile from 'eslint-plugin-check-file'
 import i18next from 'eslint-plugin-i18next'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import noSecrets from 'eslint-plugin-no-secrets'
+import playwright from 'eslint-plugin-playwright'
+// @ts-expect-error missing types
+import reactCompiler from 'eslint-plugin-react-compiler'
 import security from 'eslint-plugin-security'
 import sonarjs from 'eslint-plugin-sonarjs'
 
@@ -261,6 +264,27 @@ export default antfu(
     rules: {
       ...i18next.configs['flat/recommended'].rules,
       'i18next/no-literal-string': 'warn'
+    }
+  },
+
+  // Playwright
+  {
+    name: 'playwright',
+    files: ['**/*.spec.{ts,tsx}'],
+    plugins: { playwright },
+    ...playwright.configs['flat/recommended'],
+    rules: {
+      ...playwright.configs['flat/recommended'].rules
+    }
+  },
+
+  // React compiler
+  {
+    name: 'react-compiler',
+    files: ['src/**/*.{ts,tsx}'],
+    plugins: { 'react-compiler': reactCompiler },
+    rules: {
+      ...reactCompiler.configs.recommended.rules
     }
   }
 )
