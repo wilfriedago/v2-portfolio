@@ -81,7 +81,7 @@ const nextConfig = {
 const withNextIntl = nextIntlPlugin('./src/configs/i18n.ts')
 
 const withBundleAnalyzer = nextBundleAnalyzer({
-  enabled: __IS_BUILD__,
+  enabled: process.env['ANALYZE'] === 'true',
   logLevel: 'info',
   openAnalyzer: false
 })
