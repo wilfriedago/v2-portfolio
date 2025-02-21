@@ -79,7 +79,7 @@
     },
     "organisms": {
       "footer": {
-        "copyright": "© {currentYear} - {authorName} - All Rights Reserved.",
+        "copyright": "© {currentYear} - {authorName} All Rights Reserved.",
         "credits": "Loosely designed in <a>Figma</a> and coded in <a>Visual Studio Code</a> by yours truly. Built with <a>Next.js</a> and hosted on <a>Vercel</a>. All text is set in the lovely <a>Inter</a> typeface.",
         "links": {
           "credits": {
