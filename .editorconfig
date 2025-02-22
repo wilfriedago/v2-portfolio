@@ -1,4 +1,5 @@
 # EditorConfig is awesome: https://editorconfig.org
+# This file is for unifying the coding style for different editors and IDEs
 
 # top-most EditorConfig file
 root = true
@@ -10,3 +11,11 @@ indent_size = 2
 indent_style = space
 insert_final_newline = true
 trim_trailing_whitespace = true
+quote_type = single
+max_line_length = 150
+
+[*.{json}]
+max_line_length = off
+
+[*.{yml,yaml}]
+indent_style = tab
