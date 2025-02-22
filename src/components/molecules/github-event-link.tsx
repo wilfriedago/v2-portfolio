@@ -1,4 +1,7 @@
 import type { RestEndpointMethodTypes } from '@octokit/rest'
+import { useTranslations } from 'next-intl'
+
+import { Link } from '../atoms'
 import {
   CommentIcon,
   FeedPublicIcon,
@@ -14,10 +17,7 @@ import {
   RepoIcon,
   StarIcon,
   TagIcon
-} from '@primer/octicons-react'
-import { useTranslations } from 'next-intl'
-
-import { Link } from '../atoms'
+} from '../atoms/icons'
 
 type GitHubEvent = RestEndpointMethodTypes['activity']['listPublicEventsForUser']['response']['data'][0]
 
