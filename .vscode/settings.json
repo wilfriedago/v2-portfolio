@@ -33,6 +33,7 @@
     "browserconfig",
     "callees",
     "cloudflareinsights",
+    "CODEOWNERS",
     "commitlint",
     "credentialless",
     "crossbell",
