@@ -20,7 +20,7 @@ defaults:
     shell: bash
 
 concurrency:
-  group: ${{ github.job }}-${{ github.ref }}
+  group: pr-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -52,21 +52,26 @@ jobs:
       - name: 📥 Installing project dependencies
         run: pnpm install --no-frozen-lockfile
 
-      - name: ☣️ Check for Vulnerabilities
+      - name: ☣️ Check for dependencies vulnerabilities
         run: pnpm audit --production
+
+      - name: 📢 Check for security vulnerabilities
+        uses: github/codeql-action/analyze
+        with:
+          category: security
 
       - name: ✅ Validate all commits from PR
         if: github.event_name == 'pull_request'
         run: pnpm commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
 
+      - name: Generate content types
+        run: pnpm velite:build
+
       - name: 🔎 Linting
         run: pnpm lint
 
-      - name: 📝 Generate contents types
-        run: pnpm velite:build
-
       - name: 🔬 Type checking
-        run: pnpm tsc
+        run: pnpm typecheck
 
   test:
     name: 🧪 Test
@@ -91,9 +96,6 @@ jobs:
 
       - name: 📥 Installing project dependencies
         run: pnpm install --no-frozen-lockfile
-
-      - name: 📝 Generate contents types
-        run: pnpm velite:build
 
       - name: 🧪 Testing
         run: pnpm test
@@ -122,8 +124,22 @@ jobs:
       - name: 📥 Installing project dependencies
         run: pnpm install --no-frozen-lockfile
 
-      - name: 📝 Generate contents types
-        run: pnpm velite:build
-
       - name: 📊 Coverage report
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
         run: pnpm test:coverage
+
+      - name: 📂 Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 7
+
+      - name: 📝 Append Coverage Report to Summary
+        run: cat coverage/lcov-report/index.html >> $GITHUB_STEP_SUMMARY
+
+      - name: 📤 Upload coverage reports to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage/lcov.info

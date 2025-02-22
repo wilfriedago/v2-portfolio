@@ -4,12 +4,12 @@ import { useState } from 'react'
 
 import { AnimatePresence, motion } from 'motion/react'
 
-import { Bell, CrossIcon, Heart, Plus, Star } from '../atoms/icons'
+import { BellIcon, CrossIcon, HeartIcon, PlusIcon, StarIcon } from '../atoms/icons'
 
 const menuItems = [
-  { icon: Heart, color: 'text-red-500' },
-  { icon: Star, color: 'text-yellow-500' },
-  { icon: Bell, color: 'text-blue-500' }
+  { id: 'heart', icon: HeartIcon, color: 'text-red-500' },
+  { id: 'star', icon: StarIcon, color: 'text-yellow-500' },
+  { id: 'bell', icon: BellIcon, color: 'text-blue-500' }
 ]
 
 export const AnimatedMenuWidget = () => {
@@ -33,7 +33,7 @@ export const AnimatedMenuWidget = () => {
           >
             {menuItems.map((item, index) => (
               <motion.button
-                key={index}
+                key={item.id}
                 className={`flex h-12 w-12 items-center justify-center rounded-full bg-gray-800 ${item.color} shadow-lg transition-colors hover:bg-gray-700`}
                 initial={{ y: 50, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -52,7 +52,7 @@ export const AnimatedMenuWidget = () => {
         animate={{ rotate: isOpen ? 45 : 0 }}
         className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-800 text-white shadow-lg transition-colors hover:bg-gray-700"
       >
-        {isOpen ? <CrossIcon /> : <Plus />}
+        {isOpen ? <CrossIcon /> : <PlusIcon />}
       </motion.button>
     </div>
   )

@@ -16,6 +16,9 @@ if (!process.env['VELITE_STARTED'] && (__IS_DEV__ || __IS_BUILD__)) {
 const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  experimental: {
+    reactCompiler: true
+  },
   logging: {
     fetches: {
       hmrRefreshes: __IS_DEV__,
@@ -78,7 +81,7 @@ const nextConfig = {
 const withNextIntl = nextIntlPlugin('./src/configs/i18n.ts')
 
 const withBundleAnalyzer = nextBundleAnalyzer({
-  enabled: __IS_BUILD__,
+  enabled: process.env['ANALYZE'] === 'true',
   logLevel: 'info',
   openAnalyzer: false
 })

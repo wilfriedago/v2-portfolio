@@ -79,8 +79,8 @@
     },
     "organisms": {
       "footer": {
-        "copyright": "© 2022 - {currentYear} {authorName}. Tous droits réservés.",
-        "credits": "Conçu vaguement dans <a>Figma</a> et codé dans <a>Visual Studio Code</a> par le vôtre vraiment. Construit avec <a>Next.js</a> et hébergé sur <a>vercel</a>. Tout le texte est défini dans la belle police <a>inter</a>.",
+        "copyright": "© {currentYear} - {authorName} Tous droits réservés.",
+        "credits": "Conçu vaguement dans <a>Figma</a> et codé dans <a>Visual Studio Code</a> par le vôtre vraiment. Construit avec <a>Next.js</a> et hébergé sur <a>Vercel</a>. Tout le texte est défini dans la belle police <a>Inter</a>.",
         "links": {
           "credits": {
             "figma": {

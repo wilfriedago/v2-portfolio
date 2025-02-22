@@ -3,7 +3,7 @@ import tsconfigPaths from 'vite-tsconfig-paths'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-  plugins: [react(), tsconfigPaths()],
+  plugins: [tsconfigPaths(), react()],
   logLevel: process.env['CI'] ? 'info' : 'warn',
   test: {
     include: ['src/**/*.test.?(c|m)[jt]s?(x)'],
@@ -12,7 +12,7 @@ export default defineConfig({
     reporters: process.env['CI'] ? ['github-actions'] : ['verbose'],
     coverage: {
       reporter: ['text', 'json', 'html'],
-      provider: 'istanbul' // or 'v8'
+      provider: 'v8' // or 'istanbul'
     }
   }
 })

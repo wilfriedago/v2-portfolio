@@ -9,6 +9,9 @@ import checkFile from 'eslint-plugin-check-file'
 import i18next from 'eslint-plugin-i18next'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import noSecrets from 'eslint-plugin-no-secrets'
+import playwright from 'eslint-plugin-playwright'
+// @ts-expect-error missing types
+import reactCompiler from 'eslint-plugin-react-compiler'
 import security from 'eslint-plugin-security'
 import sonarjs from 'eslint-plugin-sonarjs'
 
@@ -25,16 +28,12 @@ export default antfu(
       markdown: true,
       prettierOptions: {
         printWidth: 150,
-        trailingComma: 'none',
-        plugins: ['prettier-plugin-tailwindcss'],
-        // @ts-ignore
-        tailwindStylesheet: './src/styles/tailwind.css',
-        tailwindAttributes: ['tw', 'css'],
-        tailwindFunctions: ['classnames', 'cx', 'clsx', 'tw', 'css']
+        trailingComma: 'none'
       }
     },
     linterOptions: {
-      reportUnusedDisableDirectives: 'warn'
+      reportUnusedInlineConfigs: 'error',
+      reportUnusedDisableDirectives: 'error'
     },
     settings: {
       react: {
@@ -211,7 +210,7 @@ export default antfu(
   // No secrets
   {
     name: 'no-secrets',
-    files: ['src/**/*.ts(x)'],
+    files: ['src/**/*.{ts,tsx}'],
     plugins: { 'no-secrets': noSecrets },
     rules: {
       'no-secrets/no-secrets': 'warn',
@@ -233,8 +232,7 @@ export default antfu(
   // Vitest
   {
     name: 'vitest',
-    files: ['src/**/*.test.ts(x)'],
-    plugins: { vitest },
+    files: ['**/*.test.{ts,tsx}', 'src/**/__tests__/**/*.{ts,tsx}'],
     languageOptions: {
       globals: {
         ...vitest.environments.env.globals
@@ -246,7 +244,7 @@ export default antfu(
       }
     },
     rules: {
-      ...vitest.configs.all.rules,
+      ...vitest.configs.recommended.rules,
       'test/max-nested-describe': ['error', { max: 3 }],
       'test/no-done-callback': 'off' // Deprecated, https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/no-done-callback.md
     }
@@ -261,6 +259,27 @@ export default antfu(
     rules: {
       ...i18next.configs['flat/recommended'].rules,
       'i18next/no-literal-string': 'warn'
+    }
+  },
+
+  // Playwright
+  {
+    name: 'playwright',
+    files: ['**/*.spec.{ts,tsx}'],
+    plugins: { playwright },
+    ...playwright.configs['flat/recommended'],
+    rules: {
+      ...playwright.configs['flat/recommended'].rules
+    }
+  },
+
+  // React compiler
+  {
+    name: 'react-compiler',
+    files: ['src/**/*.{ts,tsx}'],
+    plugins: { 'react-compiler': reactCompiler },
+    rules: {
+      ...reactCompiler.configs.recommended.rules
     }
   }
 )

@@ -11,3 +11,18 @@ updates:
       interval: daily
       time: '09:00'
       timezone: Africa/Porto-Novo
+    labels:
+      - automated
+      - dependencies
+    open-pull-requests-limit: 10
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+      time: '09:00'
+      timezone: Africa/Porto-Novo
+    labels:
+      - automated
+      - dependencies
+      - github-actions

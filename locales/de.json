@@ -79,7 +79,7 @@
     },
     "organisms": {
       "footer": {
-        "copyright": "© 2022 - {currentYear} {authorName}. Alle Rechte vorbehalten.",
+        "copyright": "© {currentYear} - {authorName} Alle Rechte vorbehalten.",
         "credits": "Lose in <a>Figma</a> entworfen und in <a>Visual Studio Code</a> codiert von Ihnen wirklich. Gebaut mit <a>Next.js</a> und veranstaltet auf <a>Vercel</a>. Der gesamte Text ist in der schönen Seite <a>inter</a> festgelegt.",
         "links": {
           "credits": {

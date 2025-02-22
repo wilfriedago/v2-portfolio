@@ -5,5 +5,5 @@
 # Running `git log --format='%an <%ae>' | sort -u` -VS- `git log --format='%aN <%aE>' | sort -u` best illustrates what this does.
 # It's useful e.g. in `git log` or `git shortlog --numbered --email --no-merges 1.4.0..HEAD` et al.
 
-Will <wilfriedago@pm.me> Wilfried AGO <wilfriedago@pm.me>
-Will <wilfriedago@pm.me> Wilfried AGO <wilfriedago@users.noreply.github.com>
+Wilfried AGO <wilfriedago@pm.me> Wilfried AGO <wilfriedago@pm.me>
+Wilfried AGO <wilfriedago@pm.me> Wilfried AGO <wilfriedago@users.noreply.github.com>

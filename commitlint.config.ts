@@ -8,9 +8,9 @@
 export default {
   extends: ['@commitlint/config-conventional'],
   rules: {
-    'body-max-line-length': [2, 'always', 120],
-    'footer-max-line-length': [2, 'always', 120],
-    'header-max-length': [2, 'always', 120],
+    'body-max-line-length': [2, 'always', 150],
+    'footer-max-line-length': [2, 'always', 150],
+    'header-max-length': [2, 'always', 150],
     'scope-enum': [2, 'always', [
       'components',
       'utils',
