@@ -17,7 +17,7 @@
   "homepage": "https://wilfriedago.dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/wilfriedago/portfolio.git"
+    "url": "git+https://github.com/wilfriedago/portfolio.git"
   },
   "bugs": {
     "email": "bugs@wilfriedago.dev",
