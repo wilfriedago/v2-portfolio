@@ -74,34 +74,7 @@ jobs:
         run: pnpm typecheck
 
   test:
-    name: 🧪 Test
-    runs-on: ubuntu-22.04
-
-    steps:
-      - name: ⬇️ Checkout repo
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # Retrieve Git history, needed to verify commits
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          run_install: false
-
-      - name: Install Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: lts/*
-          cache: pnpm
-
-      - name: 📥 Installing project dependencies
-        run: pnpm install --no-frozen-lockfile
-
-      - name: 🧪 Testing
-        run: pnpm test
-
-  coverage:
-    name: 📊 Coverage
+    name: 🧪 Test and collect coverage
     runs-on: ubuntu-22.04
 
     steps:
@@ -135,11 +108,7 @@ jobs:
           path: coverage/
           retention-days: 7
 
-      - name: 📝 Append Coverage Report to Summary
-        run: cat coverage/lcov-report/index.html >> $GITHUB_STEP_SUMMARY
-
       - name: 📤 Upload coverage reports to Codecov
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          files: ./coverage/lcov.info
