@@ -1,8 +1,8 @@
-import { Link as NextViewTransitionLink } from 'next-view-transitions'
+import NextLink from 'next/link'
 
 const isLocalLink = (href?: string) => href && (href.startsWith('/') || href.startsWith('#'))
 
-export type LinkProps = React.ComponentProps<typeof NextViewTransitionLink> & {
+export type LinkProps = React.ComponentProps<typeof NextLink> & {
   title?: string
   openInNewTab?: boolean
   ignoreNextLink?: boolean
@@ -13,7 +13,7 @@ export const Link = ({ ref, href, rel, prefetch, target, ...props }: LinkProps) 
 
   const { ignoreNextLink, openInNewTab = !isLocalLink(linkHref), ...rest } = props
 
-  const LinkComponent = linkHref.includes('#') || ignoreNextLink ? 'a' : NextViewTransitionLink
+  const LinkComponent = linkHref.includes('#') || ignoreNextLink ? 'a' : NextLink
 
   const prefetchValue = LinkComponent === 'a' && (openInNewTab || target === '_blank') ? false : prefetch
 
