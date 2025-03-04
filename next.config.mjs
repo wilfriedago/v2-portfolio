@@ -15,11 +15,11 @@ if (!process.env['VELITE_STARTED'] && (__IS_DEV__ || __IS_BUILD__)) {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
-  reactStrictMode: true,
   experimental: {
     reactCompiler: true
   },
   logging: {
+    incomingRequests: __IS_DEV__,
     fetches: {
       hmrRefreshes: __IS_DEV__,
       fullUrl: __IS_DEV__

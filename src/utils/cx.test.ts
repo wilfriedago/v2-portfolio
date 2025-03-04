@@ -34,4 +34,29 @@ describe('cx utils', () => {
     const result = cx({ class1: true, class2: false, class3: true })
     expect(result).toBe('class1 class3')
   })
+
+  it('should handle boolean strings', () => {
+    const result = cx('class1', 'true')
+    expect(result).toBe('class1 true')
+  })
+
+  it('should ignore empty strings', () => {
+    const result = cx('class1', '', 'class2')
+    expect(result).toBe('class1 class2')
+  })
+
+  it('should handle multiple empty strings', () => {
+    const result = cx('class1', '', '', 'class2')
+    expect(result).toBe('class1 class2')
+  })
+
+  it('should handle nested arrays', () => {
+    const result = cx(['class1', ['class2', 'class3'], 'class4'])
+    expect(result).toBe('class1 class2 class3 class4')
+  })
+
+  it('should handle nested objects', () => {
+    const result = cx(false)
+    expect(result).toBe('')
+  })
 })

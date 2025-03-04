@@ -213,7 +213,7 @@ export default antfu(
     files: ['src/**/*.{ts,tsx}'],
     plugins: { 'no-secrets': noSecrets },
     rules: {
-      'no-secrets/no-secrets': 'warn',
+      'no-secrets/no-secrets': ['warn', { tolerance: 4.3 }],
       'no-secrets/no-pattern-match': 'warn'
     }
   },

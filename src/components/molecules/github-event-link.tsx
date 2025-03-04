@@ -32,7 +32,7 @@ const GitHubEventLinkItem = ({ icon: Icon, text, event }: GitHubEventLinkItemPro
 
   return (
     <Link href={event.repo.url.replace('https://api.github.com/repos/', 'https://github.com/')} aria-label={text} className="flex items-center gap-2 text-sm group">
-      <Icon className="size-4 shrink-0 dark:group-hocus:fill-emerald-500 duration-0 group-hocus:fill-emerald-700" />
+      <Icon className="size-4 shrink-0 dark:group-hocus:fill-emerald-500 duration-0 group-hocus:fill-emerald-700 fill-zinc-950 dark:fill-zinc-50" />
       <div className="flex-1 truncate dark:group-hocus:text-emerald-500 group-hocus:text-emerald-700">{text}</div>
       <div className="shrink-0 dark:group-hocus:text-emerald-500 group-hocus:text-emerald-700">
         {event.created_at ? new Date(event.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : t('recently')}
