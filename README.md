@@ -50,7 +50,7 @@ This portfolio website is designed to showcase professional work, blog posts, an
 
 - **Framework:** Next.js 15
 - **Language:** TypeScript 5.6
-- **Styling:** Tailwind CSS + CSS Modules
+- **Styling:** Tailwind CSS
 
 ### Testing & Quality
 
@@ -71,8 +71,8 @@ This portfolio website is designed to showcase professional work, blog posts, an
 
 Ensure you have the following installed:
 
-- Node.js (v20.0.0+)
-- pnpm (v9.0.0+)
+- Node.js (v22.0.0+)
+- pnpm (v10.0.0+)
 - Git
 - PostgreSQL (v16+) - _Required for database features_
 
@@ -201,14 +201,14 @@ pnpm test:coverage
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
+2. Create your feature branch (`git checkout -b feat/123-amazing-feature`)
+3. Commit your changes (`git commit -m 'feat(pages): add some amazing feature'`)
+4. Push to the branch (`git push origin feat/123-amazing-feature`)
 5. Open a Pull Request
 
 ## 📝 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the GPL-3.0 license - see the [LICENSE](LICENSE) file for details.
 
 ---
 

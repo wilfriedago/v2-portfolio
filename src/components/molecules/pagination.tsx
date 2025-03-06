@@ -81,9 +81,10 @@ export function Pagination({
           variant="ghost"
           title={t('navigate-to-page', { page })}
           aria-current={page === currentPage ? 'page' : undefined}
+          disabled={page === currentPage}
           className={cx(
-            page === currentPage ? 'border-t-2 border-emerald-700' : '',
-            'inline-flex items-center px-4 py-2 text-sm font-medium'
+            page === currentPage && 'border-t-2 border-emerald-700',
+            'inline-flex items-center px-4 py-2 text-sm font-medium disabled:opacity-100 disabled:pointer-events-none'
           )}
           onClick={() => onPageChange(page)}
         >
@@ -96,21 +97,30 @@ export function Pagination({
   }
 
   return (
-    <nav
-      aria-label={t('title')}
-      className={cx('flex items-center md:justify-between md:border-t md:border-zinc-100 md:dark:border-zinc-700/40', className)}
-      {...props}
-    >
+    <nav aria-label={t('title')} className={cx('flex items-center md:justify-between md:border-t md:border-zinc-100 md:dark:border-zinc-700/40', className)} {...props}>
       <p className="hidden text-sm md:block">
         {t('details', { firstItemPerPage, lastItemPerPage, totalItems, collections })}
       </p>
       <div className="flex items-center">
-        <Button variant="ghost" title={t('previous-title')} onClick={() => onPageChange(currentPage - 1)} disabled={!hasPreviousPage}>
-          <ArrowLeftIcon className="size-5" />
-          <span>{t('previous')}</span>
+        <Button
+          variant="ghost"
+          className="group"
+          title={t('previous-title')}
+          onClick={() => onPageChange(currentPage - 1)}
+          disabled={!hasPreviousPage}
+        >
+          <ArrowLeftIcon className="size-5 group-hocus:fill-emerald-500 duration-200 ease-in" />
+          <span className="group-hocus:text-emerald-500 duration-200 ease-in">{t('previous')}</span>
         </Button>
+
         <div>{renderPageLinks()}</div>
-        <Button variant="ghost" title={t('next-title')} onClick={() => onPageChange(currentPage + 1)} disabled={!hasNextPage}>
+
+        <Button
+          variant="ghost"
+          title={t('next-title')}
+          onClick={() => onPageChange(currentPage + 1)}
+          disabled={!hasNextPage}
+        >
           <span>{t('next')}</span>
           <ArrowRightIcon className="size-5" />
         </Button>
