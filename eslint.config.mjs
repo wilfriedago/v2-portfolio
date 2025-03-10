@@ -37,7 +37,7 @@ export default antfu(
     },
     stylistic: {
       overrides: {
-        'style/arrow-parens': ['error', 'always'], // Use arrow function parens only when needed
+        'style/arrow-parens': ['error', 'as-needed'], // Use arrow function parens only when needed
         'style/brace-style': ['error', '1tbs'], // Use the default brace style
         'style/comma-dangle': ['error', 'never'] // Avoid trailing commas
       }
