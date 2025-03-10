@@ -16,7 +16,8 @@ if (!process.env['VELITE_STARTED'] && (__IS_DEV__ || __IS_BUILD__)) {
 const nextConfig = {
   poweredByHeader: false,
   experimental: {
-    reactCompiler: true
+    reactCompiler: true,
+    viewTransition: true
   },
   logging: {
     incomingRequests: __IS_DEV__,
