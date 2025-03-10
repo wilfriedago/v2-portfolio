@@ -21,7 +21,11 @@ export default antfu(
     react: true,
     lessOpinionated: true,
     typescript: {
-      tsconfigPath: 'tsconfig.json'
+      tsconfigPath: 'tsconfig.json',
+      overrides: {
+        'ts/consistent-type-definitions': ['error', 'type'], // Use interface for type definitions
+        'ts/strict-boolean-expressions': 'off' // Use strict boolean expressions
+      }
     },
     formatters: {
       css: true,
@@ -29,6 +33,13 @@ export default antfu(
       prettierOptions: {
         printWidth: 150,
         trailingComma: 'none'
+      }
+    },
+    stylistic: {
+      overrides: {
+        'style/arrow-parens': ['error', 'always'], // Use arrow function parens only when needed
+        'style/brace-style': ['error', '1tbs'], // Use the default brace style
+        'style/comma-dangle': ['error', 'never'] // Avoid trailing commas
       }
     },
     linterOptions: {
@@ -49,10 +60,6 @@ export default antfu(
         destructuredArrayIgnorePattern: '^_',
         reportUsedIgnorePattern: true
       }],
-
-      // TypeScript rules
-      'ts/consistent-type-definitions': ['error', 'type'], // Use interface for type definitions
-      'ts/strict-boolean-expressions': 'off', // Use strict boolean expressions
 
       // ESLint comments rules
       'eslint-comments/disable-enable-pair': ['error', { allowWholeFile: true }],
@@ -90,11 +97,6 @@ export default antfu(
         newlinesBetween: 'always',
         sortSideEffects: true
       }],
-
-      // Stylistic rules
-      'style/arrow-parens': ['error', 'always'], // Use arrow function parens only when needed
-      'style/brace-style': ['error', '1tbs'], // Use the default brace style
-      'style/comma-dangle': ['error', 'never'], // Avoid trailing commas
 
       // Unicorn rules
       'unicorn/filename-case': 'off', // Allow using any filename case
