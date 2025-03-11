@@ -61,8 +61,8 @@
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "feed": "^4.2.2",
-    "motion": "^12.4.11",
-    "next": "15.2.1",
+    "motion": "^12.4.13",
+    "next": "15.2.2",
     "next-intl": "^3.26.5",
     "next-themes": "^0.4.5",
     "react": "19.0.0",
@@ -79,8 +79,8 @@
     "@eslint-react/eslint-plugin": "^1.31.0",
     "@eslint/config-inspector": "^1.0.2",
     "@mdx-js/esbuild": "^3.1.0",
-    "@next/bundle-analyzer": "15.2.1",
-    "@next/eslint-plugin-next": "15.2.1",
+    "@next/bundle-analyzer": "15.2.2",
+    "@next/eslint-plugin-next": "15.2.2",
     "@playwright/test": "^1.51.0",
     "@tailwindcss/forms": "^0.5.10",
     "@tailwindcss/postcss": "^4.0.12",
@@ -99,7 +99,7 @@
     "babel-plugin-react-compiler": "19.0.0-beta-e1e972c-20250221",
     "esbuild": "^0.25.1",
     "eslint": "^9.22.0",
-    "eslint-config-next": "15.2.1",
+    "eslint-config-next": "15.2.2",
     "eslint-plugin-check-file": "^3.1.0",
     "eslint-plugin-format": "^1.0.1",
     "eslint-plugin-i18next": "^6.1.1",
@@ -146,38 +146,60 @@
     }
   },
   "commitlint": {
-    "extends": ["@commitlint/config-conventional"],
+    "extends": [
+      "@commitlint/config-conventional"
+    ],
     "rules": {
-      "body-max-line-length": [2, "always", 150],
-      "footer-max-line-length": [2, "always", 150],
-      "header-max-length": [2, "always", 150],
-      "scope-enum": [2, "always", [
-        "components",
-        "utils",
-        "hooks",
-        "styles",
-        "config",
-        "pages",
-        "public",
-        "scripts",
-        "types",
-        "deps",
-        "deps-dev",
-        "i18n"
-      ]],
-      "type-enum": [2, "always", [
-        "feat",
-        "fix",
-        "docs",
-        "style",
-        "refactor",
-        "perf",
-        "test",
-        "build",
-        "ci",
-        "chore",
-        "revert"
-      ]]
+      "body-max-line-length": [
+        2,
+        "always",
+        150
+      ],
+      "footer-max-line-length": [
+        2,
+        "always",
+        150
+      ],
+      "header-max-length": [
+        2,
+        "always",
+        150
+      ],
+      "scope-enum": [
+        2,
+        "always",
+        [
+          "components",
+          "utils",
+          "hooks",
+          "styles",
+          "config",
+          "pages",
+          "public",
+          "scripts",
+          "types",
+          "deps",
+          "deps-dev",
+          "i18n"
+        ]
+      ],
+      "type-enum": [
+        2,
+        "always",
+        [
+          "feat",
+          "fix",
+          "docs",
+          "style",
+          "refactor",
+          "perf",
+          "test",
+          "build",
+          "ci",
+          "chore",
+          "revert"
+        ]
+      ]
     }
   },
   "lint-staged": {
