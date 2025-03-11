@@ -142,7 +142,6 @@
   ],
   "git.allowForcePush": false,
   "git.allowNoVerifyCommit": false,
-  "git.alwaysSignOff": true,
   "git.branchValidationRegex": "^(?:(feat|hotfix|bugfix)/[0-9]{1,5}-[a-z0-9]+(?:-[a-z0-9]+)*|release/[0-9]+\\.[0-9]+\\.[0-9]+)$",
   "git.branchWhitespaceChar": "-",
   "github.copilot.chat.commitMessageGeneration.instructions": [
