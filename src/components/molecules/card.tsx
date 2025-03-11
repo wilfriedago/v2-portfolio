@@ -8,7 +8,7 @@ type CardProps<C extends React.ElementType = 'div'> = React.ComponentPropsWithou
   className?: string
 }
 
-export function Card({ as: Component = 'div', className, children, ...props }: Readonly<CardProps<React.ElementType>>) {
+export function Card({ as: Component = 'div', className, children, ...props }: CardProps<React.ElementType>) {
   return (
     <Component className={cx(className, 'group relative flex flex-col items-start')} {...props}>
       {children}
@@ -18,7 +18,7 @@ export function Card({ as: Component = 'div', className, children, ...props }: R
 
 type CardLinkProps = React.ComponentProps<typeof Link>
 
-export function CardLink({ children, ...props }: Readonly<CardLinkProps>) {
+export function CardLink({ children, ...props }: CardLinkProps) {
   return (
     <>
       <span className="absolute -inset-x-4 -inset-y-6 z-0 scale-95 bg-zinc-50 opacity-0 transition group-hocus:scale-100 group-hocus:opacity-100 dark:bg-zinc-800/50 sm:-inset-x-6 sm:rounded-2xl" />
@@ -71,7 +71,7 @@ type CardEyebrowProps<C extends React.ElementType> = React.ComponentPropsWithout
   className?: string
 }
 
-export function CardEyebrow({ as: Component = 'div', decorate = false, className, children, ...props }: Readonly<CardEyebrowProps<React.ElementType>>) {
+export function CardEyebrow({ as: Component = 'div', decorate = false, className, children, ...props }: CardEyebrowProps<React.ElementType>) {
   return (
     <Component className={cx(className, 'relative z-10 order-first mb-3 flex items-center text-sm text-zinc-400 dark:text-zinc-500', decorate && 'pl-3.5')} {...props}>
       {decorate && (
