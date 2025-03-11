@@ -16,7 +16,7 @@ type NavbarProps = React.HTMLAttributes<HTMLUListElement> & {
   }[]
 }
 
-export const Navbar = ({ items, ...props }: NavbarProps) => {
+export function Navbar({ items, ...props }: NavbarProps) {
   const pathname = usePathname()
 
   return (

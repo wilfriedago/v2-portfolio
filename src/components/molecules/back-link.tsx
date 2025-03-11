@@ -5,7 +5,7 @@ import { ArrowLongLeftIcon } from '../atoms/icons'
 
 type BackLinkProps = React.ComponentProps<typeof Link>
 
-export const BackLink = ({ className, href, title, ...props }: BackLinkProps) => {
+export function BackLink({ className, href, title, ...props }: BackLinkProps) {
   return (
     <Link href={href} className={cx('group/link flex w-fit gap-x-4', className)} {...props}>
       <span className="flex items-center gap-x-2">

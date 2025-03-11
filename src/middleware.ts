@@ -87,7 +87,7 @@ const ContentSecurityPolicies = {
   'upgrade-insecure-requests': []
 }
 
-export const middleware = (request: NextRequest) => {
+export function middleware(request: NextRequest) {
   const headers = new Headers(request.headers)
 
   const contentSecurityPolicyHeaders = Object.entries(ContentSecurityPolicies).map(([key, value]) => `${key} ${value.join(' ')}`).join('; ')

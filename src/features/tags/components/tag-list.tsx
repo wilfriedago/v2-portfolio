@@ -13,7 +13,7 @@ import { TagBadge } from './tag-badge'
 
 type TagListProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLUListElement>, HTMLUListElement>
 
-export const TagList = ({ className, ...props }: TagListProps) => {
+export function TagList({ className, ...props }: TagListProps) {
   const [options, setOptions] = useState<GetAllTagsOptions | undefined>()
 
   const { hasNextPage, items: tags } = getAllTags(options)

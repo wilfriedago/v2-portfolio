@@ -9,7 +9,7 @@ import { Image, Link } from '../atoms'
 
 type LogoProps = React.AnchorHTMLAttributes<HTMLAnchorElement>
 
-export const Logo = ({ className, ...props }: LogoProps) => {
+export function Logo({ className, ...props }: LogoProps) {
   const pathname = usePathname()
 
   return (

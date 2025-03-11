@@ -2,7 +2,7 @@
 
 import { SWRConfig } from 'swr'
 
-const fetcher = async (input: string | URL | globalThis.Request, init?: RequestInit) => {
+async function fetcher(input: string | URL | globalThis.Request, init?: RequestInit) {
   const res = await fetch(input, {
     ...init,
     headers: {
@@ -21,6 +21,6 @@ const fetcher = async (input: string | URL | globalThis.Request, init?: RequestI
   return res.json()
 }
 
-export const SWRProvider = ({ children }: Readonly<{ children: React.ReactNode }>) => {
+export function SWRProvider({ children }: Readonly<{ children: React.ReactNode }>) {
   return <SWRConfig value={{ fetcher }}>{children}</SWRConfig>
 }

@@ -6,7 +6,7 @@ import { MIN_CATEGORIES_PER_PAGE } from './constants'
 
 export type GetAllCategoriesParams = Partial<PaginateOptions>
 
-export const getAllCategories = ({ itemsPerPage = MIN_CATEGORIES_PER_PAGE, page = 1 }: GetAllCategoriesParams = {}): PaginateResult<Category> => {
+export function getAllCategories({ itemsPerPage = MIN_CATEGORIES_PER_PAGE, page = 1 }: GetAllCategoriesParams = {}): PaginateResult<Category> {
   if (!Number.isInteger(page) || page < 1) {
     throw new Error('Page number must be a positive integer')
   }

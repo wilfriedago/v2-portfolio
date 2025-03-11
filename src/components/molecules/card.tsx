@@ -8,7 +8,7 @@ type CardProps<C extends React.ElementType = 'div'> = React.ComponentPropsWithou
   className?: string
 }
 
-export const Card = ({ as: Component = 'div', className, children, ...props }: Readonly<CardProps<React.ElementType>>) => {
+export function Card({ as: Component = 'div', className, children, ...props }: Readonly<CardProps<React.ElementType>>) {
   return (
     <Component className={cx(className, 'group relative flex flex-col items-start')} {...props}>
       {children}
@@ -18,7 +18,7 @@ export const Card = ({ as: Component = 'div', className, children, ...props }: R
 
 type CardLinkProps = React.ComponentProps<typeof Link>
 
-export const CardLink = ({ children, ...props }: Readonly<CardLinkProps>) => {
+export function CardLink({ children, ...props }: Readonly<CardLinkProps>) {
   return (
     <>
       <span className="absolute -inset-x-4 -inset-y-6 z-0 scale-95 bg-zinc-50 opacity-0 transition group-hocus:scale-100 group-hocus:opacity-100 dark:bg-zinc-800/50 sm:-inset-x-6 sm:rounded-2xl" />
@@ -36,7 +36,7 @@ type CardTitleProps<C extends React.ElementType = 'h2' | 'h3' | 'h4'> = React.Co
   title?: string
 }
 
-export const CardTitle = ({ ref, as: Component = 'h3', href, title, children, style, ...props }: CardTitleProps) => {
+export function CardTitle({ ref, as: Component = 'h3', href, title, children, style, ...props }: CardTitleProps) {
   return (
     <Component ref={ref} className="text-lg tracking-tight text-zinc-800 transition-none dark:text-zinc-100" {...props}>
       {href
@@ -52,11 +52,11 @@ export const CardTitle = ({ ref, as: Component = 'h3', href, title, children, st
   )
 }
 
-export const CardDescription = ({ ref, className, children }: React.DetailedHTMLProps<React.HTMLAttributes<HTMLParagraphElement>, HTMLParagraphElement>) => {
+export function CardDescription({ ref, className, children }: React.DetailedHTMLProps<React.HTMLAttributes<HTMLParagraphElement>, HTMLParagraphElement>) {
   return <p ref={ref} className={cx('relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400', className)}>{children}</p>
 }
 
-export const CardCta = ({ children }: React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>) => {
+export function CardCta({ children }: React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>) {
   return (
     <div aria-hidden="true" className="relative z-10 mt-4 flex items-center text-sm font-medium text-emerald-700 dark:text-emerald-500">
       {children}
@@ -71,7 +71,7 @@ type CardEyebrowProps<C extends React.ElementType> = React.ComponentPropsWithout
   className?: string
 }
 
-export const CardEyebrow = ({ as: Component = 'div', decorate = false, className, children, ...props }: Readonly<CardEyebrowProps<React.ElementType>>) => {
+export function CardEyebrow({ as: Component = 'div', decorate = false, className, children, ...props }: Readonly<CardEyebrowProps<React.ElementType>>) {
   return (
     <Component className={cx(className, 'relative z-10 order-first mb-3 flex items-center text-sm text-zinc-400 dark:text-zinc-500', decorate && 'pl-3.5')} {...props}>
       {decorate && (
@@ -84,22 +84,26 @@ export const CardEyebrow = ({ as: Component = 'div', decorate = false, className
   )
 }
 
-export const CardHeader = ({ ref, className, ...props }: React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>) => (
-  <div
-    ref={ref}
-    className={cx('flex flex-col space-y-1.5 p-6', className)}
-    {...props}
-  />
-)
+export function CardHeader({ ref, className, ...props }: React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>) {
+  return (
+    <div
+      ref={ref}
+      className={cx('flex flex-col space-y-1.5 p-6', className)}
+      {...props}
+    />
+  )
+}
 
-export const CardContent = ({ ref, className, ...props }: React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>) => (
-  <div ref={ref} className={cx('p-6 pt-0', className)} {...props} />
-)
+export function CardContent({ ref, className, ...props }: React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>) {
+  return <div ref={ref} className={cx('p-6 pt-0', className)} {...props} />
+}
 
-export const CardFooter = ({ ref, className, ...props }: React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>) => (
-  <div
-    ref={ref}
-    className={cx('flex items-center p-6 pt-0', className)}
-    {...props}
-  />
-)
+export function CardFooter({ ref, className, ...props }: React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>) {
+  return (
+    <div
+      ref={ref}
+      className={cx('flex items-center p-6 pt-0', className)}
+      {...props}
+    />
+  )
+}

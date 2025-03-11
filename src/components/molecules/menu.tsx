@@ -12,7 +12,7 @@ const menuItems = [
   { id: 'bell', icon: BellIcon, color: 'text-blue-500' }
 ]
 
-export const AnimatedMenuWidget = () => {
+export function AnimatedMenuWidget() {
   const [isOpen, setIsOpen] = useState(false)
 
   const toggleMenu = () => setIsOpen(!isOpen)

@@ -82,7 +82,7 @@ type MarketingParams = {
  * // }
  * ```
  */
-export const utm = (url: string): MarketingParams => {
+export function utm(url: string): MarketingParams {
   const urlObject = new URL(url)
   const urlParams = new URLSearchParams(urlObject.search)
 
@@ -116,7 +116,7 @@ export const utm = (url: string): MarketingParams => {
  * console.log(utmParams);
  * ```
  */
-export const useUtm = (): MarketingParams => {
+export function useUtm(): MarketingParams {
   const [params, setParams] = useState<MarketingParams>({})
 
   // Listen for changes to the URL
@@ -150,7 +150,7 @@ export const useUtm = (): MarketingParams => {
  * @param utmParams.content - The content used to differentiate similar content or links.
  * @returns The URL with the added UTM parameters.
  */
-export const addUtm = (url: string, utmParams: MarketingParams): string => {
+export function addUtm(url: string, utmParams: MarketingParams): string {
   const urlObject = new URL(url)
   const urlParams = new URLSearchParams(urlObject.search)
 
@@ -185,7 +185,7 @@ export const addUtm = (url: string, utmParams: MarketingParams): string => {
  * @param url - The URL string from which UTM parameters should be removed.
  * @returns The URL string without UTM parameters.
  */
-export const removeUtm = (url: string): string => {
+export function removeUtm(url: string): string {
   const urlObject = new URL(url)
   const urlParams = new URLSearchParams(urlObject.search)
 

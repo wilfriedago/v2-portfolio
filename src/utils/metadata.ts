@@ -45,7 +45,7 @@ const { author, blog, siteName, baseUrl } = METADATA
 type GetMetadataProps = WebsiteMetadata | ArticleMetadata | ProfileMetadata
 
 // eslint-disable-next-line no-unused-vars
-export const getMetadata = async ({ pathname, title, description, keywords, imageUrl, params, searchParams, ...rest }: GetMetadataProps) => {
+export async function getMetadata({ pathname, title, description, keywords, imageUrl, params, searchParams, ...rest }: GetMetadataProps) {
   const locale = await getLocale()
 
   const t = await getTranslations('common')

@@ -12,7 +12,7 @@ type FlipWordsProps = {
   className?: string
 }
 
-export const FlipWords = ({ words, duration = 5000, className }: FlipWordsProps) => {
+export function FlipWords({ words, duration = 5000, className }: FlipWordsProps) {
   const [currentWord, setCurrentWord] = useState(words[0] as string)
   const [isAnimating, setIsAnimating] = useState(false)
 

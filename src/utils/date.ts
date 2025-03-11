@@ -1,16 +1,16 @@
-export const getTodayUTC = () => {
+export function getTodayUTC() {
   const date = new Date()
   return new Date(date.getTime() + date.getTimezoneOffset() * 60000)
 }
 
-export const getTodayZoned = (timeZone: string) => {
+export function getTodayZoned(timeZone: string) {
   const zonedDateString = getTodayUTC().toLocaleString('en-US', { timeZone })
   return new Date(zonedDateString)
 }
 
 export const getYear = () => getTodayUTC().getFullYear()
 
-export const format = (date: string | Date) => {
+export function format(date: string | Date) {
   if (typeof date === 'string') {
     date = new Date(date)
   }

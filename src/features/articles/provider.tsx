@@ -6,7 +6,7 @@ import { ArticlesContext } from './context'
 import { articlesReducer } from './reducer'
 import { getAllArticles } from './services'
 
-export const ArticlesProvider = ({ children }: { children: React.ReactNode }) => {
+export function ArticlesProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(articlesReducer, getAllArticles())
 
   const value = useMemo(() => ({ state, dispatch }), [state])

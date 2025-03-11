@@ -6,7 +6,7 @@ import { MIN_PROJECTS_PER_PAGE } from './constants'
 
 export type GetAllProjectsOptions = Partial<PaginateOptions>
 
-export const getAllProjects = (options: GetAllProjectsOptions = {}): PaginateResult<Project> => {
+export function getAllProjects(options: GetAllProjectsOptions = {}): PaginateResult<Project> {
   const { itemsPerPage = MIN_PROJECTS_PER_PAGE, page = 1 } = options
   return paginate<Project>({ items: projects, itemsPerPage, page })
 }
@@ -21,7 +21,7 @@ export type GetProjectOptions = {
 /**
  * Retrieves a single project by slug.
  */
-export const getProject = (options: GetProjectOptions) => {
+export function getProject(options: GetProjectOptions) {
   const { slug } = options
 
   if (!slug) {

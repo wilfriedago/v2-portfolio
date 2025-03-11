@@ -12,7 +12,7 @@ export type ArticlesAction =
   { type: 'SEARCH', payload: SearchArticlesOptions } |
   { type: 'RESET' }
 
-export const articlesReducer = (state: ArticlesState, action: ArticlesAction) => {
+export function articlesReducer(state: ArticlesState, action: ArticlesAction) {
   switch (action.type) {
     case 'PAGINATE': {
       return getAllArticles({ page: action.payload.page, itemsPerPage: action.payload.itemsPerPage })

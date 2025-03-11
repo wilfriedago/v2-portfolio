@@ -14,7 +14,7 @@ export type FilterArticlesOptions = {
  * @param options.tags - The tags to filter by.
  * @returns The filtered list of articles.
  */
-export const filterArticles = (articles: Article[], { categories, tags }: FilterArticlesOptions): Article[] => {
+export function filterArticles(articles: Article[], { categories, tags }: FilterArticlesOptions): Article[] {
   let filteredArticles = articles
 
   if (categories?.length) {
@@ -41,7 +41,7 @@ export type SortArticlesOptions = {
  * @param options.order - The order to sort by.
  * @returns The sorted list of articles.
  */
-export const sortArticles = (articles: Article[], { by, order }: SortArticlesOptions): Article[] => {
+export function sortArticles(articles: Article[], { by, order }: SortArticlesOptions): Article[] {
   return articles.sort((a, b) => {
     if (by === 'date') {
       return order === 'asc'
@@ -66,7 +66,7 @@ export type SearchArticlesOptions = {
  * @param options.query - The query to search by.
  * @returns The search results.
  */
-export const searchArticles = (articles: Article[], { query }: SearchArticlesOptions): Article[] => {
+export function searchArticles(articles: Article[], { query }: SearchArticlesOptions): Article[] {
   const searchQuery = query.toLowerCase()
 
   return articles.filter((article) => {

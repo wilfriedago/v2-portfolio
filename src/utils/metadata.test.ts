@@ -43,7 +43,7 @@ describe('getMetadata', () => {
       'browse-in-french': 'Browse in French',
       'browse-in-german': 'Browse in German'
     }
-    return translations[key] || key
+    return translations[key] ?? key
   }
 
   beforeEach(() => {

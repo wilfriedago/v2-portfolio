@@ -18,7 +18,7 @@ import { useEffect, useState } from 'react'
  * }, [hasMounted]);
  * ```
  */
-export const useHasMounted = (): boolean => {
+export function useHasMounted(): boolean {
   const [hasMounted, setHasMounted] = useState(false)
 
   useEffect(() => {

@@ -10,7 +10,7 @@ type ProjectCardProps = React.DetailedHTMLProps<React.LiHTMLAttributes<HTMLLIEle
   project: Project
 }
 
-export const ProjectCard = ({ project, className, ...props }: ProjectCardProps) => {
+export function ProjectCard({ project, className, ...props }: ProjectCardProps) {
   const t = useTranslations('components.features.projects')
 
   const { title, description, iconUrl, preview, tags, slug } = project
