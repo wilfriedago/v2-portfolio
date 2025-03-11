@@ -2,7 +2,7 @@ import { cx } from '@/utils/cx'
 
 export type InputProps = React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>
 
-export const Input = ({ className, ...props }: InputProps) => {
+export function Input({ className, ...props }: InputProps) {
   return (
     <input
       className={cx(

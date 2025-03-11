@@ -11,7 +11,7 @@ import { cx } from '@/utils/cx'
 import { Image, Link } from '../atoms'
 import { BarsLoading, BarsPlaying } from '../atoms/icons'
 
-export const MusicActivity = () => {
+export function MusicActivity() {
   const t = useTranslations('components.molecules.music-activity')
 
   const { data: track, error, isLoading } = useSWR<PlayedTrack, { message: string }>(ROUTES.TRACK)

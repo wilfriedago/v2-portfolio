@@ -16,7 +16,7 @@ type MDXProps = {
   components?: Record<string, React.ComponentType>
 }
 
-export const Mdx = ({ code, components }: MDXProps) => {
+export function Mdx({ code, components }: MDXProps) {
   if (!code) {
     return null
   }

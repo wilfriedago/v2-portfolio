@@ -5,7 +5,7 @@ import type { PaginateOptions } from '@/utils/paginate'
 import { ArticlesContext } from './context'
 import type { FilterArticlesOptions, SearchArticlesOptions, SortArticlesOptions } from './utils'
 
-const useArticlesContext = () => {
+function useArticlesContext() {
   const context = useContext(ArticlesContext)
 
   if (!context) {
@@ -15,7 +15,7 @@ const useArticlesContext = () => {
   return context
 }
 
-export const useGetAllArticles = () => {
+export function useGetAllArticles() {
   const context = useArticlesContext()
 
   return {
@@ -35,7 +35,7 @@ export const useGetAllArticles = () => {
  *
  * @returns A function that takes `FilterArticlesOptions` and dispatches a 'FILTER' action.
  */
-export const useFilterArticles = () => {
+export function useFilterArticles() {
   const context = useArticlesContext()
   return (filtersOptions: FilterArticlesOptions) => context.dispatch({
     type: 'FILTER',
@@ -52,7 +52,7 @@ export const useFilterArticles = () => {
  * const sortArticles = useSortArticles();
  * sortArticles({ key: 'date', order: 'asc' });
  */
-export const useSortArticles = () => {
+export function useSortArticles() {
   const context = useArticlesContext()
   return (sortOptions: SortArticlesOptions) => context.dispatch({
     type: 'SORT',
@@ -67,7 +67,7 @@ export const useSortArticles = () => {
  *
  * @returns {Function} A function that takes search options and dispatches a search action.
  */
-export const useSearchArticles = () => {
+export function useSearchArticles() {
   const context = useArticlesContext()
   return (searchOptions: SearchArticlesOptions) => context.dispatch({
     type: 'SEARCH',
@@ -83,7 +83,7 @@ export const useSearchArticles = () => {
  *
  * @returns {Function} A function that dispatches a 'RESET' action to the articles context.
  */
-export const useResetArticles = () => {
+export function useResetArticles() {
   const context = useArticlesContext()
   return () => context.dispatch({
     type: 'RESET'

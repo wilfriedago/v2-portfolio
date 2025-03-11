@@ -30,7 +30,7 @@ export type ButtonProps = React.DetailedHTMLProps<React.ButtonHTMLAttributes<HTM
   & VariantProps<typeof buttonVariants>
   & { asChild?: boolean }
 
-export const Button = ({ className, variant, size, children, asChild, ...props }: ButtonProps) => {
+export function Button({ className, variant, size, children, asChild, ...props }: ButtonProps) {
   const Comp = asChild ? Slot : 'button'
 
   return (

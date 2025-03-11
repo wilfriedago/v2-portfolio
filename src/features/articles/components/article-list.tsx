@@ -8,7 +8,7 @@ import { ArticleCard } from './article-card'
 
 type ArticleListProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLUListElement>, HTMLUListElement>
 
-export const ArticleList = ({ className, ...props }: ArticleListProps) => {
+export function ArticleList({ className, ...props }: ArticleListProps) {
   const { items: articles, paginate, ...rest } = useGetAllArticles()
 
   return (

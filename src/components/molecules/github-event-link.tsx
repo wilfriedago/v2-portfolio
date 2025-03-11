@@ -27,7 +27,7 @@ type GitHubEventLinkItemProps = {
   text: string
 }
 
-const GitHubEventLinkItem = ({ icon: Icon, text, event }: GitHubEventLinkItemProps) => {
+function GitHubEventLinkItem({ icon: Icon, text, event }: GitHubEventLinkItemProps) {
   const t = useTranslations('components.molecules.github-event')
 
   return (
@@ -60,7 +60,7 @@ type GitHubEventType =
   | 'SponsorshipEvent'
   | 'WatchEvent'
 
-export const GitHubEventLink = ({ event }: { event: GitHubEvent }) => {
+export function GitHubEventLink({ event }: { event: GitHubEvent }) {
   const t = useTranslations('components.molecules.github-event')
 
   switch (event.type as GitHubEventType) {

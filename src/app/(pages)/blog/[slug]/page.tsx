@@ -11,7 +11,7 @@ import { TagBadge } from '@/features/tags/components'
 import { format } from '@/utils/date'
 import { getMetadata } from '@/utils/metadata'
 
-export const generateStaticParams = () => {
+export function generateStaticParams() {
   const { items: articles } = getAllArticles({ itemsPerPage: 100 })
   return articles.map(({ slug }) => ({ slug }))
 }

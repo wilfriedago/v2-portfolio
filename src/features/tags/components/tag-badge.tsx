@@ -5,7 +5,7 @@ type TagBadgeProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLSpanElemen
   selected?: boolean
 }
 
-export const TagBadge = ({ selected, className, children, ...props }: TagBadgeProps) => {
+export function TagBadge({ selected, className, children, ...props }: TagBadgeProps) {
   return (
     <span
       className={cx(

@@ -8,7 +8,7 @@ import { getAllCategories } from '../services'
 export type CategoryListProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLUListElement>, HTMLUListElement>
 
 // TODO: Implement a store to manage the selected categories
-export const CategoryList = ({ className, ...props }: CategoryListProps) => {
+export function CategoryList({ className, ...props }: CategoryListProps) {
   const { items: categories } = getAllCategories({ page: 1 })
 
   const filterArticles = useFilterArticles()

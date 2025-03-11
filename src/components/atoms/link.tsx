@@ -8,7 +8,7 @@ export type LinkProps = React.ComponentProps<typeof NextLink> & {
   ignoreNextLink?: boolean
 }
 
-export const Link = ({ ref, href, rel, prefetch, target, ...props }: LinkProps) => {
+export function Link({ ref, href, rel, prefetch, target, ...props }: LinkProps) {
   const linkHref = typeof href === 'object' && href != null ? (href.pathname ?? '') : String(href)
 
   const { ignoreNextLink, openInNewTab = !isLocalLink(linkHref), ...rest } = props

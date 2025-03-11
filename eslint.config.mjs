@@ -19,17 +19,23 @@ export default antfu(
   {
     name: 'eslint-config',
     react: true,
-    lessOpinionated: true,
+    settings: {
+      react: {
+        version: 'detect'
+      }
+    },
     typescript: {
       tsconfigPath: 'tsconfig.json',
+      overridesTypeAware: {
+        'ts/strict-boolean-expressions': 'off' // Disable strict boolean expressions
+      },
       overrides: {
-        'ts/consistent-type-definitions': ['error', 'type'], // Use interface for type definitions
-        'ts/strict-boolean-expressions': 'off' // Use strict boolean expressions
+        'ts/consistent-type-definitions': ['error', 'type'] // Use interface for type definitions
       }
     },
     formatters: {
-      css: true,
-      markdown: true,
+      css: 'prettier',
+      markdown: 'prettier',
       prettierOptions: {
         printWidth: 150,
         trailingComma: 'none'
@@ -37,7 +43,7 @@ export default antfu(
     },
     stylistic: {
       overrides: {
-        'style/arrow-parens': ['error', 'as-needed'], // Use arrow function parens only when needed
+        'style/arrow-parens': ['error', 'always'], // Use arrow function parentheses always
         'style/brace-style': ['error', '1tbs'], // Use the default brace style
         'style/comma-dangle': ['error', 'never'] // Avoid trailing commas
       }
@@ -45,11 +51,6 @@ export default antfu(
     linterOptions: {
       reportUnusedInlineConfigs: 'error',
       reportUnusedDisableDirectives: 'error'
-    },
-    settings: {
-      react: {
-        version: 'detect'
-      }
     },
     rules: {
       'dot-notation': ['error', { allowPattern: '^[A-Z]+(_[A-Z]+)*$' }], // Allow using dot notation for pascal case variables
@@ -61,7 +62,7 @@ export default antfu(
         reportUsedIgnorePattern: true
       }],
 
-      // ESLint comments rules
+      // Eslint comments rules
       'eslint-comments/disable-enable-pair': ['error', { allowWholeFile: true }],
       'eslint-comments/no-unused-disable': 'error',
 
@@ -192,6 +193,7 @@ export default antfu(
       'sonarjs/todo-tag': 'warn',
       'sonarjs/cognitive-complexity': 'warn',
       'sonarjs/prefer-object-literal': 'warn', // Prefer using object literals
+      'sonarjs/prefer-read-only-props': 'warn', // Prefer using read-only properties
       'sonarjs/unused-import': 'off', // Avoid conflicts with `no-unused-vars`
       'sonarjs/no-dead-store': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
       'sonarjs/no-unused-vars': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
@@ -247,8 +249,7 @@ export default antfu(
     },
     rules: {
       ...vitest.configs.recommended.rules,
-      'test/max-nested-describe': ['error', { max: 3 }],
-      'test/no-done-callback': 'off' // Deprecated, https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/no-done-callback.md
+      'test/max-nested-describe': ['error', { max: 3 }]
     }
   },
 

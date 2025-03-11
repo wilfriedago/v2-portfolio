@@ -7,7 +7,7 @@ import { Logo, Navbar, ThemeSwitch } from '../molecules'
 
 type HeaderProps = React.HTMLAttributes<HTMLDivElement>
 
-export const Header = ({ className, ...props }: HeaderProps) => {
+export function Header({ className, ...props }: HeaderProps) {
   const t = useTranslations('components.organisms.header')
 
   const links = [

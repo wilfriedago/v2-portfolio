@@ -18,7 +18,7 @@ const defaultProps: TableOfContentProps = {
   headings: []
 }
 
-export const TableOfContent = ({ headings, title, className, ...props }: TableOfContentProps) => {
+export function TableOfContent({ headings, title, className, ...props }: TableOfContentProps) {
   const [activeId, setActiveId] = useState('')
 
   useEffect(() => {

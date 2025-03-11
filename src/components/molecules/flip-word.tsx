@@ -12,7 +12,7 @@ type FlipWordsProps = {
   className?: string
 }
 
-export const FlipWords = ({ words, duration = 5000, className }: FlipWordsProps) => {
+export function FlipWords({ words, duration = 5000, className }: FlipWordsProps) {
   const [currentWord, setCurrentWord] = useState(words[0] as string)
   const [isAnimating, setIsAnimating] = useState(false)
 
@@ -22,6 +22,10 @@ export const FlipWords = ({ words, duration = 5000, className }: FlipWordsProps)
     setCurrentWord(word)
     setIsAnimating(true)
   }, [currentWord, words])
+
+  const handleAnimationComplete = useCallback(() => {
+    setIsAnimating(false)
+  }, [])
 
   useEffect(() => {
     if (!isAnimating) {
@@ -36,12 +40,10 @@ export const FlipWords = ({ words, duration = 5000, className }: FlipWordsProps)
   }, [isAnimating, duration, startAnimation])
 
   return (
-    <AnimatePresence
-      onExitComplete={() => {
-        setIsAnimating(false)
-      }}
-    >
+    <AnimatePresence onExitComplete={handleAnimationComplete}>
       <motion.div
+        key={currentWord}
+        className={cx('relative z-10 inline-block px-2 text-left text-neutral-900 dark:text-neutral-100', className)}
         initial={{
           opacity: 0,
           y: 10
@@ -63,30 +65,39 @@ export const FlipWords = ({ words, duration = 5000, className }: FlipWordsProps)
           scale: 2,
           position: 'absolute'
         }}
-        className={cx(
-          'relative z-10 inline-block px-2 text-left text-neutral-900 dark:text-neutral-100',
-          className
-        )}
-        key={currentWord}
       >
         {[...currentWord].map((word, wordIndex) => (
           <motion.span
-            // eslint-disable-next-line react/no-array-index-key
             key={`${currentWord}-${wordIndex}`}
-            initial={{ opacity: 0, y: 10, filter: 'blur(8px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            className="inline-block whitespace-nowrap"
+            initial={{
+              opacity: 0,
+              y: 10,
+              filter: 'blur(8px)'
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              filter: 'blur(0px)'
+            }}
             transition={{
               delay: wordIndex * 0.3,
               duration: 0.3
             }}
-            className="inline-block whitespace-nowrap"
           >
             {[...word].map((letter, letterIndex) => (
               <motion.span
-                // eslint-disable-next-line react/no-array-index-key
                 key={`${currentWord}-${wordIndex}-${letterIndex}`}
-                initial={{ opacity: 0, y: 10, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                initial={{
+                  opacity: 0,
+                  y: 10,
+                  filter: 'blur(8px)'
+                }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  filter: 'blur(0px)'
+                }}
                 transition={{
                   delay: wordIndex * 0.3 + letterIndex * 0.05,
                   duration: 0.2

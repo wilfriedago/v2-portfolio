@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "pnpm@10.5.2+sha512.da9dc28cd3ff40d0592188235ab25d3202add8a207afbedc682220e4a0029ffbff4562102b9e6e46b4e3f9e8bd53e6d05de48544b0c57d4b0179e22c76d1199b",
+  "packageManager": "pnpm@10.6.2+sha512.47870716bea1572b53df34ad8647b42962bc790ce2bf4562ba0f643237d7302a3d6a8ecef9e4bdfc01d23af1969aa90485d4cebb0b9638fa5ef1daef656f6c1b",
   "description": "My personal portfolio website",
   "author": "Wilfried AGO <me@wilfriedago.dev> (https://wilfriedago.dev)",
   "browserslist": [
@@ -41,7 +41,7 @@
     "typecheck": "tsc --strict --noEmit",
     "lint": "next lint",
     "lint:fix": "next lint --fix",
-    "lint:inspector": "pnpx @eslint/config-inspector",
+    "lint:inspect": "eslint-config-inspector",
     "stylelint": "stylelint '**/*.css'",
     "stylelint:fix": "stylelint '**/*.css' --fix",
     "test": "vitest",
@@ -61,8 +61,8 @@
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "feed": "^4.2.2",
-    "motion": "^12.4.10",
-    "next": "15.2.1",
+    "motion": "^12.4.13",
+    "next": "15.2.2",
     "next-intl": "^3.26.5",
     "next-themes": "^0.4.5",
     "react": "19.0.0",
@@ -77,9 +77,10 @@
     "@commitlint/cli": "^19.8.0",
     "@commitlint/config-conventional": "^19.8.0",
     "@eslint-react/eslint-plugin": "^1.31.0",
+    "@eslint/config-inspector": "^1.0.2",
     "@mdx-js/esbuild": "^3.1.0",
-    "@next/bundle-analyzer": "15.2.1",
-    "@next/eslint-plugin-next": "15.2.1",
+    "@next/bundle-analyzer": "15.2.2",
+    "@next/eslint-plugin-next": "15.2.2",
     "@playwright/test": "^1.51.0",
     "@tailwindcss/forms": "^0.5.10",
     "@tailwindcss/postcss": "^4.0.12",
@@ -94,11 +95,11 @@
     "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.3.4",
     "@vitest/coverage-v8": "^3.0.8",
-    "@vitest/eslint-plugin": "^1.1.36",
+    "@vitest/eslint-plugin": "^1.1.37",
     "babel-plugin-react-compiler": "19.0.0-beta-e1e972c-20250221",
     "esbuild": "^0.25.1",
     "eslint": "^9.22.0",
-    "eslint-config-next": "15.2.1",
+    "eslint-config-next": "15.2.2",
     "eslint-plugin-check-file": "^3.1.0",
     "eslint-plugin-format": "^1.0.1",
     "eslint-plugin-i18next": "^6.1.1",
@@ -120,7 +121,7 @@
     "rehype-unwrap-images": "^1.0.0",
     "remark-smartypants": "^3.0.2",
     "remark-squeeze-paragraphs": "^6.0.0",
-    "shiki": "^3.1.0",
+    "shiki": "^3.2.0",
     "stylelint": "^16.15.0",
     "stylelint-config-clean-order": "^7.0.0",
     "stylelint-config-standard": "^37.0.0",
@@ -142,6 +143,63 @@
     ],
     "patchedDependencies": {
       "rehype-pretty-code": "patches/rehype-pretty-code.patch"
+    }
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ],
+    "rules": {
+      "body-max-line-length": [
+        2,
+        "always",
+        150
+      ],
+      "footer-max-line-length": [
+        2,
+        "always",
+        150
+      ],
+      "header-max-length": [
+        2,
+        "always",
+        150
+      ],
+      "scope-enum": [
+        2,
+        "always",
+        [
+          "components",
+          "utils",
+          "hooks",
+          "styles",
+          "config",
+          "pages",
+          "public",
+          "scripts",
+          "types",
+          "deps",
+          "deps-dev",
+          "i18n"
+        ]
+      ],
+      "type-enum": [
+        2,
+        "always",
+        [
+          "feat",
+          "fix",
+          "docs",
+          "style",
+          "refactor",
+          "perf",
+          "test",
+          "build",
+          "ci",
+          "chore",
+          "revert"
+        ]
+      ]
     }
   },
   "lint-staged": {
