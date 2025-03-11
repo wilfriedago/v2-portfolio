@@ -19,12 +19,10 @@ export default antfu(
   {
     name: 'eslint-config',
     react: true,
-    lessOpinionated: true,
     typescript: {
       tsconfigPath: 'tsconfig.json',
       overrides: {
-        'ts/consistent-type-definitions': ['error', 'type'], // Use interface for type definitions
-        'ts/strict-boolean-expressions': 'off' // Use strict boolean expressions
+        'ts/consistent-type-definitions': ['error', 'type'] // Use interface for type definitions
       }
     },
     formatters: {
@@ -37,7 +35,7 @@ export default antfu(
     },
     stylistic: {
       overrides: {
-        'style/arrow-parens': ['error', 'as-needed'], // Use arrow function parens only when needed
+        'style/arrow-parens': ['error', 'always'], // Use arrow function parentheses always
         'style/brace-style': ['error', '1tbs'], // Use the default brace style
         'style/comma-dangle': ['error', 'never'] // Avoid trailing commas
       }
@@ -247,8 +245,7 @@ export default antfu(
     },
     rules: {
       ...vitest.configs.recommended.rules,
-      'test/max-nested-describe': ['error', { max: 3 }],
-      'test/no-done-callback': 'off' // Deprecated, https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/no-done-callback.md
+      'test/max-nested-describe': ['error', { max: 3 }]
     }
   },
 
