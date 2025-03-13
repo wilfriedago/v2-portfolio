@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer'
 import querystring from 'node:querystring'
 
 import { endpoints, SPOTIFY_ERROR_CODE } from '@/configs/spotify'
@@ -6,7 +7,7 @@ const clientId = process.env['SPOTIFY_CLIENT_ID'] ?? ''
 const clientSecret = process.env['SPOTIFY_CLIENT_SECRET'] ?? ''
 const refreshToken = process.env['SPOTIFY_REFRESH_TOKEN'] ?? ''
 
-export const basic = btoa(`${clientId}:${clientSecret}`)
+export const basic = Buffer.from(`${clientId}:${clientSecret}`).toString('base64')
 
 /**
  * Fetches a new access token from the Spotify API using a refresh token.
@@ -26,10 +27,7 @@ async function getAccessToken(): Promise<{ access_token?: string }> {
     body: querystring.stringify({
       grant_type: 'refresh_token',
       refresh_token: refreshToken
-    }),
-    next: {
-      revalidate: 0
-    }
+    })
   })
 
   return response.json() as Promise<{ access_token?: string }>

@@ -180,7 +180,8 @@
           "types",
           "deps",
           "deps-dev",
-          "i18n"
+          "i18n",
+          "libs"
         ]
       ],
       "type-enum": [
