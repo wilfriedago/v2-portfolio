@@ -83,7 +83,7 @@ export function MusicActivity() {
     <div className="group/track relative h-28 w-full overflow-hidden rounded-md border border-zinc-300/50 hocus:shadow-sm dark:border-zinc-700/50">
       <Image
         src={track?.album.cover?.url ?? '#'}
-        alt={t('album-cover', { albumName: track?.album.name })}
+        alt={t('album-cover', { albumName: track!.album.name })}
         style={{ animationDuration: '15s' }}
         width={78}
         height={78}
@@ -92,7 +92,7 @@ export function MusicActivity() {
       <div className="flex size-full max-w-full flex-row items-center gap-3.5 bg-white/50 p-3 dark:bg-zinc-800/15 md:max-h-28">
         <Image
           src={track?.album.cover.url ?? '#'}
-          alt={t('album-cover', { albumName: track?.album.name })}
+          alt={t('album-cover', { albumName: track!.album.name })}
           width={78}
           height={78}
           className="aspect-square h-full w-auto max-w-full border border-zinc-300 object-cover object-center transition group-hocus/track:scale-105 sm:max-h-20 sm:max-w-20"
@@ -108,7 +108,7 @@ export function MusicActivity() {
               <span aria-label={t('explicit')} title={t('explicit')} className="center size-4 rounded-xs bg-zinc-950 dark:bg-zinc-50 text-xs dark:text-zinc-950 text-zinc-50">E</span>
             )}
 
-            <Link href={track?.url ?? '#'} title={t('listen-on-spotify', { trackName: track?.name })} className="truncate hocus:underline outline-0">
+            <Link href={track?.url ?? '#'} title={t('listen-on-spotify', { trackName: track!.name })} className="truncate hocus:underline outline-0">
               {track?.name}
             </Link>
           </span>
