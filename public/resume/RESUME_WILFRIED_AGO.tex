@@ -1,347 +1,406 @@
 \documentclass[10pt, letterpaper]{article}
 
 % Packages:
-\usepackage[ignoreheadfoot, % set margins without considering header and footer
-            top=2 cm, % seperation between body and page edge from the top
-            bottom=2 cm, % seperation between body and page edge from the bottom
-            left=2 cm, % seperation between body and page edge from the left
-            right=2 cm, % seperation between body and page edge from the right
-            footskip=1.0 cm, % seperation between body and footer
-            % showframe % for debugging
-            ]{geometry} % for adjusting page geometry
 \usepackage[explicit]{titlesec} % for customizing section titles
 \usepackage{tabularx} % for making tables with fixed width columns
 \usepackage{array} % tabularx requires this
 \usepackage[dvipsnames]{xcolor} % for coloring text
+\usepackage[
+  ignoreheadfoot, % set margins without considering header and footer
+  top=2 cm, % separation between body and page edge from the top
+  bottom=2 cm, % separation between body and page edge from the bottom
+  left=2 cm, % separation between body and page edge from the left
+  right=2 cm, % separation between body and page edge from the right
+  footskip=1.0 cm, % separation between body and footer
+  % showframe % for debugging
+]{geometry} % for adjusting page geometry
+
 \definecolor{primaryColor}{RGB}{0, 79, 144} % define primary color
+
 \usepackage{enumitem} % for customizing lists
 \usepackage{fontawesome5} % for using icons
 \usepackage{amsmath} % for math
-\usepackage[pdftitle={Wilfried Kirin AGO - Resume},
-            pdfauthor={Wilfried Kirin AGO},
-            pdfsubject={Resume},
-            pdfkeywords={Wilfried Kirin AGO, Resume, CV},
-            pdfproducer={LaTeX},
-            pdfcreator={pdflatex},
-            colorlinks=true,
-            urlcolor=primaryColor
-            ]{hyperref} % for links, metadata and bookmarks
+\usepackage[
+  pdftitle={Curriculum Vitae Wilfried Kirin AGO},
+  pdfauthor={Wilfried Kirin AGO},
+  pdfsubject={Curriculum Vitae (CV)},
+  pdfproducer={LaTeX},
+  pdfcreator={pdflatex},
+  colorlinks=true,
+  urlcolor=primaryColor,
+  pdfkeywords={Wilfried Kirin AGO, Resume, CV, Curriculum Vitae, Développeur Web Full Stack, Full Stack Web Developer, Data Engineering, Ingénieur Logiciel, Software Engineer, Java, Kotlin, Typescript, Python, Spring Boot, React, Angular, NestJS, Django, Git, GitHub, Docker, Jira, Confluence, Figma, AWS, Amazon Web Services, Cotonou, Bénin, Paris, France, ESIGS Bénin, BFT Group, Agence Benco, Les Éditions du Flamboyant, TEC SARL, VueJs, AWS Practionner, Agile, Scrum, Kanban, DevOps, Data Engineering, Data Science, Data Analyst}
+]{hyperref} % for links, metadata and bookmarks
 \usepackage[pscoord]{eso-pic} % for floating text on the page
 \usepackage{calc} % for calculating lengths
 \usepackage{bookmark} % for bookmarks
-\usepackage[default, type1]{sourcesanspro} % for using source sans 3 font
-\usepackage{ifthen}
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage{changepage} % for one column entries (adjustwidth environment)
+\usepackage{paracol} % for two and three column entries
+\usepackage{ifthen} % for conditional statements
+\usepackage{needspace} % for avoiding page brake right after the section title
+\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+
+% Ensure that generate pdf is machine readable/ATS parsable:
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
+
+\usepackage[default, type1]{sourcesanspro}
 
 % Some settings:
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
 \pagestyle{empty} % no header or footer
 \setcounter{secnumdepth}{0} % no section numbering
 \setlength{\parindent}{0pt} % no indentation
 \setlength{\topskip}{0pt} % no top skip
+\setlength{\columnsep}{0.15cm} % set column separation
+\makeatletter
+
+\let\ps@customFooterStyle\ps@plain % Copy the plain style to customFooterStyle
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+  \color{gray}\textit{\small Page \thepage{} sur \pageref*{LastPage}}
+}{}{} % replace number by desired string
+\makeatother
+\pagestyle{customFooterStyle}
 
 \titleformat{\section}{
-        % make the font size of the section title large and color it with the primary color
-        \Large\color{primaryColor}
-    }{
-    }{
-    }{
-        % print bold title, give 0.15 cm space and draw a line of 0.8 pt thickness
-        % from the end of the title to the end of the body
-        \textbf{#1}\hspace{0.15cm}\titlerule[0.8pt]\hspace{-0.1cm}
-    }[] % section title formatting
+  % avoid page braking right after the section title
+  \needspace{4\baselineskip}
+  % make the font size of the section title large and color it with the primary color
+  \Large\color{primaryColor}
+}{
+}{
+}{
+  % print bold title, give 0.15 cm space and draw a line of 0.8 pt thickness
+  % from the end of the title to the end of the body
+  \textbf{#1}\hspace{0.15cm}\titlerule[0.8pt]\hspace{-0.1cm}
+}[] % section title formatting
 
-\titlespacing{\section}{
-        % left space:
-        0pt
-    }{
-        % top space:
-        0.3 cm
-    }{
-        % bottom space:
-        0.2 cm
-    } % section title spacing
+% left space: % top space: % bottom space:
+\titlespacing{\section}{-1pt}{0.3 cm}{0.2 cm} % section title spacing
 
-\newcolumntype{L}[1]{
-    >{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}p{#1}
-} % left-aligned fixed width column type
-\newcolumntype{R}[1]{
-    >{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}p{#1}
-} % right-aligned fixed width column type
-\newcolumntype{K}[1]{
-    >{\let\newline\\\arraybackslash\hspace{0pt}}X
-} % justified flexible width column type
-\setlength\tabcolsep{-1.5pt} % no space between columns
+% \renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$} % custom bullet points
 \newenvironment{highlights}{
-        \begin{itemize}[
-                topsep=0pt,
-                parsep=0.10 cm,
-                partopsep=0pt,
-                itemsep=0pt,
-                after=\vspace{-1\baselineskip},
-                leftmargin=0.4 cm + 3pt
-            ]
-    }{
-        \end{itemize}
-    } % new environment for highlights
+  \begin{itemize}[
+    topsep=0.10 cm,
+    parsep=0.10 cm,
+    partopsep=0pt,
+    itemsep=0pt,
+    leftmargin=0.4 cm + 10pt
+  ]
+}{
+  \end{itemize}
+} % new environment for highlights
+
+\newenvironment{highlightsforbulletentries}{
+  \begin{itemize}[
+    topsep=0.10 cm,
+    parsep=0.10 cm,
+    partopsep=0pt,
+    itemsep=0pt,
+    leftmargin=10pt
+  ]
+}{
+  \end{itemize}
+} % new environment for highlights for bullet entries
+
+\newenvironment{onecolentry}{
+  \begin{adjustwidth}{0.2 cm + 0.00001 cm}{0.2 cm + 0.00001 cm}
+}{
+  \end{adjustwidth}
+} % new environment for one column entries
+
+\newenvironment{twocolentry}[2][]{
+  \onecolentry
+  \def\secondColumn{#2}
+  \setcolumnwidth{\fill, 4.5 cm}
+  \begin{paracol}{2}
+}{
+  \switchcolumn \raggedleft \secondColumn
+  \end{paracol}
+  \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{threecolentry}[3][]{
+  \onecolentry
+  \def\thirdColumn{#3}
+  \setcolumnwidth{1 cm, \fill, 4.5 cm}
+  \begin{paracol}{3}
+  {\raggedright #2} \switchcolumn
+}{
+  \switchcolumn \raggedleft \thirdColumn
+  \end{paracol}
+  \endonecolentry
+} % new environment for three column entries
 
 \newenvironment{header}{
-        \setlength{\topsep}{0pt}\par\kern\topsep\centering\color{primaryColor}\linespread{1.5}
-    }{
-        \par\kern\topsep
-    } % new environment for the header
+  \setlength{\topsep}{0pt}\par\kern\topsep\centering\color{primaryColor}\linespread{1.5}
+}{
+  \par\kern\topsep
+} % new environment for the header
 
 % save the original href command in a new command:
 \let\hrefWithoutArrow\href
+
 % new command for external links:
-\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\mbox{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}}
-
-\let\originalTabularx\tabularx
-\let\originalEndTabularx\endtabularx
-
-\renewenvironment{tabularx}{\bgroup\centering\originalTabularx}{\originalEndTabularx\par\egroup}
-
-% For TextEntrys (see https://tex.stackexchange.com/a/600/287984):
-\def\changemargin#1#2{\list{}{\rightmargin#2\leftmargin#1\topsep=0pt\itemsep=0pt\parsep=0pt\parskip=0pt\labelwidth=0pt\itemindent=0pt\labelsep=0pt}\item[]}
-\let\endchangemargin=\endlist
-
-% Ensure that generate pdf is machine readable/ATS parsable
-\pdfgentounicode=1
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
 
 \begin{document}
+\newcommand{\AND}{\unskip
+  \cleaders\copy\ANDbox\hskip\wd\ANDbox
+  \ignorespaces
+}
+\newsavebox\ANDbox
+\sbox\ANDbox{}
+
 \begin{header}
-  \fontsize{30pt}{36pt}\selectfont % Adjust font size for the name
+  \fontsize{28 pt}{28 pt}
   \textbf{Wilfried Kirin AGO}
 
   \vspace{0.3 cm}
 
-  \fontsize{14pt}{16pt}\selectfont % Adjust font size for the job title
-  \textmd{Ingénieur Logiciel Full Stack}
+  \fontsize{14pt}{14pt}\selectfont % Adjust font size for the job title
+  \textmd{Full Stack Software Engineer}
 
   \vspace{0.3 cm}
 
   \normalsize
-  \mbox{\hrefWithoutArrow{tel:+22962000975}{{\footnotesize\faPhone*}\hspace*{0.13cm}+229 62 00 09 75}}
-  \hspace*{0.4 cm}
+
   \mbox{\hrefWithoutArrow{mailto:me@wilfriedago.dev}{{\small\faEnvelope[regular]}\hspace*{0.13cm}me@wilfriedago.dev}}
   \hspace*{0.4 cm}
-  \mbox{\hrefWithoutArrow{https://wilfriedago.dev/}{{\small\faLink}\hspace*{0.13cm}wilfriedago.dev}}
+  \mbox{\hrefWithoutArrow{tel:+2290162000975}{{\footnotesize\faPhone*}\hspace*{0.13cm}+229 01 62 00 09 75}}
+  \hspace*{0.4 cm}
+  \mbox{\hrefWithoutArrow{https://wilfriedago.dev/about}{{\small\faLink}\hspace*{0.13cm}wilfriedago.dev}}
   \hspace*{0.4 cm}
   \mbox{\hrefWithoutArrow{https://linkedin.com/in/wilfriedago}{{\small\faLinkedinIn}\hspace*{0.13cm}wilfriedago}}
-  % \hspace*{0.4 cm}
-  % \mbox{\hrefWithoutArrow{https://github.com/wilfriedago}{{\small\faGithub}\hspace*{0.13cm}wilfriedago}}
   \hspace*{0.4 cm}
-  \mbox{{\small\faMapMarker*}\hspace*{0.13cm}Cotonou, Bénin}
+  \mbox{\hrefWithoutArrow{https://github.com/wilfriedago}{{\small\faGithub}\hspace*{0.13cm}wilfriedago}}
 \end{header}
 
-\vspace{0.3 cm}
+\vspace{0.3 cm - 0.3 cm}
 
 % --------------------------------------------------------------- SUMMARY ---------------------------------------------------------------- %
 \section{Summary}
 
-\begin{changemargin}{0.2 cm}{0.2 cm}
-  I am a software engineer with a solid grasp of software design, development, testing, and deployment. My goal is to find opportunities to create innovative solutions that effectively meet needs, with a dedicated focus on maintaining high quality and performance standards. This is an example resume to showcase the capabilities of the open-source LaTeX CV generator, \href{https://github.com/sinaatalay/rendercv}{RenderCV}. A substantial part of the content is taken from \href{https://www.careercup.com/resume}{here}, where a \textit{clean and tidy CV} pattern is proposed by \textbf{Gayle L. McDowell}.
-\end{changemargin}
-% --------------------------------------------------------------- SUMMARY ---------------------------------------------------------------- %
-
-% --------------------------------------------------------------- EDUCATION -------------------------------------------------------------- %
-\section{Education}
-
-\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
-  \textbf{ESGIS Bénin}, Bachelor's degree in Computer Science
-
-  \vspace{0.10 cm}
-
-  \begin{highlights}
-    \item \textbf{Coursework:} Software Foundations, Computer Architecture, Algorithms, Comparison of Learning Algorithms, Computational Theory.
-    \item \textbf{GPA:} 3.0/4.0 (\href{https://example.com}{Transcript})
-  \end{highlights}
-  &
-  Sept. 2020 to July 2023
-\end{tabularx}
-% --------------------------------------------------------------- EDUCATION -------------------------------------------------------------- %
+\begin{onecolentry}
+  {
+    As a passionate developer, I design high-performance, user-centric applications. My solid technical expertise enables me to manage complex projects with agility. Curious and creative, I enjoy taking on technical challenges. My goal: innovative solutions that make a difference.
+  }
+\end{onecolentry}
 
 % --------------------------------------------------------------- EXPERIENCES ------------------------------------------------------------ %
 \section{Experiences}
 
-\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
-  \textbf{Apple Computer}, Software Engineer, Intern
+\begin{twocolentry}
+  {
+    \text{Aug. 2024 - Present}
+    \text{Cotonou, Bénin}
+  }
+  {
+    \hrefWithoutArrow{https://www.bftgroup.co/}{\textbf{\textcolor{black}{BFT Group}}}, Backend Developer
+    \begin{highlights}
+      \item Supported an existing codebase based on an open source Java project, understanding and adapting a complex architecture based on CQRS and Event Sourcing principles.
+      \item Developed specific functionalities for a core banking system, ensuring its customization and successful integration to meet the needs of local Decentralized Financial Systems.
+      \item Collaborated with cross-functional teams from Senegal and Cameroon to enhance system performance and reliability.
+      \item Participated in code reviews and contributed to the team's best practices for software development.
+    \end{highlights}
+  }
+\end{twocolentry}
 
-  \vspace{0.10 cm}
+\vspace{0.3 cm}
 
-  \begin{highlights}
-    \item Reduced time to render the user's buddy list by 75\% by implementing a prediction algorithm.
-    \item Implemented iChat integration with OS X Spotlight Search by creating a tool that extracts metadata from saved chat transcripts and provides metadata to a system-wide search database.
-    \item Redesigned chat file format and implemented backward compatibility for search.
-  \end{highlights}
-  &
-  CA, USA
+\begin{twocolentry}
+  {
+    \text{Nov. 2023 - Jul. 2024}
+    \text{Cotonou, Bénin}
+  }
+  {
+    \hrefWithoutArrow{https://www.agencebenco.com/}{\textbf{\textcolor{black}{Agence Benco}}}, Full Stack Web Developer
+    \begin{highlights}
+      \item Key role as main contributor to the development of \hrefWithoutArrow{https://www.passmi.africa/}{PassMi}, a comprehensive ticketing system designed to streamline the creation and management of event tickets. The solution included features such as real-time statistics tracking and ticket scanning.
+      \item Coordination of various projects, including a portfolio site for a client, a showcase website for a company selling petroleum products, and other customized digital solutions.
+      \item Active participation in code reviews, ensuring compliance with development best practices.
+    \end{highlights}
+  }
+\end{twocolentry}
 
-  June 2004 to Aug. 2004
+\vspace{0.3 cm}
 
-  2 months
-\end{tabularx}
+\begin{twocolentry}
+  {
+    \text{Dec. 2022 - Mar. 2023}
+    \text{Cotonou, Bénin}
+  }
+  {
+    \hrefWithoutArrow{https://tec-sarl.com/}{\textbf{\textcolor{black}{TEC SARL}}}, Full Stack Web Developer (Intern)
+    \begin{highlights}
+      \item Active contribution to internal projects, notably Monetic and Tec-ticket, in collaboration with multidisciplinary teams.
+      \item Development of a management application for blood collection and donation centers, enabling tracking of blood stocks, donors, and beneficiaries.
+    \end{highlights}
+  }
+\end{twocolentry}
 
-\vspace{0.4 cm}
-\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
-  \textbf{Microsoft Corporation}, Lead Student Ambassador
+% --------------------------------------------------------------- EDUCATION -------------------------------------------------------------- %
+\section{Education}
 
-  \vspace{0.10 cm}
+\begin{twocolentry}
+  {
+    \text{Sep. 2024 - Present}
+    \text{Cotonou, Bénin}
+  }
+  {
+    \hrefWithoutArrow{https://www.esgis.bj/}{\textbf{\textcolor{black}{ESGIS Bénin}}}, Master in Computer Science - \textbf{Option Software Engineering}
+    \begin{highlights}
+      \item Studying for a Master's degree in Computer Science at ESGIS Benin, I'm specializing in software architecting. My training will enable me to master software engineering and modern programming paradigms, such as microservices architecture, TDD, DevOps, and Cloud Computing.
+      \item Engaging in practical projects to apply theoretical knowledge and enhance coding skills.
+    \end{highlights}
+  }
+\end{twocolentry}
 
-  \begin{highlights}
-    \item Promoted to Lead Student Ambassador in the Fall of 2004, supervised 10 - 15 Student Ambassadors.
-    \item Created and taught a computer science course, CSE 099: Software Design and Development.
-  \end{highlights}
-  &
-  WA, USA
+\vspace{0.3 cm}
 
-  Sept. 2003 to Apr. 2005
+\begin{twocolentry}
+  {
+    \text{Sep. 2019 - Jul. 2023}
+    \text{Cotonou, Bénin}
+  }
+  {
+    \hrefWithoutArrow{https://www.esgis.bj/}{\textbf{\textcolor{black}{ESGIS Bénin}}}, Bachelor's in Computer Science - \textbf{Option Software Engineering}
+    \begin{highlights}
+      \item Diplômé avec succès du programme de licence en informatique à l'ESGIS Bénin,
+      acquérant des bases solides en principes de génie logiciel et fondamentaux de
+      l'informatique.
+      \item Activement impliqué dans des activités parascolaires, notamment en dirigeant le Club
+      des Développeurs Web et Mobile, où j'ai favorisé la collaboration entre pairs et organisé
+      des ateliers et des événements pour améliorer les compétences.
+    \end{highlights}
+  }
+\end{twocolentry}
 
-  1 year 7 months
-\end{tabularx}
+% --------------------------------------------------------------- CERTIFICATIONS --------------------------------------------------------- %
+\section{Certifications}
 
-\vspace{0.4 cm}
-\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
-  \textbf{Freelance}, Head Teaching Assistant
+\begin{samepage}
+  \begin{twocolentry}
+    {
+      \text{Oct. 2024}
+    }
+    {
+      \hrefWithoutArrow{https://www.linkedin.com/learning/certificates/3641196a6d114fc22ee9ee4694f40736c055b190dc9902d28be4a59da62a29de}{\textbf{\textcolor{black}{Agile Project Management Professional}}}, \hrefWithoutArrow{https://atlassian.com}{\textcolor{black}{Atlassian}}
 
-  \vspace{0.10 cm}
+      \begin{highlights}
+      \item Formation approfondie aux méthodologies Agile Scrum, couvrant la gestion de projet, les meilleures pratiques et les outils Atlassian (Jira, Confluence).
+      \item Maîtrise des techniques de planification sprint, gestion des backlog et optimisation de la productivité d'équipe.
+      \end{highlights}
+    }
+  \end{twocolentry}
 
-  \begin{highlights}
-    \item Implemented a user interface for the VS open file switcher (ctrl-tab) and extended it to tool windows.
-    \item Created a service to provide gradient across VS and VS add-ins. Optimized service via caching.
-    \item Programmer Productivity Research Center (Summers 2001, 2002)
-    \item Built app to compute the similarity of all methods in a code base, reduced time from $\mathcal{O}(n^2)$ to $\mathcal{O}(n \log n)$.
-    \item Created a test case generation tool that creates random XML docs from XML Schema.
-  \end{highlights}
-  &
-  PA, USA
+  \vspace{0.3 cm}
 
-  Oct. 2001 to May 2005
+  \begin{twocolentry}
+    {
+      \text{Nov. 2023}
+    }
+    {
+      \textbf{\textcolor{black}{Back-End Software Engineer}}, \hrefWithoutArrow{https://sourcemind.com}{\textcolor{black}{Sourcemind}}
 
-  3 years 7 months
-\end{tabularx}
-
-\vspace{0.4 cm}
-\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
-  \textbf{TEC SARL}, Software Engineer, Intern
-
-  \vspace{0.10 cm}
-
-  \begin{highlights}
-    \item Led the development of a comprehensive product documentation site using.
-  \end{highlights}
-  &
-  Cotonou, Bénin
-
-  Dec. 2022 to Apr. 2023
-
-  5 months
-\end{tabularx}
-% --------------------------------------------------------------- EXPERIENCES ------------------------------------------------------------ %
-
-% --------------------------------------------------------------- PUBLICATIONS ----------------------------------------------------------- %
-\section{Publications}
-
-\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm} R{4.1 cm}}
-  \textbf{Magneto-Thermal Thin Shell Approximation for 3D Finite Element Analysis of No-Insulation Coils}
-
-  \vspace{0.10 cm}
-
-  \mbox{A. Smith}, \mbox{\textbf{\textit{J. Doe}}}, \mbox{J. Derry}, \mbox{H. Tom}, \mbox{A. Andsurname}
-
-  \vspace{0.10 cm}
-
-  \href{https://doi.org/10.1109/TASC.2023.3340648}{10.1109/TASC.2023.3340648} () &
-  Jan. 2004
-\end{tabularx}
-% --------------------------------------------------------------- PUBLICATIONS ----------------------------------------------------------- %
+      \begin{highlights}
+        \item Programme intensif de 24 semaines, axé sur l'ingénierie back-end avec Java et les compétences liées à l'industrie informatique. Organisé par \hrefWithoutArrow{https://sourcemind.com/benin}{SourceMind} en collaboration avec \hrefWithoutArrow{https://webbfontaine.com}{Webb Fontaine}.
+        \item \href{https://drive.google.com/file/d/1p2F7vVcioV4jVB-sIhdQ14Cp2n9rPnu-/view}{Certificat}
+      \end{highlights}
+    }
+  \end{twocolentry}
+\end{samepage}
 
 % --------------------------------------------------------------- PROJECTS --------------------------------------------------------------- %
-\section{Projects}
+\section{Projets}
 
-\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
-  \textbf{Multi-User Drawing Tool}
-
-  \vspace{0.10 cm}
-
-  \begin{highlights}
-    \item Developed an electronic classroom where multiple users can view and simultaneously draw on a "chalkboard" with each person's edits synchronized.
-    \item Used C++ and MFC.
-  \end{highlights}
-  &
-
-
-  Jan. 2004
-\end{tabularx}
+\begin{twocolentry}
+  {
+    \href{https://www.passmi.africa/}{passmi.africa}
+  }
+  {
+    \textbf{Passmi}
+    \begin{highlights}
+      \item Developed an electronic classroom where multiple users can simultaneously view and draw on a "chalkboard" with each person's edits synchronized
+      \item Tools Used: C++, MFC
+    \end{highlights}
+  }
+\end{twocolentry}
 
 \vspace{0.2 cm}
-\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
-  \textbf{Synchronized Calendar}
 
-  \vspace{0.10 cm}
-
-  \begin{highlights}
-    \item Developed a desktop calendar with globally shared and synchronized calendars, allowing users to schedule meetings with other users.
-    \item Used C\#.NET, SQL, and XML.
-  \end{highlights}
-  &
-
-
-  2003 to 2004
-\end{tabularx}
-
-\vspace{0.2 cm}
-\begin{tabularx}{\textwidth-0.4 cm-0.13cm}{K{0.2 cm}R{4.1 cm}}
-  \textbf{Operating System}
-
-  \vspace{0.10 cm}
-
-  \begin{highlights}
-    \item Developed a UNIX-style OS with a scheduler, file system, text editor, and calculator.
-    \item Used C.
-  \end{highlights}
-  &
-
-
-  Jan. 2002
-\end{tabularx}
-% --------------------------------------------------------------- PROJECTS --------------------------------------------------------------- %
-
-% --------------------------------------------------------------- ADDITIONAL EXPERIENCES ------------------------------------------------- %
-\section{Additional Experiences}
-
-\begingroup\leftskip=0.2 cm
-\advance\csname @rightskip\endcsname 0.2 cm
-\advance\rightskip 0.2 cm
-
-\textbf{Instructor (2003 - 2005):} Taught two full-credit Computer Science courses. \par\endgroup
+\begin{twocolentry}
+  {
+    \href{https://oomioo.vercel.app/}{oomioo.vercel.app}
+  }
+  {
+    \textbf{Oomioo}
+    \begin{highlights}
+      \item Developed a desktop calendar with globally shared and synchronized calendars, allowing users to schedule meetings with other users
+      \item Tools Used: C\#, .NET, SQL, XML
+    \end{highlights}
+  }
+\end{twocolentry}
 
 \vspace{0.2 cm}
-\begingroup\leftskip=0.2 cm
-\advance\csname @rightskip\endcsname 0.2 cm
-\advance\rightskip 0.2 cm
 
-\textbf{Third Prize, Senior Design Projects:} Awarded 3rd prize for a synchronized calendar project out of 100 projects. \par\endgroup
-% --------------------------------------------------------------- ADDITIONAL EXPERIENCES ------------------------------------------------- %
+\begin{twocolentry}
+  {
+    \text{Jan 2002}
+  }
+  {
+    \textbf{Custom Operating System}
+    \begin{highlights}
+      \item Built a UNIX-style OS with a scheduler, file system, text editor, and calculator
+      \item Tools Used: C
+    \end{highlights}
+  }
+\end{twocolentry}
 
+% ----------------------------------------------------------- HARD SKILLS ---------------------------------------------------------------- %
 \section{Technical skills}
 
-\begingroup\leftskip=0.2 cm
-\advance\csname @rightskip\endcsname 0.2 cm
-\advance\rightskip 0.2 cm
-
-\textbf{Programming languages:} Java / Kotlin, Python, Javascript / Typescript, PHP  \par\endgroup
-
-\vspace{0.2 cm}
-\begingroup\leftskip=0.2 cm
-\advance\csname @rightskip\endcsname 0.2 cm
-\advance\rightskip 0.2 cm
-
-\textbf{Frameworks and libraries:} Visual Studio, Microsoft SQL Server, Eclipse, XCode, Interface Builder \par\endgroup
+\begin{onecolentry}
+  {
+    \textbf{Programming languages:} Java (Kotlin), JavaScript (Typescript), Python, SQL, HTML, CSS
+  }
+\end{onecolentry}
 
 \vspace{0.2 cm}
-\begingroup\leftskip=0.2 cm
-\advance\csname @rightskip\endcsname 0.2 cm
-\advance\rightskip 0.2 cm
 
-\textbf{Tools and platforms:} Git \& Github, Docker, AWS, Jira, Notion, Figma, Slack \par\endgroup
+\begin{onecolentry}
+  {
+    \textbf{Frameworks \& libraries:} Spring Boot, React (Next.js), Angular, NestJS, Django
+  }
+\end{onecolentry}
+
+\vspace{0.2 cm}
+
+\begin{onecolentry}
+  {
+    \textbf{Platforms \& tools:} Git \& GitHub, Docker, Jira, Confluence, Figma, Amazon Web Services (AWS)
+  }
+\end{onecolentry}
+
+% ----------------------------------------------------------- SOFT SKILLS ---------------------------------------------------------------- %
+\section{Soft skills}
+
+\begin{onecolentry}
+  Pensée critique et résolution de problèmes, communication effective, leadership collaboratif.
+
+  Esprit d'équipe, agilité et ouverture d'esprit, capacité d'adaptation aux défis technologiques et organisationnels.
+\end{onecolentry}
+
+% ----------------------------------------------------------- INTERESTS ----------------------------------------------------------------- %
+\section{Interests}
+
+\begin{onecolentry}
+  DevSecOps, Conception de systèmes résilients, IA, Développement mobile, Certifications AWS, Data Engineering, Clean Code, Data Science, Musique.
+\end{onecolentry}
 
 \end{document}
