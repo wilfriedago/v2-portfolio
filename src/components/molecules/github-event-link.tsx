@@ -195,7 +195,7 @@ export function GitHubEventLink({ event }: { event: GitHubEvent }) {
           event={event}
           icon={GitPullRequestIcon}
           text={t('pull-request-review-thread-event', {
-            action: event.payload.action,
+            action: event.payload.action!,
             repoName: event.repo.name
           })}
         />
@@ -222,8 +222,8 @@ export function GitHubEventLink({ event }: { event: GitHubEvent }) {
           event={event}
           icon={CommentIcon}
           text={t('issue-comment-event', {
-            title: event.payload.issue?.title,
-            number: event.payload.issue?.number
+            title: event.payload.issue!.title,
+            number: event.payload.issue!.number
           })}
         />
       )
@@ -292,8 +292,9 @@ export function GitHubEventLink({ event }: { event: GitHubEvent }) {
           event={event}
           icon={Icon}
           text={t('issue-event', {
-            action,
-            title: event.payload.issue?.title,
+            action: action!,
+            title: event.payload.issue!.title,
+            number: event.payload.issue!.number,
             repoName: event.repo.name
           })}
         />

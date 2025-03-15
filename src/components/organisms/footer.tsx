@@ -86,12 +86,9 @@ export function Footer({ className, ...props }: FooterProps) {
                       {t.rich('credits', {
                         a: (children) => {
                           const linkSlug = slugify(children?.toString())
-                          // @ts-expect-error: HACK: this is a hack to get the title and href from the translation
-                          const title = t(`links.credits.${linkSlug}.title`)
-                          // @ts-expect-error: HACK: this is a hack to get the title and href from the translation
-                          const href = t(`links.credits.${linkSlug}.href`)
+
                           return (
-                            <Link title={title} href={href} className="underline">
+                            <Link title={t(`links.credits.${linkSlug}.title`)} href={t(`links.credits.${linkSlug}.href`)} className="underline">
                               {children}
                             </Link>
                           )
