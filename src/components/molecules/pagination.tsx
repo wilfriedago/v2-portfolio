@@ -99,7 +99,7 @@ export function Pagination({
   return (
     <nav aria-label={t('title')} className={cx('flex items-center md:justify-between md:border-t md:border-zinc-100 md:dark:border-zinc-700/40', className)} {...props}>
       <p className="hidden text-sm md:block">
-        {t('details', { firstItemPerPage, lastItemPerPage, totalItems, collections: collections! })}
+        {t('details', { firstItemPerPage, lastItemPerPage, totalItems, collections: collections ?? '' })}
       </p>
       <div className="flex items-center">
         <Button
