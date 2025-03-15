@@ -60,7 +60,9 @@
         "loading": "Loading...",
         "please-wait": "Please wait...",
         "recently-played": "Recently Played",
-        "unknown-error": "We do no know what happened, but we are working on it."
+        "unknown-album": "Unknown album",
+        "unknown-error": "We do no know what happened, but we are working on it.",
+        "unknown-track": "Unknown track"
       },
       "pagination": {
         "details": "Showing {firstItemPerPage} to {lastItemPerPage} of {totalItems} {collections}.",

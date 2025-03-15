@@ -60,7 +60,9 @@
         "loading": "Chargement...",
         "please-wait": "S'il vous plaît, attendez...",
         "recently-played": "Joué récemment",
-        "unknown-error": "Nous ne savons pas ce qui s'est passé, mais nous y travaillons."
+        "unknown-album": "",
+        "unknown-error": "Nous ne savons pas ce qui s'est passé, mais nous y travaillons.",
+        "unknown-track": ""
       },
       "pagination": {
         "details": "Affichage de {firstItemPerPage} à {lastItemPerPage} sur {totalItems} {collections}.",
