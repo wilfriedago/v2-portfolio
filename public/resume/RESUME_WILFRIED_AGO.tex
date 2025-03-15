@@ -150,6 +150,18 @@
 \renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
 
 \begin{document}
+% Documentation for the custom \AND command:
+%
+% The \AND command creates a reliable space by using repeating leader
+% elements derived from a pre-saved box (\ANDbox). Its mechanism involves:
+%   - Removing any unwanted space before insertion (using \unskip).
+%   - Inserting leaders that reproduce the content of \ANDbox across the available space.
+%   - Ignoring subsequent spaces (using \ignorespaces) to avoid extra spacing issues.
+%
+% This clean implementation ensures consistent spacing in contexts where inline
+% elements need uniform separation. Consider adding example usage to clarify its intent.
+%
+% <!-- This is an auto-generated comment by CodeRabbit -->
 \newcommand{\AND}{\unskip
   \cleaders\copy\ANDbox\hskip\wd\ANDbox
   \ignorespaces
@@ -292,8 +304,8 @@
       \hrefWithoutArrow{https://www.linkedin.com/learning/certificates/3641196a6d114fc22ee9ee4694f40736c055b190dc9902d28be4a59da62a29de}{\textbf{\textcolor{black}{Agile Project Management Professional}}}, \hrefWithoutArrow{https://atlassian.com}{\textcolor{black}{Atlassian}}
 
       \begin{highlights}
-      \item Formation approfondie aux méthodologies Agile Scrum, couvrant la gestion de projet, les meilleures pratiques et les outils Atlassian (Jira, Confluence).
-      \item Maîtrise des techniques de planification sprint, gestion des backlog et optimisation de la productivité d'équipe.
+      \item In-depth training in Agile Scrum methodologies, covering project management, best practices and Atlassian tools (Jira, Confluence).
+      \item Mastery of sprint planning techniques, backlog management and team productivity optimization.
       \end{highlights}
     }
   \end{twocolentry}
@@ -308,8 +320,8 @@
       \textbf{\textcolor{black}{Back-End Software Engineer}}, \hrefWithoutArrow{https://sourcemind.com}{\textcolor{black}{Sourcemind}}
 
       \begin{highlights}
-        \item Programme intensif de 24 semaines, axé sur l'ingénierie back-end avec Java et les compétences liées à l'industrie informatique. Organisé par \hrefWithoutArrow{https://sourcemind.com/benin}{SourceMind} en collaboration avec \hrefWithoutArrow{https://webbfontaine.com}{Webb Fontaine}.
-        \item \href{https://drive.google.com/file/d/1p2F7vVcioV4jVB-sIhdQ14Cp2n9rPnu-/view}{Certificat}
+      \item Intensive 24-week program focused on back-end engineering with Java and IT industry skills. Organized by \hrefWithoutArrow{https://sourcemind.com/benin}{SourceMind} in collaboration with \hrefWithoutArrow{https://webbfontaine.com}{Webb Fontaine}.
+      \item \href{https://drive.google.com/file/d/1p2F7vVcioV4jVB-sIhdQ14Cp2n9rPnu-/view}{Certificate}
       \end{highlights}
     }
   \end{twocolentry}
@@ -350,9 +362,8 @@
 
 \begin{twocolentry}
   {
-    \text{Jan 2002}
-  }
-  {
+    \text{Jan 2020}
+    } {
     \textbf{Custom Operating System}
     \begin{highlights}
       \item Built a UNIX-style OS with a scheduler, file system, text editor, and calculator
