@@ -38,7 +38,8 @@ export default antfu(
       markdown: 'prettier',
       prettierOptions: {
         printWidth: 150,
-        trailingComma: 'none'
+        trailingComma: 'none',
+        plugins: ['prettier-plugin-tailwindcss']
       }
     },
     stylistic: {

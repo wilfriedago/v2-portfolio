@@ -1,6 +1,6 @@
 /* Headings */
 h1 {
-  @apply text-3xl font-extrabold leading-tight sm:text-5xl;
+  @apply text-3xl leading-tight font-extrabold sm:text-5xl;
 }
 
 h2 {
@@ -54,7 +54,7 @@ small {
 }
 
 p {
-  @apply text-pretty break-words text-base;
+  @apply text-base text-pretty break-words;
 
   color: var(--tw-body);
 }
@@ -154,7 +154,7 @@ hr {
   @apply -mt-4 flex w-full flex-col gap-4;
 
   h2 {
-    @apply mb-1 mt-6 text-xl font-bold sm:text-3xl;
+    @apply mt-6 mb-1 text-xl font-bold sm:text-3xl;
   }
 
   h3 {
@@ -185,12 +185,12 @@ hr {
 
   /* Headings and paragraphs margin */
   h1 {
-    @apply mb-1.5 mt-8;
+    @apply mt-8 mb-1.5;
   }
 
   h3,
   h4 {
-    @apply mb-0.5 mt-4;
+    @apply mt-4 mb-0.5;
   }
 
   h5,
@@ -253,7 +253,7 @@ hr {
   }
 
   [data-rehype-pretty-code-figure] pre code {
-    @apply grid min-w-full break-words rounded-none border-0 bg-transparent p-0;
+    @apply grid min-w-full rounded-none border-0 bg-transparent p-0 break-words;
 
     counter-reset: line;
   }
@@ -261,7 +261,7 @@ hr {
   [data-rehype-pretty-code-title] {
     @apply rounded-t-md border border-zinc-500/15 dark:border-zinc-100/5;
     @apply bg-zinc-500/5 dark:bg-zinc-100/5;
-    @apply mb-0 mt-0 px-3 py-1 text-start font-mono text-xs;
+    @apply mt-0 mb-0 px-3 py-1 text-start font-mono text-xs;
   }
 
   [data-rehype-pretty-code-title] + pre {
@@ -274,7 +274,7 @@ hr {
     @apply my-3 rounded-md p-4 font-normal;
 
     img {
-      @apply mb-2 mt-4;
+      @apply mt-4 mb-2;
     }
 
     p:not(:last-child, :first-child) {
@@ -302,7 +302,7 @@ hr {
   }
 
   * figure {
-    @apply mb-0 mt-1.5;
+    @apply mt-1.5 mb-0;
   }
 
   ul,
