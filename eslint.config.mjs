@@ -4,8 +4,6 @@ import antfu from '@antfu/eslint-config'
 // @ts-expect-error missing types
 import next from '@next/eslint-plugin-next'
 import vitest from '@vitest/eslint-plugin'
-// @ts-expect-error missing types
-import checkFile from 'eslint-plugin-check-file'
 import i18next from 'eslint-plugin-i18next'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import noSecrets from 'eslint-plugin-no-secrets'
@@ -101,7 +99,7 @@ export default antfu(
       }],
 
       // Unicorn rules
-      'unicorn/filename-case': 'off', // Allow using any filename case
+      'unicorn/filename-case': ['error', { case: 'kebabCase', ignore: ['README.md'] }],
       'unicorn/no-null': 'off', // Allow using `null` keyword
 
       // Import rules
@@ -220,17 +218,6 @@ export default antfu(
     rules: {
       'no-secrets/no-secrets': ['warn', { tolerance: 4.3 }],
       'no-secrets/no-pattern-match': 'warn'
-    }
-  },
-
-  // Check file
-  {
-    name: 'check-file',
-    files: ['src/**/*'],
-    plugins: { 'check-file': checkFile },
-    rules: {
-      'check-file/filename-naming-convention': ['error', { '**': 'KEBAB_CASE' }, { ignoreMiddleExtensions: true }],
-      'check-file/folder-naming-convention': ['error', { '**/!((pages)|(routes))': 'KEBAB_CASE' }]
     }
   },
 
