@@ -99,7 +99,7 @@ export default antfu(
       }],
 
       // Unicorn rules
-      'unicorn/filename-case': ['error', { case: 'kebabCase', ignore: ['README.md'] }],
+      'unicorn/filename-case': ['error', { case: 'kebabCase', ignore: ['README.md', 'ARCHITECTURE.md', 'CODE_OF_CONDUCT.md', 'CONTRIBUTING.md', 'SECURITY.md'] }],
       'unicorn/no-null': 'off', // Allow using `null` keyword
 
       // Import rules
