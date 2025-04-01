@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 import useSWR from 'swr'
 
-import { ROUTES } from '@/constants'
+import { ROUTES } from '~/constants'
 
 import { Link, Tooltip, TooltipContent, TooltipTrigger } from '../atoms'
 

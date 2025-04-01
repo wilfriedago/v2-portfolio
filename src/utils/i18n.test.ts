@@ -2,8 +2,8 @@ import { cookies, headers } from 'next/headers'
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { SUPPORTED_LOCALES } from '@/configs/i18n'
-import { getLocaleFromCookies, getLocaleFromHeaders, resolveLocale, setLocaleCookie, validateLocale } from '@/utils/i18n'
+import { SUPPORTED_LOCALES } from '~/configs/i18n'
+import { getLocaleFromCookies, getLocaleFromHeaders, resolveLocale, setLocaleCookie, validateLocale } from '~/utils/i18n'
 
 vi.mock('next/headers', () => ({
   headers: vi.fn(),

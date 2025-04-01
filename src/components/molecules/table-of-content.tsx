@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 
 import type { Article } from 'contents'
 
-import { cx } from '@/utils/cx'
+import { cx } from '~/utils/cx'
 
 import { Link } from '../atoms'
 

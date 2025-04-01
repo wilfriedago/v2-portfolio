@@ -5,8 +5,8 @@ import { Fragment } from 'react'
 import { useTranslations } from 'next-intl'
 import useSWR from 'swr'
 
-import { ROUTES } from '@/constants'
-import { cx } from '@/utils/cx'
+import { ROUTES } from '~/constants'
+import { cx } from '~/utils/cx'
 
 import { Image, Link } from '../atoms'
 import { BarsLoading, BarsPlaying } from '../atoms/icons'

@@ -1,12 +1,12 @@
 import { format } from 'date-fns'
 import { useTranslations } from 'next-intl'
 
-import { Image, Link } from '@/components/atoms'
-import { BriefcaseIcon } from '@/components/atoms/icons'
-import { FlipWords } from '@/components/molecules'
-import { CodingActivity, GithubActivity, MusicActivity } from '@/components/organisms'
-import { EXPERIENCES, METADATA, PAGES, SKILLS, SOCIAL_LINKS } from '@/constants'
-import { getMetadata } from '@/utils/metadata'
+import { Image, Link } from '~/components/atoms'
+import { BriefcaseIcon } from '~/components/atoms/icons'
+import { FlipWords } from '~/components/molecules'
+import { CodingActivity, GithubActivity, MusicActivity } from '~/components/organisms'
+import { EXPERIENCES, METADATA, PAGES, SKILLS, SOCIAL_LINKS } from '~/constants'
+import { getMetadata } from '~/utils/metadata'
 
 export async function generateMetadata({ params, searchParams }: NextPageProps) {
   return getMetadata({

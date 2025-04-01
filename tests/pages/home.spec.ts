@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-import { PAGES } from '@/constants'
+import { PAGES } from '~/constants'
 
 test('has title', async ({ page }) => {
   await page.goto(PAGES.HOME)

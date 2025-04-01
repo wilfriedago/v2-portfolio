@@ -13,7 +13,7 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "paths": {
-      "@/*": ["./src/*"],
+      "~/*": ["./src/*"],
       "contents": ["./.velite/index"]
     },
     "resolveJsonModule": true,

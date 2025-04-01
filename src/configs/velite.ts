@@ -3,12 +3,12 @@ import { fileURLToPath } from 'node:url'
 
 import { defineCollection, s } from 'velite'
 
-import { METADATA, PAGES, ROUTES } from '@/constants'
-import { getTodayUTC } from '@/utils/date'
-import { generateOgToken } from '@/utils/og'
-import { timestamp } from '@/utils/schema'
-import { parseAuthor } from '@/utils/string'
-import { getURL } from '@/utils/url'
+import { METADATA, PAGES, ROUTES } from '~/constants'
+import { getTodayUTC } from '~/utils/date'
+import { generateOgToken } from '~/utils/og'
+import { timestamp } from '~/utils/schema'
+import { parseAuthor } from '~/utils/string'
+import { getURL } from '~/utils/url'
 
 // Get the current file's directory
 const __filename = fileURLToPath(import.meta.url)

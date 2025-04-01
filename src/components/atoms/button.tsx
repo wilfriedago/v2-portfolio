@@ -1,7 +1,7 @@
 import { Slot } from '@radix-ui/react-slot'
 import { tv, type VariantProps } from 'tailwind-variants'
 
-import { cx } from '@/utils/cx'
+import { cx } from '~/utils/cx'
 
 const buttonVariants = tv({
   base: 'inline-flex cursor-pointer items-center justify-center gap-2 rounded-md px-3 py-2 text-sm outline-offset-2 transition active:transition-none disabled:cursor-not-allowed disabled:opacity-50',

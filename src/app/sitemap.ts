@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next'
 
-import { PAGES } from '@/constants'
-import { getAllArticles } from '@/features/articles/services'
-import { getURL } from '@/utils/url'
+import { PAGES } from '~/constants'
+import { getAllArticles } from '~/modules/articles/services'
+import { getURL } from '~/utils/url'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { items: articles } = getAllArticles({ itemsPerPage: 100 })

@@ -3,10 +3,10 @@ import { type NextRequest, NextResponse } from 'next/server'
 import { articles } from 'contents'
 import { type Author, Feed } from 'feed'
 
-import { Mdx } from '@/components/atoms'
-import { METADATA, PAGES, ROUTES } from '@/constants'
-import { getYear } from '@/utils/date'
-import { getURL } from '@/utils/url'
+import { Mdx } from '~/components/atoms'
+import { METADATA, PAGES, ROUTES } from '~/constants'
+import { getYear } from '~/utils/date'
+import { getURL } from '~/utils/url'
 
 const feedFormats = new Set(['rss.xml', 'atom.xml', 'feed.json'])
 

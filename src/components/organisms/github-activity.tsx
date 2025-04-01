@@ -4,7 +4,7 @@ import type { RestEndpointMethodTypes } from '@octokit/rest'
 import { useTranslations } from 'next-intl'
 import useSWR from 'swr'
 
-import { ROUTES } from '@/constants'
+import { ROUTES } from '~/constants'
 
 import { GitHubEventLink } from '../molecules'
 

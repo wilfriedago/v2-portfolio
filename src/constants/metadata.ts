@@ -14,7 +14,7 @@ import {
   TailwindIcon,
   TypescriptIcon,
   VitestIcon
-} from '@/components/atoms/icons'
+} from '~/components/atoms/icons'
 
 /** Site metadata */
 export const METADATA = {

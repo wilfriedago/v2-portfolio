@@ -2,8 +2,8 @@
 
 import { usePathname } from 'next/navigation'
 
-import { METADATA, PAGES } from '@/constants'
-import { cx } from '@/utils/cx'
+import { METADATA, PAGES } from '~/constants'
+import { cx } from '~/utils/cx'
 
 import { Image, Link } from '../atoms'
 

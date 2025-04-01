@@ -1,12 +1,12 @@
 import { useTranslations } from 'next-intl'
 
-import { Link } from '@/components/atoms'
-import { ArrowLongRightIcon } from '@/components/atoms/icons'
-import { Newsletter } from '@/components/molecules'
-import { PAGES, SOCIAL_LINKS } from '@/constants'
-import { ArticleCard } from '@/features/articles/components'
-import { getAllArticles } from '@/features/articles/services'
-import { getMetadata } from '@/utils/metadata'
+import { Link } from '~/components/atoms'
+import { ArrowLongRightIcon } from '~/components/atoms/icons'
+import { Newsletter } from '~/components/molecules'
+import { PAGES, SOCIAL_LINKS } from '~/constants'
+import { ArticleCard } from '~/modules/articles/components'
+import { getAllArticles } from '~/modules/articles/services'
+import { getMetadata } from '~/utils/metadata'
 
 export async function generateMetadata({ params, searchParams }: NextPageProps) {
   return getMetadata({

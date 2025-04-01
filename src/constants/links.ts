@@ -1,4 +1,4 @@
-import { GithubIcon, InstagramIcon, LinkedInIcon, XIcon } from '@/components/atoms/icons'
+import { GithubIcon, InstagramIcon, LinkedInIcon, XIcon } from '~/components/atoms/icons'
 
 /** Social media links */
 export const SOCIAL_LINKS = [

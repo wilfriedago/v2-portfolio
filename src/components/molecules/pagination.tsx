@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 
-import { cx } from '@/utils/cx'
-import type { PaginateMetadata } from '@/utils/paginate'
+import { cx } from '~/utils/cx'
+import type { PaginateMetadata } from '~/utils/paginate'
 
 import { Button } from '../atoms'
 import { ArrowLeftIcon, ArrowRightIcon } from '../atoms/icons'

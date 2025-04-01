@@ -1,7 +1,7 @@
 import { Buffer } from 'node:buffer'
 import querystring from 'node:querystring'
 
-import { endpoints, SPOTIFY_ERROR_CODE } from '@/configs/spotify'
+import { endpoints, SPOTIFY_ERROR_CODE } from '~/configs/spotify'
 
 const clientId = process.env['SPOTIFY_CLIENT_ID'] ?? ''
 const clientSecret = process.env['SPOTIFY_CLIENT_SECRET'] ?? ''

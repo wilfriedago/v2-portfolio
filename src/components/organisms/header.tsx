@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 
-import { PAGES } from '@/constants'
-import { cx } from '@/utils/cx'
+import { PAGES } from '~/constants'
+import { cx } from '~/utils/cx'
 
 import { Logo, Navbar, ThemeSwitch } from '../molecules'
 

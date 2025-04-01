@@ -1,14 +1,14 @@
-import '@/styles/tailwind.css'
+import '~/styles/tailwind.css'
 
 import type { Metadata, Viewport } from 'next'
 
 import { getLocale, getTranslations } from 'next-intl/server'
 
-import { Button, Link } from '@/components/atoms'
-import { GridPattern } from '@/components/molecules'
-import { Footer, Header } from '@/components/organisms'
-import { METADATA } from '@/constants'
-import { cx } from '@/utils/cx'
+import { Button, Link } from '~/components/atoms'
+import { GridPattern } from '~/components/molecules'
+import { Footer, Header } from '~/components/organisms'
+import { METADATA } from '~/constants'
+import { cx } from '~/utils/cx'
 
 import { IBMPlexMono, IBMPlexSerif, Inter } from './fonts'
 import Providers from './providers'

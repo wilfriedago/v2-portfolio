@@ -2,7 +2,7 @@
 
 import { Fallback, Image, Root } from '@radix-ui/react-avatar'
 
-import { cx } from '@/utils/cx'
+import { cx } from '~/utils/cx'
 
 export function Avatar({ ref, className, ...props }: React.ComponentProps<typeof Root>) {
   return (

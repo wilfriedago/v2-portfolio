@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
-import { METADATA, ROUTES } from '@/constants'
-import { getURL } from '@/utils/url'
+import { METADATA, ROUTES } from '~/constants'
+import { getURL } from '~/utils/url'
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
   return {

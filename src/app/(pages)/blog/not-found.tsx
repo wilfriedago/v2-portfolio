@@ -1,10 +1,10 @@
 import { useTranslations } from 'next-intl'
 
-import { Link } from '@/components/atoms'
-import { BackLink } from '@/components/molecules'
-import { PAGES } from '@/constants'
-import { TagBadge } from '@/features/tags/components'
-import { format } from '@/utils/date'
+import { Link } from '~/components/atoms'
+import { BackLink } from '~/components/molecules'
+import { PAGES } from '~/constants'
+import { TagBadge } from '~/modules/tags/components'
+import { format } from '~/utils/date'
 
 export default function ArticleNotFoundPage() {
   const t = useTranslations('pages.blog.not-found')

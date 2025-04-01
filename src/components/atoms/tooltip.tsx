@@ -1,6 +1,6 @@
 import { Content, Portal, Provider, Root, Trigger } from '@radix-ui/react-tooltip'
 
-import { cx } from '@/utils/cx'
+import { cx } from '~/utils/cx'
 
 export const TooltipProvider = Provider
 

@@ -1,11 +1,11 @@
 import { notFound } from 'next/navigation'
 
-import { Image, Link, Mdx } from '@/components/atoms'
-import { Avatar, AvatarFallback, AvatarImage, BackLink } from '@/components/molecules'
-import { PAGES } from '@/constants'
-import { getAllProjects, getProject } from '@/features/projects/services'
-import { format } from '@/utils/date'
-import { getMetadata } from '@/utils/metadata'
+import { Image, Link, Mdx } from '~/components/atoms'
+import { Avatar, AvatarFallback, AvatarImage, BackLink } from '~/components/molecules'
+import { PAGES } from '~/constants'
+import { getAllProjects, getProject } from '~/modules/projects/services'
+import { format } from '~/utils/date'
+import { getMetadata } from '~/utils/metadata'
 
 export function generateStaticParams() {
   const { items: projects } = getAllProjects({ itemsPerPage: 100 }) // Adjust limit based on expected maximum projects

@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next'
 
 import { getLocale } from 'next-intl/server'
 
-import { METADATA, PAGES } from '@/constants'
-import { getAllCategories } from '@/features/categories/services'
+import { METADATA, PAGES } from '~/constants'
+import { getAllCategories } from '~/modules/categories/services'
 
 const { siteName, siteShortName, description } = METADATA
 

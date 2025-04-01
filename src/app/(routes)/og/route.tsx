@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 import type { NextRequest } from 'next/server'
 
-import { getArticle } from '@/features/articles/services'
+import { getArticle } from '~/modules/articles/services'
 
 export const runtime = 'edge'
 export const revalidate = 86400 // 24h * 60m * 60s = 86400s = 1d

@@ -2,7 +2,7 @@
 
 import { cookies as getCookies, headers as getHeaders } from 'next/headers'
 
-import { COOKIE_NAME, DEFAULT_LOCALE, SUPPORTED_LOCALES } from '@/configs/i18n'
+import { COOKIE_NAME, DEFAULT_LOCALE, SUPPORTED_LOCALES } from '~/configs/i18n'
 
 /**
  * Validates and normalizes the provided locale string.

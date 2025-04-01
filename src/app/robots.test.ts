@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { METADATA } from '@/constants'
-import { getURL } from '@/utils/url'
+import { METADATA } from '~/constants'
+import { getURL } from '~/utils/url'
 
 import robots from './robots'
 

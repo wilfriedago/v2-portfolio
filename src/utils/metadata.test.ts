@@ -15,11 +15,11 @@ vi.mock('./url', () => ({
   getURL: (path: string) => `https://example.com${path}`
 }))
 
-vi.mock('@/configs/i18n', () => ({
+vi.mock('~/configs/i18n', () => ({
   SUPPORTED_LOCALES: ['en', 'fr', 'de']
 }))
 
-vi.mock('@/constants', () => ({
+vi.mock('~/constants', () => ({
   METADATA: {
     author: { name: 'John Doe', email: 'john@example.com', handle: '@johndoe' },
     blog: { title: 'My Blog' },

@@ -2,7 +2,7 @@ import type { AbstractIntlMessages } from 'next-intl'
 
 import { getRequestConfig } from 'next-intl/server'
 
-import { resolveLocale } from '@/utils/i18n'
+import { resolveLocale } from '~/utils/i18n'
 
 export const DEFAULT_LOCALE = 'en'
 
