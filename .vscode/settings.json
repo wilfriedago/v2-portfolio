@@ -208,7 +208,7 @@
   "i18n-ally.keepFulfilled": true,
   "i18n-ally.keystyle": "nested",
   "i18n-ally.localesPaths": [
-    "locales"
+    "src/locales"
   ],
   "i18n-ally.sortKeys": true,
   "i18n-ally.tabStyle": "space",

@@ -234,10 +234,37 @@
           "contact": "Contact me",
           "home": "Back to Blog"
         },
+        "contact": {
+          "link": "contact us",
+          "prefix": "If you believe this is an error, feel free to"
+        },
         "description": "Something went wrong and the article you're looking for couldn't be found. You can go back to the blog or contact me if you need help.",
+        "error-message": "Oops! It seems the article you're looking for doesn't exist or has been removed. But don't worry, we've got you covered!",
+        "explore-blog": "Explore other articles in our blog",
         "published-on": "Published on",
         "reading-time": "Reading time",
+        "suggested-articles": {
+          "first": {
+            "href": "/blog/how-to-get-started-with-our-platform",
+            "title": "How to Get Started with Our Platform"
+          },
+          "second": {
+            "href": "/blog/top-5-tips-for-success",
+            "title": "Top 5 Tips for Success"
+          },
+          "third": {
+            "href": "/blog/our-story",
+            "title": "The Story Behind Our Blog"
+          },
+          "title": "Suggested Articles"
+        },
         "title": "Once upon a time, an article went missing",
+        "use-search": "Use the search bar at the top to find specific topics.",
+        "visit-homepage": {
+          "link": "homepage",
+          "prefix": "Visit our",
+          "suffix": "for the latest updates."
+        },
         "word-count": "Word count"
       },
       "tags": {
