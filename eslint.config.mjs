@@ -3,12 +3,10 @@
 import antfu from '@antfu/eslint-config'
 // @ts-expect-error missing types
 import next from '@next/eslint-plugin-next'
-import vitest from '@vitest/eslint-plugin'
 import i18next from 'eslint-plugin-i18next'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import noSecrets from 'eslint-plugin-no-secrets'
 import playwright from 'eslint-plugin-playwright'
-// @ts-expect-error missing types
 import reactCompiler from 'eslint-plugin-react-compiler'
 import security from 'eslint-plugin-security'
 import sonarjs from 'eslint-plugin-sonarjs'
@@ -22,22 +20,21 @@ export default antfu(
         version: 'detect'
       }
     },
-    typescript: {
-      tsconfigPath: 'tsconfig.json',
-      overridesTypeAware: {
-        'ts/strict-boolean-expressions': 'off' // Disable strict boolean expressions
-      },
-      overrides: {
-        'ts/consistent-type-definitions': ['error', 'type'] // Use interface for type definitions
-      }
+    linterOptions: {
+      reportUnusedInlineConfigs: 'error',
+      reportUnusedDisableDirectives: 'error'
     },
     formatters: {
       css: 'prettier',
       markdown: 'prettier',
       prettierOptions: {
-        printWidth: 150,
-        trailingComma: 'none',
-        plugins: ['prettier-plugin-tailwindcss']
+        printWidth: 140,
+        trailingComma: 'none'
+      }
+    },
+    test: {
+      overrides: {
+        'test/max-nested-describe': ['error', { max: 3 }] // Limit the number of nested describe blocks
       }
     },
     stylistic: {
@@ -47,19 +44,26 @@ export default antfu(
         'style/comma-dangle': ['error', 'never'] // Avoid trailing commas
       }
     },
-    linterOptions: {
-      reportUnusedInlineConfigs: 'error',
-      reportUnusedDisableDirectives: 'error'
+    typescript: {
+      tsconfigPath: 'tsconfig.json',
+      overridesTypeAware: {
+        'ts/strict-boolean-expressions': 'off' // Disable strict boolean expressions
+      },
+      overrides: {
+        'ts/consistent-type-definitions': ['error', 'type'] // Use interface for type definitions
+      }
     },
     rules: {
       'dot-notation': ['error', { allowPattern: '^[A-Z]+(_[A-Z]+)*$' }], // Allow using dot notation for pascal case variables
-      'node/prefer-global/process': ['error', 'always'], // Allow using `process` global object
       'sort-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
       'no-unused-vars': ['error', {
         argsIgnorePattern: '^_',
         destructuredArrayIgnorePattern: '^_',
         reportUsedIgnorePattern: true
       }],
+
+      // Node rules
+      'node/prefer-global/process': ['error', 'always'], // Allow using `process` global object
 
       // Eslint comments rules
       'eslint-comments/disable-enable-pair': ['error', { allowWholeFile: true }],
@@ -68,6 +72,13 @@ export default antfu(
       // Unused imports rules
       'unused-imports/no-unused-imports': 'off', // Avoid conflicts with `no-unused-vars`
       'unused-imports/no-unused-vars': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
+
+      // Unicorn rules
+      'unicorn/no-null': 'off', // Allow using `null` keyword
+      'unicorn/filename-case': ['error', {
+        case: 'kebabCase',
+        ignore: ['README.md', 'ARCHITECTURE.md', 'CODE_OF_CONDUCT.md', 'CONTRIBUTING.md', 'SECURITY.md']
+      }],
 
       // Perfectionist rules
       'perfectionist/sort-imports': ['error', {
@@ -93,14 +104,10 @@ export default antfu(
           'unknown'
         ],
         ignoreCase: true,
-        internalPattern: ['^@/.+'],
+        internalPattern: ['^~/.+'],
         newlinesBetween: 'always',
         sortSideEffects: true
       }],
-
-      // Unicorn rules
-      'unicorn/filename-case': ['error', { case: 'kebabCase', ignore: ['README.md', 'ARCHITECTURE.md', 'CODE_OF_CONDUCT.md', 'CONTRIBUTING.md', 'SECURITY.md'] }],
-      'unicorn/no-null': 'off', // Allow using `null` keyword
 
       // Import rules
       'import/newline-after-import': 'error',
@@ -206,7 +213,7 @@ export default antfu(
     name: 'next',
     plugins: { '@next/next': next },
     rules: {
-      ...next.configs.recommended.rules
+      ...next.configs['core-web-vitals'].rules
     }
   },
 
@@ -218,26 +225,6 @@ export default antfu(
     rules: {
       'no-secrets/no-secrets': ['warn', { tolerance: 4.3 }],
       'no-secrets/no-pattern-match': 'warn'
-    }
-  },
-
-  // Vitest
-  {
-    name: 'vitest',
-    files: ['**/*.test.{ts,tsx}', 'src/**/__tests__/**/*.{ts,tsx}'],
-    languageOptions: {
-      globals: {
-        ...vitest.environments.env.globals
-      }
-    },
-    settings: {
-      vitest: {
-        typecheck: true
-      }
-    },
-    rules: {
-      ...vitest.configs.recommended.rules,
-      'test/max-nested-describe': ['error', { max: 3 }]
     }
   },
 
@@ -273,4 +260,5 @@ export default antfu(
       ...reactCompiler.configs.recommended.rules
     }
   }
+
 )
