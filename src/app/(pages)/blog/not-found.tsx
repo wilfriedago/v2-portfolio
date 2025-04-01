@@ -58,49 +58,49 @@ export default function ArticleNotFoundPage() {
       </header>
       <main className="max-w-4xl space-y-6">
         <p>
-          Oops! It seems the article you're looking for doesn't exist or has been removed. But don't worry, we've got you covered!
+          {t('error-message')}
         </p>
         <ul className="list-disc pl-6">
           <li>
             <Link href={PAGES.BLOG} className="underline">
-              Explore other articles in our blog
+              {t('explore-blog')}
             </Link>
             .
           </li>
           <li>
-            Use the search bar at the top to find specific topics.
+            {t('use-search')}
           </li>
           <li>
-            Visit our
+            {t('visit-homepage.prefix')}
             {' '}
-            <Link href={PAGES.HOME} className="underline">homepage</Link>
+            <Link href={PAGES.HOME} className="underline">{t('visit-homepage.link')}</Link>
             {' '}
-            for the latest updates.
+            {t('visit-homepage.suffix')}
           </li>
         </ul>
         <p>
-          If you believe this is an error, feel free to
+          {t('contact.prefix')}
           {' '}
-          <Link href={PAGES.CONTACT} className="underline">contact us</Link>
+          <Link href={PAGES.CONTACT} className="underline">{t('contact.link')}</Link>
           .
         </p>
       </main>
       <footer className="max-w-4xl space-y-4">
-        <h3>Suggested Articles</h3>
+        <h3>{t('suggested-articles.title')}</h3>
         <ul className="list-disc pl-6">
           <li>
-            <Link href="/blog/how-to-get-started-with-our-platform" className="underline">
-              How to Get Started with Our Platform
+            <Link href={t('suggested-articles.first.href')} className="underline">
+              {t('suggested-articles.first.title')}
             </Link>
           </li>
           <li>
-            <Link href="/blog/top-5-tips-for-success" className="underline">
-              Top 5 Tips for Success
+            <Link href={t('suggested-articles.second.href')} className="underline">
+              {t('suggested-articles.second.title')}
             </Link>
           </li>
           <li>
-            <Link href="/blog/our-story" className="underline">
-              The Story Behind Our Blog
+            <Link href={t('suggested-articles.third.href')} className="underline">
+              {t('suggested-articles.third.title')}
             </Link>
           </li>
         </ul>
