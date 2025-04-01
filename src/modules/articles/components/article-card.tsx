@@ -1,10 +1,10 @@
 import type { Article } from 'contents'
 import { useTranslations } from 'next-intl'
 
-import { Card, CardCta, CardDescription, CardEyebrow, CardTitle } from '@/components/molecules'
-import { TagBadge } from '@/features/tags/components'
-import { cx } from '@/utils/cx'
-import { format } from '@/utils/date'
+import { Card, CardCta, CardDescription, CardEyebrow, CardTitle } from '~/components/molecules'
+import { TagBadge } from '~/modules/tags/components'
+import { cx } from '~/utils/cx'
+import { format } from '~/utils/date'
 
 type ArticleCardProps = {
   article: Article

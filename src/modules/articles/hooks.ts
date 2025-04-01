@@ -1,12 +1,12 @@
-import { useContext } from 'react'
+import { use } from 'react'
 
-import type { PaginateOptions } from '@/utils/paginate'
+import type { PaginateOptions } from '~/utils/paginate'
 
 import { ArticlesContext } from './context'
 import type { FilterArticlesOptions, SearchArticlesOptions, SortArticlesOptions } from './utils'
 
 function useArticlesContext() {
-  const context = useContext(ArticlesContext)
+  const context = use(ArticlesContext)
 
   if (!context) {
     throw new Error('This hook must be used within an ArticlesProvider.')

@@ -1,7 +1,7 @@
 'use client'
 
-import { Pagination } from '@/components/molecules'
-import { cx } from '@/utils/cx'
+import { Pagination } from '~/components/molecules'
+import { cx } from '~/utils/cx'
 
 import { useGetAllArticles } from '../hooks'
 import { ArticleCard } from './article-card'

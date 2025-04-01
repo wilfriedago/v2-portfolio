@@ -1,6 +1,6 @@
 import { type Project, projects } from 'contents'
 
-import { paginate, type PaginateOptions, type PaginateResult } from '@/utils/paginate'
+import { paginate, type PaginateOptions, type PaginateResult } from '~/utils/paginate'
 
 import { MIN_PROJECTS_PER_PAGE } from './constants'
 

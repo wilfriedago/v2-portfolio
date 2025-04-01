@@ -1,4 +1,4 @@
-import type { PaginateOptions } from '@/utils/paginate'
+import type { PaginateOptions } from '~/utils/paginate'
 
 import { getAllArticles } from './services'
 import type { FilterArticlesOptions, SearchArticlesOptions, SortArticlesOptions } from './utils'

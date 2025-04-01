@@ -1,5 +1,5 @@
-import { CrossIcon } from '@/components/atoms/icons'
-import { cx } from '@/utils/cx'
+import { CrossIcon } from '~/components/atoms/icons'
+import { cx } from '~/utils/cx'
 
 type TagBadgeProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLSpanElement>, HTMLSpanElement> & {
   selected?: boolean

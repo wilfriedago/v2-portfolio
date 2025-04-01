@@ -1,7 +1,7 @@
 'use client'
 
-import { useFilterArticles } from '@/features/articles/hooks'
-import { cx } from '@/utils/cx'
+import { useFilterArticles } from '~/modules/articles/hooks'
+import { cx } from '~/utils/cx'
 
 import { getAllCategories } from '../services'
 

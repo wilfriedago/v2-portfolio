@@ -1,10 +1,10 @@
 import type { Project } from 'contents'
 import { useTranslations } from 'next-intl'
 
-import { Image, Link } from '@/components/atoms'
-import { SharpArrowOutwardIcon } from '@/components/atoms/icons'
-import { TagBadge } from '@/features/tags/components'
-import { cx } from '@/utils/cx'
+import { Image, Link } from '~/components/atoms'
+import { SharpArrowOutwardIcon } from '~/components/atoms/icons'
+import { TagBadge } from '~/modules/tags/components'
+import { cx } from '~/utils/cx'
 
 type ProjectCardProps = React.DetailedHTMLProps<React.LiHTMLAttributes<HTMLLIElement>, HTMLLIElement> & {
   project: Project
