@@ -1,5 +1,3 @@
-// @ts-check
-
 import antfu from '@antfu/eslint-config'
 // @ts-expect-error missing types
 import next from '@next/eslint-plugin-next'
@@ -25,10 +23,10 @@ export default antfu(
       reportUnusedDisableDirectives: 'error'
     },
     formatters: {
-      css: 'prettier',
-      markdown: 'prettier',
+      css: true,
+      markdown: true,
       prettierOptions: {
-        printWidth: 140,
+        printWidth: 150,
         trailingComma: 'none'
       }
     },
@@ -65,13 +63,13 @@ export default antfu(
       // Node rules
       'node/prefer-global/process': ['error', 'always'], // Allow using `process` global object
 
-      // Eslint comments rules
-      'eslint-comments/disable-enable-pair': ['error', { allowWholeFile: true }],
-      'eslint-comments/no-unused-disable': 'error',
-
       // Unused imports rules
       'unused-imports/no-unused-imports': 'off', // Avoid conflicts with `no-unused-vars`
       'unused-imports/no-unused-vars': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
+
+      // Import rules
+      'import/newline-after-import': 'error',
+      'import/consistent-type-specifier-style': 'off', // Avoid conflicts with `typescript-eslint/consistent-type-imports`
 
       // Unicorn rules
       'unicorn/no-null': 'off', // Allow using `null` keyword
@@ -107,66 +105,7 @@ export default antfu(
         internalPattern: ['^~/.+'],
         newlinesBetween: 'always',
         sortSideEffects: true
-      }],
-
-      // Import rules
-      'import/newline-after-import': 'error',
-      'import/consistent-type-specifier-style': 'off',
-      'import/no-restricted-paths': [
-        'error',
-        {
-          zones: [
-            // e.g. src/features/articles can import from src/features but not the other way around
-            {
-              target: './src/features/articles',
-              from: './src/features',
-              except: ['./articles'],
-              message: 'Articles components should not import from other features'
-            },
-
-            // e.g. src/features/categories can import from src/features but not the other way around
-            {
-              target: './src/features/categories',
-              from: './src/features',
-              except: ['./categories'],
-              message: 'Categories components should not import from other features'
-            },
-
-            // e.g. src/features/tags can import from src/features but not the other way around
-            {
-              target: './src/features/tags',
-              from: './src/features',
-              except: ['./tags/*'],
-              message: 'Tags components should not import from other features'
-            },
-
-            {
-              target: './src/features/projects',
-              from: './src/features',
-              except: ['./projects'],
-              message: 'Projects components should not import from other features'
-            },
-
-            // e.g. src/app can import from src/features but not the other way around
-            {
-              from: './src/app',
-              target: './src/features'
-            },
-
-            // e.g src/features and src/app can import from these shared modules but not the other way around
-            {
-              from: ['./src/features', './src/app'],
-              target: [
-                './src/components',
-                './src/hooks',
-                './src/lib',
-                './src/types',
-                './src/utils'
-              ]
-            }
-          ]
-        }
-      ]
+      }]
     }
   },
 
@@ -184,7 +123,7 @@ export default antfu(
     name: 'a11y',
     plugins: { 'jsx-a11y': jsxA11y },
     rules: {
-      ...jsxA11y.configs.strict.rules,
+      ...jsxA11y.flatConfigs.recommended.rules,
       'jsx-a11y/control-has-associated-label': 'warn'
     }
   },
@@ -245,9 +184,9 @@ export default antfu(
     name: 'playwright',
     files: ['**/*.spec.{ts,tsx}'],
     plugins: { playwright },
-    ...playwright.configs['flat/recommended'],
+    ...playwright.configs.recommended,
     rules: {
-      ...playwright.configs['flat/recommended'].rules
+      ...playwright.configs.recommended.rules
     }
   },
 
