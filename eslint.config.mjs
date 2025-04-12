@@ -109,6 +109,15 @@ export default antfu(
     }
   },
 
+  // Typescript declarations
+  {
+    name: 'typescript-declarations',
+    files: ['**/*.d.ts'],
+    rules: {
+      'no-unused-vars': 'off'
+    }
+  },
+
   // Security
   {
     name: 'security',
