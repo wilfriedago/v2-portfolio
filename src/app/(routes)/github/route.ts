@@ -9,7 +9,7 @@ export const revalidate = 86400 // 24h * 60m * 60s = 86400s = 1d
 export async function GET() {
   try {
     const { data } = await octokit.rest.activity.listPublicEventsForUser({
-      username: process.env['GITHUB_USERNAME'] ?? METADATA.author.handle.replace('@', ''),
+      username: process.env.GITHUB_USERNAME ?? METADATA.author.handle.replace('@', ''),
       per_page: 15
     })
 

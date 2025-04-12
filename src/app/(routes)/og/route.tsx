@@ -12,7 +12,7 @@ function toHex(arrayBuffer: ArrayBuffer) {
 
 const key = crypto.subtle.importKey(
   'raw',
-  new TextEncoder().encode(process.env['OG_SIGN_SECRET']),
+  new TextEncoder().encode(process.env.OG_SIGN_SECRET),
   { hash: { name: 'SHA-256' }, name: 'HMAC' },
   false,
   ['sign']

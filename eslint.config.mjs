@@ -52,7 +52,6 @@ export default antfu(
       }
     },
     rules: {
-      'dot-notation': ['error', { allowPattern: '^[A-Z]+(_[A-Z]+)*$' }], // Allow using dot notation for pascal case variables
       'sort-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
       'no-unused-vars': ['error', {
         argsIgnorePattern: '^_',

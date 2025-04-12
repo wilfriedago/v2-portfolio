@@ -21,7 +21,7 @@ export const METADATA = {
   siteName: 'Wilfried AGO - Full-stack Software Engineer',
   siteShortName: '',
   description: 'My personal portfolio website',
-  baseUrl: new URL(process.env['NEXT_PUBLIC_SITE_URL'] ?? 'http://localhost:3000'),
+  baseUrl: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   author: {
     handle: '@wilfriedago',
     name: 'Wilfried AGO',
