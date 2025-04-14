@@ -28,7 +28,7 @@ export const METADATA = {
     email: 'me@wilfriedago.dev',
     website: 'https://wilfriedago.dev',
     description: 'Full-stack Software Engineer based in Cotonou, Benin. I love building software solutions that solve real-world problems.',
-    avatarUrl: '/images/me.jpg',
+    avatarUrl: '/images/me-ghibli.png',
     country: 'Benin',
     resume: '/resume.pdf'
   },
