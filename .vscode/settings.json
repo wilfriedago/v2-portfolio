@@ -171,6 +171,9 @@
     "toml",
     "github-actions-workflow" // for GitHub Actions workflow files
   ],
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
   "git.allowForcePush": false,
   "git.allowNoVerifyCommit": false,
   "git.branchProtection": [
