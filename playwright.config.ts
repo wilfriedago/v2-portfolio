@@ -1,10 +1,10 @@
 import { defineConfig, devices } from '@playwright/test'
 
-process.loadEnvFile(process.env['ENV_FILE'] ?? '.env.development')
+process.loadEnvFile(process.env.ENV_FILE ?? '.env.development')
 
-const __IS_CI__ = !!process.env['CI']
+const __IS_CI__ = !!process.env.CI
 
-const baseURL = process.env['SITE_URL']
+const baseURL = process.env.SITE_URL
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -34,9 +34,9 @@ export default defineConfig({
     /* Base URL to use in actions like `await page.goto('/')`. */
     baseURL,
 
-    locale: process.env['LOCALE'] || 'en-US',
+    locale: process.env.LOCALE || 'en-US',
 
-    timezoneId: process.env['TIMEZONE_ID'] || 'America/New_York',
+    timezoneId: process.env.TIMEZONE_ID || 'America/New_York',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry'
