@@ -81,7 +81,16 @@ export default antfu(
       'unicorn/no-null': 'off', // Allow using `null` keyword
       'unicorn/filename-case': ['error', {
         case: 'kebabCase',
-        ignore: ['README.md', 'ARCHITECTURE.md', 'CODE_OF_CONDUCT.md', 'CONTRIBUTING.md', 'SECURITY.md']
+        ignore: [
+          'README.md',
+          'ARCHITECTURE.md',
+          'CODE_OF_CONDUCT.md',
+          'CONTRIBUTING.md',
+          'SECURITY.md',
+          'TODO.md',
+          'PULL_REQUEST_TEMPLATE.md',
+          'ISSUE_TEMPLATE.md'
+        ]
       }],
 
       // Perfectionist rules
@@ -153,7 +162,7 @@ export default antfu(
       'sonarjs/todo-tag': 'warn',
       'sonarjs/cognitive-complexity': 'warn',
       'sonarjs/prefer-object-literal': 'warn', // Prefer using object literals
-      'sonarjs/prefer-read-only-props': 'warn', // Prefer using read-only properties
+      'sonarjs/prefer-read-only-props': 'off', // Too strict for our use case
       'sonarjs/unused-import': 'off', // Avoid conflicts with `no-unused-vars`
       'sonarjs/no-dead-store': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
       'sonarjs/no-unused-vars': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
@@ -167,7 +176,7 @@ export default antfu(
     name: 'next',
     plugins: { '@next/next': next },
     rules: {
-      ...next.configs['core-web-vitals'].rules
+      ...next.configs.recommended.rules
     }
   },
 
