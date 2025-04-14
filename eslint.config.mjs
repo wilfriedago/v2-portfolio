@@ -12,7 +12,6 @@ import sonarjs from 'eslint-plugin-sonarjs'
 export default antfu(
   {
     name: 'eslint-config',
-    react: true,
     settings: {
       react: {
         version: 'detect'
@@ -28,6 +27,14 @@ export default antfu(
       prettierOptions: {
         printWidth: 150,
         trailingComma: 'none'
+      }
+    },
+    react: {
+      overrides: {
+        'react-naming-convention/component-name': ['warn', 'PascalCase'],
+        'react-naming-convention/filename': ['warn', 'kebab-case'],
+        'react-naming-convention/context-name': 'warn',
+        'react-naming-convention/use-state': 'warn'
       }
     },
     test: {
