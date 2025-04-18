@@ -81,7 +81,7 @@
     "@mdx-js/esbuild": "^3.1.0",
     "@next/bundle-analyzer": "15.2.2",
     "@next/eslint-plugin-next": "15.2.2",
-    "@playwright/test": "^1.51.0",
+    "@playwright/test": "^1.52.0",
     "@tailwindcss/forms": "^0.5.10",
     "@tailwindcss/postcss": "^4.0.14",
     "@tailwindcss/typography": "^0.5.16",
