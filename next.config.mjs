@@ -29,10 +29,7 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
-      { hostname: 'i.scdn.co' },
-      { hostname: 'github.com' },
-      { hostname: 'raw.githubusercontent.com' },
-      { hostname: 'avatars.githubusercontent.com' }
+      { protocol: 'https', hostname: '**' }
     ]
   },
   async rewrites() {
