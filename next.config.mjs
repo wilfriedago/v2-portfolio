@@ -15,6 +15,10 @@ if (!process.env.VELITE_STARTED && (__IS_DEV__ || __IS_BUILD__)) {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  compiler: {
+    removeConsole: __IS_BUILD__ ? { exclude: ['error', 'warn'] } : false
+  },
+  productionBrowserSourceMaps: __IS_DEV__,
   experimental: {
     reactCompiler: true,
     viewTransition: true
