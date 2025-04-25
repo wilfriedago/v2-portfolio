@@ -1,5 +1,3 @@
-// @ts-check
-
 import nextBundleAnalyzer from '@next/bundle-analyzer'
 import nextIntlPlugin from 'next-intl/plugin'
 
@@ -21,7 +19,9 @@ const nextConfig = {
   productionBrowserSourceMaps: __IS_DEV__,
   experimental: {
     reactCompiler: true,
-    viewTransition: true
+    viewTransition: true,
+    serverMinification: true,
+    turbopackSourceMaps: __IS_DEV__
   },
   logging: {
     incomingRequests: __IS_DEV__,
