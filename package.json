@@ -126,17 +126,5 @@
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^3.1.2",
     "webpack": "^5.99.7"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@vercel/speed-insights",
-      "esbuild",
-      "rehype-pretty-code",
-      "sharp",
-      "unrs-resolver"
-    ],
-    "patchedDependencies": {
-      "rehype-pretty-code": "patches/rehype-pretty-code.patch"
-    }
   }
 }
