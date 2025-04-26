@@ -4,12 +4,12 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [tsconfigPaths(), react()],
-  logLevel: process.env['CI'] ? 'info' : 'warn',
+  logLevel: process.env.CI ? 'info' : 'warn',
   test: {
     include: ['src/**/*.test.?(c|m)[jt]s?(x)'],
     watch: false,
     environment: 'jsdom',
-    reporters: process.env['CI'] ? ['github-actions'] : ['verbose'],
+    reporters: process.env.CI ? ['github-actions'] : ['verbose'],
     coverage: {
       reporter: ['text', 'json', 'html'],
       provider: 'v8' // or 'istanbul'

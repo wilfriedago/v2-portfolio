@@ -1,13 +1,11 @@
-// @ts-check
-
 import nextBundleAnalyzer from '@next/bundle-analyzer'
 import nextIntlPlugin from 'next-intl/plugin'
 
 const __IS_DEV__ = process.argv.includes('dev')
 const __IS_BUILD__ = process.argv.includes('build')
 
-if (!process.env['VELITE_STARTED'] && (__IS_DEV__ || __IS_BUILD__)) {
-  process.env['VELITE_STARTED'] = '1'
+if (!process.env.VELITE_STARTED && (__IS_DEV__ || __IS_BUILD__)) {
+  process.env.VELITE_STARTED = '1'
   const { build } = await import('velite')
   await build({ strict: true, watch: __IS_DEV__, clean: __IS_BUILD__, logLevel: __IS_DEV__ ? 'debug' : 'info' })
 }
@@ -15,9 +13,15 @@ if (!process.env['VELITE_STARTED'] && (__IS_DEV__ || __IS_BUILD__)) {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  compiler: {
+    removeConsole: __IS_BUILD__ ? { exclude: ['error', 'warn'] } : false
+  },
+  productionBrowserSourceMaps: __IS_DEV__,
   experimental: {
     reactCompiler: true,
-    viewTransition: true
+    viewTransition: true,
+    serverMinification: true,
+    turbopackSourceMaps: __IS_DEV__
   },
   logging: {
     incomingRequests: __IS_DEV__,
@@ -29,10 +33,7 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
-      { hostname: 'i.scdn.co' },
-      { hostname: 'github.com' },
-      { hostname: 'raw.githubusercontent.com' },
-      { hostname: 'avatars.githubusercontent.com' }
+      { protocol: 'https', hostname: '**' }
     ]
   },
   async rewrites() {
@@ -82,7 +83,7 @@ const nextConfig = {
 const withNextIntl = nextIntlPlugin('./src/configs/i18n.ts')
 
 const withBundleAnalyzer = nextBundleAnalyzer({
-  enabled: process.env['ANALYZE'] === 'true',
+  enabled: process.env.ANALYZE === 'true',
   logLevel: 'info',
   openAnalyzer: false
 })

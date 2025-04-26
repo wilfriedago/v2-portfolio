@@ -3,13 +3,13 @@ import Script from 'next/script'
 
 import { getTranslations } from 'next-intl/server'
 
-import { Link, Mdx } from '@/components/atoms'
-import { BackLink, TableOfContent } from '@/components/molecules'
-import { METADATA, PAGES } from '@/constants'
-import { getAllArticles, getArticle } from '@/features/articles/services'
-import { TagBadge } from '@/features/tags/components'
-import { format } from '@/utils/date'
-import { getMetadata } from '@/utils/metadata'
+import { Link, Mdx } from '~/components/atoms'
+import { BackLink, TableOfContent } from '~/components/molecules'
+import { METADATA, PAGES } from '~/constants'
+import { getAllArticles, getArticle } from '~/modules/articles/services'
+import { TagBadge } from '~/modules/tags/components'
+import { format } from '~/utils/date'
+import { getMetadata } from '~/utils/metadata'
 
 export function generateStaticParams() {
   const { items: articles } = getAllArticles({ itemsPerPage: 100 })

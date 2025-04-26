@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 type Activity = {
   name: string
   total_seconds: number
@@ -10,7 +9,7 @@ type Activity = {
   minutes: number
 }
 
-type Stats = { // TODO: Find a way to disable this rule for types and interfaces
+type Stats = {
   editors: Activity[]
   categories: Activity[]
   languages: Activity[]

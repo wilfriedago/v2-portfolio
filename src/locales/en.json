@@ -1,0 +1,344 @@
+{
+  "common": {
+    "browse-in-english": "Browse the website in English",
+    "browse-in-french": "Browse the website in French",
+    "browse-in-german": "Browse the website in German",
+    "skip-to-content": "Skip to main content"
+  },
+  "components": {
+    "features": {
+      "articles": {
+        "article-card": {
+          "read-article": "Read article"
+        }
+      },
+      "projects": {
+        "view-project": "View project"
+      }
+    },
+    "molecules": {
+      "article-card": {
+        "read-article": "Read article"
+      },
+      "coding-activity": {
+        "last-week-activity": "Last week activity...",
+        "loading": "Loading",
+        "no-data": "No data",
+        "wakatime": "Stats provided by <link>Wakatime</link>."
+      },
+      "github-activity": {
+        "error": {
+          "message": "An error occurred while fetching the data. {message}",
+          "title": "Error"
+        },
+        "loading": "Loading...",
+        "no-activity": "No activity"
+      },
+      "github-event": {
+        "create-event": "Created a {refType} on {repoName}",
+        "delete-event": "Deleted a {refType} on {repoName}",
+        "fork-event": "Forked {repoName}",
+        "issue-comment-event": "Commented on {title} (#{number})",
+        "issue-event": "{actor} {action} {title} on {repoName}.",
+        "public-event": "Open-sourced {repoName} on GitHub",
+        "pull-request-event": "Merged {user}'s {title} into {repoName}.",
+        "pull-request-review-comment-event": "Commented on pull request {title} (#{number})",
+        "pull-request-review-event": "Reviewed pull request {title} (#{number})",
+        "pull-request-review-thread-event": "Marked a pull request thread as {action} on {repoName}",
+        "push-event": "Pushed {commitCount} commits to {repoName}.",
+        "recently": "Recently",
+        "watch-event": "Starred {repoName}"
+      },
+      "music-activity": {
+        "album-cover": "Album cover for {albumName}",
+        "currently-playing": "Currently playing",
+        "discover-artist": "Discover {artistName} on Spotify",
+        "error": "Error",
+        "error-occurred": "An error occurred while fetching the data.",
+        "explicit": "Explicit",
+        "listen-on-spotify": "Listen to {trackName} on Spotify",
+        "loading": "Loading...",
+        "please-wait": "Please wait...",
+        "recently-played": "Recently Played",
+        "unknown-album": "Unknown album",
+        "unknown-error": "We do no know what happened, but we are working on it.",
+        "unknown-track": "Unknown track"
+      },
+      "pagination": {
+        "details": "Showing {firstItemPerPage} to {lastItemPerPage} of {totalItems} {collections}.",
+        "navigate-to-page": "Navigate to page {page}",
+        "next": "Next",
+        "next-title": "Navigate to the next page",
+        "previous": "Previous",
+        "previous-title": "Navigate to the previous page",
+        "title": "Pagination"
+      },
+      "theme-switch": {
+        "toggle-dark": "Toggle dark theme",
+        "toggle-light": "Toggle light theme",
+        "toggle-theme": "Toggle theme"
+      }
+    },
+    "organisms": {
+      "footer": {
+        "copyright": "© {currentYear} - {authorName} All Rights Reserved.",
+        "credits": "Loosely designed in <a>Figma</a> and coded in <a>Visual Studio Code</a> by yours truly. Built with <a>Next.js</a> and hosted on <a>Vercel</a>. All text is set in the lovely <a>Inter</a> typeface.",
+        "links": {
+          "credits": {
+            "figma": {
+              "href": "https://www.figma.com/",
+              "title": "Design in Figma"
+            },
+            "inter": {
+              "href": "https://rsms.me/inter/",
+              "title": "Inter typeface"
+            },
+            "nextjs": {
+              "href": "https://nextjs.org/",
+              "title": "Built with Next.js"
+            },
+            "vercel": {
+              "href": "https://vercel.com/",
+              "title": "Hosted on Vercel"
+            },
+            "visual-studio-code": {
+              "href": "https://code.visualstudio.com/",
+              "title": "Coded in Visual Studio Code"
+            }
+          },
+          "misc": {
+            "name": "Misc",
+            "rss": {
+              "name": "RSS",
+              "title": "Subscribe to my RSS feed"
+            },
+            "sitemap": {
+              "name": "Sitemap",
+              "title": "View the sitemap of this website"
+            },
+            "title": "Miscellaneous links"
+          },
+          "navigation": {
+            "about": {
+              "name": "About",
+              "title": "Learn more about me"
+            },
+            "blog": {
+              "name": "Blog",
+              "title": "Read my articles"
+            },
+            "contact": {
+              "name": "Contact",
+              "title": "Get in touch with me"
+            },
+            "home": {
+              "name": "Home",
+              "title": "Go to the homepage"
+            },
+            "name": "Navigation",
+            "projects": {
+              "name": "Projects",
+              "title": "Explore my projects"
+            },
+            "title": "Navigation links",
+            "uses": {
+              "name": "Uses",
+              "title": "Discover the tools I use"
+            }
+          }
+        }
+      },
+      "header": {
+        "banner": "🚧 Please excuse the mess. This site is currently under construction. 🚧",
+        "links": {
+          "about": {
+            "name": "About",
+            "title": "Learn more about me"
+          },
+          "blog": {
+            "name": "Blog",
+            "title": "Read my articles"
+          },
+          "projects": {
+            "name": "Projects",
+            "title": "Explore my projects"
+          },
+          "uses": {
+            "name": "Uses",
+            "title": "Discover the tools I use"
+          }
+        }
+      }
+    }
+  },
+  "pages": {
+    "about": {
+      "activities": {
+        "coding": {
+          "apps": {
+            "description": "Apps I've been working with lately.",
+            "title": "Apps"
+          },
+          "languages": {
+            "description": "The languages I've been using lately.",
+            "title": "Languages"
+          }
+        },
+        "description": "I enjoy learning new things and working on projects. Here are some of the things I've been up to lately.",
+        "github": {
+          "description": "Things i've been doing on GitHub lately...",
+          "title": "Github"
+        },
+        "music": {
+          "description": "I enjoy listening to music while I work. Here's what I've been listening to lately.",
+          "title": "Music"
+        },
+        "title": "Activities"
+      },
+      "avatar-caption": "What a handsome devil I am — and so modest, too!",
+      "description": [
+        "Computers have been keeping me awake for as long as I can remember. It all started with a Windows XP 32(x86), P55C, 512MB RAM, and 32GB HDD. I was 13 years old, and I was hooked. I spent my days and nights learning how to make the computer do what I wanted it to do. I was a gamer, a beat-maker, a graphic-designer, a hacker, a coder, and a dreamer.",
+        "Nowadays I spend most of my time architecting, and developing APIs. I'm a software engineer by trade, but at heart, I'm still that curious kid who loves solving problems, pushing boundaries, and creating something out of nothing. Whether it's crafting elegant code, building intuitive interfaces, or optimizing performance, I thrive on bringing ideas to life and making technology more human.",
+        "When I'm not coding, you can find me exploring new productivity tools, reading about the latest tech trends, or listening to podcasts. I'm also a big fan of music. I'm always up for a good conversation, so feel free to reach out if you want to chat about tech, design, or anything in between."
+      ],
+      "experiences": {
+        "description": "My professional journey, from internships to leading tech projects.",
+        "title": "Experiences"
+      },
+      "flipWords": [
+        "love.",
+        "trust.",
+        "use.",
+        "enjoy.",
+        "remember."
+      ],
+      "skills": {
+        "description": "I've been working with these technologies and tools lately. Here's a list of the things I've been using.",
+        "title": "Skills"
+      },
+      "title": "Hi I'm Will, and I build digital experiences that people"
+    },
+    "blog": {
+      "article": {
+        "published-on": "Published on",
+        "reading-time": "Reading time",
+        "word-count": "Word count"
+      },
+      "categories": {
+        "description": "Browse articles by topic.",
+        "title": "Categories"
+      },
+      "description": "All of my long-form thoughts on programming, leadership, product design, and more, collected in chronological order.",
+      "not-found": {
+        "button": {
+          "contact": "Contact me",
+          "home": "Back to Blog"
+        },
+        "contact": {
+          "link": "contact us",
+          "prefix": "If you believe this is an error, feel free to"
+        },
+        "description": "Something went wrong and the article you're looking for couldn't be found. You can go back to the blog or contact me if you need help.",
+        "error-message": "Oops! It seems the article you're looking for doesn't exist or has been removed. But don't worry, we've got you covered!",
+        "explore-blog": "Explore other articles in our blog",
+        "published-on": "Published on",
+        "reading-time": "Reading time",
+        "suggested-articles": {
+          "first": {
+            "href": "/blog/how-to-get-started-with-our-platform",
+            "title": "How to Get Started with Our Platform"
+          },
+          "second": {
+            "href": "/blog/top-5-tips-for-success",
+            "title": "Top 5 Tips for Success"
+          },
+          "third": {
+            "href": "/blog/our-story",
+            "title": "The Story Behind Our Blog"
+          },
+          "title": "Suggested Articles"
+        },
+        "title": "Once upon a time, an article went missing",
+        "use-search": "Use the search bar at the top to find specific topics.",
+        "visit-homepage": {
+          "link": "homepage",
+          "prefix": "Visit our",
+          "suffix": "for the latest updates."
+        },
+        "word-count": "Word count"
+      },
+      "tags": {
+        "description": "Find articles with similar tags.",
+        "title": "Tags"
+      },
+      "title": "Writing on software design, company building, and the aerospace industry."
+    },
+    "contact": {
+      "description": "Get in touch with me",
+      "error": {
+        "description": "Something went wrong. Please try again later.",
+        "title": "Error"
+      },
+      "form": {
+        "email": "Email",
+        "message": "Message",
+        "name": "Name",
+        "submit": "Send message"
+      },
+      "success": {
+        "description": "Thank you for your message. I'll get back to you as soon as possible.",
+        "title": "Message sent"
+      },
+      "title": "Contact"
+    },
+    "error": {
+      "reset": "Try again",
+      "title": "Something went wrong!"
+    },
+    "home": {
+      "articles": {
+        "title": "Latest articles",
+        "view-more": "View all articles"
+      },
+      "hero": {
+        "description": "I'm Spencer, a software designer and entrepreneur based in New York City. I'm the founder and CEO of Planetary, where we develop technologies that empower regular people to explore space on their own terms.",
+        "title": "Software engineer, Data Engineering Enthusiast and occasional Blogger."
+      }
+    },
+    "not-found": {
+      "button": {
+        "back": "Go back",
+        "home": "Go to the homepage"
+      },
+      "description": "The page you're looking for doesn't exist. You can go back to the homepage or contact me if you need help.",
+      "title": "Sorry we couldn't find this page."
+    },
+    "projects": {
+      "description": "I've worked on tons of little projects over the years but these are the ones that I'm most proud of. Many of them are open-source, so if you see something that piques your interest, check out the code and contribute if you have ideas for how it can be improved.",
+      "not-found": {
+        "description": "No projects found.",
+        "suggestions": "Sorry, the project you are looking for does not exist.",
+        "title": "the not found project"
+      },
+      "title": "Things I've made trying to put my dent in the universe."
+    },
+    "uses": {
+      "description": "Here's the gear and software that help me get things done.",
+      "sections": {
+        "development": {
+          "description": "My go-to tools for coding and debugging.",
+          "title": "Development Setup"
+        },
+        "hardware": {
+          "description": "The equipment I use daily to create and innovate.",
+          "title": "Hardware Tools"
+        },
+        "productivity": {
+          "description": "Applications and workflows that keep me organized and productive.",
+          "title": "Productivity Apps"
+        }
+      },
+      "title": "Tools i use"
+    }
+  }
+}

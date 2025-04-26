@@ -2,12 +2,12 @@ import type { ResolvingMetadata } from 'next'
 
 import { useTranslations } from 'next-intl'
 
-import { Newsletter } from '@/components/molecules'
-import { PAGES } from '@/constants'
-import { ArticleList } from '@/features/articles/components'
-import { CategoryList } from '@/features/categories/components'
-import { TagList } from '@/features/tags/components'
-import { getMetadata } from '@/utils/metadata'
+import { Newsletter } from '~/components/molecules'
+import { PAGES } from '~/constants'
+import { ArticleList } from '~/modules/articles/components'
+import { CategoryList } from '~/modules/categories/components'
+import { TagList } from '~/modules/tags/components'
+import { getMetadata } from '~/utils/metadata'
 
 export async function generateMetadata({ params, searchParams }: NextPageProps, _parent: ResolvingMetadata) {
   return getMetadata({

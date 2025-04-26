@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { METADATA } from '@/constants'
+import { METADATA } from '~/constants'
 
 import { getURL } from './url' // Adjust the import to match your actual file path
 

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 
-import { getCurrentlyPlaying, getRecentlyPlayed } from '@/libs/spotify'
+import { getCurrentlyPlaying, getRecentlyPlayed } from '~/libs/spotify'
 
 function getTrackData(track: Track) {
   const { name, explicit, external_urls, preview_url, artists, album } = track

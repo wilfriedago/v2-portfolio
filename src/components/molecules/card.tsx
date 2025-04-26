@@ -1,4 +1,4 @@
-import { cx } from '@/utils/cx'
+import { cx } from '~/utils/cx'
 
 import { Link } from '../atoms'
 import { ChevronRightIcon } from '../atoms/icons'

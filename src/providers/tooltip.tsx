@@ -1,4 +1,4 @@
-import { TooltipProvider as NextTooltipProvider } from '@/components/atoms'
+import { TooltipProvider as NextTooltipProvider } from '~/components/atoms'
 
 export function TooltipProvider({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

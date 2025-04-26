@@ -7,7 +7,7 @@ describe('generateOgToken', () => {
   const originalEnv = process.env
 
   beforeAll(() => {
-    process.env['OG_SIGN_SECRET'] = 'test_secret_key'
+    process.env.OG_SIGN_SECRET = 'test_secret_key'
   })
 
   afterAll(() => {

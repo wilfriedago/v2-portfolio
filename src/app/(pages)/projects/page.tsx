@@ -1,9 +1,9 @@
 import { useTranslations } from 'next-intl'
 
-import { PAGES } from '@/constants'
-import { ProjectCard } from '@/features/projects/components'
-import { getAllProjects } from '@/features/projects/services'
-import { getMetadata } from '@/utils/metadata'
+import { PAGES } from '~/constants'
+import { ProjectCard } from '~/modules/projects/components'
+import { getAllProjects } from '~/modules/projects/services'
+import { getMetadata } from '~/utils/metadata'
 
 export async function generateMetadata({ params, searchParams }: NextPageProps) {
   return getMetadata({

@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 
-import { useHasMounted } from '@/hooks'
+import { useHasMounted } from '~/hooks'
 
 import { MoonToSunLoopIcon, SunToMoonLoopIcon } from '../atoms/icons'
 

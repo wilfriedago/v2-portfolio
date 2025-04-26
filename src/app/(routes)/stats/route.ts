@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 
-import { getStats } from '@/libs/wakatime'
+import { getStats } from '~/libs/wakatime'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 86400 // 24h * 60m * 60s = 86400s = 1d

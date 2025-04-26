@@ -6,14 +6,14 @@ import remarkSmartypants from 'remark-smartypants'
 import remarkSqueezeParagraphs from 'remark-squeeze-paragraphs'
 import { defineConfig } from 'velite'
 
-import { rehypeAutolinkHeadingsOptions, rehypePrettyCodeOptions, rehypeSlugOptions } from '@/configs/rehype'
-import { articles, categories, projects, tags } from '@/configs/velite'
-import { capitalizeSlug } from '@/utils/string'
+import { rehypeAutolinkHeadingsOptions, rehypePrettyCodeOptions, rehypeSlugOptions } from '~/configs/rehype'
+import { articles, categories, projects, tags } from '~/configs/velite'
+import { capitalizeSlug } from '~/utils/string'
 
 const __IS_DEV__ = process.env.NODE_ENV === 'development'
 
 export default defineConfig({
-  root: 'contents',
+  root: 'src/contents',
   collections: { articles, projects, categories, tags },
   mdx: {
     development: __IS_DEV__,

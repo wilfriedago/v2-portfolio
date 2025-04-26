@@ -112,6 +112,50 @@
   "editor.detectIndentation": false,
   "editor.formatOnSave": false,
   "editor.wordBasedSuggestions": "off",
+  // Silent the stylistic rules in you IDE, but still auto fix them
+  "eslint.rules.customizations": [
+    {
+      "rule": "@stylistic/*",
+      "severity": "warn"
+    },
+    {
+      "rule": "style*",
+      "severity": "warn"
+    },
+    {
+      "rule": "*-indent",
+      "severity": "warn"
+    },
+    {
+      "rule": "*-spacing",
+      "severity": "warn"
+    },
+    {
+      "rule": "*-spaces",
+      "severity": "warn"
+    },
+    {
+      "rule": "*-order",
+      "severity": "warn"
+    },
+    {
+      "rule": "*-dangle",
+      "severity": "warn"
+    },
+    {
+      "rule": "*-newline",
+      "severity": "warn"
+    },
+    {
+      "rule": "*quotes",
+      "severity": "warn"
+    },
+    {
+      "rule": "*semi",
+      "severity": "warn"
+    }
+  ],
+  "eslint.runtime": "node",
   // Eslint
   "eslint.validate": [
     "javascript",
@@ -127,11 +171,11 @@
     "toml",
     "github-actions-workflow" // for GitHub Actions workflow files
   ],
-  "github.copilot.chat.codeGeneration.instructions": [
-    {
-      "file": ".github/copilot-instructions.md"
-    }
-  ],
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "git.allowForcePush": false,
+  "git.allowNoVerifyCommit": false,
   "git.branchProtection": [
     "main",
     "master",
@@ -140,10 +184,13 @@
     "dev",
     "release"
   ],
-  "git.allowForcePush": false,
-  "git.allowNoVerifyCommit": false,
   "git.branchValidationRegex": "^(?:(feat|hotfix|bugfix)/[0-9]{1,5}-[a-z0-9]+(?:-[a-z0-9]+)*|release/[0-9]+\\.[0-9]+\\.[0-9]+)$",
   "git.branchWhitespaceChar": "-",
+  "github.copilot.chat.codeGeneration.instructions": [
+    {
+      "file": ".github/copilot-instructions.md"
+    }
+  ],
   "github.copilot.chat.commitMessageGeneration.instructions": [
     {
       "text": "Use Conventional Commits specification: Format: <type>(<scope>): <description> [blank line] [body] [blank line] [footer] Requirements: - Type must be one of: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert - Scope should be in parentheses and describe the section of code affected. Use one of the allowed scopes: - components, utils, hooks, styles, config, pages, public, scripts, types, deps, deps-dev, i18n, libs. - Description should be in present tense, lowercase, and under 70 characters - Body (optional) should explain the what and why (not how), always use markdown list format, lowercase sentences and lines under 100 characters. - Footer (optional) should reference issues/PRs (Refs: #JRA-456) or breaking changes Breaking change format."
@@ -159,11 +206,12 @@
       "file": ".github/copilot-instructions.md"
     }
   ],
+  "i18n-ally.editor.preferEditor": true,
   "i18n-ally.indent": 2,
   "i18n-ally.keepFulfilled": true,
   "i18n-ally.keystyle": "nested",
   "i18n-ally.localesPaths": [
-    "locales"
+    "src/locales"
   ],
   "i18n-ally.sortKeys": true,
   "i18n-ally.tabStyle": "space",
@@ -178,6 +226,8 @@
   "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/public/pdfs",
   "less.validate": false,
   "npm.packageManager": "pnpm",
+  // Disable the default formatter, use eslint instead
+  "prettier.enable": false,
   // Disable the default formatter, use eslint instead
   "scss.validate": false,
   "search.exclude": {
@@ -238,7 +288,7 @@
   "typescript.enablePromptUseWorkspaceTsdk": true,
   "typescript.format.semicolons": "remove",
   "typescript.preferences.preferTypeOnlyAutoImports": true,
-  "typescript.preferences.quoteStyle": "double",
+  "typescript.preferences.quoteStyle": "single",
   "typescript.surveys.enabled": false,
   "typescript.tsdk": "node_modules/typescript/lib",
   "workbench.editor.customLabels.patterns": {

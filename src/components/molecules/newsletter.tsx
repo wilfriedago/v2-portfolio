@@ -1,4 +1,4 @@
-import { cx } from '@/utils/cx'
+import { cx } from '~/utils/cx'
 
 import { Button, Input } from '../atoms'
 import { EnvelopeIcon } from '../atoms/icons'

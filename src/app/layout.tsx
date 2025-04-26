@@ -1,14 +1,15 @@
-import '@/styles/tailwind.css'
+import '~/styles/tailwind.css'
 
 import type { Metadata, Viewport } from 'next'
 
 import { getLocale, getTranslations } from 'next-intl/server'
 
-import { Button, Link } from '@/components/atoms'
-import { GridPattern } from '@/components/molecules'
-import { Footer, Header } from '@/components/organisms'
-import { METADATA } from '@/constants'
-import { cx } from '@/utils/cx'
+import { Button, Link } from '~/components/atoms'
+import { GridPattern } from '~/components/molecules'
+import { Footer, Header } from '~/components/organisms'
+import { METADATA } from '~/constants'
+import { Scan } from '~/providers'
+import { cx } from '~/utils/cx'
 
 import { IBMPlexMono, IBMPlexSerif, Inter } from './fonts'
 import Providers from './providers'
@@ -50,6 +51,7 @@ export default async function RootLayout({ children }: NextLayoutProps) {
 
   return (
     <html lang={locale} dir="ltr" className={cx(IBMPlexMono.variable, IBMPlexSerif.variable, Inter.variable)} suppressHydrationWarning>
+      <Scan />
       <body className="mx-auto h-full scroll-smooth font-sans text-base font-normal leading-normal">
         <Providers>
           <Button variant="secondary" size="lg" className="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50" asChild>

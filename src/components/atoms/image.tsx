@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import NextImage, { type ImageProps, type StaticImageData } from 'next/image'
 
-import { cx } from '@/utils/cx'
+import { cx } from '~/utils/cx'
 
 export function Image({ placeholder, priority, src, unoptimized, ...props }: ImageProps) {
   const [hasError, setHasError] = useState(false)

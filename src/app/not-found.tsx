@@ -4,8 +4,8 @@ import { useRouter } from 'next/navigation'
 
 import { useTranslations } from 'next-intl'
 
-import { Button, Link } from '@/components/atoms'
-import { PAGES } from '@/constants'
+import { Button, Link } from '~/components/atoms'
+import { PAGES } from '~/constants'
 
 export default function NotFoundPage() {
   const t = useTranslations('pages.not-found')

@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation'
 
 import { motion } from 'motion/react'
 
-import { cx } from '@/utils/cx'
+import { cx } from '~/utils/cx'
 
 import { Link } from '../atoms'
 

@@ -14,21 +14,21 @@ import {
   TailwindIcon,
   TypescriptIcon,
   VitestIcon
-} from '@/components/atoms/icons'
+} from '~/components/atoms/icons'
 
 /** Site metadata */
 export const METADATA = {
   siteName: 'Wilfried AGO - Full-stack Software Engineer',
   siteShortName: '',
   description: 'My personal portfolio website',
-  baseUrl: new URL(process.env['NEXT_PUBLIC_SITE_URL'] ?? 'http://localhost:3000'),
+  baseUrl: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   author: {
     handle: '@wilfriedago',
     name: 'Wilfried AGO',
     email: 'me@wilfriedago.dev',
     website: 'https://wilfriedago.dev',
     description: 'Full-stack Software Engineer based in Cotonou, Benin. I love building software solutions that solve real-world problems.',
-    avatarUrl: '/images/me.jpg',
+    avatarUrl: '/images/me-ghibli.png',
     country: 'Benin',
     resume: '/resume.pdf'
   },

@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 import type { NextRequest } from 'next/server'
 
-import { getArticle } from '@/features/articles/services'
+import { getArticle } from '~/modules/articles/services'
 
 export const runtime = 'edge'
 export const revalidate = 86400 // 24h * 60m * 60s = 86400s = 1d
@@ -12,7 +12,7 @@ function toHex(arrayBuffer: ArrayBuffer) {
 
 const key = crypto.subtle.importKey(
   'raw',
-  new TextEncoder().encode(process.env['OG_SIGN_SECRET']),
+  new TextEncoder().encode(process.env.OG_SIGN_SECRET),
   { hash: { name: 'SHA-256' }, name: 'HMAC' },
   false,
   ['sign']

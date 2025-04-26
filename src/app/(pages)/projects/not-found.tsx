@@ -1,9 +1,9 @@
 import { useTranslations } from 'next-intl'
 
-import { Image, Link } from '@/components/atoms'
-import { Avatar, AvatarFallback, AvatarImage, BackLink } from '@/components/molecules'
-import { PAGES } from '@/constants'
-import { format } from '@/utils/date'
+import { Image, Link } from '~/components/atoms'
+import { Avatar, AvatarFallback, AvatarImage, BackLink } from '~/components/molecules'
+import { PAGES } from '~/constants'
+import { format } from '~/utils/date'
 
 export default function ProjectNotFoundPage() {
   const t = useTranslations('pages.projects.not-found')

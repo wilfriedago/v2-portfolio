@@ -4,10 +4,10 @@ import { usePathname } from 'next/navigation'
 
 import { useTranslations } from 'next-intl'
 
-import { METADATA, PAGES, ROUTES } from '@/constants'
-import { cx } from '@/utils/cx'
-import { getYear } from '@/utils/date'
-import { slugify } from '@/utils/string'
+import { METADATA, PAGES, ROUTES } from '~/constants'
+import { cx } from '~/utils/cx'
+import { getYear } from '~/utils/date'
+import { slugify } from '~/utils/string'
 
 import { Link } from '../atoms'
 

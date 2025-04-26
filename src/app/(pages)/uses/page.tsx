@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 
-import { PAGES } from '@/constants'
-import { getMetadata } from '@/utils/metadata'
+import { PAGES } from '~/constants'
+import { getMetadata } from '~/utils/metadata'
 
 export async function generateMetadata({ params, searchParams }: NextPageProps) {
   return getMetadata({

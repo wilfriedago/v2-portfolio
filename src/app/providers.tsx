@@ -2,9 +2,10 @@ import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
+import { NuqsAdapter } from 'nuqs/adapters/next/app'
 
-import { ArticlesProvider } from '@/features/articles/provider'
-import { SWRProvider, ThemeProvider, TooltipProvider } from '@/providers'
+import { ArticlesProvider } from '~/modules/articles/provider'
+import { SWRProvider, ThemeProvider, TooltipProvider } from '~/providers'
 
 export default async function Providers({ children }: NextLayoutProps) {
   const messages = await getMessages()
@@ -15,7 +16,9 @@ export default async function Providers({ children }: NextLayoutProps) {
         <SWRProvider>
           <TooltipProvider>
             <ArticlesProvider>
-              {children}
+              <NuqsAdapter>
+                {children}
+              </NuqsAdapter>
             </ArticlesProvider>
             <Analytics />
             <SpeedInsights />

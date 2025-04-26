@@ -1,28 +1,3 @@
-/* eslint-disable no-unused-vars */
-type PlayedTrack = {
-  isPlaying: boolean
-  name: string
-  explicit: boolean
-  url: string
-  previewUrl: string
-  artists: { name: string, url: string }[]
-  album: {
-    name: string
-    cover: Image
-    url: string
-  }
-  timePlayed?: string
-  timeTotal?: string
-}
-
-type RecentlyPlayed = {
-  cursors: Cursors
-  href: string
-  items: Item[]
-  limit: number
-  next: string
-}
-
 type Cursors = {
   after: string
   before: string
@@ -98,6 +73,14 @@ type ExternalIDS = {
   isrc: string
 }
 
+type Actions = {
+  disallows: Disallows
+}
+
+type Disallows = {
+  resuming: boolean
+}
+
 type CurrentlyPlaying = {
   actions: Actions
   context: Context
@@ -108,10 +91,26 @@ type CurrentlyPlaying = {
   timestamp: number
 }
 
-type Actions = {
-  disallows: Disallows
+type PlayedTrack = {
+  isPlaying: boolean
+  name: string
+  explicit: boolean
+  url: string
+  previewUrl: string
+  artists: { name: string, url: string }[]
+  album: {
+    name: string
+    cover: Image
+    url: string
+  }
+  timePlayed?: string
+  timeTotal?: string
 }
 
-type Disallows = {
-  resuming: boolean
+type RecentlyPlayed = {
+  cursors: Cursors
+  href: string
+  items: Item[]
+  limit: number
+  next: string
 }
