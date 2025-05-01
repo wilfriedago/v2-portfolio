@@ -84,6 +84,7 @@ export default antfu(
         ignore: [
           'README.md',
           'ARCHITECTURE.md',
+          'CHANGELOG.md',
           'CODE_OF_CONDUCT.md',
           'CONTRIBUTING.md',
           'SECURITY.md',

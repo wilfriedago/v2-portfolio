@@ -24,6 +24,7 @@ portfolio/
 │   ├── locales/            # Localization files
 │   ├── modules/            # Feature modules
 │   ├── providers/          # Context providers
+│   ├── stores/             # State management stores
 │   ├── styles/             # Global styles
 │   ├── types/              # TypeScript types
 │   ├── utils/              # Utility functions

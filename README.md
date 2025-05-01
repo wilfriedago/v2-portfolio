@@ -138,46 +138,6 @@ Ensure you have the following installed:
    pnpm start
    ```
 
-## 📁 Project Structure
-
-> [!NOTE]
-> The project structure follows a modular architecture inspired by the [Bulletproof React Project Structure](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md), with a little customization and personal preference.
-
-Here's an overview of the project structure:
-
-```sh
-portfolio/
-├── public/                 # Static assets
-├── src/
-│   ├── app/                # Next.js app directory
-│   ├── components/         # Reusable components
-│   ├── configs/            # Configuration files
-│   ├── contents/           # MDX content files
-│   ├── features/           # Feature modules
-│   ├── hooks/              # Custom hooks
-│   ├── libs/               # Utility functions
-│   ├── providers/          # Context providers
-│   ├── stores/             # Global state management
-│   ├── styles/             # Global styles
-│   ├── types/              # TypeScript types
-│   ├── utils/              # Utility functions
-│   └── middleware.ts       # Middleware functions
-├── tests/                  # Test files
-├── .env.example            # Example environment file
-├── .gitignore              # Git ignore file
-├── cspell.json             # CSpell configuration
-├── eslint.config.mjs       # ESLint configuration
-├── next.config.mjs         # Next.js configuration
-├── package.json            # NPM package file
-├── postcss.config.mjs      # PostCSS configuration
-├── README.md               # Readme file
-├── stylelint.config.mjs    # Stylelint configuration
-├── tailwind.config.ts      # Tailwind CSS configuration
-├── velite.config.ts        # Velite configuration
-├── vercel.json             # Vercel configuration
-└── vitest.config.ts        # Vitest configuration
-```
-
 ## 🧪 Testing
 
 ```sh
