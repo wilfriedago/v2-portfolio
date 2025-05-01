@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 
 /**
  * Represents the marketing parameters that can be used for tracking purposes.
@@ -107,8 +107,8 @@ export function utm(url: string): MarketingParams {
  * @returns {MarketingParams} An object containing the UTM parameters.
  *
  * @remarks
- * This hook listens for changes to the URL and updates the UTM parameters accordingly.
- * It also sets the initial value of the UTM parameters when the component mounts.
+ * This hook uses Next.js's useSearchParams hook to extract UTM parameters from the URL.
+ * It automatically updates when the URL's search parameters change.
  *
  * @example
  * ```typescript
@@ -117,25 +117,21 @@ export function utm(url: string): MarketingParams {
  * ```
  */
 export function useUtm(): MarketingParams {
-  const [params, setParams] = useState<MarketingParams>({})
+  const searchParams = useSearchParams()
 
-  // Listen for changes to the URL
-  useEffect(() => {
-    const handleRouteChange = () => {
-      setParams(utm(globalThis.location.href))
-    }
-    globalThis.addEventListener('popstate', handleRouteChange)
-    return () => {
-      globalThis.removeEventListener('popstate', handleRouteChange)
-    }
-  }, [])
+  const utmSource = searchParams?.get('utm_source') ?? searchParams?.get('source') ?? searchParams?.get('ref')
+  const utmTerm = searchParams?.get('utm_term')
+  const utmMedium = searchParams?.get('utm_medium')
+  const utmContent = searchParams?.get('utm_content')
+  const utmCampaign = searchParams?.get('utm_campaign')
 
-  // Get the initial value
-  useEffect(() => {
-    setParams(utm(globalThis.location.href))
-  }, [])
-
-  return params
+  return {
+    term: utmTerm ?? undefined,
+    source: utmSource ?? undefined,
+    medium: utmMedium ?? undefined,
+    content: utmContent ?? undefined,
+    campaign: utmCampaign ?? undefined
+  }
 }
 
 /**
