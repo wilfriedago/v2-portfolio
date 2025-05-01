@@ -14,9 +14,9 @@ import { Link } from '../atoms'
 type FooterProps = React.HTMLAttributes<HTMLDivElement>
 
 export function Footer({ className, ...props }: FooterProps) {
-  const pathname = usePathname()
-
   const t = useTranslations('components.organisms.footer')
+
+  const pathname = usePathname()
 
   const links = [
     {
@@ -85,7 +85,7 @@ export function Footer({ className, ...props }: FooterProps) {
                     <p className="text-sm">
                       {t.rich('credits', {
                         a: (children) => {
-                          const linkSlug = slugify(children?.toString())
+                          const linkSlug = slugify(children)
 
                           return (
                             <Link title={t(`links.credits.${linkSlug}.title`)} href={t(`links.credits.${linkSlug}.href`)} className="underline">
