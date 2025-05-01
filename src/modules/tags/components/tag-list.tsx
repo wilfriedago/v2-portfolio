@@ -20,7 +20,7 @@ const transitionProps = {
 }
 
 export function TagList({ className, ...props }: TagListProps) {
-  const [options, setOptions] = useState<GetAllTagsOptions>()
+  const [options, setOptions] = useState<GetAllTagsOptions>({})
   const { hasNextPage, items: tags } = getAllTags(options)
   const [selectedTags, setSelectedTags] = useState<string[]>([])
 

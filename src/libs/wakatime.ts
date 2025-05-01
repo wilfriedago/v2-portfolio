@@ -1,7 +1,7 @@
 const baseUrl = 'https://api.wakatime.com/api/v1'
 const apiKey = process.env.WAKATIME_API_KEY ?? ''
 
-export async function getStats() {
+export async function getStats(): Promise<Stats> {
   const response = await fetch(`${baseUrl}/users/current/stats`, {
     cache: 'default',
     headers: {
