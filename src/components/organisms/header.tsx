@@ -35,13 +35,16 @@ export function Header({ className, ...props }: HeaderProps) {
 
   return (
     <header id="header" className={cx('pointer-events-none relative z-50 flex flex-none flex-col', className)} {...props}>
-      <div className="relative isolate center gap-x-6 overflow-hidden bg-zinc-950/50 px-6 py-2.5 sm:px-3.5">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p className="text-xs font-mono text-white">
-            {t('banner')}
-          </p>
+      {/* TODO: Remove this banner when the site is ready */}
+      {process.env.NODE_ENV === 'production' && (
+        <div className="relative isolate center gap-x-6 overflow-hidden bg-zinc-950/50 px-6 py-2.5 sm:px-3.5">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p className="text-xs font-mono text-white">
+              {t('banner')}
+            </p>
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="top-0 z-10 h-16 pt-6">
         <div className="top-6 w-full sm:px-8">
