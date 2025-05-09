@@ -69,7 +69,7 @@ const nextConfig = {
       // i18n
       { source: '/en', destination: '/?locale=en' },
       { source: '/fr', destination: '/?locale=fr' },
-      { source: '/de/', destination: '/?locale=de' },
+      { source: '/de', destination: '/?locale=de' },
       { source: '/en/:path*', destination: '/:path*?locale=en' },
       { source: '/fr/:path*', destination: '/:path*?locale=fr' },
       { source: '/de/:path*', destination: '/:path*?locale=de' },
