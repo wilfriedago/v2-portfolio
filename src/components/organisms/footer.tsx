@@ -85,7 +85,7 @@ export function Footer({ className, ...props }: FooterProps) {
                     <p className="text-sm">
                       {t.rich('credits', {
                         a: (children) => {
-                          const linkSlug = slugify(children)
+                          const linkSlug = slugify(children?.toString())
 
                           return (
                             <Link title={t(`links.credits.${linkSlug}.title`)} href={t(`links.credits.${linkSlug}.href`)} className="underline">
