@@ -6,7 +6,7 @@ import { getMessages } from 'next-intl/server'
 import { ArticlesProvider } from '~/modules/articles/provider'
 import { SWRProvider, ThemeProvider, TooltipProvider } from '~/providers'
 
-export default async function Providers({ children }: NextLayoutProps) {
+export default async function Provider({ children }: NextLayoutProps) {
   return (
     <NextIntlClientProvider messages={await getMessages()}>
       <ThemeProvider>
