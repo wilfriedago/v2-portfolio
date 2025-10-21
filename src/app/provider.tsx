@@ -1,5 +1,5 @@
-import { Analytics } from '@vercel/analytics/next'
-import { SpeedInsights } from '@vercel/speed-insights/next'
+// import { Analytics } from '@vercel/analytics/next'
+// import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 
@@ -15,8 +15,8 @@ export default async function Provider({ children }: NextLayoutProps) {
             <ArticlesProvider>
               {children}
             </ArticlesProvider>
-            <Analytics />
-            <SpeedInsights />
+            {/* <Analytics /> */}
+            {/* <SpeedInsights /> */}
           </TooltipProvider>
         </SWRProvider>
       </ThemeProvider>
