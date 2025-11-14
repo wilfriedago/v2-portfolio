@@ -9,10 +9,29 @@ export default defineConfig({
     include: ['src/**/*.test.?(c|m)[jt]s?(x)'],
     watch: false,
     environment: 'jsdom',
+    setupFiles: ['./tests/setup.ts'],
     reporters: process.env.CI ? ['github-actions'] : ['verbose'],
     coverage: {
-      reporter: ['text', 'json', 'html'],
-      provider: 'v8' // or 'istanbul'
+      reporter: ['text', 'json', 'html', 'lcov'],
+      provider: 'v8',
+      exclude: [
+        '**/*.config.*',
+        '**/tests/**',
+        '**/.next/**',
+        '**/node_modules/**',
+        '**/dist/**',
+        '**/*.d.ts',
+        '**/index.ts', // Barrel exports
+        '**/types/**',
+        '**/.velite/**',
+        '**/coverage/**'
+      ],
+      thresholds: {
+        lines: 20, // Start with achievable targets
+        functions: 15,
+        branches: 15,
+        statements: 20
+      }
     }
   }
 })
