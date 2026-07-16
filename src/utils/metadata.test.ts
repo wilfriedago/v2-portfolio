@@ -77,40 +77,40 @@ describe('getMetadata', () => {
     expect((result.alternates?.languages?.de as AlternateLinkDescriptor[])?.at(0)?.title).toBe('Browse in German')
 
     // Check openGraph metadata
-    expect(result.openGraph.url).toBe(input.pathname)
-    expect(result.openGraph.title).toBe(input.title)
-    expect(result.openGraph.images).toEqual([
-      {
+    expect(result.openGraph).toMatchObject({
+      url: input.pathname,
+      title: input.title,
+      images: [{
         url: input.imageUrl,
         alt: input.description,
         secureUrl: input.imageUrl,
         height: 630,
         width: 1200,
         type: 'image/png'
-      }
-    ])
-    expect(result.openGraph.locale).toBe('en')
-    expect(result.openGraph.siteName).toBe('My Portfolio')
-    expect(result.openGraph.emails).toEqual(['john@example.com'])
-    expect(result.openGraph.alternateLocale).toEqual(['en', 'fr', 'de'])
+      }],
+      locale: 'en',
+      siteName: 'My Portfolio',
+      emails: ['john@example.com'],
+      alternateLocale: ['en', 'fr', 'de']
+    })
 
     // Check twitter metadata
-    expect(result.twitter.card).toBe('summary_large_image')
-    expect(result.twitter.title).toBe(input.title)
-    expect(result.twitter.description).toBe(input.description)
-    expect(result.twitter.images).toEqual([
-      {
+    expect(result.twitter).toMatchObject({
+      card: 'summary_large_image',
+      title: input.title,
+      description: input.description,
+      images: [{
         url: input.imageUrl,
         alt: input.description,
         secureUrl: input.imageUrl,
         height: 630,
         width: 1200,
         type: 'image/png'
-      }
-    ])
-    expect(result.twitter.site).toBe('@johndoe')
-    expect(result.twitter.creator).toBe('@johndoe')
-    expect(result.twitter.creatorId).toBe('@johndoe')
+      }],
+      site: '@johndoe',
+      creator: '@johndoe',
+      creatorId: '@johndoe'
+    })
   })
 
   it('returns metadata with empty images when imageUrl is not provided', async () => {
@@ -126,7 +126,7 @@ describe('getMetadata', () => {
     const result = await getMetadata(input)
 
     // No images should be included in openGraph and twitter metadata
-    expect(result.openGraph.images).toEqual([])
-    expect(result.twitter.images).toEqual([])
+    expect(result.openGraph).toMatchObject({ images: [] })
+    expect(result.twitter).toMatchObject({ images: [] })
   })
 })

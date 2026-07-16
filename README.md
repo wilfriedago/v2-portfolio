@@ -18,21 +18,18 @@ This portfolio website is designed to showcase professional work, blog posts, an
 ## 🎯 Key Features
 
 - **Performance Optimized**
-
   - Server-side rendering with Next.js 15
   - Automatic image optimization
   - Lazy loading components
   - Route prefetching
 
 - **Content Management**
-
   - MDX-powered blog system
   - Custom content schemas with Velite
   - Rich text editing support
   - Automatic sitemap generation
 
 - **Developer Experience**
-
   - TypeScript for type safety
   - Hot reload in development
   - Comprehensive testing setup

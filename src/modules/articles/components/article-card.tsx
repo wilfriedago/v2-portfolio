@@ -2,7 +2,7 @@ import type { Article } from 'contents'
 import { useTranslations } from 'next-intl'
 
 import { Card, CardCta, CardDescription, CardEyebrow, CardTitle } from '~/components/molecules'
-import { TagBadge } from '~/modules/tags/components'
+import { Tag } from '~/modules/tags/components'
 import { cx } from '~/utils/cx'
 import { format } from '~/utils/date'
 
@@ -26,13 +26,13 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = 'de
         </CardEyebrow>
       )}
 
-      <Card key={article.slug} as={variant === 'large' ? 'div' : 'article'} className={cx(variant === 'large' && 'md:col-span-3')}>
+      <Card
+        key={article.slug}
+        as={variant === 'large' ? 'div' : 'article'}
+        className={cx(variant === 'large' && 'md:col-span-3')}
+      >
         {variant === 'default' && (
-          <CardEyebrow
-            as="time"
-            decorate
-            dateTime={article.publishedAt}
-          >
+          <CardEyebrow as="time" decorate dateTime={article.publishedAt}>
             {format(article.publishedAt)}
           </CardEyebrow>
         )}
@@ -53,16 +53,26 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = 'de
           <ul className="z-10 mt-4 flex flex-wrap gap-2">
             {article.tags.slice(0, variant === 'default' ? 5 : 4).map((tag) => (
               <li key={`${article.slug}-${tag}`}>
-                <TagBadge>{tag}</TagBadge>
+                <Tag>
+                  {tag}
+                </Tag>
               </li>
             ))}
           </ul>
         )}
 
-        <CardCta>{t('read-article')}</CardCta>
+        <CardCta>
+          {t('read-article')}
+        </CardCta>
       </Card>
     </>
   )
 
-  return variant === 'large' ? <article className="md:grid md:grid-cols-4 md:items-baseline">{content}</article> : content
+  return variant === 'large'
+    ? (
+        <article className="md:grid md:grid-cols-4 md:items-baseline">
+          {content}
+        </article>
+      )
+    : content
 }

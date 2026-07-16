@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl'
 
 import { Image, Link } from '~/components/atoms'
 import { SharpArrowOutwardIcon } from '~/components/atoms/icons'
-import { TagBadge } from '~/modules/tags/components'
+import { Tag } from '~/modules/tags/components'
 import { cx } from '~/utils/cx'
 
 type ProjectCardProps = React.DetailedHTMLProps<React.LiHTMLAttributes<HTMLLIElement>, HTMLLIElement> & {
@@ -27,10 +27,9 @@ export function ProjectCard({ project, className, ...props }: ProjectCardProps) 
           height={preview.height}
           style={{ viewTransitionName: `project-${slug}-image` }}
           className="size-full object-cover transition-transform duration-300 ease-out group-hocus/card:scale-105 group-hocus/card:blur-sm"
-          priority
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black opacity-80 transition-opacity duration-300" />
-        <button type="button" title={t('view-project')} className="absolute right-5 top-5 z-10 size-10 scale-0 rounded-md bg-emerald-700/50 text-emerald-200 transition-transform duration-300 ease-out group-hocus/card:scale-110">
+        <div className="absolute inset-0 bg-linear-to-b from-black/20 to-black opacity-80 transition-opacity duration-300" />
+        <button type="button" title={t('view-project')} className="absolute top-5 right-5 z-10 size-10 scale-0 rounded-md bg-emerald-700/50 text-emerald-200 transition-transform duration-300 ease-out group-hocus/card:scale-110">
           <Link href={`/projects/${slug}`} className="center size-full">
             <span className="sr-only">
               {t('view-project')}
@@ -39,24 +38,20 @@ export function ProjectCard({ project, className, ...props }: ProjectCardProps) 
           </Link>
         </button>
         <div className="absolute bottom-4 left-4 transition-transform duration-300 ease-out group-hocus/card:-translate-y-5">
-          <Image
-            src={iconUrl}
-            alt={title}
-            width="40"
-            height="40"
-            className="mb-2 rounded-full"
-          />
+          <Image src={iconUrl} alt={title} width="40" height="40" className="mb-2 rounded-full" />
           <Link href={`/projects/${slug}`}>
             <h2 className="text-lg font-medium text-zinc-100" style={{ viewTransitionName: `project-${slug}-title` }}>
               {title}
             </h2>
           </Link>
-          <p className="text-sm text-zinc-200">{description}</p>
+          <p className="text-sm text-zinc-200">
+            {description}
+          </p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {tags.map((tag) => (
-              <TagBadge key={tag} className="bg-emerald-500/20 text-emerald-400 dark:bg-emerald-500/30 dark:text-emerald-500">
+              <Tag key={tag} className="bg-emerald-500/20 text-emerald-400 dark:bg-emerald-500/30 dark:text-emerald-500">
                 {tag}
-              </TagBadge>
+              </Tag>
             ))}
           </ul>
         </div>

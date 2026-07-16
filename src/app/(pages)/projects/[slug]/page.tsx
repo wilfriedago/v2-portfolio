@@ -62,21 +62,35 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           style={{ viewTransitionName: `project-${project.slug}-image` }}
           className="aspect-video w-8/12 rounded-lg object-cover object-center"
         />
-        <span className="font-mono text-xs">{format(project.createdAt)}</span>
-        <h1 className="text-3xl font-bold sm:text-4xl" style={{ viewTransitionName: `project-${project.slug}-title` }}>{project.title}</h1>
-        <p className="text-center text-sm">{project.description}</p>
+        <span className="font-mono text-xs">
+          {format(project.createdAt)}
+        </span>
+        <h1 className="text-3xl font-bold sm:text-4xl" style={{ viewTransitionName: `project-${project.slug}-title` }}>
+          {project.title}
+        </h1>
+        <p className="text-center text-sm">
+          {project.description}
+        </p>
         <ul className="flex gap-x-5">
           {project.contributors.map((contributor) => (
             <li key={contributor.name} className="flex items-center gap-2" title={`${contributor.name} worked on this project as a ${contributor.role}`}>
               <Avatar className="size-8">
                 <AvatarImage src={contributor.avatarUrl} alt="" />
-                <AvatarFallback className="pointer-events-none select-none text-sm font-medium">
+                <AvatarFallback className="pointer-events-none text-sm font-medium select-none">
                   {contributor.name.split(' ').map((word) => word[0]?.toUpperCase()).join('')}
                 </AvatarFallback>
               </Avatar>
               {contributor.profileUrl
-                ? <Link href={contributor.profileUrl} className="text-sm font-medium underline">{contributor.name}</Link>
-                : <span className="text-sm font-medium">{contributor.name}</span>}
+                ? (
+                    <Link href={contributor.profileUrl} className="text-sm font-medium underline">
+                      {contributor.name}
+                    </Link>
+                  )
+                : (
+                    <span className="text-sm font-medium">
+                      {contributor.name}
+                    </span>
+                  )}
             </li>
           ))}
         </ul>

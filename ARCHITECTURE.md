@@ -60,7 +60,7 @@ portfolio/
 ├── LICENSE                 # License file
 ├── preview.png             # Preview image
 ├── SECURITY.md             # Security policy
-├── TODO.md                 # TODO list
+├── TODO.md                 # List of tasks and features
 ├── tsconfig.json           # TypeScript configuration
 ├── velite.config.ts        # Velite configuration
 ├── vercel.json             # Vercel configuration

@@ -1,8 +1,8 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
-
 import { AnimatePresence, motion } from 'motion/react'
+
+import { useCallback, useEffect, useState } from 'react'
 
 import { cx } from '~/utils/cx'
 
@@ -13,11 +13,15 @@ type FlipWordsProps = {
 }
 
 export function FlipWords({ words, duration = 5000, className }: FlipWordsProps) {
-  const [currentWord, setCurrentWord] = useState(words[0] as string)
+  const [currentWord, setCurrentWord] = useState(() => words[0] ?? '')
   const [isAnimating, setIsAnimating] = useState(false)
 
   const startAnimation = useCallback(() => {
-    const word = words[words.indexOf(currentWord) + 1] ?? words[0] as string
+    const word = words[words.indexOf(currentWord) + 1] ?? words[0]
+
+    if (word === undefined) {
+      return
+    }
 
     setCurrentWord(word)
     setIsAnimating(true)
@@ -88,6 +92,7 @@ export function FlipWords({ words, duration = 5000, className }: FlipWordsProps)
             {[...word].map((letter, letterIndex) => (
               <motion.span
                 key={`${currentWord}-${wordIndex}-${letterIndex}`}
+                className="inline-block"
                 initial={{
                   opacity: 0,
                   y: 10,
@@ -102,12 +107,13 @@ export function FlipWords({ words, duration = 5000, className }: FlipWordsProps)
                   delay: wordIndex * 0.3 + letterIndex * 0.05,
                   duration: 0.2
                 }}
-                className="inline-block"
               >
                 {letter}
               </motion.span>
             ))}
-            <span className="inline-block">{' '}</span>
+            <span className="inline-block">
+              {' '}
+            </span>
           </motion.span>
         ))}
       </motion.div>

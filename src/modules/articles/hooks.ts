@@ -1,9 +1,9 @@
-import { use } from 'react'
+import type { FilterArticlesOptions, SearchArticlesOptions, SortArticlesOptions } from './utils'
 
 import type { PaginateOptions } from '~/utils/paginate'
 
+import { use } from 'react'
 import { ArticlesContext } from './context'
-import type { FilterArticlesOptions, SearchArticlesOptions, SortArticlesOptions } from './utils'
 
 function useArticlesContext() {
   const context = use(ArticlesContext)

@@ -1,0 +1,102 @@
+commit-msg:
+  parallel: true
+  commands:
+    commitlint:
+      tags:
+        - commitlint
+      glob: .husky/commit-msg
+      run: pnpm commitlint --edit $1
+      fail_text: Commit message does not follow the conventional commit format.
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: Protect main branches from commit
+      run: |
+        # Get current branch name
+        current_branch=$(git rev-parse --abbrev-ref HEAD)
+
+        # List of protected branches
+        protected_branches=("main" "master" "dev" "develop" "staging" "release")
+
+        # Check if current branch is protected
+        for branch in "${protected_branches[@]}"; do
+          if [ "$current_branch" = "$branch" ]; then
+            echo "❌ Direct commits to '$current_branch' branch are not allowed!"
+            echo "Please create a feature branch and submit a pull request."
+            echo "To create a new branch: git checkout -b feat/your-feature-name"
+            exit 1
+          fi
+        done
+
+        echo "✅ Branch protection check passed"
+
+    - name: Check package.json
+      glob: package.json
+      run: |
+        if [ -f package.json ]; then
+          pnpm ls --depth=0 > /dev/null
+          echo "✅ package.json dependencies check passed"
+        fi
+
+    - name: Validate lockfile
+      glob: pnpm-lock.yaml
+      run: |
+        if [ -f pnpm-lock.yaml ]; then
+          pnpm install --frozen-lockfile --offline 2>/dev/null || {
+            echo "❌ pnpm-lock.yaml is out of sync with package.json"
+            echo "Run 'pnpm install' to update the lockfile"
+            exit 1
+          }
+        fi
+
+    - name: TypeScript types check
+      glob: '*.{ts,tsx}'
+      run: pnpm tsc --noEmit --incremental false
+      fail_text: TypeScript type errors found
+
+    - name: Lint js/ts files
+      glob: '*.{js,ts,jsx,tsx}'
+      run: pnpm eslint --fix {staged_files}
+      stage_fixed: true
+      fail_text: "ESLint found errors that couldn't be auto-fixed"
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: Check for uncommitted changes
+      run: |
+        if ! git diff-index --quiet HEAD --; then
+          echo "❌ Uncommitted changes found. Please commit or stash your changes before pushing."
+          exit 1
+        fi
+
+    - name: Check for unpushed commits
+      run: |
+        if ! git cherry -v | grep -q '^'; then
+          echo "❌ Unpushed commits found. Please push your commits before pushing to the remote."
+          exit 1
+        fi
+  commands:
+    unit-tests:
+      tags:
+        - testing
+        - unit
+      glob: '{*.{js,ts,jsx,tsx},**/*.{js,ts,jsx,tsx},**/*.test.{js,ts,jsx,tsx},vitest.config.*,package.json}'
+      run: pnpm test
+      fail_text: Unit tests failed. Fix failing unit tests before pushing.
+
+    e2e-tests:
+      tags:
+        - testing
+        - e2e
+      glob: '{*.{js,ts,jsx,tsx},**/*.{js,ts,jsx,tsx},**/*.test.{js,ts,jsx,tsx},vitest.config.*,package.json}'
+      run: pnpm test:e2e
+      fail_text: End-to-end tests failed. Fix failing end-to-end tests before pushing.
+
+    build:
+      tags:
+        - build
+      glob: '{*.{js,ts,jsx,tsx},**/*.{js,ts,jsx,tsx},next.config.*,postcss.config.*,tsconfig.json,package.json,public/**/*}'
+      run: pnpm build
+      fail_text: Build failed. Fix build errors before pushing.

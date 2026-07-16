@@ -1,6 +1,8 @@
 import type { RestEndpointMethodTypes } from '@octokit/rest'
 import { useTranslations } from 'next-intl'
 
+import { getPushCommitCount } from '~/utils/github'
+
 import { Link } from '../atoms'
 import {
   CommentIcon,
@@ -31,34 +33,40 @@ function GitHubEventLinkItem({ icon: Icon, text, event }: GitHubEventLinkItemPro
   const t = useTranslations('components.molecules.github-event')
 
   return (
-    <Link href={event.repo.url.replace('https://api.github.com/repos/', 'https://github.com/')} aria-label={text} className="flex items-center gap-2 text-sm group">
-      <Icon className="size-4 shrink-0 dark:group-hocus:fill-emerald-500 duration-0 group-hocus:fill-emerald-700 fill-zinc-950 dark:fill-zinc-50" />
-      <div className="flex-1 truncate dark:group-hocus:text-emerald-500 group-hocus:text-emerald-700">{text}</div>
-      <div className="shrink-0 dark:group-hocus:text-emerald-500 group-hocus:text-emerald-700">
+    <Link
+      href={event.repo.url.replace('https://api.github.com/repos/', 'https://github.com/')}
+      aria-label={text}
+      className="group flex items-center gap-2 text-sm"
+    >
+      <Icon className="size-4 shrink-0 fill-zinc-950 duration-0 group-hocus:fill-primary-700 dark:fill-zinc-50 dark:group-hocus:fill-primary-500" />
+      <div className="flex-1 truncate group-hocus:text-primary-700 dark:group-hocus:text-primary-500">
+        {text}
+      </div>
+      <div className="shrink-0 group-hocus:text-primary-700 dark:group-hocus:text-primary-500">
         {event.created_at ? new Date(event.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : t('recently')}
       </div>
     </Link>
   )
 }
 
-type GitHubEventType =
-  | 'CommitCommentEvent'
-  | 'CreateEvent'
-  | 'DeleteEvent'
-  | 'ForkEvent'
-  | 'GollumEvent'
-  | 'IssueCommentEvent'
-  | 'IssuesEvent'
-  | 'MemberEvent'
-  | 'PublicEvent'
-  | 'PullRequestEvent'
-  | 'PullRequestReviewEvent'
-  | 'PullRequestReviewCommentEvent'
-  | 'PullRequestReviewThreadEvent'
-  | 'PushEvent'
-  | 'ReleaseEvent'
-  | 'SponsorshipEvent'
-  | 'WatchEvent'
+type GitHubEventType
+  = | 'CommitCommentEvent'
+    | 'CreateEvent'
+    | 'DeleteEvent'
+    | 'ForkEvent'
+    | 'GollumEvent'
+    | 'IssueCommentEvent'
+    | 'IssuesEvent'
+    | 'MemberEvent'
+    | 'PublicEvent'
+    | 'PullRequestEvent'
+    | 'PullRequestReviewEvent'
+    | 'PullRequestReviewCommentEvent'
+    | 'PullRequestReviewThreadEvent'
+    | 'PushEvent'
+    | 'ReleaseEvent'
+    | 'SponsorshipEvent'
+    | 'WatchEvent'
 
 export function GitHubEventLink({ event }: { event: GitHubEvent }) {
   const t = useTranslations('components.molecules.github-event')
@@ -66,26 +74,15 @@ export function GitHubEventLink({ event }: { event: GitHubEvent }) {
   switch (event.type as GitHubEventType) {
     // ? PushEvent - Triggered when a commit is pushed to a repository.
     case 'PushEvent': {
-      // https://github.com/octokit/rest.js/issues/128
-      const commits = (
-        event.payload as {
-          commits: {
-            sha: string
-            author: { email: string, name: string }
-            message: string
-            distinct: boolean
-          }[]
-        }
-      ).commits
+      const commitCount = getPushCommitCount(event.payload)
 
       return (
         <GitHubEventLinkItem
           event={event}
           icon={GitCommitIcon}
-          text={t('push-event', {
-            commitCount: commits.length,
-            repoName: event.repo.name
-          })}
+          text={commitCount === undefined
+            ? t('push-event-unknown', { repoName: event.repo.name })
+            : t('push-event', { commitCount, repoName: event.repo.name })}
         />
       )
     }
@@ -302,23 +299,23 @@ export function GitHubEventLink({ event }: { event: GitHubEvent }) {
     }
 
     case 'CommitCommentEvent': {
-      throw new Error('Not implemented yet: "CommitCommentEvent" case')
+      return null
     }
 
     case 'GollumEvent': {
-      throw new Error('Not implemented yet: "GollumEvent" case')
+      return null
     }
 
     case 'MemberEvent': {
-      throw new Error('Not implemented yet: "MemberEvent" case')
+      return null
     }
 
     case 'ReleaseEvent': {
-      throw new Error('Not implemented yet: "ReleaseEvent" case')
+      return null
     }
 
     case 'SponsorshipEvent': {
-      throw new Error('Not implemented yet: "SponsorshipEvent" case')
+      return null
     }
 
     default:

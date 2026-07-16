@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl'
 import { Link } from '~/components/atoms'
 import { BackLink } from '~/components/molecules'
 import { PAGES } from '~/constants'
-import { TagBadge } from '~/modules/tags/components'
+import { Tag } from '~/modules/tags/components'
 import { format } from '~/utils/date'
 
 export default function ArticleNotFoundPage() {
@@ -24,33 +24,51 @@ export default function ArticleNotFoundPage() {
     <section id="article" className="space-y-10">
       <BackLink href={PAGES.BLOG} title="Back to blog" />
       <header className="max-w-4xl space-y-4">
-        <h1>{notFoundArticle.title}</h1>
-        <p>{notFoundArticle.description}</p>
+        <h1>
+          {notFoundArticle.title}
+        </h1>
+        <p>
+          {notFoundArticle.description}
+        </p>
         <p className="flex gap-2 font-mono text-xs">
           <span title={`This article was published on ${publishedDate}.`}>
-            <span className="sr-only">{t('published-on')}</span>
-            <time dateTime={notFoundArticle.publishedAt}>{publishedDate}</time>
+            <span className="sr-only">
+              {t('published-on')}
+            </span>
+            <time dateTime={notFoundArticle.publishedAt}>
+              {publishedDate}
+            </time>
           </span>
           <span aria-hidden="true">
             ·
           </span>
           <span title={`It takes ${notFoundArticle.readingTime} minutes to read this article.`}>
-            <span className="sr-only">{t('reading-time')}</span>
-            <span>{`${notFoundArticle.readingTime} minutes read`}</span>
+            <span className="sr-only">
+              {t('reading-time')}
+            </span>
+            <span>
+              {`${notFoundArticle.readingTime} minutes read`}
+            </span>
           </span>
           <span aria-hidden="true">
             ·
           </span>
           <span title={`This article contains ${notFoundArticle.wordCount} words.`}>
-            <span className="sr-only">{t('word-count')}</span>
-            <>{`${notFoundArticle.wordCount} word${notFoundArticle.wordCount > 1 ? 's' : ''}`}</>
+            <span className="sr-only">
+              {t('word-count')}
+            </span>
+            <>
+              {`${notFoundArticle.wordCount} word${notFoundArticle.wordCount > 1 ? 's' : ''}`}
+            </>
           </span>
         </p>
         <ul className="flex flex-wrap gap-2">
           {notFoundArticle.tags.map((tag) => (
             <li key={tag}>
               <Link href={`/tags/${tag}`}>
-                <TagBadge>{tag}</TagBadge>
+                <Tag>
+                  {tag}
+                </Tag>
               </Link>
             </li>
           ))}
@@ -73,7 +91,9 @@ export default function ArticleNotFoundPage() {
           <li>
             {t('visit-homepage.prefix')}
             {' '}
-            <Link href={PAGES.HOME} className="underline">{t('visit-homepage.link')}</Link>
+            <Link href={PAGES.HOME} className="underline">
+              {t('visit-homepage.link')}
+            </Link>
             {' '}
             {t('visit-homepage.suffix')}
           </li>
@@ -81,12 +101,16 @@ export default function ArticleNotFoundPage() {
         <p>
           {t('contact.prefix')}
           {' '}
-          <Link href={PAGES.CONTACT} className="underline">{t('contact.link')}</Link>
+          <Link href={PAGES.CONTACT} className="underline">
+            {t('contact.link')}
+          </Link>
           .
         </p>
       </main>
       <footer className="max-w-4xl space-y-4">
-        <h3>{t('suggested-articles.title')}</h3>
+        <h3>
+          {t('suggested-articles.title')}
+        </h3>
         <ul className="list-disc pl-6">
           <li>
             <Link href={t('suggested-articles.first.href')} className="underline">

@@ -18,12 +18,6 @@ export function Link({ ref, href, rel, prefetch, target, ...props }: LinkProps) 
   const prefetchValue = LinkComponent === 'a' && (openInNewTab || target === '_blank') ? false : prefetch
 
   return (
-    <LinkComponent
-      ref={ref}
-      href={linkHref}
-      prefetch={prefetchValue}
-      {...(openInNewTab ? { rel: `${rel ?? ''} noopener noreferrer`.trim(), target: '_blank' } : {})}
-      {...rest}
-    />
+    <LinkComponent ref={ref} href={linkHref} prefetch={prefetchValue} {...(openInNewTab ? { rel: `${rel ?? ''} noopener noreferrer`.trim(), target: '_blank' } : {})} {...rest} />
   )
 }

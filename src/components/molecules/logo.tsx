@@ -21,7 +21,14 @@ export function Logo({ className, ...props }: LogoProps) {
       className={cx('rounded-full', className)}
       {...props}
     >
-      <Image src="/images/portrait.png" alt={METADATA.author.handle} width={38} height={38} className="rounded-full" priority />
+      <Image
+        src="/images/portrait.png"
+        alt={METADATA.author.handle}
+        width={38}
+        height={38}
+        className="rounded-full"
+        preload
+      />
     </Link>
   )
 }

@@ -123,12 +123,20 @@ import { YourComponent } from '~/components/atoms/your-component'
 
 describe('YourComponent', () => {
   it('renders correctly', () => {
-    render(<YourComponent>Test</YourComponent>)
+    render(
+      <YourComponent>
+        Test
+      </YourComponent>
+    )
     expect(screen.getByText('Test')).toBeInTheDocument()
   })
 
   it('applies custom className', () => {
-    render(<YourComponent className="test-class">Test</YourComponent>)
+    render(
+      <YourComponent className="test-class">
+        Test
+      </YourComponent>
+    )
     expect(screen.getByText('Test')).toHaveClass('test-class')
   })
 })
@@ -211,8 +219,14 @@ export function Alert({
       role="alert"
       {...props}
     >
-      {icon && <div className="mr-2">{icon}</div>}
-      <div className="flex-1">{children}</div>
+      {icon && (
+        <div className="mr-2">
+          {icon}
+        </div>
+      )}
+      <div className="flex-1">
+        {children}
+      </div>
       {onClose && (
         <button
           className="absolute right-2 top-2 rounded-md p-1 opacity-70 hover:opacity-100"

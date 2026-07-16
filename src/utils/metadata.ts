@@ -44,8 +44,11 @@ const { author, blog, siteName, baseUrl } = METADATA
 
 type GetMetadataProps = WebsiteMetadata | ArticleMetadata | ProfileMetadata
 
-// eslint-disable-next-line no-unused-vars
-export async function getMetadata({ pathname, title, description, keywords, imageUrl, params, searchParams, ...rest }: GetMetadataProps) {
+export async function getMetadata(metadata: GetMetadataProps): Promise<Metadata> {
+  const { pathname, title, description, keywords, imageUrl, ...rest } = metadata
+  delete rest.params
+  delete rest.searchParams
+
   const locale = await getLocale()
 
   const t = await getTranslations('common')

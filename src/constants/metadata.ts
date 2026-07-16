@@ -25,8 +25,8 @@ export const METADATA = {
   author: {
     handle: '@wilfriedago',
     name: 'Wilfried AGO',
-    email: 'me@wilfriedago.dev',
-    website: 'https://wilfriedago.dev',
+    email: 'hi@wilfriedago.me',
+    website: 'https://wilfriedago.me',
     description: 'Full-stack Software Engineer based in Cotonou, Benin. I love building software solutions that solve real-world problems.',
     avatarUrl: '/images/me-ghibli.png',
     country: 'Benin',

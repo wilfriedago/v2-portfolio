@@ -20,7 +20,9 @@ export default function UsesPage() {
 
   return (
     <div>
-      <h1>{t('title')}</h1>
+      <h1>
+        {t('title')}
+      </h1>
       {/* Add your content here */}
     </div>
   )

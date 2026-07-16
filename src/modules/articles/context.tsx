@@ -1,8 +1,8 @@
 'use client'
 
-import { createContext } from 'react'
-
 import type { ArticlesAction, ArticlesState } from './reducer'
+
+import { createContext } from 'react'
 
 type ArticlesContextType = {
   state: ArticlesState
@@ -10,3 +10,4 @@ type ArticlesContextType = {
 }
 
 export const ArticlesContext = createContext<ArticlesContextType | undefined>(undefined)
+ArticlesContext.displayName = 'ArticlesContext'

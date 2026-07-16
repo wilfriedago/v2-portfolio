@@ -46,6 +46,7 @@
         "pull-request-review-event": "Demande d'extraction examinée {title} (",
         "pull-request-review-thread-event": "Marqué un fil de discussion de demande d'extraction comme {action} sur {repoName}",
         "push-event": "Les commits poussés de {commitCount} vers {repoName}.",
+        "push-event-unknown": "A poussé des commits vers {repoName}.",
         "recently": "Récemment",
         "watch-event": "{repoName} favori"
       },

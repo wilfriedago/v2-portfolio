@@ -1,13 +1,14 @@
-import { notFound } from 'next/navigation'
-import Script from 'next/script'
-
+import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
+import { notFound } from 'next/navigation'
+
+import Script from 'next/script'
 
 import { Link, Mdx } from '~/components/atoms'
 import { BackLink, TableOfContent } from '~/components/molecules'
 import { METADATA, PAGES } from '~/constants'
 import { getAllArticles, getArticle } from '~/modules/articles/services'
-import { TagBadge } from '~/modules/tags/components'
+import { Tag } from '~/modules/tags/components'
 import { format } from '~/utils/date'
 import { getMetadata } from '~/utils/metadata'
 
@@ -16,7 +17,7 @@ export function generateStaticParams() {
   return articles.map(({ slug }) => ({ slug }))
 }
 
-export async function generateMetadata({ params, searchParams }: NextPageProps<{ slug: string }>) {
+export async function generateMetadata({ params, searchParams }: NextPageProps<{ slug: string }>): Promise<Metadata> {
   const { slug } = await params
 
   const article = getArticle({ slug })
@@ -70,35 +71,48 @@ export default async function ArticlePage({ params }: NextPageProps<{ slug: stri
         <h1 style={{ viewTransitionName: `article-${slug}-title` }}>
           {article.title}
         </h1>
-
-        <p>{article.description}</p>
-
+        <p>
+          {article.description}
+        </p>
         <p className="flex gap-2 font-mono text-xs">
           <span title={`This article was published on ${publishedDate}.`}>
-            <span className="sr-only">{t('published-on')}</span>
-            <time dateTime={article.publishedAt}>{publishedDate}</time>
+            <span className="sr-only">
+              {t('published-on')}
+            </span>
+            <time dateTime={article.publishedAt}>
+              {publishedDate}
+            </time>
           </span>
           <span aria-hidden="true">
             ·
           </span>
           <span title={`It takes ${readingTime} minutes to read this article.`}>
-            <span className="sr-only">{t('reading-time')}</span>
-            <span>{`${readingTime} minutes read`}</span>
+            <span className="sr-only">
+              {t('reading-time')}
+            </span>
+            <span>
+              {`${readingTime} minutes read`}
+            </span>
           </span>
           <span aria-hidden="true">
             ·
           </span>
           <span title={`This article contains ${wordCount} words.`}>
-            <span className="sr-only">{t('word-count')}</span>
-            <span>{`${wordCount} words`}</span>
+            <span className="sr-only">
+              {t('word-count')}
+            </span>
+            <span>
+              {`${wordCount} words`}
+            </span>
           </span>
         </p>
-
         <ul className="flex flex-wrap gap-2">
           {article.tags.map((tag) => (
             <li key={tag}>
               <Link href={`/tags/${tag}`}>
-                <TagBadge>{tag}</TagBadge>
+                <Tag>
+                  {tag}
+                </Tag>
               </Link>
             </li>
           ))}
@@ -117,13 +131,9 @@ export default async function ArticlePage({ params }: NextPageProps<{ slug: stri
         </aside>
       </div>
 
-      <footer>test</footer>
-
       <Script
-        type="application/ld+json"
         id={`ld+json-${article.slug}`}
-        nonce="ce40eb49"
-        // eslint-disable-next-line react-dom/no-dangerously-set-innerhtml
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(article.jsonLd) }}
       />
     </div>

@@ -1,4 +1,5 @@
 export * from './coding-activity'
+export * from './command-menu'
 export * from './footer'
 export * from './github-activity'
 export * from './header'

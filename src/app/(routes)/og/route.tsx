@@ -1,5 +1,5 @@
-import { ImageResponse } from 'next/og'
 import type { NextRequest } from 'next/server'
+import { ImageResponse } from 'next/og'
 
 import { getArticle } from '~/modules/articles/services'
 
@@ -98,8 +98,12 @@ export async function GET({ nextUrl: { searchParams } }: NextRequest) {
         <div tw="flex h-full w-1/2 items-center justify-center">
           <div tw="flex flex-col px-6">
             <div tw="mb-4 flex flex-col">
-              <h1 tw="text-3xl font-bold">{article.title}</h1>
-              <p tw="mt-2 text-xl text-[#858585]">{article.description}</p>
+              <h1 tw="text-3xl font-bold">
+                {article.title}
+              </h1>
+              <p tw="mt-2 text-xl text-[#858585]">
+                {article.description}
+              </p>
             </div>
           </div>
         </div>

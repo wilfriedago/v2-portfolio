@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-
 import type { Article } from 'contents'
+
+import { useEffect, useState } from 'react'
 
 import { cx } from '~/utils/cx'
 
@@ -41,13 +41,15 @@ export function TableOfContent({ headings, title, className, ...props }: TableOf
     headingElements.forEach((element) => observer.observe(element))
 
     return () => {
-      headingElements.forEach((element) => observer.unobserve(element))
+      observer.disconnect()
     }
   }, [])
 
   return (
     <nav aria-label={title ?? defaultProps.title} className={className} {...props}>
-      <h3 className="mb-4 pl-4 text-sm font-semibold leading-6">{title ?? defaultProps.title}</h3>
+      <h3 className="mb-4 pl-4 text-sm/6 font-semibold">
+        {title ?? defaultProps.title}
+      </h3>
       <ol className="list-decimal space-y-2.5 pl-8 text-sm">
         {headings.map((heading) => {
           const isActive = activeId === heading.url.slice(1) // Remove # from the url

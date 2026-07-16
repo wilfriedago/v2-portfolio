@@ -1,8 +1,8 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
-
 import { motion } from 'motion/react'
+
+import { usePathname } from 'next/navigation'
 
 import { cx } from '~/utils/cx'
 
@@ -20,10 +20,7 @@ export function Navbar({ items, ...props }: NavbarProps) {
   const pathname = usePathname()
 
   return (
-    <ul
-      className="flex rounded-full bg-white/20 px-3 text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/40 dark:text-zinc-200 dark:ring-white/10 dark:backdrop-blur lg:left-72 xl:left-80"
-      {...props}
-    >
+    <ul className="flex rounded-full bg-white/20 px-3 text-sm font-medium text-zinc-800 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm lg:left-72 xl:left-80 dark:bg-zinc-800/40 dark:text-zinc-200 dark:ring-white/10 dark:backdrop-blur-sm" {...props}>
       {items.map((link) => {
         const isActive = pathname?.startsWith(link.href)
 

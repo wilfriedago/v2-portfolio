@@ -13,7 +13,8 @@ async function fetcher(input: string | URL | globalThis.Request, init?: RequestI
   })
 
   if (!res.ok) {
-    const error = new Error('An error occurred while fetching the data.', { cause: res.statusText })
+    const body = await res.json().catch(() => null) as { error?: string } | null
+    const error = new Error(body?.error ?? 'An error occurred while fetching the data.', { cause: res.statusText })
     error.name = 'FetchError'
     throw error
   }
@@ -22,5 +23,9 @@ async function fetcher(input: string | URL | globalThis.Request, init?: RequestI
 }
 
 export function SWRProvider({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <SWRConfig value={{ fetcher }}>{children}</SWRConfig>
+  return (
+    <SWRConfig value={{ fetcher }}>
+      {children}
+    </SWRConfig>
+  )
 }

@@ -25,8 +25,12 @@ export default function ProjectsPage() {
   return (
     <section title="Projects" className="flex flex-col gap-y-10 sm:gap-y-20">
       <header className="max-w-4xl space-y-4 sm:space-y-8">
-        <h1>{t('title')}</h1>
-        <p>{t('description')}</p>
+        <h1>
+          {t('title')}
+        </h1>
+        <p>
+          {t('description')}
+        </p>
       </header>
       <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
         {projects.items.map((project, i) => (

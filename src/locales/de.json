@@ -46,6 +46,7 @@
         "pull-request-review-event": "Überprüfte Pull-Anfrage {title} (",
         "pull-request-review-thread-event": "Einen Pull-Request-Thread als {action} auf {repoName} markiert",
         "push-event": "{commitCount}-Commits wurden an {repoName} gesendet.",
+        "push-event-unknown": "Commits wurden an {repoName} gesendet.",
         "recently": "Kürzlich",
         "watch-event": "Markiert {repoName}"
       },

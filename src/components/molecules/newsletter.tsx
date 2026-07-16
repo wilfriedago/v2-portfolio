@@ -22,9 +22,13 @@ export function Newsletter({ className, description, submitText, title, ...props
     <form aria-label={defaultProps.title} className={cx('max-w-md rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800/50 dark:bg-zinc-800/10', className)} {...props}>
       <h2 className="mb-6 flex items-center text-lg">
         <EnvelopeIcon className="size-6 flex-none fill-zinc-500" />
-        <span className="ml-3">{title ?? defaultProps.title}</span>
+        <span className="ml-3">
+          {title ?? defaultProps.title}
+        </span>
       </h2>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{description ?? defaultProps.description}</p>
+      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        {description ?? defaultProps.description}
+      </p>
 
       <div className="mt-6 flex">
         <Input
@@ -35,7 +39,7 @@ export function Newsletter({ className, description, submitText, title, ...props
           aria-label="Fill in your email address"
           placeholder="Your email address"
           required
-          className="min-w-0 flex-auto appearance-none rounded-md border border-zinc-900/10 bg-white px-3 py-[calc(theme(spacing.2)-1px)] shadow-md shadow-zinc-800/5 placeholder:text-zinc-400 hocus:border-emerald-500 hocus:outline-none hocus:ring-4 hocus:ring-emerald-500/10 dark:border-zinc-700 dark:bg-zinc-700/[0.15] dark:text-zinc-200 dark:placeholder:text-zinc-500 dark:hocus:border-emerald-400 dark:hocus:ring-emerald-400/10 sm:text-sm"
+          className="min-w-0 flex-auto appearance-none rounded-md border border-zinc-900/10 bg-white px-3 py-[calc(--spacing(2)-1px)] shadow-md shadow-zinc-800/5 placeholder:text-zinc-400 sm:text-sm dark:border-zinc-700 dark:bg-zinc-700/15 dark:text-zinc-200 dark:placeholder:text-zinc-500 hocus:border-emerald-500 hocus:ring-4 hocus:ring-emerald-500/10 hocus:outline-none dark:hocus:border-emerald-400 dark:hocus:ring-emerald-400/10"
         />
         <Button type="submit" className="ml-4 flex-none">
           {submitText ?? defaultProps.submitText}

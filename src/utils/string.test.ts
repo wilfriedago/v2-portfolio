@@ -48,7 +48,7 @@ describe('capitalizeSlug', () => {
 
 describe('slugify', () => {
   it('should throw an error when passed undefined', () => {
-    expect(() => slugify()).toThrowError(TypeError)
+    expect(() => slugify()).toThrow(TypeError)
   })
 
   it('should return an empty string when passed an empty string', () => {

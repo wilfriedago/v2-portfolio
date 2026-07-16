@@ -20,7 +20,9 @@ export default function ContactPage() {
 
   return (
     <div>
-      <h1>{t('title')}</h1>
+      <h1>
+        {t('title')}
+      </h1>
       {/* Add your content here */}
     </div>
   )

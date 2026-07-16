@@ -1,5 +1,14 @@
+shellEmulator: true
+trustPolicy: no-downgrade
+
 onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - '@swc/core'
   - '@vercel/speed-insights'
   - esbuild
+  - lefthook
   - sharp
-  - unrs-resolver
+
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-jsx-a11y>eslint: '10'

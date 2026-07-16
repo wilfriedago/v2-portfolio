@@ -1,26 +1,33 @@
-import { type NextRequest, NextResponse } from 'next/server'
-
 import { articles } from 'contents'
+
 import { type Author, Feed } from 'feed'
+import { type NextRequest, NextResponse } from 'next/server'
 
 import { Mdx } from '~/components/atoms'
 import { METADATA, PAGES, ROUTES } from '~/constants'
 import { getYear } from '~/utils/date'
 import { getURL } from '~/utils/url'
 
-const feedFormats = new Set(['rss.xml', 'atom.xml', 'feed.json'])
+const feedFormats = ['rss.xml', 'atom.xml', 'feed.json'] as const
+const feedFormatSet: ReadonlySet<string> = new Set(feedFormats)
+
+type FeedFormat = typeof feedFormats[number]
+
+function isFeedFormat(format: string): format is FeedFormat {
+  return feedFormatSet.has(format)
+}
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 86400 // 24h * 60m * 60s = 86400s = 1d
 
 export async function generateStaticParams() {
-  return [...feedFormats].map((format) => ({ format }))
+  return feedFormats.map((format) => ({ format }))
 }
 
-export async function GET(_request: NextRequest, { params }: { params: Promise<{ format: 'rss.xml' | 'atom.xml' | 'feed.json' }> }) {
+export async function GET(_request: NextRequest, { params }: RouteContext<'/feed/[format]'>) {
   const { format } = await params
 
-  if (!feedFormats.has(format)) {
+  if (!isFeedFormat(format)) {
     return new NextResponse(JSON.stringify(
       {
         type: 'https://httpstatuses.com/404',
@@ -77,7 +84,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
 
     feed.addItem({
       link,
-      id: article.slug,
+      id: link,
       guid: link,
       title: article.title,
       description: article.description,

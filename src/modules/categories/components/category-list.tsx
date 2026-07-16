@@ -21,14 +21,11 @@ export function CategoryList({ className, ...props }: CategoryListProps) {
     <ul className={cx('flex flex-wrap gap-2 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800/50 dark:bg-zinc-800/10', className)} {...props}>
       {categories.map((category) => (
         <li key={category.slug} className="w-full">
-          <button
-            type="button"
-            title={`View all articles related to ${category.name}`}
-            onClick={() => handleFilterArticles(category.slug)}
-            className="flex w-full justify-between hocus:text-emerald-600 dark:hocus:text-emerald-400"
-          >
+          <button type="button" title={`View all articles related to ${category.name}`} onClick={() => handleFilterArticles(category.slug)} className="flex w-full justify-between hocus:text-emerald-600 dark:hocus:text-emerald-400">
             {category.name}
-            <span>{`(${category.count})`}</span>
+            <span>
+              {`(${category.count})`}
+            </span>
           </button>
         </li>
       ))}

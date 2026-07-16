@@ -1,13 +1,13 @@
-import { useTranslations } from 'next-intl'
-
-import { cx } from '~/utils/cx'
 import type { PaginateMetadata } from '~/utils/paginate'
+
+import { useTranslations } from 'next-intl'
+import { cx } from '~/utils/cx'
 
 import { Button } from '../atoms'
 import { ArrowLeftIcon, ArrowRightIcon } from '../atoms/icons'
 
-type PaginationProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> &
-  PaginateMetadata & {
+type PaginationProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>
+  & PaginateMetadata & {
     collections?: string
     onPageChange: (_page: number) => void
   }
@@ -84,7 +84,7 @@ export function Pagination({
           disabled={page === currentPage}
           className={cx(
             page === currentPage && 'border-t-2 border-emerald-700',
-            'inline-flex items-center px-4 py-2 text-sm font-medium disabled:opacity-100 disabled:pointer-events-none'
+            'inline-flex items-center px-4 py-2 text-sm font-medium disabled:pointer-events-none disabled:opacity-100'
           )}
           onClick={() => onPageChange(page)}
         >
@@ -102,26 +102,21 @@ export function Pagination({
         {t('details', { firstItemPerPage, lastItemPerPage, totalItems, collections: collections ?? '' })}
       </p>
       <div className="flex items-center">
-        <Button
-          variant="ghost"
-          className="group"
-          title={t('previous-title')}
-          onClick={() => onPageChange(currentPage - 1)}
-          disabled={!hasPreviousPage}
-        >
-          <ArrowLeftIcon className="size-5 group-hocus:fill-emerald-500 duration-200 ease-in" />
-          <span className="group-hocus:text-emerald-500 duration-200 ease-in">{t('previous')}</span>
+        <Button variant="ghost" className="group" title={t('previous-title')} onClick={() => onPageChange(currentPage - 1)} disabled={!hasPreviousPage}>
+          <ArrowLeftIcon className="size-5 duration-200 ease-in group-hocus:fill-emerald-500" />
+          <span className="duration-200 ease-in group-hocus:text-emerald-500">
+            {t('previous')}
+          </span>
         </Button>
 
-        <div>{renderPageLinks()}</div>
+        <div>
+          {renderPageLinks()}
+        </div>
 
-        <Button
-          variant="ghost"
-          title={t('next-title')}
-          onClick={() => onPageChange(currentPage + 1)}
-          disabled={!hasNextPage}
-        >
-          <span>{t('next')}</span>
+        <Button variant="ghost" title={t('next-title')} onClick={() => onPageChange(currentPage + 1)} disabled={!hasNextPage}>
+          <span>
+            {t('next')}
+          </span>
           <ArrowRightIcon className="size-5" />
         </Button>
       </div>

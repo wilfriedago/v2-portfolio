@@ -1,20 +1,26 @@
-import antfu from '@antfu/eslint-config'
-// @ts-expect-error missing types
-import next from '@next/eslint-plugin-next'
+import defineConfig from '@antfu/eslint-config'
+import tailwindcss from 'eslint-plugin-better-tailwindcss'
 import i18next from 'eslint-plugin-i18next'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import noSecrets from 'eslint-plugin-no-secrets'
-import playwright from 'eslint-plugin-playwright'
-import reactCompiler from 'eslint-plugin-react-compiler'
 import security from 'eslint-plugin-security'
 import sonarjs from 'eslint-plugin-sonarjs'
 
-export default antfu(
+const sonarRecommendedRules = /** @type {import('eslint').Linter.RulesRecord} */ (
+  /** @type {unknown} */ (sonarjs.configs?.recommended && !Array.isArray(sonarjs.configs.recommended) ? sonarjs.configs.recommended.rules : {})
+)
+
+export default defineConfig(
   {
     name: 'eslint-config',
+    ignores: ['AGENTS.md', 'next-env.d.ts', '.github/prompts/**', '.next/**', '.velite/**', 'coverage/**', 'playwright-report/**'],
     settings: {
-      react: {
+      'react': {
         version: 'detect'
+      },
+      'better-tailwindcss': {
+        entryPoint: 'src/styles/tailwind.css',
+        detectComponentClasses: true
       }
     },
     linterOptions: {
@@ -29,12 +35,13 @@ export default antfu(
         trailingComma: 'none'
       }
     },
+    nextjs: {
+      overrides: {}
+    },
     react: {
       overrides: {
-        'react-naming-convention/component-name': ['warn', 'PascalCase'],
-        'react-naming-convention/filename': ['warn', 'kebab-case'],
-        'react-naming-convention/context-name': 'warn',
-        'react-naming-convention/use-state': 'warn'
+        'react/no-missing-context-display-name': 'warn',
+        'react/no-missing-component-display-name': 'warn'
       }
     },
     test: {
@@ -44,9 +51,11 @@ export default antfu(
     },
     stylistic: {
       overrides: {
-        'style/arrow-parens': ['error', 'always'], // Use arrow function parentheses always
         'style/brace-style': ['error', '1tbs'], // Use the default brace style
-        'style/comma-dangle': ['error', 'never'] // Avoid trailing commas
+        'style/comma-dangle': ['error', 'never'], // Avoid trailing commas
+        'style/arrow-parens': ['error', 'always'], // Use arrow function parentheses always
+        'style/jsx-one-expression-per-line': ['warn', { allow: 'none' }], // Allow one expression per line in JSX
+        'style/jsx-max-props-per-line': ['warn', { maximum: 5, when: 'always' }] // Limit JSX props per line
       }
     },
     typescript: {
@@ -59,12 +68,12 @@ export default antfu(
       }
     },
     rules: {
-      'sort-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
       'no-unused-vars': ['error', {
         argsIgnorePattern: '^_',
         destructuredArrayIgnorePattern: '^_',
         reportUsedIgnorePattern: true
       }],
+      'sort-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
 
       // Node rules
       'node/prefer-global/process': ['error', 'always'], // Allow using `process` global object
@@ -74,7 +83,6 @@ export default antfu(
       'unused-imports/no-unused-vars': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
 
       // Import rules
-      'import/newline-after-import': 'error',
       'import/consistent-type-specifier-style': 'off', // Avoid conflicts with `typescript-eslint/consistent-type-imports`
 
       // Unicorn rules
@@ -90,38 +98,13 @@ export default antfu(
           'SECURITY.md',
           'TODO.md',
           'PULL_REQUEST_TEMPLATE.md',
-          'ISSUE_TEMPLATE.md'
+          'ISSUE_TEMPLATE.md',
+          'AGENTS.md'
         ]
-      }],
-
-      // Perfectionist rules
-      'perfectionist/sort-imports': ['error', {
-        customGroups: {
-          type: {
-            next: ['^next', '^next/'],
-            react: ['^react$', '^react-dom$']
-          },
-          value: {
-            next: ['^next$', '^next/'],
-            react: ['^react$', '^react-dom$']
-          }
-        },
-        groups: [
-          ['side-effect', 'side-effect-style'],
-          ['builtin', 'builtin-type'],
-          'react',
-          'next',
-          ['external', 'external-type'],
-          ['internal', 'internal-type'],
-          ['parent', 'parent-type', 'sibling', 'sibling-type', 'index', 'index-type'],
-          'object',
-          'unknown'
-        ],
-        ignoreCase: true,
-        internalPattern: ['^~/.+'],
-        newlinesBetween: 'always',
-        sortSideEffects: true
       }]
+
+      // Import ordering is provided by @antfu/eslint-config. Its Perfectionist
+      // schema evolves with the plugin, so avoid duplicating a stale schema here.
     }
   },
 
@@ -158,26 +141,18 @@ export default antfu(
     name: 'sonarjs',
     plugins: { sonarjs },
     rules: {
-      ...sonarjs.configs.recommended.rules,
+      ...sonarRecommendedRules,
       'sonarjs/fixme-tag': 'warn',
       'sonarjs/todo-tag': 'warn',
       'sonarjs/cognitive-complexity': 'warn',
+      'sonarjs/parameterized-tests': 'warn',
       'sonarjs/prefer-object-literal': 'warn', // Prefer using object literals
       'sonarjs/prefer-read-only-props': 'off', // Too strict for our use case
       'sonarjs/unused-import': 'off', // Avoid conflicts with `no-unused-vars`
-      'sonarjs/no-dead-store': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
-      'sonarjs/no-unused-vars': 'off', // Avoid conflicts with `@typescript-eslint/no-unused-vars`
+      'sonarjs/no-dead-store': 'off', // Avoid conflicts with `no-unused-vars`
+      'sonarjs/no-unused-vars': 'off', // Avoid conflicts with `no-unused-vars`
       'sonarjs/no-array-index-key': 'off', // Avoid conflicts with `react/no-array-index-key`
       'sonarjs/no-nested-conditional': 'off' // Avoid conflicts with `unicorn/no-nested-ternary`
-    }
-  },
-
-  // Next.js
-  {
-    name: 'next',
-    plugins: { '@next/next': next },
-    rules: {
-      ...next.configs.recommended.rules
     }
   },
 
@@ -197,31 +172,34 @@ export default antfu(
     name: 'i18next',
     files: ['src/**/*.{ts,tsx}'],
     plugins: { i18next },
-    ...i18next.configs['flat/recommended'],
     rules: {
-      ...i18next.configs['flat/recommended'].rules,
       'i18next/no-literal-string': 'warn'
     }
   },
 
   // Playwright
-  {
-    name: 'playwright',
-    files: ['**/*.spec.{ts,tsx}'],
-    plugins: { playwright },
-    ...playwright.configs.recommended,
-    rules: {
-      ...playwright.configs.recommended.rules
-    }
-  },
+  // {
+  //   name: 'playwright',
+  //   files: ['**/*.spec.{ts,tsx}'],
+  //   plugins: { playwright },
+  //   ...playwright.configs.recommended,
+  //   rules: {
+  //     ...playwright.configs.recommended.rules
+  //   }
+  // },
 
-  // React compiler
+  // Tailwind CSS
   {
-    name: 'react-compiler',
-    files: ['src/**/*.{ts,tsx}'],
-    plugins: { 'react-compiler': reactCompiler },
+    name: 'tailwindcss',
+    files: ['src/**/*.{ts,tsx,css,scss}'],
+    ignores: ['src/**/*.{test,spec}.{ts,tsx}'],
+    plugins: {
+      'better-tailwindcss': tailwindcss
+    },
     rules: {
-      ...reactCompiler.configs.recommended.rules
+      ...tailwindcss.configs.recommended?.rules,
+      'better-tailwindcss/no-unknown-classes': ['warn', { detectComponentClasses: true }],
+      'better-tailwindcss/enforce-consistent-line-wrapping': 'off'
     }
   }
 
