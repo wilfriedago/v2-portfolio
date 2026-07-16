@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
-
 import { AnimatePresence, motion } from 'motion/react'
+
+import { useState } from 'react'
 
 import { BellIcon, CrossIcon, HeartIcon, PlusIcon, StarIcon } from '../atoms/icons'
 
@@ -22,19 +22,14 @@ export function AnimatedMenuWidget() {
   }
 
   return (
-    <div className="fixed bottom-8 right-8">
+    <div className="fixed right-8 bottom-8">
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="mb-4 flex flex-col items-center space-y-4"
-          >
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mb-4 flex flex-col items-center space-y-4">
             {menuItems.map((item, index) => (
               <motion.button
                 key={item.id}
-                className={`flex h-12 w-12 items-center justify-center rounded-full bg-gray-800 ${item.color} shadow-lg transition-colors hover:bg-gray-700`}
+                className={`flex size-12 items-center justify-center rounded-full bg-gray-800 ${item.color} shadow-lg transition-colors hover:bg-gray-700`}
                 initial={{ y: 50, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: 50, opacity: 0 }}
@@ -47,11 +42,7 @@ export function AnimatedMenuWidget() {
           </motion.div>
         )}
       </AnimatePresence>
-      <motion.button
-        onClick={toggleMenu}
-        animate={{ rotate: isOpen ? 45 : 0 }}
-        className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-800 text-white shadow-lg transition-colors hover:bg-gray-700"
-      >
+      <motion.button onClick={toggleMenu} animate={{ rotate: isOpen ? 45 : 0 }} className="flex size-16 items-center justify-center rounded-full bg-gray-800 text-white shadow-lg transition-colors hover:bg-gray-700">
         {isOpen ? <CrossIcon /> : <PlusIcon />}
       </motion.button>
     </div>

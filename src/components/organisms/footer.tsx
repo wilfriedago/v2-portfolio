@@ -1,8 +1,8 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
-
 import { useTranslations } from 'next-intl'
+
+import { usePathname } from 'next/navigation'
 
 import { METADATA, PAGES, ROUTES } from '~/constants'
 import { cx } from '~/utils/cx'
@@ -99,7 +99,7 @@ export function Footer({ className, ...props }: FooterProps) {
                   <div className="flex justify-end gap-x-40 md:flex-1">
                     {links.map((group) => (
                       <div key={group.name} className="flex flex-col gap-3 sm:row-span-2">
-                        <h3 title={group.title} className="m-0 select-none text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+                        <h3 title={group.title} className="m-0 text-xs font-bold tracking-wider text-zinc-600 uppercase select-none dark:text-zinc-400">
                           {group.name}
                         </h3>
                         <ul className="flex flex-col flex-wrap justify-center gap-2 gap-x-6 text-sm font-medium">

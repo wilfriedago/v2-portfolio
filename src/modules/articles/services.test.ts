@@ -51,7 +51,7 @@ describe('getAllArticles', () => {
 
   it('should paginate filtered articles', () => {
     const result = getAllArticles({ itemsPerPage: 1, page: 2 })
-    expect(result.items.length).toBe(1)
+    expect(result.items).toHaveLength(1)
     expect(result.page).toBe(2)
   })
 })

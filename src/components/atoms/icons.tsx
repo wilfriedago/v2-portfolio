@@ -35,18 +35,24 @@ export function GithubIcon(props: IconProps) {
 
 export function EnvelopeIcon(props: IconProps) {
   return (
-    <svg aria-hidden="true" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" {...props}>
-      <path
-        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/5 dark:stroke-zinc-500"
-        d="m2.357 7.714l6.98 4.654c.963.641 1.444.962 1.964 1.087a3 3 0 0 0 1.398 0c.52-.125 1.001-.446 1.963-1.087l6.98-4.654M7.158 19.5h9.686c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.31-1.311c.328-.642.328-1.482.328-3.162V9.3c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311c-.642-.327-1.482-.327-3.162-.327H7.157c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.31 1.311c-.328.642-.328 1.482-.328 3.162v5.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311c.642.327 1.482.327 3.162.327"
-      />
+    <svg
+      aria-hidden="true"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+      viewBox="0 0 24 24"
+      {...props}
+    >
+      <path className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/5 dark:stroke-zinc-500" d="m2.357 7.714l6.98 4.654c.963.641 1.444.962 1.964 1.087a3 3 0 0 0 1.398 0c.52-.125 1.001-.446 1.963-1.087l6.98-4.654M7.158 19.5h9.686c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.31-1.311c.328-.642.328-1.482.328-3.162V9.3c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311c-.642-.327-1.482-.327-3.162-.327H7.157c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.31 1.311c-.328.642-.328 1.482-.328 3.162v5.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311c.642.327 1.482.327 3.162.327" />
     </svg>
   )
 }
 
 export function BriefcaseIcon(props: IconProps) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 512 512" {...props}><path fill="currentColor" d="M336 288H176v-32H16v196a12 12 0 0 0 12 12h456a12 12 0 0 0 12-12V256H336Zm160-164a12 12 0 0 0-12-12H384V56a8 8 0 0 0-8-8H136a8 8 0 0 0-8 8v56H28a12 12 0 0 0-12 12v100h480Zm-152-12H168V88h176Z"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 512 512" {...props}>
+      <path fill="currentColor" d="M336 288H176v-32H16v196a12 12 0 0 0 12 12h456a12 12 0 0 0 12-12V256H336Zm160-164a12 12 0 0 0-12-12H384V56a8 8 0 0 0-8-8H136a8 8 0 0 0-8 8v56H28a12 12 0 0 0-12 12v100h480Zm-152-12H168V88h176Z"></path>
+    </svg>
   )
 }
 
@@ -69,11 +75,7 @@ export const RawIcon: React.FC<IconProps> = ({ path, ...props }) => {
 export function ArrowRightIcon(props: IconProps) {
   return (
     <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" {...props}>
-      <path
-        clipRule="evenodd"
-        d="M2 10a.75.75 0 01.75-.75h12.59l-2.1-1.95a.75.75 0 111.02-1.1l3.5 3.25a.75.75 0 010 1.1l-3.5 3.25a.75.75 0 11-1.02-1.1l2.1-1.95H2.75A.75.75 0 012 10z"
-        fillRule="evenodd"
-      />
+      <path clipRule="evenodd" d="M2 10a.75.75 0 01.75-.75h12.59l-2.1-1.95a.75.75 0 111.02-1.1l3.5 3.25a.75.75 0 010 1.1l-3.5 3.25a.75.75 0 11-1.02-1.1l2.1-1.95H2.75A.75.75 0 012 10z" fillRule="evenodd" />
     </svg>
   )
 }
@@ -81,18 +83,21 @@ export function ArrowRightIcon(props: IconProps) {
 export function ArrowLeftIcon(props: IconProps) {
   return (
     <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" {...props}>
-      <path
-        clipRule="evenodd"
-        d="M18 10a.75.75 0 01-.75.75H4.66l2.1 1.95a.75.75 0 11-1.02 1.1l-3.5-3.25a.75.75 0 010-1.1l3.5-3.25a.75.75 0 111.02 1.1l-2.1 1.95h12.59A.75.75 0 0118 10z"
-        fillRule="evenodd"
-      />
+      <path clipRule="evenodd" d="M18 10a.75.75 0 01-.75.75H4.66l2.1 1.95a.75.75 0 11-1.02 1.1l-3.5-3.25a.75.75 0 010-1.1l3.5-3.25a.75.75 0 111.02 1.1l-2.1 1.95h12.59A.75.75 0 0118 10z" fillRule="evenodd" />
     </svg>
   )
 }
 
 export function CrossIcon(props: IconProps) {
   return (
-    <svg aria-hidden="true" height="1em" viewBox="0 0 16 16" width="1em" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <svg
+      aria-hidden="true"
+      height="1em"
+      viewBox="0 0 16 16"
+      width="1em"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
       <path
         d="m11.25 4.75l-6.5 6.5m0-6.5l6.5 6.5"
         fill="none"
@@ -107,10 +112,23 @@ export function CrossIcon(props: IconProps) {
 
 export function TypescriptIcon(props: IconProps) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" style={{ color: '#3178c6' }} {...props}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      style={{ color: '#3178c6' }}
+      {...props}
+    >
       <g fill="none">
-        <g clipPath="url(#typescriptFill)"><path fill="currentColor" d="M23.429 0H.57A.57.57 0 0 0 0 .571V23.43a.57.57 0 0 0 .571.571H23.43a.57.57 0 0 0 .571-.571V.57a.57.57 0 0 0-.572-.57m-9.143 12.826h-2.857v8.888H9.143v-8.888H6.286v-1.969h8zm.64 8.38v-2.375s1.298.978 2.855.978s1.497-1.018 1.497-1.158c0-1.477-4.412-1.477-4.412-4.751c0-4.452 6.429-2.695 6.429-2.695l-.08 2.116s-1.078-.719-2.296-.719s-1.657.58-1.657 1.198c0 1.597 4.452 1.438 4.452 4.652c0 4.95-6.788 2.755-6.788 2.755"></path></g>
-        <defs><clipPath id="typescriptFill"><path fill="#fff" d="M0 0h24v24H0z"></path></clipPath></defs>
+        <g clipPath="url(#typescriptFill)">
+          <path fill="currentColor" d="M23.429 0H.57A.57.57 0 0 0 0 .571V23.43a.57.57 0 0 0 .571.571H23.43a.57.57 0 0 0 .571-.571V.57a.57.57 0 0 0-.572-.57m-9.143 12.826h-2.857v8.888H9.143v-8.888H6.286v-1.969h8zm.64 8.38v-2.375s1.298.978 2.855.978s1.497-1.018 1.497-1.158c0-1.477-4.412-1.477-4.412-4.751c0-4.452 6.429-2.695 6.429-2.695l-.08 2.116s-1.078-.719-2.296-.719s-1.657.58-1.657 1.198c0 1.597 4.452 1.438 4.452 4.652c0 4.95-6.788 2.755-6.788 2.755"></path>
+        </g>
+        <defs>
+          <clipPath id="typescriptFill">
+            <path fill="#fff" d="M0 0h24v24H0z"></path>
+          </clipPath>
+        </defs>
       </g>
     </svg>
   )
@@ -118,10 +136,23 @@ export function TypescriptIcon(props: IconProps) {
 
 export function JavascriptIcon(props: IconProps) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" style={{ color: '#f7df1e' }} {...props}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      style={{ color: '#f7df1e' }}
+      {...props}
+    >
       <g fill="none">
-        <g clipPath="url(#javascriptFill)"><path fill="currentColor" fillRule="evenodd" d="M0 0h24v24H0zm18.347 20.12c-1.113 0-1.742-.58-2.225-1.37l-1.833 1.065c.662 1.308 2.015 2.306 4.11 2.306c2.142 0 3.737-1.112 3.737-3.143c0-1.883-1.082-2.72-2.998-3.543l-.564-.241c-.968-.42-1.387-.693-1.387-1.37c0-.547.42-.966 1.08-.966c.647 0 1.064.273 1.451.966l1.756-1.127c-.743-1.307-1.773-1.806-3.207-1.806c-2.014 0-3.303 1.288-3.303 2.98c0 1.835 1.08 2.704 2.708 3.397l.564.242c1.029.45 1.642.724 1.642 1.497c0 .646-.597 1.113-1.531 1.113m-8.74-.015c-.775 0-1.098-.53-1.452-1.16l-1.836 1.112c.532 1.126 1.578 2.06 3.383 2.06c1.999 0 3.368-1.063 3.368-3.398v-7.7h-2.255v7.67c0 1.127-.468 1.416-1.209 1.416" clipRule="evenodd"></path></g>
-        <defs><clipPath id="javascriptFill"><path fill="#fff" d="M0 0h24v24H0z"></path></clipPath></defs>
+        <g clipPath="url(#javascriptFill)">
+          <path fill="currentColor" fillRule="evenodd" d="M0 0h24v24H0zm18.347 20.12c-1.113 0-1.742-.58-2.225-1.37l-1.833 1.065c.662 1.308 2.015 2.306 4.11 2.306c2.142 0 3.737-1.112 3.737-3.143c0-1.883-1.082-2.72-2.998-3.543l-.564-.241c-.968-.42-1.387-.693-1.387-1.37c0-.547.42-.966 1.08-.966c.647 0 1.064.273 1.451.966l1.756-1.127c-.743-1.307-1.773-1.806-3.207-1.806c-2.014 0-3.303 1.288-3.303 2.98c0 1.835 1.08 2.704 2.708 3.397l.564.242c1.029.45 1.642.724 1.642 1.497c0 .646-.597 1.113-1.531 1.113m-8.74-.015c-.775 0-1.098-.53-1.452-1.16l-1.836 1.112c.532 1.126 1.578 2.06 3.383 2.06c1.999 0 3.368-1.063 3.368-3.398v-7.7h-2.255v7.67c0 1.127-.468 1.416-1.209 1.416" clipRule="evenodd"></path>
+        </g>
+        <defs>
+          <clipPath id="javascriptFill">
+            <path fill="#fff" d="M0 0h24v24H0z"></path>
+          </clipPath>
+        </defs>
       </g>
     </svg>
   )
@@ -152,8 +183,14 @@ export function NextjsIcon(props: IconProps) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <g fill="none">
-        <g clipPath="url(#nextjsFill)"><path fill="currentColor" d="M11.214.006c-.052.005-.216.022-.364.033c-3.408.308-6.6 2.147-8.624 4.974a11.9 11.9 0 0 0-2.118 5.243c-.096.66-.108.854-.108 1.748s.012 1.089.108 1.748c.652 4.507 3.86 8.293 8.209 9.696c.779.251 1.6.422 2.533.526c.364.04 1.936.04 2.3 0c1.611-.179 2.977-.578 4.323-1.265c.207-.105.247-.134.219-.157a212 212 0 0 1-1.955-2.62l-1.919-2.593l-2.404-3.559a343 343 0 0 0-2.422-3.556c-.009-.003-.018 1.578-.023 3.51c-.007 3.38-.01 3.516-.052 3.596a.43.43 0 0 1-.206.213c-.075.038-.14.045-.495.045H7.81l-.108-.068a.44.44 0 0 1-.157-.172l-.05-.105l.005-4.704l.007-4.706l.073-.092a.6.6 0 0 1 .174-.143c.096-.047.133-.051.54-.051c.478 0 .558.018.682.154c.035.038 1.337 2 2.895 4.362l4.734 7.172l1.9 2.878l.097-.063a12.3 12.3 0 0 0 2.465-2.163a11.95 11.95 0 0 0 2.825-6.135c.096-.66.108-.854.108-1.748s-.012-1.088-.108-1.748C23.24 5.75 20.032 1.963 15.683.56a12.6 12.6 0 0 0-2.498-.523c-.226-.024-1.776-.05-1.97-.03m4.913 7.26a.47.47 0 0 1 .237.276c.018.06.023 1.365.018 4.305l-.007 4.218l-.743-1.14l-.746-1.14V10.72c0-1.983.009-3.097.023-3.151a.48.48 0 0 1 .232-.296c.097-.05.132-.054.5-.054c.347 0 .408.005.486.047"></path></g>
-        <defs><clipPath id="nextjsFill"><path fill="#fff" d="M0 0h24v24H0z"></path></clipPath></defs>
+        <g clipPath="url(#nextjsFill)">
+          <path fill="currentColor" d="M11.214.006c-.052.005-.216.022-.364.033c-3.408.308-6.6 2.147-8.624 4.974a11.9 11.9 0 0 0-2.118 5.243c-.096.66-.108.854-.108 1.748s.012 1.089.108 1.748c.652 4.507 3.86 8.293 8.209 9.696c.779.251 1.6.422 2.533.526c.364.04 1.936.04 2.3 0c1.611-.179 2.977-.578 4.323-1.265c.207-.105.247-.134.219-.157a212 212 0 0 1-1.955-2.62l-1.919-2.593l-2.404-3.559a343 343 0 0 0-2.422-3.556c-.009-.003-.018 1.578-.023 3.51c-.007 3.38-.01 3.516-.052 3.596a.43.43 0 0 1-.206.213c-.075.038-.14.045-.495.045H7.81l-.108-.068a.44.44 0 0 1-.157-.172l-.05-.105l.005-4.704l.007-4.706l.073-.092a.6.6 0 0 1 .174-.143c.096-.047.133-.051.54-.051c.478 0 .558.018.682.154c.035.038 1.337 2 2.895 4.362l4.734 7.172l1.9 2.878l.097-.063a12.3 12.3 0 0 0 2.465-2.163a11.95 11.95 0 0 0 2.825-6.135c.096-.66.108-.854.108-1.748s-.012-1.088-.108-1.748C23.24 5.75 20.032 1.963 15.683.56a12.6 12.6 0 0 0-2.498-.523c-.226-.024-1.776-.05-1.97-.03m4.913 7.26a.47.47 0 0 1 .237.276c.018.06.023 1.365.018 4.305l-.007 4.218l-.743-1.14l-.746-1.14V10.72c0-1.983.009-3.097.023-3.151a.48.48 0 0 1 .232-.296c.097-.05.132-.054.5-.054c.347 0 .408.005.486.047"></path>
+        </g>
+        <defs>
+          <clipPath id="nextjsFill">
+            <path fill="#fff" d="M0 0h24v24H0z"></path>
+          </clipPath>
+        </defs>
       </g>
     </svg>
   )
@@ -161,19 +198,25 @@ export function NextjsIcon(props: IconProps) {
 
 export function TailwindIcon(props: IconProps) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}><path fill="#38bdf8" d="M64.004 25.602c-17.067 0-27.73 8.53-32 25.597c6.398-8.531 13.867-11.73 22.398-9.597c4.871 1.214 8.352 4.746 12.207 8.66C72.883 56.629 80.145 64 96.004 64c17.066 0 27.73-8.531 32-25.602q-9.6 12.803-22.399 9.602c-4.87-1.215-8.347-4.746-12.207-8.66c-6.27-6.367-13.53-13.738-29.394-13.738M32.004 64c-17.066 0-27.73 8.531-32 25.602Q9.603 76.799 22.402 80c4.871 1.215 8.352 4.746 12.207 8.66c6.274 6.367 13.536 13.738 29.395 13.738c17.066 0 27.73-8.53 32-25.597q-9.6 12.797-22.399 9.597c-4.87-1.214-8.347-4.746-12.207-8.66C55.128 71.371 47.868 64 32.004 64m0 0"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}>
+      <path fill="#38bdf8" d="M64.004 25.602c-17.067 0-27.73 8.53-32 25.597c6.398-8.531 13.867-11.73 22.398-9.597c4.871 1.214 8.352 4.746 12.207 8.66C72.883 56.629 80.145 64 96.004 64c17.066 0 27.73-8.531 32-25.602q-9.6 12.803-22.399 9.602c-4.87-1.215-8.347-4.746-12.207-8.66c-6.27-6.367-13.53-13.738-29.394-13.738M32.004 64c-17.066 0-27.73 8.531-32 25.602Q9.603 76.799 22.402 80c4.871 1.215 8.352 4.746 12.207 8.66c6.274 6.367 13.536 13.738 29.395 13.738c17.066 0 27.73-8.53 32-25.597q-9.6 12.797-22.399 9.597c-4.87-1.214-8.347-4.746-12.207-8.66C55.128 71.371 47.868 64 32.004 64m0 0"></path>
+    </svg>
   )
 }
 
 export function HtmlIcon(props: IconProps) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}><path fill="#e34f26" d="m9.032 2l10.005 112.093l44.896 12.401l45.02-12.387L118.968 2zm89.126 26.539l-.627 7.172L97.255 39H44.59l1.257 14h50.156l-.336 3.471l-3.233 36.119l-.238 2.27L64 102.609v.002l-.034.018l-28.177-7.423L33.876 74h13.815l.979 10.919L63.957 89H64v-.546l15.355-3.875L80.959 67H33.261l-3.383-38.117L29.549 25h68.939z"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}>
+      <path fill="#e34f26" d="m9.032 2l10.005 112.093l44.896 12.401l45.02-12.387L118.968 2zm89.126 26.539l-.627 7.172L97.255 39H44.59l1.257 14h50.156l-.336 3.471l-3.233 36.119l-.238 2.27L64 102.609v.002l-.034.018l-28.177-7.423L33.876 74h13.815l.979 10.919L63.957 89H64v-.546l15.355-3.875L80.959 67H33.261l-3.383-38.117L29.549 25h68.939z"></path>
+    </svg>
   )
 }
 
 export function CssIcon(props: IconProps) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}><path fill="#3572b5" d="m8.76 1l10.055 112.883l45.118 12.58l45.244-12.626L119.24 1zm89.591 25.862l-3.347 37.605l.01.203l-.014.467v-.004l-2.378 26.294l-.262 2.336L64 101.607v.001l-.022.019l-28.311-7.888L33.75 72h13.883l.985 11.054l15.386 4.17l-.004.008v-.002l15.443-4.229L81.075 65H48.792l-.277-3.043l-.631-7.129L47.553 51h34.749l1.264-14H30.64l-.277-3.041l-.63-7.131L29.401 23h69.281z"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}>
+      <path fill="#3572b5" d="m8.76 1l10.055 112.883l45.118 12.58l45.244-12.626L119.24 1zm89.591 25.862l-3.347 37.605l.01.203l-.014.467v-.004l-2.378 26.294l-.262 2.336L64 101.607v.001l-.022.019l-28.311-7.888L33.75 72h13.883l.985 11.054l15.386 4.17l-.004.008v-.002l15.443-4.229L81.075 65H48.792l-.277-3.043l-.631-7.129L47.553 51h34.749l1.264-14H30.64l-.277-3.041l-.63-7.131L29.401 23h69.281z"></path>
+    </svg>
   )
 }
 
@@ -181,7 +224,15 @@ export function KotlinIcon(props: IconProps) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}>
       <defs>
-        <linearGradient id="Kotlin" x1="500.003" x2="-.097" y1="579.106" y2="1079.206" gradientTransform="translate(15.534 -96.774)scale(.1939)" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id="Kotlin"
+          x1="500.003"
+          x2="-.097"
+          y1="579.106"
+          y2="1079.206"
+          gradientTransform="translate(15.534 -96.774)scale(.1939)"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset=".003" stopColor="#e44857"></stop>
           <stop offset=".469" stopColor="#c711e1"></stop>
           <stop offset="1" stopColor="#7f52ff"></stop>
@@ -194,7 +245,9 @@ export function KotlinIcon(props: IconProps) {
 
 export function GitIcon(props: IconProps) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}><path fill="#F34F29" d="M124.737 58.378L69.621 3.264c-3.172-3.174-8.32-3.174-11.497 0L46.68 14.71l14.518 14.518c3.375-1.139 7.243-.375 9.932 2.314c2.703 2.706 3.461 6.607 2.294 9.993l13.992 13.993c3.385-1.167 7.292-.413 9.994 2.295c3.78 3.777 3.78 9.9 0 13.679a9.673 9.673 0 0 1-13.683 0a9.68 9.68 0 0 1-2.105-10.521L68.574 47.933l-.002 34.341a9.7 9.7 0 0 1 2.559 1.828c3.778 3.777 3.778 9.898 0 13.683c-3.779 3.777-9.904 3.777-13.679 0c-3.778-3.784-3.778-9.905 0-13.683a9.7 9.7 0 0 1 3.167-2.11V47.333a9.6 9.6 0 0 1-3.167-2.111c-2.862-2.86-3.551-7.06-2.083-10.576L41.056 20.333L3.264 58.123a8.133 8.133 0 0 0 0 11.5l55.117 55.114c3.174 3.174 8.32 3.174 11.499 0l54.858-54.858a8.135 8.135 0 0 0-.001-11.501"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}>
+      <path fill="#F34F29" d="M124.737 58.378L69.621 3.264c-3.172-3.174-8.32-3.174-11.497 0L46.68 14.71l14.518 14.518c3.375-1.139 7.243-.375 9.932 2.314c2.703 2.706 3.461 6.607 2.294 9.993l13.992 13.993c3.385-1.167 7.292-.413 9.994 2.295c3.78 3.777 3.78 9.9 0 13.679a9.673 9.673 0 0 1-13.683 0a9.68 9.68 0 0 1-2.105-10.521L68.574 47.933l-.002 34.341a9.7 9.7 0 0 1 2.559 1.828c3.778 3.777 3.778 9.898 0 13.683c-3.779 3.777-9.904 3.777-13.679 0c-3.778-3.784-3.778-9.905 0-13.683a9.7 9.7 0 0 1 3.167-2.11V47.333a9.6 9.6 0 0 1-3.167-2.111c-2.862-2.86-3.551-7.06-2.083-10.576L41.056 20.333L3.264 58.123a8.133 8.133 0 0 0 0 11.5l55.117 55.114c3.174 3.174 8.32 3.174 11.499 0l54.858-54.858a8.135 8.135 0 0 0-.001-11.501"></path>
+    </svg>
   )
 }
 
@@ -223,7 +276,9 @@ export function MongodbIcon(props: IconProps) {
 
 export function NodejsIcon(props: IconProps) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="0.89em" height="1em" viewBox="0 0 256 289" {...props}><path fill="#539E43" d="M128 288.464c-3.975 0-7.685-1.06-11.13-2.915l-35.247-20.936c-5.3-2.915-2.65-3.975-1.06-4.505c7.155-2.385 8.48-2.915 15.9-7.156c.796-.53 1.856-.265 2.65.265l27.032 16.166c1.06.53 2.385.53 3.18 0l105.74-61.217c1.06-.53 1.59-1.59 1.59-2.915V83.08c0-1.325-.53-2.385-1.59-2.915l-105.74-60.953c-1.06-.53-2.385-.53-3.18 0L20.405 80.166c-1.06.53-1.59 1.855-1.59 2.915v122.17c0 1.06.53 2.385 1.59 2.915l28.887 16.695c15.636 7.95 25.44-1.325 25.44-10.6V93.68c0-1.59 1.326-3.18 3.181-3.18h13.516c1.59 0 3.18 1.325 3.18 3.18v120.58c0 20.936-11.396 33.126-31.272 33.126c-6.095 0-10.865 0-24.38-6.625l-27.827-15.9C4.24 220.885 0 213.465 0 205.515V83.346C0 75.396 4.24 67.976 11.13 64L116.87 2.783c6.625-3.71 15.635-3.71 22.26 0L244.87 64C251.76 67.975 256 75.395 256 83.346v122.17c0 7.95-4.24 15.37-11.13 19.345L139.13 286.08c-3.445 1.59-7.42 2.385-11.13 2.385m32.596-84.009c-46.377 0-55.917-21.2-55.917-39.221c0-1.59 1.325-3.18 3.18-3.18h13.78c1.59 0 2.916 1.06 2.916 2.65c2.12 14.045 8.215 20.936 36.306 20.936c22.261 0 31.802-5.035 31.802-16.96c0-6.891-2.65-11.926-37.367-15.372c-28.886-2.915-46.907-9.275-46.907-32.33c0-21.467 18.02-34.187 48.232-34.187c33.921 0 50.617 11.66 52.737 37.101q0 1.193-.795 2.385c-.53.53-1.325 1.06-2.12 1.06h-13.78c-1.326 0-2.65-1.06-2.916-2.385c-3.18-14.575-11.395-19.345-33.126-19.345c-24.38 0-27.296 8.48-27.296 14.84c0 7.686 3.445 10.07 36.306 14.31c32.597 4.24 47.967 10.336 47.967 33.127c-.265 23.321-19.345 36.571-53.002 36.571"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="0.89em" height="1em" viewBox="0 0 256 289" {...props}>
+      <path fill="#539E43" d="M128 288.464c-3.975 0-7.685-1.06-11.13-2.915l-35.247-20.936c-5.3-2.915-2.65-3.975-1.06-4.505c7.155-2.385 8.48-2.915 15.9-7.156c.796-.53 1.856-.265 2.65.265l27.032 16.166c1.06.53 2.385.53 3.18 0l105.74-61.217c1.06-.53 1.59-1.59 1.59-2.915V83.08c0-1.325-.53-2.385-1.59-2.915l-105.74-60.953c-1.06-.53-2.385-.53-3.18 0L20.405 80.166c-1.06.53-1.59 1.855-1.59 2.915v122.17c0 1.06.53 2.385 1.59 2.915l28.887 16.695c15.636 7.95 25.44-1.325 25.44-10.6V93.68c0-1.59 1.326-3.18 3.181-3.18h13.516c1.59 0 3.18 1.325 3.18 3.18v120.58c0 20.936-11.396 33.126-31.272 33.126c-6.095 0-10.865 0-24.38-6.625l-27.827-15.9C4.24 220.885 0 213.465 0 205.515V83.346C0 75.396 4.24 67.976 11.13 64L116.87 2.783c6.625-3.71 15.635-3.71 22.26 0L244.87 64C251.76 67.975 256 75.395 256 83.346v122.17c0 7.95-4.24 15.37-11.13 19.345L139.13 286.08c-3.445 1.59-7.42 2.385-11.13 2.385m32.596-84.009c-46.377 0-55.917-21.2-55.917-39.221c0-1.59 1.325-3.18 3.18-3.18h13.78c1.59 0 2.916 1.06 2.916 2.65c2.12 14.045 8.215 20.936 36.306 20.936c22.261 0 31.802-5.035 31.802-16.96c0-6.891-2.65-11.926-37.367-15.372c-28.886-2.915-46.907-9.275-46.907-32.33c0-21.467 18.02-34.187 48.232-34.187c33.921 0 50.617 11.66 52.737 37.101q0 1.193-.795 2.385c-.53.53-1.325 1.06-2.12 1.06h-13.78c-1.326 0-2.65-1.06-2.916-2.385c-3.18-14.575-11.395-19.345-33.126-19.345c-24.38 0-27.296 8.48-27.296 14.84c0 7.686 3.445 10.07 36.306 14.31c32.597 4.24 47.967 10.336 47.967 33.127c-.265 23.321-19.345 36.571-53.002 36.571"></path>
+    </svg>
   )
 }
 
@@ -240,7 +295,9 @@ export function PostgresqlIcon(props: IconProps) {
 
 export function SpringBootIcon(props: IconProps) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}><path fill="#6db33f" d="m23.693 10.706l-4.73-8.185c-.41-.71-1.417-1.294-2.24-1.294h-9.45c-.82 0-1.831.584-2.24 1.294L.306 10.706c-.41.71-.41 1.873 0 2.584l4.725 8.189c.41.71 1.417 1.294 2.24 1.294h9.455c.82 0 1.826-.584 2.24-1.294l4.726-8.19c.41-.71.41-1.873 0-2.583zM10.976 5.755c0-.537.438-.975.974-.975s.975.438.975.975v5.821a.976.976 0 0 1-1.948 0zm.974 12.43a6.616 6.616 0 0 1-6.607-6.609A6.64 6.64 0 0 1 8.01 6.272a.866.866 0 0 1 1.214.18a.866.866 0 0 1-.178 1.213a4.876 4.876 0 0 0 5.812 7.827a4.88 4.88 0 0 0 1.967-3.916a4.9 4.9 0 0 0-1.986-3.925a.87.87 0 0 1-.183-1.214a.87.87 0 0 1 1.214-.183a6.63 6.63 0 0 1 2.687 5.322a6.613 6.613 0 0 1-6.608 6.608"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
+      <path fill="#6db33f" d="m23.693 10.706l-4.73-8.185c-.41-.71-1.417-1.294-2.24-1.294h-9.45c-.82 0-1.831.584-2.24 1.294L.306 10.706c-.41.71-.41 1.873 0 2.584l4.725 8.189c.41.71 1.417 1.294 2.24 1.294h9.455c.82 0 1.826-.584 2.24-1.294l4.726-8.19c.41-.71.41-1.873 0-2.583zM10.976 5.755c0-.537.438-.975.974-.975s.975.438.975.975v5.821a.976.976 0 0 1-1.948 0zm.974 12.43a6.616 6.616 0 0 1-6.607-6.609A6.64 6.64 0 0 1 8.01 6.272a.866.866 0 0 1 1.214.18a.866.866 0 0 1-.178 1.213a4.876 4.876 0 0 0 5.812 7.827a4.88 4.88 0 0 0 1.967-3.916a4.9 4.9 0 0 0-1.986-3.925a.87.87 0 0 1-.183-1.214a.87.87 0 0 1 1.214-.183a6.63 6.63 0 0 1 2.687 5.322a6.613 6.613 0 0 1-6.608 6.608"></path>
+    </svg>
   )
 }
 
@@ -258,7 +315,9 @@ export function JavaIcon(props: IconProps) {
 
 export function LiquibaseIcon(props: IconProps) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}><path fill="#ff3c00" d="M64.43 0c4.113.23 7.418.273 10.683.594c7.598.73 15.063 2.332 22.172 5.351c4.11 1.782 8 3.93 10.996 7.453c2.992 3.563 3.172 7.223.356 10.743a21.6 21.6 0 0 1-3.887 3.703c-4.563 3.43-9.79 5.351-15.2 6.906c-9.609 2.695-19.398 3.566-29.323 3.063c-4.872-.231-9.7-1.008-14.48-1.739c-5.454-.824-10.642-2.515-15.602-4.89c-3.352-1.555-6.391-3.477-8.852-6.22c-2.816-3.062-3.484-6.308-1.61-9.554c.985-1.738 2.462-3.293 3.981-4.574c3.621-3.063 7.91-5.027 12.383-6.402C40.023 3.246 44.09 2.285 48.16 1.37c1.61-.367 3.305-.504 4.961-.64C57.187.41 61.211.183 64.43 0m45.644 67.04c.047.64.133 1.097.133 1.554v10.605c0 4.254-1.785 7.637-4.824 10.38c-4.293 3.886-9.434 6.218-14.797 8.003c-6.035 2.012-12.16 3.746-18.281 5.438c-5.766 1.554-11.668 2.835-17.434 4.347c-8.137 2.149-16.226 4.434-23.824 8.227a50 50 0 0 0-4.293 2.426c-.758.457-1.383.5-2.055-.047c-1.387-1.235-2.949-2.38-4.203-3.75c-3.039-3.383-2.86-7.453-.98-11.246c2.011-4.07 5.539-6.586 9.34-8.688c5.722-3.156 11.89-5.258 18.148-6.86c6.437-1.69 12.918-3.199 19.398-4.847c5.098-1.277 10.192-2.559 15.29-3.793c5.855-1.418 11.663-3.156 17.163-5.668c3.262-1.465 6.305-3.43 9.43-5.168c.403-.23.762-.504 1.164-.73c.133-.047.27-.094.625-.184Zm.137-22.497c0 1.598-.047 3.2 0 4.8c.266 5.259-2.191 9.009-6.172 11.934c-4.512 3.293-9.61 5.348-14.84 6.996c-4.469 1.418-8.984 2.696-13.5 3.887c-5.136 1.324-10.277 2.422-15.418 3.656c-3.355.825-6.75 1.649-10.058 2.516c-3.532.914-7.063 1.875-10.551 2.973c-7.063 2.238-13.945 4.937-19.934 9.507c-.36.278-.851.368-1.254.551c-.086-.457-.265-.914-.265-1.418c-.09-5.898 1.07-11.43 4.336-16.37c2.77-4.204 6.433-7.36 10.593-9.966c5.497-3.43 11.442-5.898 17.61-7.683c5.992-1.735 12.07-3.336 18.105-4.89c6.258-1.645 12.606-3.063 18.864-4.755c6.12-1.648 12.203-3.476 17.699-6.77c1.164-.683 2.234-1.507 3.351-2.238c.317-.23.715-.32 1.075-.457c.132.364.312.73.359 1.141c.043 2.152 0 4.344 0 6.586m-.18 51.941c.09.594.18 1.004.18 1.371v10.516c-.047 3.477-2.012 5.852-4.426 8c-3.129 2.746-6.75 4.527-10.55 6.035c-4.56 1.832-9.297 3.02-14.079 3.844c-6.304 1.05-12.652 1.555-19 1.371c-1.652-.047-3.261-.094-4.914-.23c-6.082-.364-12.07-1.325-17.926-2.926c-1.43-.41-2.863-.914-4.293-1.418v-.457c.942-.457 1.88-.961 2.864-1.371c5.855-2.422 11.843-4.254 17.968-5.762c6.391-1.598 12.782-3.152 19.176-4.8c7.375-1.919 14.75-3.887 21.813-6.813c4.156-1.692 8.18-3.656 11.758-6.492c.355-.32.847-.504 1.43-.868Zm0 0"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128" {...props}>
+      <path fill="#ff3c00" d="M64.43 0c4.113.23 7.418.273 10.683.594c7.598.73 15.063 2.332 22.172 5.351c4.11 1.782 8 3.93 10.996 7.453c2.992 3.563 3.172 7.223.356 10.743a21.6 21.6 0 0 1-3.887 3.703c-4.563 3.43-9.79 5.351-15.2 6.906c-9.609 2.695-19.398 3.566-29.323 3.063c-4.872-.231-9.7-1.008-14.48-1.739c-5.454-.824-10.642-2.515-15.602-4.89c-3.352-1.555-6.391-3.477-8.852-6.22c-2.816-3.062-3.484-6.308-1.61-9.554c.985-1.738 2.462-3.293 3.981-4.574c3.621-3.063 7.91-5.027 12.383-6.402C40.023 3.246 44.09 2.285 48.16 1.37c1.61-.367 3.305-.504 4.961-.64C57.187.41 61.211.183 64.43 0m45.644 67.04c.047.64.133 1.097.133 1.554v10.605c0 4.254-1.785 7.637-4.824 10.38c-4.293 3.886-9.434 6.218-14.797 8.003c-6.035 2.012-12.16 3.746-18.281 5.438c-5.766 1.554-11.668 2.835-17.434 4.347c-8.137 2.149-16.226 4.434-23.824 8.227a50 50 0 0 0-4.293 2.426c-.758.457-1.383.5-2.055-.047c-1.387-1.235-2.949-2.38-4.203-3.75c-3.039-3.383-2.86-7.453-.98-11.246c2.011-4.07 5.539-6.586 9.34-8.688c5.722-3.156 11.89-5.258 18.148-6.86c6.437-1.69 12.918-3.199 19.398-4.847c5.098-1.277 10.192-2.559 15.29-3.793c5.855-1.418 11.663-3.156 17.163-5.668c3.262-1.465 6.305-3.43 9.43-5.168c.403-.23.762-.504 1.164-.73c.133-.047.27-.094.625-.184Zm.137-22.497c0 1.598-.047 3.2 0 4.8c.266 5.259-2.191 9.009-6.172 11.934c-4.512 3.293-9.61 5.348-14.84 6.996c-4.469 1.418-8.984 2.696-13.5 3.887c-5.136 1.324-10.277 2.422-15.418 3.656c-3.355.825-6.75 1.649-10.058 2.516c-3.532.914-7.063 1.875-10.551 2.973c-7.063 2.238-13.945 4.937-19.934 9.507c-.36.278-.851.368-1.254.551c-.086-.457-.265-.914-.265-1.418c-.09-5.898 1.07-11.43 4.336-16.37c2.77-4.204 6.433-7.36 10.593-9.966c5.497-3.43 11.442-5.898 17.61-7.683c5.992-1.735 12.07-3.336 18.105-4.89c6.258-1.645 12.606-3.063 18.864-4.755c6.12-1.648 12.203-3.476 17.699-6.77c1.164-.683 2.234-1.507 3.351-2.238c.317-.23.715-.32 1.075-.457c.132.364.312.73.359 1.141c.043 2.152 0 4.344 0 6.586m-.18 51.941c.09.594.18 1.004.18 1.371v10.516c-.047 3.477-2.012 5.852-4.426 8c-3.129 2.746-6.75 4.527-10.55 6.035c-4.56 1.832-9.297 3.02-14.079 3.844c-6.304 1.05-12.652 1.555-19 1.371c-1.652-.047-3.261-.094-4.914-.23c-6.082-.364-12.07-1.325-17.926-2.926c-1.43-.41-2.863-.914-4.293-1.418v-.457c.942-.457 1.88-.961 2.864-1.371c5.855-2.422 11.843-4.254 17.968-5.762c6.391-1.598 12.782-3.152 19.176-4.8c7.375-1.919 14.75-3.887 21.813-6.813c4.156-1.692 8.18-3.656 11.758-6.492c.355-.32.847-.504 1.43-.868Zm0 0"></path>
+    </svg>
   )
 }
 
@@ -332,7 +391,9 @@ export function MoonToSunLoopIcon(props: IconProps) {
           <animate fill="freeze" attributeName="r" dur="0.4s" values="10;1"></animate>
         </circle>
       </mask>
-      <circle cx="12" cy="12" r="10" mask="url(#lineMdMoonFilledAltToSunnyFilledLoopTransition0)" fill="currentColor"><animate fill="freeze" attributeName="r" dur="0.4s" values="10;6"></animate></circle>
+      <circle cx="12" cy="12" r="10" mask="url(#lineMdMoonFilledAltToSunnyFilledLoopTransition0)" fill="currentColor">
+        <animate fill="freeze" attributeName="r" dur="0.4s" values="10;6"></animate>
+      </circle>
     </svg>
   )
 }
@@ -340,9 +401,24 @@ export function MoonToSunLoopIcon(props: IconProps) {
 export function SunToMoonLoopIcon(props: IconProps) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
-      <g fill="none" stroke="currentColor" strokeDasharray="4" strokeDashoffset="4" strokeLinecap="round" strokeLinejoin="round">
+      <g
+        fill="none"
+        stroke="currentColor"
+        strokeDasharray="4"
+        strokeDashoffset="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <path d="M13 4h1.5M13 4h-1.5M13 4v1.5M13 4v-1.5">
-          <animate id="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition0" fill="freeze" attributeName="stroke-dashoffset" begin="0.6s;lineMdSunnyFilledLoopToMoonFilledAltLoopTransition0.begin+6s" dur="0.4s" values="4;0"></animate>
+          <animate
+            id="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition0"
+            fill="freeze"
+            attributeName="stroke-dashoffset"
+            begin="0.6s;lineMdSunnyFilledLoopToMoonFilledAltLoopTransition0.begin+6s"
+            dur="0.4s"
+            values="4;0"
+          >
+          </animate>
           <animate fill="freeze" attributeName="stroke-dashoffset" begin="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition0.begin+2s;lineMdSunnyFilledLoopToMoonFilledAltLoopTransition0.begin+4s" dur="0.4s" values="4;0"></animate>
           <animate fill="freeze" attributeName="stroke-dashoffset" begin="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition0.begin+1.2s;lineMdSunnyFilledLoopToMoonFilledAltLoopTransition0.begin+3.2s;lineMdSunnyFilledLoopToMoonFilledAltLoopTransition0.begin+5.2s" dur="0.4s" values="0;4"></animate>
           <set fill="freeze" attributeName="d" begin="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition0.begin+1.8s" to="M12 5h1.5M12 5h-1.5M12 5v1.5M12 5v-1.5"></set>
@@ -350,7 +426,15 @@ export function SunToMoonLoopIcon(props: IconProps) {
           <set fill="freeze" attributeName="d" begin="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition0.begin+5.8s" to="M13 4h1.5M13 4h-1.5M13 4v1.5M13 4v-1.5"></set>
         </path>
         <path d="M19 11h1.5M19 11h-1.5M19 11v1.5M19 11v-1.5">
-          <animate id="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition1" fill="freeze" attributeName="stroke-dashoffset" begin="1s;lineMdSunnyFilledLoopToMoonFilledAltLoopTransition1.begin+6s" dur="0.4s" values="4;0"></animate>
+          <animate
+            id="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition1"
+            fill="freeze"
+            attributeName="stroke-dashoffset"
+            begin="1s;lineMdSunnyFilledLoopToMoonFilledAltLoopTransition1.begin+6s"
+            dur="0.4s"
+            values="4;0"
+          >
+          </animate>
           <animate fill="freeze" attributeName="stroke-dashoffset" begin="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition1.begin+2s;lineMdSunnyFilledLoopToMoonFilledAltLoopTransition1.begin+4s" dur="0.4s" values="4;0"></animate>
           <animate fill="freeze" attributeName="stroke-dashoffset" begin="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition1.begin+1.2s;lineMdSunnyFilledLoopToMoonFilledAltLoopTransition1.begin+3.2s;lineMdSunnyFilledLoopToMoonFilledAltLoopTransition1.begin+5.2s" dur="0.4s" values="0;4"></animate>
           <set fill="freeze" attributeName="d" begin="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition1.begin+1.8s" to="M17 11h1.5M17 11h-1.5M17 11v1.5M17 11v-1.5"></set>
@@ -358,7 +442,15 @@ export function SunToMoonLoopIcon(props: IconProps) {
           <set fill="freeze" attributeName="d" begin="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition1.begin+5.8s" to="M19 11h1.5M19 11h-1.5M19 11v1.5M19 11v-1.5"></set>
         </path>
         <path d="M19 4h1.5M19 4h-1.5M19 4v1.5M19 4v-1.5">
-          <animate id="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition2" fill="freeze" attributeName="stroke-dashoffset" begin="2.8s;lineMdSunnyFilledLoopToMoonFilledAltLoopTransition2.begin+6s" dur="0.4s" values="4;0"></animate>
+          <animate
+            id="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition2"
+            fill="freeze"
+            attributeName="stroke-dashoffset"
+            begin="2.8s;lineMdSunnyFilledLoopToMoonFilledAltLoopTransition2.begin+6s"
+            dur="0.4s"
+            values="4;0"
+          >
+          </animate>
           <animate fill="freeze" attributeName="stroke-dashoffset" begin="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition2.begin+2s" dur="0.4s" values="4;0"></animate>
           <animate fill="freeze" attributeName="stroke-dashoffset" begin="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition2.begin+1.2s;lineMdSunnyFilledLoopToMoonFilledAltLoopTransition2.begin+3.2s" dur="0.4s" values="0;4"></animate>
           <set fill="freeze" attributeName="d" begin="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition2.begin+1.8s" to="M20 5h1.5M20 5h-1.5M20 5v1.5M20 5v-1.5"></set>
@@ -367,11 +459,17 @@ export function SunToMoonLoopIcon(props: IconProps) {
       </g>
       <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
         <g>
-          <path strokeDasharray="2" strokeDashoffset="4" d="M12 21v1M21 12h1M12 3v-1M3 12h-1"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.2s" values="4;2"></animate></path>
-          <path strokeDasharray="2" strokeDashoffset="4" d="M18.5 18.5l0.5 0.5M18.5 5.5l0.5 -0.5M5.5 5.5l-0.5 -0.5M5.5 18.5l-0.5 0.5"><animate fill="freeze" attributeName="stroke-dashoffset" begin="0.2s" dur="0.2s" values="4;2"></animate></path>
+          <path strokeDasharray="2" strokeDashoffset="4" d="M12 21v1M21 12h1M12 3v-1M3 12h-1">
+            <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.2s" values="4;2"></animate>
+          </path>
+          <path strokeDasharray="2" strokeDashoffset="4" d="M18.5 18.5l0.5 0.5M18.5 5.5l0.5 -0.5M5.5 5.5l-0.5 -0.5M5.5 18.5l-0.5 0.5">
+            <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.2s" dur="0.2s" values="4;2"></animate>
+          </path>
           <set fill="freeze" attributeName="opacity" begin="0.5s" to="0"></set>
         </g>
-        <path fill="currentColor" d="M7 6 C7 12.08 11.92 17 18 17 C18.53 17 19.05 16.96 19.56 16.89 C17.95 19.36 15.17 21 12 21 C7.03 21 3 16.97 3 12 C3 8.83 4.64 6.05 7.11 4.44 C7.04 4.95 7 5.47 7 6 Z" opacity="0"><set fill="freeze" attributeName="opacity" begin="0.5s" to="1"></set></path>
+        <path fill="currentColor" d="M7 6 C7 12.08 11.92 17 18 17 C18.53 17 19.05 16.96 19.56 16.89 C17.95 19.36 15.17 21 12 21 C7.03 21 3 16.97 3 12 C3 8.83 4.64 6.05 7.11 4.44 C7.04 4.95 7 5.47 7 6 Z" opacity="0">
+          <set fill="freeze" attributeName="opacity" begin="0.5s" to="1"></set>
+        </path>
       </g>
       <mask id="lineMdSunnyFilledLoopToMoonFilledAltLoopTransition3">
         <circle cx="12" cy="12" r="12" fill="#fff"></circle>
@@ -414,24 +512,106 @@ export function BarsLoading(props: IconProps) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <rect width="2.8" height="12" x="1" y="6" fill="currentColor">
-        <animate id="svgSpinnersBarsScale0" attributeName="y" begin="0;svgSpinnersBarsScale1.end-0.1s" calcMode="spline" dur="0.6s" keySplines=".36,.61,.3,.98;.36,.61,.3,.98" values="6;1;6"></animate>
-        <animate attributeName="height" begin="0;svgSpinnersBarsScale1.end-0.1s" calcMode="spline" dur="0.6s" keySplines=".36,.61,.3,.98;.36,.61,.3,.98" values="12;22;12"></animate>
+        <animate
+          id="svgSpinnersBarsScale0"
+          attributeName="y"
+          begin="0;svgSpinnersBarsScale1.end-0.1s"
+          calcMode="spline"
+          dur="0.6s"
+          keySplines=".36,.61,.3,.98;.36,.61,.3,.98"
+          values="6;1;6"
+        >
+        </animate>
+        <animate
+          attributeName="height"
+          begin="0;svgSpinnersBarsScale1.end-0.1s"
+          calcMode="spline"
+          dur="0.6s"
+          keySplines=".36,.61,.3,.98;.36,.61,.3,.98"
+          values="12;22;12"
+        >
+        </animate>
       </rect>
       <rect width="2.8" height="12" x="5.8" y="6" fill="currentColor">
-        <animate attributeName="y" begin="svgSpinnersBarsScale0.begin+0.1s" calcMode="spline" dur="0.6s" keySplines=".36,.61,.3,.98;.36,.61,.3,.98" values="6;1;6"></animate>
-        <animate attributeName="height" begin="svgSpinnersBarsScale0.begin+0.1s" calcMode="spline" dur="0.6s" keySplines=".36,.61,.3,.98;.36,.61,.3,.98" values="12;22;12"></animate>
+        <animate
+          attributeName="y"
+          begin="svgSpinnersBarsScale0.begin+0.1s"
+          calcMode="spline"
+          dur="0.6s"
+          keySplines=".36,.61,.3,.98;.36,.61,.3,.98"
+          values="6;1;6"
+        >
+        </animate>
+        <animate
+          attributeName="height"
+          begin="svgSpinnersBarsScale0.begin+0.1s"
+          calcMode="spline"
+          dur="0.6s"
+          keySplines=".36,.61,.3,.98;.36,.61,.3,.98"
+          values="12;22;12"
+        >
+        </animate>
       </rect>
       <rect width="2.8" height="12" x="10.6" y="6" fill="currentColor">
-        <animate attributeName="y" begin="svgSpinnersBarsScale0.begin+0.2s" calcMode="spline" dur="0.6s" keySplines=".36,.61,.3,.98;.36,.61,.3,.98" values="6;1;6"></animate>
-        <animate attributeName="height" begin="svgSpinnersBarsScale0.begin+0.2s" calcMode="spline" dur="0.6s" keySplines=".36,.61,.3,.98;.36,.61,.3,.98" values="12;22;12"></animate>
+        <animate
+          attributeName="y"
+          begin="svgSpinnersBarsScale0.begin+0.2s"
+          calcMode="spline"
+          dur="0.6s"
+          keySplines=".36,.61,.3,.98;.36,.61,.3,.98"
+          values="6;1;6"
+        >
+        </animate>
+        <animate
+          attributeName="height"
+          begin="svgSpinnersBarsScale0.begin+0.2s"
+          calcMode="spline"
+          dur="0.6s"
+          keySplines=".36,.61,.3,.98;.36,.61,.3,.98"
+          values="12;22;12"
+        >
+        </animate>
       </rect>
       <rect width="2.8" height="12" x="15.4" y="6" fill="currentColor">
-        <animate attributeName="y" begin="svgSpinnersBarsScale0.begin+0.3s" calcMode="spline" dur="0.6s" keySplines=".36,.61,.3,.98;.36,.61,.3,.98" values="6;1;6"></animate>
-        <animate attributeName="height" begin="svgSpinnersBarsScale0.begin+0.3s" calcMode="spline" dur="0.6s" keySplines=".36,.61,.3,.98;.36,.61,.3,.98" values="12;22;12"></animate>
+        <animate
+          attributeName="y"
+          begin="svgSpinnersBarsScale0.begin+0.3s"
+          calcMode="spline"
+          dur="0.6s"
+          keySplines=".36,.61,.3,.98;.36,.61,.3,.98"
+          values="6;1;6"
+        >
+        </animate>
+        <animate
+          attributeName="height"
+          begin="svgSpinnersBarsScale0.begin+0.3s"
+          calcMode="spline"
+          dur="0.6s"
+          keySplines=".36,.61,.3,.98;.36,.61,.3,.98"
+          values="12;22;12"
+        >
+        </animate>
       </rect>
       <rect width="2.8" height="12" x="20.2" y="6" fill="currentColor">
-        <animate id="svgSpinnersBarsScale1" attributeName="y" begin="svgSpinnersBarsScale0.begin+0.4s" calcMode="spline" dur="0.6s" keySplines=".36,.61,.3,.98;.36,.61,.3,.98" values="6;1;6"></animate>
-        <animate attributeName="height" begin="svgSpinnersBarsScale0.begin+0.4s" calcMode="spline" dur="0.6s" keySplines=".36,.61,.3,.98;.36,.61,.3,.98" values="12;22;12"></animate>
+        <animate
+          id="svgSpinnersBarsScale1"
+          attributeName="y"
+          begin="svgSpinnersBarsScale0.begin+0.4s"
+          calcMode="spline"
+          dur="0.6s"
+          keySplines=".36,.61,.3,.98;.36,.61,.3,.98"
+          values="6;1;6"
+        >
+        </animate>
+        <animate
+          attributeName="height"
+          begin="svgSpinnersBarsScale0.begin+0.4s"
+          calcMode="spline"
+          dur="0.6s"
+          keySplines=".36,.61,.3,.98;.36,.61,.3,.98"
+          values="12;22;12"
+        >
+        </animate>
       </rect>
     </svg>
   )
@@ -440,25 +620,94 @@ export function BarsLoading(props: IconProps) {
 export function BarsPlaying(props: IconProps) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
-      <rect width="2.8" height="12" x="1" y="6" fill="currentColor">
-        <animate attributeName="y" begin="svgSpinnersBarsScaleMiddle0.begin+0.4s" calcMode="spline" dur="0.6s" keySplines=".14,.73,.34,1;.65,.26,.82,.45" values="6;1;6"></animate>
-        <animate attributeName="height" begin="svgSpinnersBarsScaleMiddle0.begin+0.4s" calcMode="spline" dur="0.6s" keySplines=".14,.73,.34,1;.65,.26,.82,.45" values="12;22;12"></animate>
+      {/* Bar 1 - Leftmost */}
+      <rect width="2.8" height="8" x="1" y="8" fill="currentColor">
+        <animate
+          attributeName="height"
+          dur="0.8s"
+          values="8;16;4;12;8"
+          repeatCount="indefinite"
+          begin="0s"
+        />
+        <animate
+          attributeName="y"
+          dur="0.8s"
+          values="8;4;10;6;8"
+          repeatCount="indefinite"
+          begin="0s"
+        />
       </rect>
+
+      {/* Bar 2 */}
       <rect width="2.8" height="12" x="5.8" y="6" fill="currentColor">
-        <animate attributeName="y" begin="svgSpinnersBarsScaleMiddle0.begin+0.2s" calcMode="spline" dur="0.6s" keySplines=".14,.73,.34,1;.65,.26,.82,.45" values="6;1;6"></animate>
-        <animate attributeName="height" begin="svgSpinnersBarsScaleMiddle0.begin+0.2s" calcMode="spline" dur="0.6s" keySplines=".14,.73,.34,1;.65,.26,.82,.45" values="12;22;12"></animate>
+        <animate
+          attributeName="height"
+          dur="0.9s"
+          values="12;20;6;18;12"
+          repeatCount="indefinite"
+          begin="0.1s"
+        />
+        <animate
+          attributeName="y"
+          dur="0.9s"
+          values="6;2;9;3;6"
+          repeatCount="indefinite"
+          begin="0.1s"
+        />
       </rect>
-      <rect width="2.8" height="12" x="10.6" y="6" fill="currentColor">
-        <animate id="svgSpinnersBarsScaleMiddle0" attributeName="y" begin="0;svgSpinnersBarsScaleMiddle1.end-0.1s" calcMode="spline" dur="0.6s" keySplines=".14,.73,.34,1;.65,.26,.82,.45" values="6;1;6"></animate>
-        <animate attributeName="height" begin="0;svgSpinnersBarsScaleMiddle1.end-0.1s" calcMode="spline" dur="0.6s" keySplines=".14,.73,.34,1;.65,.26,.82,.45" values="12;22;12"></animate>
+
+      {/* Bar 3 - Center (tallest variations) */}
+      <rect width="2.8" height="16" x="10.6" y="4" fill="currentColor">
+        <animate
+          attributeName="height"
+          dur="0.7s"
+          values="16;22;8;20;16"
+          repeatCount="indefinite"
+          begin="0.2s"
+        />
+        <animate
+          attributeName="y"
+          dur="0.7s"
+          values="4;1;8;2;4"
+          repeatCount="indefinite"
+          begin="0.2s"
+        />
       </rect>
-      <rect width="2.8" height="12" x="15.4" y="6" fill="currentColor">
-        <animate attributeName="y" begin="svgSpinnersBarsScaleMiddle0.begin+0.2s" calcMode="spline" dur="0.6s" keySplines=".14,.73,.34,1;.65,.26,.82,.45" values="6;1;6"></animate>
-        <animate attributeName="height" begin="svgSpinnersBarsScaleMiddle0.begin+0.2s" calcMode="spline" dur="0.6s" keySplines=".14,.73,.34,1;.65,.26,.82,.45" values="12;22;12"></animate>
+
+      {/* Bar 4 */}
+      <rect width="2.8" height="10" x="15.4" y="7" fill="currentColor">
+        <animate
+          attributeName="height"
+          dur="0.85s"
+          values="10;18;6;14;10"
+          repeatCount="indefinite"
+          begin="0.3s"
+        />
+        <animate
+          attributeName="y"
+          dur="0.85s"
+          values="7;3;9;5;7"
+          repeatCount="indefinite"
+          begin="0.3s"
+        />
       </rect>
-      <rect width="2.8" height="12" x="20.2" y="6" fill="currentColor">
-        <animate id="svgSpinnersBarsScaleMiddle1" attributeName="y" begin="svgSpinnersBarsScaleMiddle0.begin+0.4s" calcMode="spline" dur="0.6s" keySplines=".14,.73,.34,1;.65,.26,.82,.45" values="6;1;6"></animate>
-        <animate attributeName="height" begin="svgSpinnersBarsScaleMiddle0.begin+0.4s" calcMode="spline" dur="0.6s" keySplines=".14,.73,.34,1;.65,.26,.82,.45" values="12;22;12"></animate>
+
+      {/* Bar 5 - Rightmost */}
+      <rect width="2.8" height="6" x="20.2" y="9" fill="currentColor">
+        <animate
+          attributeName="height"
+          dur="1s"
+          values="6;14;4;16;6"
+          repeatCount="indefinite"
+          begin="0.4s"
+        />
+        <animate
+          attributeName="y"
+          dur="1s"
+          values="9;5;10;4;9"
+          repeatCount="indefinite"
+          begin="0.4s"
+        />
       </rect>
     </svg>
   )
@@ -534,9 +783,15 @@ export function SpotifyIcon(props: IconProps) {
             <animate fill="freeze" attributeName="fill-opacity" begin="0.6s" dur="0.5s" values="0;1"></animate>
             <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.6s" values="64;0"></animate>
           </path>
-          <path stroke="#000" strokeDasharray="8" strokeDashoffset="8" d="M8.63 15.31c2.18 -0.58 4.49 -0.34 6.5 0.69"><animate fill="freeze" attributeName="stroke-dashoffset" begin="1.1s" dur="0.2s" values="8;0"></animate></path>
-          <path stroke="#000" strokeDasharray="12" strokeDashoffset="12" d="M7.5 12.07c1.1 -0.37 2.28 -0.57 3.5 -0.57c2.02 0 3.92 0.55 5.55 1.5"><animate fill="freeze" attributeName="stroke-dashoffset" begin="1.3s" dur="0.2s" values="12;0"></animate></path>
-          <path stroke="#000" strokeDasharray="14" strokeDashoffset="14" d="M7 8.91c1.38 -0.59 2.9 -0.91 4.5 -0.91c2.41 0 4.65 0.74 6.5 2"><animate fill="freeze" attributeName="stroke-dashoffset" begin="1.5s" dur="0.2s" values="14;0"></animate></path>
+          <path stroke="#000" strokeDasharray="8" strokeDashoffset="8" d="M8.63 15.31c2.18 -0.58 4.49 -0.34 6.5 0.69">
+            <animate fill="freeze" attributeName="stroke-dashoffset" begin="1.1s" dur="0.2s" values="8;0"></animate>
+          </path>
+          <path stroke="#000" strokeDasharray="12" strokeDashoffset="12" d="M7.5 12.07c1.1 -0.37 2.28 -0.57 3.5 -0.57c2.02 0 3.92 0.55 5.55 1.5">
+            <animate fill="freeze" attributeName="stroke-dashoffset" begin="1.3s" dur="0.2s" values="12;0"></animate>
+          </path>
+          <path stroke="#000" strokeDasharray="14" strokeDashoffset="14" d="M7 8.91c1.38 -0.59 2.9 -0.91 4.5 -0.91c2.41 0 4.65 0.74 6.5 2">
+            <animate fill="freeze" attributeName="stroke-dashoffset" begin="1.5s" dur="0.2s" values="14;0"></animate>
+          </path>
         </g>
       </mask>
       <rect width="24" height="24" fill="currentColor" mask="url(#lineMdSpotifyFilled0)"></rect>
@@ -555,7 +810,15 @@ export function SharpArrowOutwardIcon(props: IconProps) {
 export function LanguagesIcon(props: IconProps) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
-      <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="m10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a49 49 0 0 1 6-.371m0 0q1.681 0 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138q1.344.092 2.666.257m-4.589 8.495a18 18 0 0 1-3.827-5.802"></path>
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+        d="m10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a49 49 0 0 1 6-.371m0 0q1.681 0 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138q1.344.092 2.666.257m-4.589 8.495a18 18 0 0 1-3.827-5.802"
+      >
+      </path>
     </svg>
   )
 }
@@ -563,7 +826,15 @@ export function LanguagesIcon(props: IconProps) {
 export function ArrowLongRightIcon(props: IconProps) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
-      <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="m18 8l4 4m0 0l-4 4m4-4H2"></path>
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+        d="m18 8l4 4m0 0l-4 4m4-4H2"
+      >
+      </path>
     </svg>
   )
 }
@@ -571,7 +842,15 @@ export function ArrowLongRightIcon(props: IconProps) {
 export function ArrowLongLeftIcon(props: IconProps) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
-      <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="m6 8l-4 4m0 0l4 4m-4-4h20"></path>
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+        d="m6 8l-4 4m0 0l4 4m-4-4h20"
+      >
+      </path>
     </svg>
   )
 }
@@ -713,6 +992,80 @@ export function TagIcon(props: IconProps) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" {...props}>
       <path d="M1 7.775V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.752 1.752 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25ZM6 5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"></path>
+    </svg>
+  )
+}
+
+export function ErrorIcon(props: IconProps) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" {...props}>
+      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
+        <path strokeDasharray="64" strokeDashoffset="64" d="M12 3l9 17h-18l9 -17Z">
+          <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.6s" values="64;0" />
+        </path>
+        <path strokeDasharray="6" strokeDashoffset="6" d="M12 10v4">
+          <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.6s" dur="0.2s" values="6;0" />
+          <animate
+            attributeName="stroke-width"
+            begin="1.8s"
+            dur="3s"
+            keyTimes="0;0.1;0.2;0.3;1"
+            repeatCount="indefinite"
+            values="2;3;3;2;2"
+          />
+        </path>
+        <path strokeDasharray="2" strokeDashoffset="2" d="M12 17v0.01">
+          <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.8s" dur="0.2s" values="2;0" />
+          <animate
+            attributeName="stroke-width"
+            begin="2.1s"
+            dur="3s"
+            keyTimes="0;0.1;0.2;0.3;1"
+            repeatCount="indefinite"
+            values="2;3;3;2;2"
+          />
+        </path>
+      </g>
+    </svg>
+  )
+}
+
+export function PlayIcon({ className, ...props }: IconProps) {
+  return (
+    <svg className={`size-4 ${className}`} fill="currentColor" viewBox="0 0 20 20" {...props}>
+      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
+    </svg>
+  )
+}
+
+export function PauseIcon({ className, ...props }: IconProps) {
+  return (
+    <svg className={`size-4 ${className}`} fill="currentColor" viewBox="0 0 20 20" {...props}>
+      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h1a1 1 0 001-1V8a1 1 0 00-1-1H8zM11 8a1 1 0 011-1h1a1 1 0 011 1v4a1 1 0 01-1 1h-1a1 1 0 01-1-1V8z" clipRule="evenodd" />
+    </svg>
+  )
+}
+
+export function VolumeIcon({ className, ...props }: IconProps) {
+  return (
+    <svg className={`size-4 ${className}`} fill="currentColor" viewBox="0 0 20 20" {...props}>
+      <path fillRule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.794L4.769 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.769l3.614-3.794zM12 8a1 1 0 011.414 0L15 9.586l1.586-1.586A1 1 0 0118 9.414L16.414 11 18 12.586A1 1 0 0116.586 14L15 12.414 13.414 14A1 1 0 0112 12.586L13.586 11 12 9.414A1 1 0 0112 8z" clipRule="evenodd" />
+    </svg>
+  )
+}
+
+export function VolumeLowIcon({ className, ...props }: IconProps) {
+  return (
+    <svg className={`size-4 ${className}`} fill="currentColor" viewBox="0 0 20 20" {...props}>
+      <path fillRule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.794L4.769 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.769l3.614-3.794zM12 8a1 1 0 011 1 3.5 3.5 0 010 7 1 1 0 01-1-1 1.5 1.5 0 000-3 1 1 0 01-1-1z" clipRule="evenodd" />
+    </svg>
+  )
+}
+
+export function VolumeHighIcon({ className, ...props }: IconProps) {
+  return (
+    <svg className={`size-4 ${className}`} fill="currentColor" viewBox="0 0 20 20" {...props}>
+      <path fillRule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.794L4.769 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.769l3.614-3.794zM12 8a1 1 0 011 1 3.5 3.5 0 010 7 1 1 0 01-1-1 1.5 1.5 0 000-3 1 1 0 01-1-1zM16 12a1 1 0 011-1 5.5 5.5 0 010 11 1 1 0 01-1-1 3.5 3.5 0 000-7 1 1 0 011-1z" clipRule="evenodd" />
     </svg>
   )
 }

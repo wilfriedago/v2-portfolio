@@ -1,7 +1,3 @@
-.center {
-  @apply flex items-center justify-center;
-}
-
 .no-scrollbar {
   scrollbar-width: none;
 

@@ -21,10 +21,12 @@ type CardLinkProps = React.ComponentProps<typeof Link>
 export function CardLink({ children, ...props }: CardLinkProps) {
   return (
     <>
-      <span className="absolute -inset-x-4 -inset-y-6 z-0 scale-95 bg-zinc-50 opacity-0 transition group-hocus:scale-100 group-hocus:opacity-100 dark:bg-zinc-800/50 sm:-inset-x-6 sm:rounded-2xl" />
+      <span className="absolute -inset-x-4 -inset-y-6 z-0 scale-95 bg-zinc-50 opacity-0 transition group-hocus:scale-100 group-hocus:opacity-100 sm:-inset-x-6 sm:rounded-2xl dark:bg-zinc-800/50" />
       <Link {...props}>
         <span className="absolute -inset-x-4 -inset-y-6 z-20 sm:-inset-x-6 sm:rounded-2xl" />
-        <span className="relative z-10 font-semibold">{children}</span>
+        <span className="relative z-10 font-semibold">
+          {children}
+        </span>
       </Link>
     </>
   )
@@ -53,7 +55,11 @@ export function CardTitle({ ref, as: Component = 'h3', href, title, children, st
 }
 
 export function CardDescription({ ref, className, children }: React.DetailedHTMLProps<React.HTMLAttributes<HTMLParagraphElement>, HTMLParagraphElement>) {
-  return <p ref={ref} className={cx('relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400', className)}>{children}</p>
+  return (
+    <p ref={ref} className={cx('relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400', className)}>
+      {children}
+    </p>
+  )
 }
 
 export function CardCta({ children }: React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>) {

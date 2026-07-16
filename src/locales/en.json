@@ -26,6 +26,12 @@
         "no-data": "No data",
         "wakatime": "Stats provided by <link>Wakatime</link>."
       },
+      "command-menu": {
+        "input-label": "Search for anything",
+        "input-placeholder": "What's up?",
+        "no-actions": "No actions found",
+        "shortcut-close": "Press <kbd>ESC</kbd> to close"
+      },
       "github-activity": {
         "error": {
           "message": "An error occurred while fetching the data. {message}",
@@ -46,11 +52,12 @@
         "pull-request-review-event": "Reviewed pull request {title} (#{number})",
         "pull-request-review-thread-event": "Marked a pull request thread as {action} on {repoName}",
         "push-event": "Pushed {commitCount} commits to {repoName}.",
+        "push-event-unknown": "Pushed commits to {repoName}.",
         "recently": "Recently",
         "watch-event": "Starred {repoName}"
       },
       "music-activity": {
-        "album-cover": "Album cover for {albumName}",
+        "album-cover": "Cover art for {albumName}",
         "currently-playing": "Currently playing",
         "discover-artist": "Discover {artistName} on Spotify",
         "error": "Error",
@@ -62,7 +69,8 @@
         "recently-played": "Recently Played",
         "unknown-album": "Unknown album",
         "unknown-error": "We do no know what happened, but we are working on it.",
-        "unknown-track": "Unknown track"
+        "unknown-track": "Unknown track",
+        "check-album": "Check out {albumName} on Spotify"
       },
       "pagination": {
         "details": "Showing {firstItemPerPage} to {lastItemPerPage} of {totalItems} {collections}.",
@@ -82,27 +90,27 @@
     "organisms": {
       "footer": {
         "copyright": "© {currentYear} - {authorName} All Rights Reserved.",
-        "credits": "Loosely designed in <a>Figma</a> and coded in <a>Visual Studio Code</a> by yours truly. Built with <a>Next.js</a> and hosted on <a>Vercel</a>. All text is set in the lovely <a>Inter</a> typeface.",
+        "credits": "Loosely designed in <a>Figma</a> and coded in <a>Visual Studio Code</a> by yours truly. Built with <a>Next.js</a> and hosted on <a>Vercel</a>. All text is set in the lovely <a>IBM Plex</a> typeface.",
         "links": {
           "credits": {
             "figma": {
-              "href": "https://www.figma.com/",
+              "href": "https://www.figma.com",
               "title": "Design in Figma"
             },
-            "inter": {
-              "href": "https://rsms.me/inter/",
-              "title": "Inter typeface"
+            "ibm-plex": {
+              "href": "https://www.ibm.com/plex",
+              "title": "IBM Plex typeface"
             },
             "nextjs": {
-              "href": "https://nextjs.org/",
+              "href": "https://nextjs.org",
               "title": "Built with Next.js"
             },
             "vercel": {
-              "href": "https://vercel.com/",
+              "href": "https://vercel.com",
               "title": "Hosted on Vercel"
             },
             "visual-studio-code": {
-              "href": "https://code.visualstudio.com/",
+              "href": "https://code.visualstudio.com",
               "title": "Coded in Visual Studio Code"
             }
           },
