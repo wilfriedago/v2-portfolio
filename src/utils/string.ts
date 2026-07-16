@@ -96,6 +96,6 @@ export function slugify(string?: string | ReactNode): string {
     .replace(/\s+/g, '-') // Replace spaces with dashes
     .replace(/[^A-Z0-9\-]/gi, '') // Remove all non-alphanumeric characters except dashes
     .replace(/-+/g, '-') // Replace consecutive dashes with a single dash
-    // eslint-disable-next-line sonarjs/anchor-precedence
+
     .replace(/^-|-$/g, '') // Remove leading and trailing dashes
 }

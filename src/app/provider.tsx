@@ -1,12 +1,12 @@
-// import { Analytics } from '@vercel/analytics/next'
-// import { SpeedInsights } from '@vercel/speed-insights/next'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 
 import { ArticlesProvider } from '~/modules/articles/provider'
-import { SWRProvider, ThemeProvider, TooltipProvider } from '~/providers'
+import { Scan, SWRProvider, ThemeProvider, TooltipProvider } from '~/providers'
 
-export default async function Provider({ children }: NextLayoutProps) {
+export default async function RootProvider({ children }: NextLayoutProps) {
   return (
     <NextIntlClientProvider messages={await getMessages()}>
       <ThemeProvider>
@@ -15,8 +15,9 @@ export default async function Provider({ children }: NextLayoutProps) {
             <ArticlesProvider>
               {children}
             </ArticlesProvider>
-            {/* <Analytics /> */}
-            {/* <SpeedInsights /> */}
+            <Scan />
+            <Analytics />
+            <SpeedInsights />
           </TooltipProvider>
         </SWRProvider>
       </ThemeProvider>

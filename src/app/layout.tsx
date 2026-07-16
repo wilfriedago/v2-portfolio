@@ -1,18 +1,17 @@
-import '~/styles/tailwind.css'
-
 import type { Metadata, Viewport } from 'next'
 
 import { getLocale, getTranslations } from 'next-intl/server'
 
 import { Button, Link } from '~/components/atoms'
-import { GridPattern } from '~/components/molecules'
-import { Footer, Header } from '~/components/organisms'
-import { METADATA } from '~/constants'
-import { Scan } from '~/providers'
-import { cx } from '~/utils/cx'
 
-import { IBMPlexMono, IBMPlexSerif, Inter } from './fonts'
-import Provider from './provider'
+import { GridPattern } from '~/components/molecules'
+import { CommandMenu, Footer, Header } from '~/components/organisms'
+import { METADATA } from '~/constants'
+import { cx } from '~/utils/cx'
+import { IBMPlexMono, IBMPlexSans, IBMPlexSerif } from './fonts'
+
+import RootProvider from './provider'
+import '~/styles/tailwind.css'
 
 export const metadata: Metadata = {
   openGraph: {
@@ -50,12 +49,13 @@ export default async function RootLayout({ children }: NextLayoutProps) {
   const t = await getTranslations('common')
 
   return (
-    <html lang={locale} dir="ltr" className={cx(IBMPlexMono.variable, IBMPlexSerif.variable, Inter.variable)} suppressHydrationWarning>
-      <Scan />
-      <body className="mx-auto h-full scroll-smooth font-sans text-base font-normal leading-normal">
-        <Provider>
-          <Button variant="secondary" size="lg" className="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50" asChild>
-            <Link href="#main">{t('skip-to-content')}</Link>
+    <html lang={locale} dir="ltr" className={cx(IBMPlexMono.variable, IBMPlexSerif.variable, IBMPlexSans.variable)} suppressHydrationWarning>
+      <body className="mx-auto h-full scroll-smooth font-sans text-base/normal font-normal">
+        <RootProvider>
+          <Button variant="secondary" size="lg" className="sr-only focus:not-sr-only focus:fixed focus:inset-s-1 focus:top-1.5 focus:z-50" asChild>
+            <Link href="#main">
+              {t('skip-to-content')}
+            </Link>
           </Button>
           <div className="flex w-full bg-white dark:bg-zinc-900/20">
             <div className="fixed inset-0 flex justify-center sm:px-8">
@@ -64,29 +64,32 @@ export default async function RootLayout({ children }: NextLayoutProps) {
               </div>
             </div>
             <div className="absolute inset-0 mx-0 max-w-none overflow-hidden">
-              <div className="absolute left-1/2 top-0 ml-[-38rem] h-[25rem] w-[81.25rem] dark:[mask-image:linear-gradient(white,transparent)]">
-                <div className="absolute inset-0 bg-gradient-to-r from-[#36b49f] to-[#DBFF75] opacity-60 [mask-image:radial-gradient(farthest-side_at_top,white,transparent)] dark:from-[#36b49f]/40 dark:to-[#DBFF75]/40 dark:opacity-100">
+              <div className="absolute top-0 left-1/2 -ml-152 h-100 w-325 dark:mask-[linear-gradient(white,transparent)]">
+                <div className="absolute inset-0 bg-linear-to-r from-[#36b49f] to-[#DBFF75] mask-[radial-gradient(farthest-side_at_top,white,transparent)] opacity-60 dark:from-[#36b49f]/40 dark:to-[#DBFF75]/40 dark:opacity-100">
                   <GridPattern
                     width={72}
                     height={56}
                     x={-12}
                     y={4}
                     squares={[[4, 3], [2, 1], [7, 3], [10, 6]]}
-                    className="inset-x-0 -inset-y-1/2 h-[200%] w-full skew-y-[-18deg] fill-black/40 stroke-black/50 mix-blend-overlay dark:fill-white/2.5 dark:stroke-white/5 absolute"
+                    className="absolute inset-x-0 -inset-y-1/2 h-[200%] w-full skew-y-[-18deg] fill-black/40 stroke-black/50 mix-blend-overlay dark:fill-white/2.5 dark:stroke-white/5"
                   />
                 </div>
-                <svg viewBox="0 0 1113 440" aria-hidden="true" className="absolute left-1/2 top-0 ml-[-19rem] w-[69.5625rem] fill-white blur-[26px] dark:hidden">
+                <svg viewBox="0 0 1113 440" aria-hidden="true" className="absolute top-0 left-1/2 -ml-76 w-278.25 fill-white blur-[26px] dark:hidden">
                   <path d="M.016 439.5s-9.5-300 434-300S882.516 20 882.516 20V0h230.004v439.5H.016Z" />
                 </svg>
               </div>
             </div>
+            <CommandMenu />
             <div className="relative flex min-h-screen w-full flex-col gap-y-20">
               <Header />
               <main id="main" className="flex-auto">
                 <div className="mt-5 sm:mt-10 sm:px-8">
                   <div className="mx-auto w-full max-w-7xl lg:px-8">
                     <div className="relative px-4 sm:px-8">
-                      <div className="mx-auto max-w-2xl lg:max-w-6xl">{children}</div>
+                      <div className="mx-auto max-w-2xl lg:max-w-6xl">
+                        {children}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -94,7 +97,7 @@ export default async function RootLayout({ children }: NextLayoutProps) {
               <Footer />
             </div>
           </div>
-        </Provider>
+        </RootProvider>
       </body>
     </html>
   )
