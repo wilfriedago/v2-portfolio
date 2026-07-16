@@ -1,77 +1,49 @@
 import { NextResponse } from 'next/server'
 
-import { getCurrentlyPlaying, getRecentlyPlayed } from '~/libs/spotify'
+import { HttpError } from '~/libs/http-error'
+import { getCurrentlyPlaying, getRecentlyPlayed, getTrackData } from '~/libs/spotify'
 
-function getTrackData(track: Track) {
-  const { name, explicit, external_urls, preview_url, artists, album } = track
-
-  return {
-    name,
-    explicit,
-    url: external_urls.spotify,
-    previewUrl: preview_url,
-    artists: artists.map((artist) => ({ name: artist.name, url: artist.external_urls.spotify })),
-    album: {
-      name: album.name,
-      cover: album.images[1],
-      url: album.external_urls.spotify
-    }
-  }
+const headers = {
+  'Cache-Control': 'no-store',
+  'Content-Type': 'application/json'
 }
 
 export async function GET() {
   try {
-    const { item, currently_playing_type } = await getCurrentlyPlaying()
+    const data = await getCurrentlyPlaying()
 
-    if (currently_playing_type !== 'track') {
-      throw new Error('Currently Not Playing')
+    if (data && data.currently_playing_type === 'track') {
+      return NextResponse.json(
+        { isPlaying: true, ...getTrackData(data.item) },
+        { headers }
+      )
     }
 
-    return NextResponse.json({ isPlaying: true, ...getTrackData(item) }, {
-      headers: {
-        'Cache-Control': 'no-store',
-        'Content-Type': 'application/json'
-      }
-    })
-  } catch (error: unknown) {
-    if (error instanceof Error && error.message === 'Currently Not Playing') {
-      try {
-        const { items } = await getRecentlyPlayed()
-        const track = items[0]?.track
+    const { items } = await getRecentlyPlayed({ limit: 5 })
 
-        if (!track) {
-          return NextResponse.json({ error: 'No track is currently playing.' }, {
-            status: 404,
-            headers: {
-              'Cache-Control': 'no-store',
-              'Content-Type': 'application/json'
-            }
-          })
-        }
-
-        return NextResponse.json({ isPlaying: false, ...getTrackData(track) }, {
-          headers: {
-            'Cache-Control': 'no-store',
-            'Content-Type': 'application/json'
-          }
-        })
-      } catch {
-        return NextResponse.json({ error: 'No track is currently playing.' }, {
-          status: 404,
-          headers: {
-            'Cache-Control': 'no-store',
-            'Content-Type': 'application/json'
-          }
-        })
-      }
+    if (!items.length) {
+      return NextResponse.json({ error: 'No tracks found.' }, { status: 404, headers })
     }
 
-    return NextResponse.json({ error: 'No track is currently playing.' }, {
-      status: 404,
-      headers: {
-        'Cache-Control': 'no-store',
-        'Content-Type': 'application/json'
-      }
-    })
+    return NextResponse.json(
+      items.slice(0, 5).map((item) => ({
+        isPlaying: false,
+        timePlayed: item.played_at,
+        ...getTrackData(item.track)
+      })),
+      { headers }
+    )
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return NextResponse.json(
+        { error: error.message, code: error.code },
+        { status: error.status, headers }
+      )
+    }
+
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : 'Unknown error' },
+      { status: 500, headers }
+    )
   }
 }
