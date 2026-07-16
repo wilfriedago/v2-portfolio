@@ -4,7 +4,7 @@
 
 **Please do not report security vulnerabilities through public GitHub issues.**
 
-Instead, please send an email to [me@wilfriedago.dev](mailto:me@wilfriedago.dev) and include the word "SECURITY" in the subject line. You should receive a response within 24 hours. If for some reason you do not, please follow up via email to ensure we received your original message.
+Instead, please send an email to [hi@wilfriedago.me](mailto:hi@wilfriedago.me) and include the word "SECURITY" in the subject line. You should receive a response within 24 hours. If for some reason you do not, please follow up via email to ensure we received your original message.
 
 Please provide the following information:
 
