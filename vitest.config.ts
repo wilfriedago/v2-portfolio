@@ -1,9 +1,11 @@
 import react from '@vitejs/plugin-react'
-import tsconfigPaths from 'vite-tsconfig-paths'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-  plugins: [tsconfigPaths(), react()],
+  plugins: [react()],
+  resolve: {
+    tsconfigPaths: true
+  },
   logLevel: process.env.CI ? 'info' : 'warn',
   test: {
     include: ['src/**/*.test.?(c|m)[jt]s?(x)'],
@@ -11,6 +13,7 @@ export default defineConfig({
     environment: 'jsdom',
     reporters: process.env.CI ? ['github-actions'] : ['verbose'],
     coverage: {
+      include: ['src/**/*.{ts,tsx}'],
       reporter: ['text', 'json', 'html'],
       provider: 'v8' // or 'istanbul'
     }

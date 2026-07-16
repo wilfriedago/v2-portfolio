@@ -4,21 +4,27 @@ process.loadEnvFile(process.env.ENV_FILE ?? '.env.development')
 
 const __IS_CI__ = !!process.env.CI
 
-const baseURL = process.env.SITE_URL
+const baseURL = process.env.SITE_URL ?? 'http://localhost:3000'
 
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
+  /* The root directory for the tests */
   testDir: './tests',
+
   /* Run tests in files in parallel */
   fullyParallel: true,
+
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: __IS_CI__,
+
   /* Retry on CI only */
   retries: __IS_CI__ ? 2 : 0,
+
   /* Opt out of parallel tests on CI. */
   workers: __IS_CI__ ? 1 : undefined,
+
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: __IS_CI__ ? 'github' : 'html',
   webServer: [
@@ -34,8 +40,10 @@ export default defineConfig({
     /* Base URL to use in actions like `await page.goto('/')`. */
     baseURL,
 
+    /* Locale to use in actions like `await page.goto('/')`. */
     locale: process.env.LOCALE || 'en-US',
 
+    /* Timezone to use in actions like `await page.goto('/')`. */
     timezoneId: process.env.TIMEZONE_ID || 'America/New_York',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */

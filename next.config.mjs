@@ -13,20 +13,17 @@ if (!process.env.VELITE_STARTED && (__IS_DEV__ || __IS_BUILD__)) {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  reactCompiler: true,
   compiler: {
     removeConsole: __IS_BUILD__ ? { exclude: ['error', 'warn'] } : false
   },
   productionBrowserSourceMaps: __IS_DEV__,
   experimental: {
-    reactCompiler: true,
-    viewTransition: true,
-    serverMinification: true,
-    turbopackSourceMaps: __IS_DEV__
+    serverMinification: !__IS_DEV__
   },
   logging: {
     incomingRequests: __IS_DEV__,
     fetches: {
-      hmrRefreshes: __IS_DEV__,
       fullUrl: __IS_DEV__
     }
   },
