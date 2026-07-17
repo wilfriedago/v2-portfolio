@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
 import Script from 'next/script'
+import { ViewTransition } from 'react'
 
 import { Link, Mdx } from '~/components/atoms'
 import { BackLink, TableOfContent } from '~/components/molecules'
@@ -68,9 +69,11 @@ export default async function ArticlePage({ params }: NextPageProps<{ slug: stri
       <BackLink href={PAGES.BLOG} title="Back to blog" />
 
       <header className="max-w-4xl space-y-4">
-        <h1 style={{ viewTransitionName: `article-${slug}-title` }}>
-          {article.title}
-        </h1>
+        <ViewTransition name={`article-${slug}-title`} share="shared-title">
+          <h1>
+            {article.title}
+          </h1>
+        </ViewTransition>
         <p>
           {article.description}
         </p>
