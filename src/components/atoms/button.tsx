@@ -1,4 +1,4 @@
-import { Slot } from '@radix-ui/react-slot'
+import { Slot } from 'radix-ui'
 import { tv, type VariantProps } from 'tailwind-variants'
 
 import { cx } from '~/utils/cx'
@@ -31,7 +31,7 @@ export type ButtonProps = React.DetailedHTMLProps<React.ButtonHTMLAttributes<HTM
   & { asChild?: boolean }
 
 export function Button({ className, variant, size, children, asChild, ...props }: ButtonProps) {
-  const Comp = asChild ? Slot : 'button'
+  const Comp = asChild ? Slot.Root : 'button'
 
   return (
     <Comp type="button" className={cx(buttonVariants({ variant, size, className }))} {...props}>

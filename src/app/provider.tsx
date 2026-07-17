@@ -4,7 +4,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 
 import { ArticlesProvider } from '~/modules/articles/provider'
-import { Scan, SWRProvider, ThemeProvider, TooltipProvider } from '~/providers'
+import { SWRProvider, ThemeProvider, TooltipProvider } from '~/providers'
 
 export default async function RootProvider({ children }: NextLayoutProps) {
   return (
@@ -15,7 +15,6 @@ export default async function RootProvider({ children }: NextLayoutProps) {
             <ArticlesProvider>
               {children}
             </ArticlesProvider>
-            <Scan />
             <Analytics />
             <SpeedInsights />
           </TooltipProvider>
