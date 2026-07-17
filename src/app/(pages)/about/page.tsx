@@ -34,6 +34,7 @@ export default function AboutPage() {
           alt={METADATA.author.name}
           height={400}
           width={400}
+          loading="eager"
         />
         <figcaption className="pr-0 text-xs italic lg:self-end lg:pr-20">
           {t('avatar-caption')}
