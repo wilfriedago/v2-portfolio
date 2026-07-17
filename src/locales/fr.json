@@ -52,6 +52,7 @@
       },
       "music-activity": {
         "album-cover": "Couverture de l'album pour {albumName}",
+        "check-album": "Voir {albumName} sur Spotify",
         "currently-playing": "Je joue actuellement",
         "discover-artist": "Découvrez {artistName} sur Spotify",
         "error": "Erreur",
@@ -59,8 +60,13 @@
         "explicit": "Explicite",
         "listen-on-spotify": "Écoutez {trackName} sur Spotify",
         "loading": "Chargement...",
+        "next-track": "Titre suivant",
+        "no-recent-tracks": "Aucun titre écouté récemment",
+        "played-at": "Écouté le {time}",
         "please-wait": "S'il vous plaît, attendez...",
+        "previous-track": "Titre précédent",
         "recently-played": "Joué récemment",
+        "start-listening-spotify": "Écoutez de la musique sur Spotify pour voir vos titres récents ici.",
         "unknown-album": "",
         "unknown-error": "Nous ne savons pas ce qui s'est passé, mais nous y travaillons.",
         "unknown-track": ""

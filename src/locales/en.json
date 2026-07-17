@@ -58,6 +58,7 @@
       },
       "music-activity": {
         "album-cover": "Cover art for {albumName}",
+        "check-album": "Check out {albumName} on Spotify",
         "currently-playing": "Currently playing",
         "discover-artist": "Discover {artistName} on Spotify",
         "error": "Error",
@@ -65,12 +66,16 @@
         "explicit": "Explicit",
         "listen-on-spotify": "Listen to {trackName} on Spotify",
         "loading": "Loading...",
+        "next-track": "Next track",
+        "no-recent-tracks": "No recently played tracks",
+        "played-at": "Played at {time}",
         "please-wait": "Please wait...",
+        "previous-track": "Previous track",
         "recently-played": "Recently Played",
+        "start-listening-spotify": "Start listening on Spotify to see your recent tracks here.",
         "unknown-album": "Unknown album",
         "unknown-error": "We do no know what happened, but we are working on it.",
-        "unknown-track": "Unknown track",
-        "check-album": "Check out {albumName} on Spotify"
+        "unknown-track": "Unknown track"
       },
       "pagination": {
         "details": "Showing {firstItemPerPage} to {lastItemPerPage} of {totalItems} {collections}.",

@@ -128,11 +128,11 @@ function TrackDisplay({ track }: { track?: PlayedTrack }) {
           </span>
 
           {/* Show time played for recently played tracks */}
-          {track?.timePlayed && !track?.isPlaying && (
+          {/* {track?.timePlayed && !track?.isPlaying && (
             <span className="text-xs text-zinc-500 dark:text-zinc-400">
               {t('played-at', { time: track.timePlayed })}
             </span>
-          )}
+          )} */}
         </div>
       </div>
     </div>
