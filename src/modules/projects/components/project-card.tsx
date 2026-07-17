@@ -1,5 +1,6 @@
 import type { Project } from 'contents'
 import { useTranslations } from 'next-intl'
+import { ViewTransition } from 'react'
 
 import { Image, Link } from '~/components/atoms'
 import { SharpArrowOutwardIcon } from '~/components/atoms/icons'
@@ -18,16 +19,17 @@ export function ProjectCard({ project, className, ...props }: ProjectCardProps) 
   return (
     <li className={cx('group/card relative h-60 min-h-60 overflow-hidden rounded-md bg-transparent md:h-80', className)} {...props}>
       <div className="relative size-full">
-        <Image
-          src={preview.src}
-          alt={title}
-          placeholder="blur"
-          blurDataURL={preview.blurDataURL}
-          width={preview.width}
-          height={preview.height}
-          style={{ viewTransitionName: `project-${slug}-image` }}
-          className="size-full object-cover transition-transform duration-300 ease-out group-hocus/card:scale-105 group-hocus/card:blur-sm"
-        />
+        <ViewTransition name={`project-${slug}-image`} share="shared-image">
+          <Image
+            src={preview.src}
+            alt={title}
+            placeholder="blur"
+            blurDataURL={preview.blurDataURL}
+            width={preview.width}
+            height={preview.height}
+            className="size-full object-cover transition-transform duration-300 ease-out group-hocus/card:scale-105 group-hocus/card:blur-sm"
+          />
+        </ViewTransition>
         <div className="absolute inset-0 bg-linear-to-b from-black/20 to-black opacity-80 transition-opacity duration-300" />
         <button type="button" title={t('view-project')} className="absolute top-5 right-5 z-10 size-10 scale-0 rounded-md bg-emerald-700/50 text-emerald-200 transition-transform duration-300 ease-out group-hocus/card:scale-110">
           <Link href={`/projects/${slug}`} className="center size-full">
@@ -39,11 +41,13 @@ export function ProjectCard({ project, className, ...props }: ProjectCardProps) 
         </button>
         <div className="absolute bottom-4 left-4 transition-transform duration-300 ease-out group-hocus/card:-translate-y-5">
           <Image src={iconUrl} alt={title} width="40" height="40" className="mb-2 rounded-full" />
-          <Link href={`/projects/${slug}`}>
-            <h2 className="text-lg font-medium text-zinc-100" style={{ viewTransitionName: `project-${slug}-title` }}>
-              {title}
-            </h2>
-          </Link>
+          <ViewTransition name={`project-${slug}-title`} share="shared-title">
+            <Link href={`/projects/${slug}`}>
+              <h2 className="text-lg font-medium text-zinc-100">
+                {title}
+              </h2>
+            </Link>
+          </ViewTransition>
           <p className="text-sm text-zinc-200">
             {description}
           </p>

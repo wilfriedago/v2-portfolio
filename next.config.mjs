@@ -19,7 +19,8 @@ const nextConfig = {
   },
   productionBrowserSourceMaps: __IS_DEV__,
   experimental: {
-    serverMinification: !__IS_DEV__
+    serverMinification: !__IS_DEV__,
+    viewTransition: true
   },
   logging: {
     incomingRequests: __IS_DEV__,

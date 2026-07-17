@@ -1,5 +1,6 @@
 import type { Article } from 'contents'
 import { useTranslations } from 'next-intl'
+import { ViewTransition } from 'react'
 
 import { Card, CardCta, CardDescription, CardEyebrow, CardTitle } from '~/components/molecules'
 import { Tag } from '~/modules/tags/components'
@@ -37,13 +38,14 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, variant = 'de
           </CardEyebrow>
         )}
 
-        <CardTitle
-          href={article.permalink}
-          title={`Read ${article.title} by ${article.authors.map((author) => author.name).join(', ')}`}
-          style={{ viewTransitionName: `article-${article.slug}-title` }}
-        >
-          {article.title}
-        </CardTitle>
+        <ViewTransition name={`article-${article.slug}-title`} share="shared-title">
+          <CardTitle
+            href={article.permalink}
+            title={`Read ${article.title} by ${article.authors.map((author) => author.name).join(', ')}`}
+          >
+            {article.title}
+          </CardTitle>
+        </ViewTransition>
 
         <CardDescription className={cx(variant === 'default' && 'line-clamp-3', variant === 'large' && 'line-clamp-2')}>
           {article.excerpt}

@@ -159,7 +159,7 @@ ESLint + `simple-import-sort` enforces:
 ```typescript
 import { useState } from 'react'
 
-import { Button } from '@radix-ui/react-slot'
+import { Button } from 'radix-ui'
 
 import { Header } from '~/components/organisms'
 ```

@@ -13,11 +13,29 @@
   ::view-transition-new(root) {
     animation-duration: 300ms;
   }
+
+  ::view-transition-group(.shared-title) {
+    animation-duration: 400ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::view-transition-group(.shared-image) {
+    animation-duration: 500ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 @supports not (view-transition-name: none) {
   .animate-page-transition {
     opacity: 0;
     animation: fade-in 300ms ease-out forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 1ms;
   }
 }

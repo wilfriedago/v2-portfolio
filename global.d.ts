@@ -1,3 +1,5 @@
+/// <reference types="react/canary" />
+
 import type { ReactNode } from 'react'
 
 import type de from './src/locales/de.json'
