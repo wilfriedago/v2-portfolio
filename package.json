@@ -48,7 +48,7 @@
   },
   "dependencies": {
     "@octokit/rest": "^22.0.1",
-    "radix-ui": "^1.6.2",
+    "radix-ui": "^1.6.4",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "clsx": "^2.1.1",
