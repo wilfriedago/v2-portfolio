@@ -71,7 +71,7 @@
     "@axe-core/playwright": "^4.12.1",
     "@commitlint/cli": "^21.2.1",
     "@commitlint/config-conventional": "^21.2.0",
-    "@eslint-react/eslint-plugin": "^5.16.1",
+    "@eslint-react/eslint-plugin": "^5.17.3",
     "@mdx-js/esbuild": "^3.1.1",
     "@next/bundle-analyzer": "16.2.10",
     "@next/eslint-plugin-next": "^16.2.10",
