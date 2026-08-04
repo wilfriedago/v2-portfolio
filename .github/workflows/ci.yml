@@ -39,7 +39,7 @@ jobs:
           fetch-depth: 0 # Retrieve Git history, needed to verify commits
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6.0.9
         with:
           run_install: false
 
@@ -84,7 +84,7 @@ jobs:
           fetch-depth: 0 # Retrieve Git history, needed to verify commits
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6.0.9
         with:
           run_install: false
 
